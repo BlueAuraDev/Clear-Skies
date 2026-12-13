@@ -378,3 +378,43 @@ test("ambiguous watchlist names require company context in news", () => {
     assert.equal(matches(place, { title: bad }, search), false);
   }
 });
+
+test("TARGET service notices exclude other ECB publications", () => {
+  const source = feeds.find((f) => f.format === "ecb-mid");
+  const titles = [
+    "T2S is operating normally",
+    "TIPS maintenance",
+    "Euro exchange rates",
+  ];
+  const items = titles.map(
+    (title, i) =>
+      `<item><title>${title}</title><link>https://mid.ecb.europa.eu/rel/${i}.xml</link><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate></item>`,
+  );
+  const result = parseFeed(
+    source,
+    `<rss><channel>${items.join("")}</channel></rss>`,
+  );
+  assert.deepEqual(
+    result.items.map((i) => i.title),
+    titles.slice(0, 2),
+  );
+  assert.equal(result.indicator, undefined);
+});
+
+test("all sector operators have one verified official feed with the advertised purpose", async () => {
+  const { default: directory } = await import(
+    "../shared/company-watchlists.json",
+    { with: { type: "json" } }
+  );
+  const { default: checks } = await import("../shared/feed-verification.json", {
+    with: { type: "json" },
+  });
+  for (const c of directory.companies.filter((c) => c.sectorWatch)) {
+    const source = feeds.filter((f) => f.url === c.sectorWatch.url);
+    assert.equal(source.length, 1);
+    assert.ok(source[0].verified && checks[source[0].url].ok);
+    assert.ok(source[0].owners.includes("WW:" + c.id));
+    assert.equal(source[0].role, c.sectorWatch.role);
+    assert.ok(directory.operatorGroups[c.sectorWatch.group]);
+  }
+});

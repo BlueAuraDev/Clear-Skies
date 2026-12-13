@@ -109,7 +109,9 @@ export async function poll(db, registry, now, read, limit) {
           items: result.items
             .filter(
               (i) =>
-                source.kind === "status" || Date.parse(i.date) >= now - 3 * DAY,
+                source.kind === "status" ||
+                source.keepAnnouncements ||
+                Date.parse(i.date) >= now - 3 * DAY,
             )
             .slice(0, 60),
         });

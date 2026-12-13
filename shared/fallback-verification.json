@@ -6750,5 +6750,101 @@
     "owners": [
       "WW:salesforce"
     ]
+  },
+  "https://news.google.com/rss/search?q=%22AARNet%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:06.942Z",
+    "items": 0,
+    "owners": [
+      "WW:aarnet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian+Payments+Plus%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:07.860Z",
+    "items": 2,
+    "owners": [
+      "WW:australian-payments-plus"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cardinal+Health%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:08.704Z",
+    "items": 11,
+    "owners": [
+      "WW:cardinal-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cryoport%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:09.559Z",
+    "items": 4,
+    "owners": [
+      "WW:cryoport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Eurosystem+TARGET%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:10.407Z",
+    "items": 0,
+    "owners": [
+      "WW:eurosystem-target"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Form3%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:11.246Z",
+    "items": 0,
+    "owners": [
+      "WW:form3"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mawdsleys%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:12.043Z",
+    "items": 0,
+    "owners": [
+      "WW:mawdsleys"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pay.UK%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:12.866Z",
+    "items": 8,
+    "owners": [
+      "WW:pay-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Quad9%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:13.726Z",
+    "items": 3,
+    "owners": [
+      "WW:quad9"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Telnyx%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:14.577Z",
+    "items": 0,
+    "owners": [
+      "WW:telnyx"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Twilio%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:15.377Z",
+    "items": 12,
+    "owners": [
+      "WW:twilio"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ZA+Registry+Consortium%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:33:16.226Z",
+    "items": 0,
+    "owners": [
+      "WW:za-registry-consortium"
+    ]
   }
 }

@@ -1664,5 +1664,93 @@
     "owners": [
       "WW:sun-pharmaceutical"
     ]
+  },
+  "https://newsroom.cardinalhealth.com/company-news?pagetemplate=rss": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.496Z",
+    "items": 25,
+    "owners": [
+      "WW:cardinal-health"
+    ]
+  },
+  "https://ir.cryoportinc.com/news-events/press-releases/rss": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.596Z",
+    "items": 10,
+    "owners": [
+      "WW:cryoport"
+    ]
+  },
+  "https://mid.ecb.europa.eu/rss/mid.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.753Z",
+    "items": 6,
+    "owners": [
+      "WW:eurosystem-target"
+    ]
+  },
+  "https://sigmahealthcare.com.au/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.458Z",
+    "items": 10,
+    "owners": [
+      "WW:sigma-healthcare-limited"
+    ]
+  },
+  "https://www.mawdsleys.co.uk/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.889Z",
+    "items": 1,
+    "owners": [
+      "WW:mawdsleys"
+    ]
+  },
+  "https://status.form3.tech/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.831Z",
+    "items": 0,
+    "owners": [
+      "WW:form3"
+    ]
+  },
+  "https://uptime.quad9.net/feed": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.950Z",
+    "items": 7,
+    "owners": [
+      "WW:quad9"
+    ]
+  },
+  "https://status.twilio.com/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:34:04.065Z",
+    "items": 5,
+    "owners": [
+      "WW:twilio"
+    ]
+  },
+  "https://www.auspayplus.com.au/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:34:03.495Z",
+    "items": 10,
+    "owners": [
+      "WW:australian-payments-plus"
+    ]
+  },
+  "https://status.telnyx.com/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:34:04.054Z",
+    "items": 195,
+    "owners": [
+      "WW:telnyx"
+    ]
+  },
+  "https://status.runwayml.com/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:34:47.430Z",
+    "items": 0,
+    "owners": [
+      "WW:runway"
+    ]
   }
 }

@@ -102,6 +102,7 @@ function add(o, s, role, url, home, format) {
     };
     resources.set(url, f);
   }
+  if (s?.keepAnnouncements) f.keepAnnouncements = true;
   if (!f.countries.includes(o.country)) f.countries.push(o.country);
   if (!f.owners.includes(id)) f.owners.push(id);
   if (o.regulator && role !== "service" && !f.sectors.includes(o.sector))
@@ -128,7 +129,9 @@ for (const entry of watchlists.companies) {
     country: "WW",
     licence_notes: [],
   };
-  const feed = providerFeeds[entry.id];
+  const operator = entry.sectorWatch;
+  const feed =
+    operator?.role === "service" ? operator : providerFeeds[entry.id];
   const edition =
     ["GB", "ZA", "AU"].find(
       (code) => entry.memberships[code] && !entry.memberships.global,
@@ -142,7 +145,9 @@ for (const entry of watchlists.companies) {
     ceid: edition + ":en",
   }).toString();
   const sourcePage =
-    entry.ai?.home || Object.values(entry.memberships)[0].source;
+    operator?.page ||
+    entry.ai?.home ||
+    Object.values(entry.memberships)[0].source;
   places.push({
     id: uid,
     uid,
@@ -151,21 +156,24 @@ for (const entry of watchlists.companies) {
     timezone: "UTC",
     info: false,
     name: entry.name,
-    category: entry.ai
-      ? "AI providers"
-      : entry.memberships.pharma
-        ? "Big Pharma"
-        : "Listed companies",
+    category: operator
+      ? watchlists.operatorGroups[operator.group]
+      : entry.ai
+        ? "AI providers"
+        : entry.memberships.pharma
+          ? "Big Pharma"
+          : "Listed companies",
     sector: "companies",
     website: sourcePage,
-    status: entry.ai?.status || "",
+    status:
+      (operator?.role === "service" && operator.page) || entry.ai?.status || "",
     newsroom: "",
     status_page: null,
     news_feed: null,
     news_aliases: [...new Set([entry.name, terms])],
     coverage: feed
       ? "Service feed and news"
-      : probes[search.href]?.ok
+      : operator?.role === "publisher" || probes[search.href]?.ok
         ? "News only"
         : "Directory listing",
     watch: false,
@@ -187,13 +195,15 @@ for (const entry of watchlists.companies) {
       feed.format,
     );
   }
-  const press = issuerFeeds[entry.id];
+  const press =
+    operator?.role === "publisher" ? operator : issuerFeeds[entry.id];
   if (press)
     add(
       company,
       {
         verified: true,
         machine_readable: true,
+        keepAnnouncements: operator?.role === "publisher",
         licence: "Company announcements. Headline, attribution and link only.",
       },
       "publisher",

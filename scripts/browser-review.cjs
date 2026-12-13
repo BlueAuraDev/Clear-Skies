@@ -37,6 +37,9 @@ const dest =
       ["pharma", 30],
       ["ai", 48],
       ["tech", 20],
+      ["payments", 4],
+      ["telecom", 5],
+      ["distribution", 4],
     ]) {
       await list.selectOption(group);
       await page.waitForFunction(

@@ -132,6 +132,13 @@
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:12:52.483Z"
   },
+  "runway": {
+    "page": "https://status.runwayml.com/",
+    "url": "https://status.runwayml.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:34:46.929Z"
+  },
   "snowflake": {
     "page": "https://status.snowflake.com/",
     "url": "https://status.snowflake.com/api/v2/summary.json",

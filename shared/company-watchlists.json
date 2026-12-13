@@ -1,4 +1,9 @@
 {
+  "operatorGroups": {
+    "payments": "Payment clearing and settlement",
+    "telecom": "Telecoms and DNS",
+    "distribution": "Pharma distributors and cold-chain logistics"
+  },
   "asOf": "2026-12-13",
   "sources": {
     "global": "https://stockanalysis.com/list/biggest-companies/",
@@ -3256,6 +3261,14 @@
           "ticker": "SIG",
           "source": "https://stockanalysis.com/quote/asx/SIG/"
         }
+      },
+      "sectorWatch": {
+        "group": "distribution",
+        "description": "Australian pharmacy wholesaling and distribution.",
+        "page": "https://sigmahealthcare.com.au/",
+        "url": "https://sigmahealthcare.com.au/feed/",
+        "role": "publisher",
+        "format": "rss"
       }
     },
     {
@@ -4446,7 +4459,8 @@
       "ai": {
         "provider": "Runway",
         "products": "Runway API, Gen-4",
-        "home": "https://dev.runwayml.com/"
+        "home": "https://dev.runwayml.com/",
+        "status": "https://status.runwayml.com/"
       }
     },
     {
@@ -4673,6 +4687,162 @@
         "products": "Agentforce, Models API",
         "home": "https://developer.salesforce.com/docs/einstein/genai/overview",
         "status": "https://status.salesforce.com/"
+      }
+    },
+    {
+      "id": "aarnet",
+      "name": "AARNet",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "telecom",
+        "description": "Australian research and education network service updates.",
+        "page": "https://status.aarnet.edu.au/",
+        "url": "https://status.aarnet.edu.au/api/v2/summary.json",
+        "role": "service",
+        "format": "statuspage-json"
+      }
+    },
+    {
+      "id": "australian-payments-plus",
+      "name": "Australian Payments Plus",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "payments",
+        "description": "Australian payment schemes including BPAY and the New Payments Platform.",
+        "page": "https://www.auspayplus.com.au/",
+        "url": "https://www.auspayplus.com.au/feed/",
+        "role": "publisher",
+        "format": "rss"
+      }
+    },
+    {
+      "id": "cardinal-health",
+      "name": "Cardinal Health",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "distribution",
+        "description": "Pharmaceutical distribution and corporate press releases.",
+        "page": "https://newsroom.cardinalhealth.com/",
+        "url": "https://newsroom.cardinalhealth.com/company-news?pagetemplate=rss",
+        "role": "publisher",
+        "format": "rss"
+      }
+    },
+    {
+      "id": "cryoport",
+      "name": "Cryoport",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "distribution",
+        "description": "Company announcements about temperature-controlled life sciences logistics.",
+        "page": "https://ir.cryoportinc.com/news-events/press-releases",
+        "url": "https://ir.cryoportinc.com/news-events/press-releases/rss",
+        "role": "publisher",
+        "format": "rss"
+      }
+    },
+    {
+      "id": "eurosystem-target",
+      "name": "Eurosystem TARGET",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "payments",
+        "description": "T2, T2S and TIPS settlement notices published by the European Central Bank.",
+        "page": "https://www.ecb.europa.eu/press/html/mid.en.html",
+        "url": "https://mid.ecb.europa.eu/rss/mid.xml",
+        "role": "service",
+        "format": "ecb-mid"
+      }
+    },
+    {
+      "id": "form3",
+      "name": "Form3",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "payments",
+        "description": "Access to UK, US and European clearing schemes through Form3.",
+        "page": "https://status.form3.tech/",
+        "url": "https://status.form3.tech/api/v2/summary.json",
+        "role": "service",
+        "format": "statuspage-json"
+      }
+    },
+    {
+      "id": "mawdsleys",
+      "name": "Mawdsleys",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "distribution",
+        "description": "UK pharmaceutical wholesale and healthcare logistics.",
+        "page": "https://www.mawdsleys.co.uk/",
+        "url": "https://www.mawdsleys.co.uk/feed/",
+        "role": "publisher",
+        "format": "rss"
+      }
+    },
+    {
+      "id": "pay-uk",
+      "name": "Pay.UK",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "payments",
+        "description": "UK retail payment systems including Bacs and Faster Payments.",
+        "page": "https://www.wearepay.uk/news-and-insight/",
+        "url": "https://www.wearepay.uk/feed/",
+        "role": "publisher",
+        "format": "rss"
+      }
+    },
+    {
+      "id": "quad9",
+      "name": "Quad9",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "telecom",
+        "description": "Public recursive DNS resolver incidents and maintenance.",
+        "page": "https://uptime.quad9.net/",
+        "url": "https://uptime.quad9.net/feed",
+        "role": "service",
+        "format": "rss"
+      }
+    },
+    {
+      "id": "telnyx",
+      "name": "Telnyx",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "telecom",
+        "description": "Voice, messaging and connectivity service notices.",
+        "page": "https://status.telnyx.com/",
+        "url": "https://status.telnyx.com/feed.rss",
+        "role": "service",
+        "format": "rss"
+      }
+    },
+    {
+      "id": "twilio",
+      "name": "Twilio",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "telecom",
+        "description": "Voice and messaging services across the Twilio platform.",
+        "page": "https://status.twilio.com/",
+        "url": "https://status.twilio.com/api/v2/summary.json",
+        "role": "service",
+        "format": "statuspage-json"
+      }
+    },
+    {
+      "id": "za-registry-consortium",
+      "name": "ZA Registry Consortium",
+      "memberships": {},
+      "sectorWatch": {
+        "group": "telecom",
+        "description": "South African domain registry service notices.",
+        "page": "https://status.zarc.net.za/",
+        "url": "https://status.zarc.net.za/rss-feed",
+        "role": "service",
+        "format": "rss"
       }
     }
   ]

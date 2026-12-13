@@ -14,6 +14,7 @@ const labels = {
   ai: "AI providers",
   tech: "Big tech",
   pharma: "Big Pharma",
+  ...directory.operatorGroups,
 };
 type Group = keyof typeof labels;
 type Membership = { rank: number; ticker: string; source: string };
@@ -24,6 +25,12 @@ type Company = {
   ai?: { provider: string; products: string; home: string; status?: string };
   technology?: string[];
   newsroom?: string;
+  sectorWatch?: {
+    group: string;
+    description: string;
+    page: string;
+    role: string;
+  };
 };
 const companies: Company[] = directory.companies;
 const feedInfo: Record<string, { scope: string }> = verified;
@@ -32,6 +39,7 @@ export function findCompanies(query: string) {
   return companies.filter((c) =>
     [
       c.name,
+      c.sectorWatch?.description,
       c.ai?.provider,
       c.ai?.products,
       ...(c.technology || []),
@@ -58,11 +66,13 @@ export function CompanyWatchlists({
   const group: Group = Object.hasOwn(labels, value) ? (value as Group) : "all";
   const inGroup = (c: Company) =>
     group === "all" ||
-    (group === "ai"
-      ? !!c.ai
-      : group === "tech"
-        ? !!c.technology
-        : !!c.memberships[group]);
+    (group in directory.operatorGroups
+      ? c.sectorWatch?.group === group
+      : group === "ai"
+        ? !!c.ai
+        : group === "tech"
+          ? !!c.technology
+          : !!c.memberships[group as Market]);
   const shown = findCompanies(query).filter(inGroup);
   const market = group in directory.sources ? (group as Market) : undefined;
   shown.sort((a, b) =>
@@ -124,6 +134,13 @@ export function CompanyWatchlists({
           companies.
         </p>
       )}
+      {group === "distribution" && (
+        <p>
+          These distributors publish dated company announcements. For medicine
+          availability or an individual delivery, check with your pharmacy or
+          supplier.
+        </p>
+      )}
       {group === "pharma" && (
         <p>
           Check medicine availability and recalls by product and country.{" "}
@@ -179,6 +196,16 @@ export function CompanyWatchlists({
               >
                 {pinned ? "Remove from My places" : "Pin to My places"}
               </button>
+              {c.sectorWatch && (
+                <p>
+                  {c.sectorWatch.description}{" "}
+                  <a href={c.sectorWatch.page} target="_blank" rel="noreferrer">
+                    {c.sectorWatch.role === "service"
+                      ? "Official service page"
+                      : "Publisher website"}
+                  </a>
+                </p>
+              )}
               {!!c.technology?.length && <p>{c.technology.join(" · ")}</p>}
               {c.ai && (
                 <p>
@@ -262,7 +289,7 @@ export function CompanyWatchlists({
                   <a href={n.url} target="_blank" rel="noreferrer">
                     {n.title}
                   </a>{" "}
-                  · {clockText(n.date, "UTC", true)}
+                  · {n.source} · {clockText(n.date, "UTC", true)}
                 </p>
               ))}
               {!service && <p>Service availability is unconfirmed.</p>}

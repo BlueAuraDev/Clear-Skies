@@ -219,28 +219,35 @@ export function parseFeed(s, body) {
       items: [],
     };
   }
+  const items = list(
+    doc.rss?.channel?.item ?? doc.feed?.entry ?? doc["rdf:RDF"]?.item,
+  )
+    .map((i) => {
+      const link =
+        typeof i.link === "string"
+          ? i.link
+          : list(i.link).find(
+              (l) => !l["@_rel"] || l["@_rel"] === "alternate",
+            )?.["@_href"];
+      return {
+        title: clean(i.title?.["#text"] ?? i.title),
+        url: link,
+        date: i.pubDate ?? i.updated ?? i.published ?? i["dc:date"],
+        excerpt: clean(
+          i.description ?? i.summary?.["#text"] ?? i.summary,
+        ).slice(0, 750),
+      };
+    })
+    .filter(
+      (i) => i.title && secure(i.url) && Number.isFinite(Date.parse(i.date)),
+    );
+  // The ECB MID channel also publishes exchange rates and monetary policy notices.
   return {
-    items: list(
-      doc.rss?.channel?.item ?? doc.feed?.entry ?? doc["rdf:RDF"]?.item,
-    )
-      .map((i) => {
-        const link =
-          typeof i.link === "string"
-            ? i.link
-            : list(i.link).find(
-                (l) => !l["@_rel"] || l["@_rel"] === "alternate",
-              )?.["@_href"];
-        return {
-          title: clean(i.title?.["#text"] ?? i.title),
-          url: link,
-          date: i.pubDate ?? i.updated ?? i.published ?? i["dc:date"],
-          excerpt: clean(
-            i.description ?? i.summary?.["#text"] ?? i.summary,
-          ).slice(0, 750),
-        };
-      })
-      .filter(
-        (i) => i.title && secure(i.url) && Number.isFinite(Date.parse(i.date)),
-      ),
+    items:
+      s.format === "ecb-mid"
+        ? items.filter((i) =>
+            /\b(?:T2|T2S|TIPS|TARGET2?|TARGET2-Securities)\b/i.test(i.title),
+          )
+        : items,
   };
 }

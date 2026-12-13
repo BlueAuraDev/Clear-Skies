@@ -99,7 +99,7 @@ export function snapshot({
                 const age = now - Date.parse(item.date);
                 return (
                   age >= -300000 &&
-                  age <= 3 * DAY &&
+                  (age <= 3 * DAY || c.source.keepAnnouncements) &&
                   (c.source.role === "publisher" || matches(p, item, c.source))
                 );
               })
