@@ -358,6 +358,32 @@
     "interval": 30
   },
   {
+    "id": "npg-service",
+    "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/live-power-cuts-data/records?limit=0",
+    "home": "https://www.northernpowergrid.com/power-cuts",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Northern Powergrid local power-cut records, including recently restored services.",
+    "kind": "status",
+    "name": "Northern Powergrid service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:npg"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "npg-publisher",
     "url": "https://www.northernpowergrid.com/rss.xml",
     "home": "https://www.northernpowergrid.com/",
@@ -402,6 +428,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "octopus-service",
+    "url": "https://octopus.energy/smart-tariff-service-status/",
+    "home": "https://octopus.energy/smart-tariff-service-status/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Smart tariff service notices.",
+    "kind": "company",
+    "name": "Octopus Energy service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "octopus"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "octopus-fallback",
@@ -626,6 +677,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "ukpn-service",
+    "url": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-live-faults/records?limit=0",
+    "home": "https://www.ukpowernetworks.co.uk/power-cut",
+    "format": "json-api",
+    "role": "service",
+    "scope": "UK Power Networks planned and unplanned power cuts.",
+    "kind": "status",
+    "name": "UK Power Networks service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:ukpn"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "ukpn-fallback",
@@ -1308,6 +1384,30 @@
     "interval": 30
   },
   {
+    "id": "bank-of-scotland-service",
+    "url": "https://www.bankofscotland.co.uk/helpcentre/service-status.html",
+    "home": "https://www.bankofscotland.co.uk/helpcentre/service-status.html",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published banking service and planned-work notices.",
+    "kind": "company",
+    "name": "Bank of Scotland service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:bank-of-scotland"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "bank-of-scotland-fallback",
     "url": "https://news.google.com/rss/search?q=%22Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -1328,6 +1428,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "barclays-service",
+    "url": "https://status.uk.barclays/",
+    "home": "https://status.uk.barclays/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "Barclays service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "barclays"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "barclays-fallback",
@@ -1417,6 +1541,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "co-op-bank-service",
+    "url": "https://www.co-operativebank.co.uk/help-and-support/service-status/",
+    "home": "https://www.co-operativebank.co.uk/help-and-support/service-status/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "Co-operative Bank service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:co-op-bank"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "co-op-bank-fallback",
@@ -1541,6 +1689,30 @@
     "interval": 30
   },
   {
+    "id": "hsbc-service",
+    "url": "https://www.hsbc.co.uk/service-status/",
+    "home": "https://www.hsbc.co.uk/service-status/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "HSBC UK service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "hsbc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "hsbc-fallback",
     "url": "https://news.google.com/rss/search?q=%22HSBC%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22HSBC%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -1561,6 +1733,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "halifax-service",
+    "url": "https://www.halifax.co.uk/helpcentre/service-status.html",
+    "home": "https://www.halifax.co.uk/helpcentre/service-status.html",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published banking service and planned-work notices.",
+    "kind": "company",
+    "name": "Halifax service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:halifax"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "halifax-fallback",
@@ -1605,6 +1801,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "lloyds-service",
+    "url": "https://www.lloydsbank.com/help-guidance/service-status.html",
+    "home": "https://www.lloydsbank.com/help-guidance/service-status.html",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published banking service and planned-work notices.",
+    "kind": "company",
+    "name": "Lloyds Bank service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "lloyds"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "lloyds-fallback",
@@ -1673,6 +1893,30 @@
     "interval": 30
   },
   {
+    "id": "metro-bank-service",
+    "url": "https://www.metrobankonline.co.uk/service-status/",
+    "home": "https://www.metrobankonline.co.uk/service-status/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "Metro Bank service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:metro-bank"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "metro-bank-fallback",
     "url": "https://news.google.com/rss/search?q=%22Metro%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Metro%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -1739,6 +1983,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "natwest-service",
+    "url": "https://www.natwest.com/service-status.html",
+    "home": "https://www.natwest.com/service-status.html",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "NatWest service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "natwest"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "natwest-fallback",
@@ -1902,6 +2170,30 @@
     "interval": 30
   },
   {
+    "id": "rbs-service",
+    "url": "https://www.rbs.co.uk/service-status.html",
+    "home": "https://www.rbs.co.uk/service-status.html",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "Royal Bank of Scotland service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:rbs"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "rbs-fallback",
     "url": "https://news.google.com/rss/search?q=%22Royal%20Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Royal%20Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -1922,6 +2214,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "santander-uk-service",
+    "url": "https://www.santander.co.uk/personal/support/customer-support/service-status",
+    "home": "https://www.santander.co.uk/personal/support/customer-support/service-status",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "Santander UK service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:santander-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "santander-uk-fallback",
@@ -2040,6 +2356,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "tsb-service",
+    "url": "https://www.tsb.co.uk/help-and-support/service-message.html",
+    "home": "https://www.tsb.co.uk/help-and-support/service-message.html",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "TSB service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:tsb"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "tsb-fallback",
@@ -2354,6 +2694,32 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "companies-house-service",
+    "url": "https://www.gov.uk/government/organisations/companies-house/about/about-our-services",
+    "home": "https://www.gov.uk/government/organisations/companies-house/about/about-our-services",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "Companies House service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:companies-house"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "companies-house-publisher",
@@ -3511,6 +3877,33 @@
     "interval": 10
   },
   {
+    "id": "apple-services-service",
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_GB.js",
+    "home": "https://www.apple.com/uk/support/systemstatus/",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Apple consumer services, UK edition (also linked by Apple Support South Africa).",
+    "kind": "status",
+    "name": "Apple services (iCloud, Apple Pay) service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB",
+      "ZA"
+    ],
+    "owners": [
+      "GB:apple-services",
+      "ZA:apple-services"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "apple-services-fallback",
     "url": "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -3764,6 +4157,30 @@
     "interval": 30
   },
   {
+    "id": "evri-service",
+    "url": "https://www.evri.com/service-status",
+    "home": "https://www.evri.com/service-status",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "Evri service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:evri"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "evri-fallback",
     "url": "https://news.google.com/rss/search?q=%22Evri%20courier%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Evri%20courier%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -3945,6 +4362,35 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "m365-service",
+    "url": "https://status.cloud.microsoft/api/feed/mac",
+    "home": "https://status.cloud.microsoft/",
+    "format": "rss",
+    "role": "service",
+    "scope": "Access to Service health in the Microsoft 365 admin center.",
+    "kind": "company",
+    "name": "Microsoft 365 service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB",
+      "ZA",
+      "AU"
+    ],
+    "owners": [
+      "GB:m365",
+      "ZA:m365",
+      "AU:m365"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "m365-fallback",
@@ -4180,6 +4626,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "talktalk-service",
+    "url": "https://help-centre.talktalk.co.uk/Service_Status",
+    "home": "https://help-centre.talktalk.co.uk/Service_Status",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Published service notices.",
+    "kind": "company",
+    "name": "TalkTalk service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:talktalk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "talktalk-fallback",
@@ -8121,6 +8591,30 @@
     "interval": 30
   },
   {
+    "id": "ZA:afrihost-service",
+    "url": "https://www.afrihost.com/status",
+    "home": "https://www.afrihost.com/status",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Outage counts on the public Afrihost list.",
+    "kind": "company",
+    "name": "Afrihost service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "ZA"
+    ],
+    "owners": [
+      "ZA:afrihost"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "ZA:afrihost-fallback",
     "url": "https://news.google.com/rss/search?q=%22Afrihost%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
     "home": "https://news.google.com/rss/search?q=%22Afrihost%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
@@ -8390,6 +8884,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "ZA:rsaweb-service",
+    "url": "https://netnotice.rsaweb.co.za/summary.json",
+    "home": "https://netnotice.rsaweb.co.za/",
+    "format": "json-api",
+    "role": "service",
+    "scope": "RSAWEB consumer network status.",
+    "kind": "status",
+    "name": "RSAWEB service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "ZA"
+    ],
+    "owners": [
+      "ZA:rsaweb"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "ZA:rsaweb-publisher",
@@ -12051,6 +12570,31 @@
     "interval": 30
   },
   {
+    "id": "AU:best-practice-service",
+    "url": "https://bestpracticesoftware.com/status/",
+    "home": "https://bestpracticesoftware.com/status/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Best Practice Mobile and Best Health Booking.",
+    "kind": "company",
+    "name": "Best Practice Software (GP systems) service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:best-practice"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:best-practice-publisher",
     "url": "https://bpsoftware.net/feed/",
     "home": "https://bpsoftware.net/",
@@ -12730,6 +13274,31 @@
     "interval": 30
   },
   {
+    "id": "AU:apple-services-service",
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_AU.js",
+    "home": "https://www.apple.com/au/support/systemstatus/",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Apple consumer services, Australian edition.",
+    "kind": "status",
+    "name": "Apple services (iCloud, Apple Pay) service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:apple-services"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:apple-services-fallback",
     "url": "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -12774,6 +13343,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:auspost-service",
+    "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
+    "home": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Dated Australia Post domestic delivery notices.",
+    "kind": "company",
+    "name": "Australia Post service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:auspost"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "AU:auspost-fallback",
@@ -14772,6 +15366,29 @@
     "interval": 30
   },
   {
+    "id": "WW:apple-inc-service",
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "home": "https://www.apple.com/support/systemstatus/",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Apple consumer services, US edition.",
+    "kind": "status",
+    "name": "Apple Inc. service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:apple-inc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
+  },
+  {
     "id": "WW:apple-inc-publisher",
     "url": "https://www.apple.com/newsroom/rss-feed.rss",
     "home": "https://www.apple.com/newsroom/",
@@ -15978,6 +16595,29 @@
     "interval": 30
   },
   {
+    "id": "WW:oracle-corporation-service",
+    "url": "https://ocistatus.oraclecloud.com/history.rss",
+    "home": "https://ocistatus.oraclecloud.com/",
+    "format": "rss",
+    "role": "service",
+    "scope": "Oracle Cloud Infrastructure incident history.",
+    "kind": "company",
+    "name": "Oracle Corporation service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:oracle-corporation"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
+  },
+  {
     "id": "WW:oracle-corporation-fallback",
     "url": "https://news.google.com/rss/search?q=%22Oracle%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
     "home": "https://news.google.com/rss/search?q=%22Oracle%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
@@ -16196,6 +16836,29 @@
     "sectors": [],
     "licences": [],
     "interval": 30
+  },
+  {
+    "id": "WW:international-business-machines-corporation-service",
+    "url": "https://cloud.ibm.com/status/api/notifications/feed.rss",
+    "home": "https://cloud.ibm.com/status",
+    "format": "rss",
+    "role": "service",
+    "scope": "IBM Cloud public service notices.",
+    "kind": "company",
+    "name": "International Business Machines Corporation service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:international-business-machines-corporation"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
   },
   {
     "id": "WW:international-business-machines-corporation-publisher",
@@ -22205,6 +22868,29 @@
     "interval": 30
   },
   {
+    "id": "WW:elevenlabs-service",
+    "url": "https://status.elevenlabs.io/united-states/feed.rss",
+    "home": "https://status.elevenlabs.io/united-states",
+    "format": "rss",
+    "role": "service",
+    "scope": "ElevenLabs global service, hosted in the United States. Enterprise regions have separate status pages.",
+    "kind": "company",
+    "name": "ElevenLabs service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:elevenlabs"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
+  },
+  {
     "id": "WW:elevenlabs-fallback",
     "url": "https://news.google.com/rss/search?q=%22ElevenLabs%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
     "home": "https://news.google.com/rss/search?q=%22ElevenLabs%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
@@ -22475,6 +23161,29 @@
     "interval": 30
   },
   {
+    "id": "WW:openrouter-service",
+    "url": "https://status.openrouter.ai/history.rss",
+    "home": "https://status.openrouter.ai/",
+    "format": "rss",
+    "role": "service",
+    "scope": "OpenRouter public incident history.",
+    "kind": "company",
+    "name": "OpenRouter service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:openrouter"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
+  },
+  {
     "id": "WW:openrouter-fallback",
     "url": "https://news.google.com/rss/search?q=%22OpenRouter%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
     "home": "https://news.google.com/rss/search?q=%22OpenRouter%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
@@ -22619,6 +23328,29 @@
     "sectors": [],
     "licences": [],
     "interval": 30
+  },
+  {
+    "id": "WW:replicate-service",
+    "url": "https://www.cloudflarestatus.com/api/v2/components/fvgfcmy66tdr.json",
+    "home": "https://www.cloudflarestatus.com/services?search=replicate",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Replicate service component on Cloudflare Status.",
+    "kind": "status",
+    "name": "Replicate service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:replicate"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
   },
   {
     "id": "WW:replicate-fallback",
@@ -22825,6 +23557,29 @@
     "interval": 30
   },
   {
+    "id": "WW:salesforce-service",
+    "url": "https://api.status.salesforce.com/v1/incidents/active",
+    "home": "https://status.salesforce.com/",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Salesforce Trust active incidents across instances. Check the incident for affected services.",
+    "kind": "status",
+    "name": "Salesforce service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:salesforce"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
+  },
+  {
     "id": "WW:salesforce-fallback",
     "url": "https://news.google.com/rss/search?q=%22Salesforce%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
     "home": "https://news.google.com/rss/search?q=%22Salesforce%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
@@ -22999,6 +23754,7 @@
     "home": "https://www.ecb.europa.eu/press/html/mid.en.html",
     "format": "ecb-mid",
     "role": "service",
+    "scope": "T2, T2S and TIPS settlement notices published by the European Central Bank.",
     "kind": "company",
     "name": "Eurosystem TARGET service feed",
     "verified": true,
@@ -23041,6 +23797,7 @@
     "home": "https://status.form3.tech/",
     "format": "statuspage-json",
     "role": "service",
+    "scope": "Access to UK, US and European clearing schemes through Form3.",
     "kind": "status",
     "name": "Form3 service feed",
     "verified": true,
@@ -23146,6 +23903,7 @@
     "home": "https://uptime.quad9.net/",
     "format": "rss",
     "role": "service",
+    "scope": "Public recursive DNS resolver incidents and maintenance.",
     "kind": "company",
     "name": "Quad9 service feed",
     "verified": true,
@@ -23188,6 +23946,7 @@
     "home": "https://status.telnyx.com/",
     "format": "rss",
     "role": "service",
+    "scope": "Voice, messaging and connectivity service notices.",
     "kind": "company",
     "name": "Telnyx service feed",
     "verified": true,
@@ -23230,6 +23989,7 @@
     "home": "https://status.twilio.com/",
     "format": "statuspage-json",
     "role": "service",
+    "scope": "Voice and messaging services across the Twilio platform.",
     "kind": "status",
     "name": "Twilio service feed",
     "verified": true,

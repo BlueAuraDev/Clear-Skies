@@ -4,21 +4,39 @@ import subscriptions from "../shared/status-subscriptions.json" with { type: "js
 import watchlists from "../shared/company-watchlists.json" with { type: "json" };
 import issuerFeeds from "../shared/company-news-feeds.json" with { type: "json" };
 import providerFeeds from "../shared/ai-status-feeds.json" with { type: "json" };
+import pageReview from "../shared/status-page-review.json" with { type: "json" };
+const reviewedPages = new Map(pageReview.entries.map((r) => [r.uid, r]));
 const byUid = new Map(
   subscriptions.flatMap((s) => s.uids.map((uid) => [uid, s])),
 );
 const organisations = coverage.organisations.map((o) => {
   const subscription = byUid.get(o.uid);
-  if (!subscription) return o;
+  if (!subscription) {
+    const review = reviewedPages.get(o.uid);
+    if (!review || !Object.hasOwn(review, "page")) return o;
+    return {
+      ...o,
+      status_page: review.page
+        ? {
+            url: review.page,
+            kind: "html",
+            machine_readable: false,
+            verified: false,
+          }
+        : null,
+    };
+  }
   return {
     ...o,
     status_page: {
       url: subscription.page,
+      scope: subscription.scope,
       kind: subscription.format,
       machine_readable: true,
       verified: true,
       machine_url: subscription.url,
       licence:
+        subscription.licence ||
         "Official public status updates. Show attribution and link to the publisher.",
     },
     suggested_coverage_label: "Service feed and news",
@@ -80,6 +98,7 @@ function add(o, s, role, url, home, format) {
       home,
       format,
       role,
+      ...(s?.scope ? { scope: s.scope } : {}),
       kind:
         service && ["statuspage-json", "json-api"].includes(format)
           ? "status"
@@ -186,6 +205,7 @@ for (const entry of watchlists.companies) {
       {
         verified: true,
         machine_readable: true,
+        scope: feed.description,
         licence:
           "Official provider updates. Headline, attribution and link only.",
       },

@@ -1752,5 +1752,256 @@
     "owners": [
       "WW:runway"
     ]
+  },
+  "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-live-faults/records?limit=0": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.456Z",
+    "items": 0,
+    "owners": [
+      "GB:ukpn"
+    ]
+  },
+  "https://www.bankofscotland.co.uk/helpcentre/service-status.html": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.473Z",
+    "items": 0,
+    "owners": [
+      "GB:bank-of-scotland"
+    ]
+  },
+  "https://octopus.energy/smart-tariff-service-status/": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.340Z",
+    "items": 0,
+    "owners": [
+      "octopus"
+    ]
+  },
+  "https://status.uk.barclays/": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.454Z",
+    "items": 0,
+    "owners": [
+      "barclays"
+    ]
+  },
+  "https://www.co-operativebank.co.uk/help-and-support/service-status/": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.676Z",
+    "items": 0,
+    "owners": [
+      "GB:co-op-bank"
+    ]
+  },
+  "https://www.hsbc.co.uk/service-status/": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.572Z",
+    "items": 0,
+    "owners": [
+      "hsbc"
+    ]
+  },
+  "https://www.halifax.co.uk/helpcentre/service-status.html": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.555Z",
+    "items": 0,
+    "owners": [
+      "GB:halifax"
+    ]
+  },
+  "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/live-power-cuts-data/records?limit=0": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.347Z",
+    "items": 0,
+    "owners": [
+      "GB:npg"
+    ]
+  },
+  "https://www.lloydsbank.com/help-guidance/service-status.html": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.707Z",
+    "items": 0,
+    "owners": [
+      "lloyds"
+    ]
+  },
+  "https://www.natwest.com/service-status.html": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.816Z",
+    "items": 0,
+    "owners": [
+      "natwest"
+    ]
+  },
+  "https://www.rbs.co.uk/service-status.html": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.785Z",
+    "items": 0,
+    "owners": [
+      "GB:rbs"
+    ]
+  },
+  "https://www.santander.co.uk/personal/support/customer-support/service-status": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.879Z",
+    "items": 0,
+    "owners": [
+      "GB:santander-uk"
+    ]
+  },
+  "https://www.metrobankonline.co.uk/service-status/": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.823Z",
+    "items": 0,
+    "owners": [
+      "GB:metro-bank"
+    ]
+  },
+  "https://www.apple.com/support/systemstatus/data/system_status_en_GB.js": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.959Z",
+    "items": 0,
+    "owners": [
+      "GB:apple-services",
+      "ZA:apple-services"
+    ]
+  },
+  "https://www.tsb.co.uk/help-and-support/service-message.html": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.908Z",
+    "items": 0,
+    "owners": [
+      "GB:tsb"
+    ]
+  },
+  "https://www.gov.uk/government/organisations/companies-house/about/about-our-services": {
+    "ok": true,
+    "at": "2026-12-13T20:45:12.955Z",
+    "items": 0,
+    "owners": [
+      "GB:companies-house"
+    ]
+  },
+  "https://www.evri.com/service-status": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.056Z",
+    "items": 0,
+    "owners": [
+      "GB:evri"
+    ]
+  },
+  "https://status.cloud.microsoft/api/feed/mac": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.107Z",
+    "items": 1,
+    "owners": [
+      "GB:m365",
+      "ZA:m365",
+      "AU:m365"
+    ]
+  },
+  "https://netnotice.rsaweb.co.za/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.188Z",
+    "items": 0,
+    "owners": [
+      "ZA:rsaweb"
+    ]
+  },
+  "https://help-centre.talktalk.co.uk/Service_Status": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.432Z",
+    "items": 0,
+    "owners": [
+      "GB:talktalk"
+    ]
+  },
+  "https://bestpracticesoftware.com/status/": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.615Z",
+    "items": 0,
+    "owners": [
+      "AU:best-practice"
+    ]
+  },
+  "https://www.apple.com/support/systemstatus/data/system_status_en_US.js": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.667Z",
+    "items": 0,
+    "owners": [
+      "WW:apple-inc"
+    ]
+  },
+  "https://ocistatus.oraclecloud.com/history.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.794Z",
+    "items": 25,
+    "owners": [
+      "WW:oracle-corporation"
+    ]
+  },
+  "https://www.apple.com/support/systemstatus/data/system_status_en_AU.js": {
+    "ok": true,
+    "at": "2026-12-13T20:45:13.597Z",
+    "items": 0,
+    "owners": [
+      "AU:apple-services"
+    ]
+  },
+  "https://status.elevenlabs.io/united-states/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:45:14.686Z",
+    "items": 17,
+    "owners": [
+      "WW:elevenlabs"
+    ]
+  },
+  "https://status.openrouter.ai/history.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:45:14.783Z",
+    "items": 9,
+    "owners": [
+      "WW:openrouter"
+    ]
+  },
+  "https://www.cloudflarestatus.com/api/v2/components/fvgfcmy66tdr.json": {
+    "ok": true,
+    "at": "2026-12-13T20:45:14.914Z",
+    "items": 0,
+    "owners": [
+      "WW:replicate"
+    ]
+  },
+  "https://api.status.salesforce.com/v1/incidents/active": {
+    "ok": true,
+    "at": "2026-12-13T20:45:14.988Z",
+    "items": 1,
+    "owners": [
+      "WW:salesforce"
+    ]
+  },
+  "https://www.afrihost.com/status": {
+    "ok": true,
+    "at": "2026-12-13T20:45:14.558Z",
+    "items": 0,
+    "owners": [
+      "ZA:afrihost"
+    ]
+  },
+  "https://cloud.ibm.com/status/api/notifications/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:45:16.010Z",
+    "items": 735,
+    "owners": [
+      "WW:international-business-machines-corporation"
+    ]
+  },
+  "https://auspost.com.au/disruptions-and-updates/domestic-service-updates": {
+    "ok": true,
+    "at": "2026-12-13T20:45:15.069Z",
+    "items": 0,
+    "owners": [
+      "AU:auspost"
+    ]
   }
 }

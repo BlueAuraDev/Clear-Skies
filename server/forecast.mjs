@@ -58,6 +58,20 @@ export function snapshot({
         ...(c.source.role === "service" && c.source.url
           ? {
               feedUrl: c.source.url,
+              ...(c.source.format === "status-html"
+                ? {
+                    pageRead: true,
+                    ...(c.ok
+                      ? {
+                          bulletins: (c.data.bulletins || []).map((b) => ({
+                            label: titleFor({ title: b.label }),
+                            detail: titleFor({ title: b.detail }),
+                          })),
+                        }
+                      : {}),
+                  }
+                : {}),
+              ...(c.source.scope ? { scope: c.source.scope } : {}),
               ...(p.country === "WW" && c.ok && c.data.indicator
                 ? { indicator: c.data.indicator }
                 : {}),
@@ -257,6 +271,21 @@ export function snapshot({
         const { seen, ...details } = active[0];
         return { ...row, ...details, checkedAt: new Date(seen).toISOString() };
       }
+      const bulletin = successful.find(
+        (c) => c.source.format === "status-html" && c.data.bulletins?.length,
+      );
+      if (bulletin)
+        return {
+          ...row,
+          level: -4,
+          checkedAt: new Date(bulletin.success).toISOString(),
+          source: bulletin.source.name,
+          evidence: bulletin.source.home,
+          summary:
+            "The provider has published updates for its listed services.",
+          action: "Read the service details below.",
+          confidence: "Official service page",
+        };
       if (!complete) {
         if (
           previous?.level > 0 &&

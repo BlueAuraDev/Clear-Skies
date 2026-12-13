@@ -198,10 +198,8 @@
     "status_page": {
       "url": "https://www.enwl.co.uk/power-cuts/",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -281,10 +279,8 @@
     "status_page": {
       "url": "https://www.nienetworks.co.uk/power-cuts",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -426,11 +422,12 @@
     "newsroom": "https://www.northernpowergrid.com/rss.xml",
     "status_page": {
       "url": "https://www.northernpowergrid.com/power-cuts",
-      "kind": "html",
+      "scope": "Northern Powergrid local power-cut records, including recently restored services.",
+      "kind": "json-api",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/live-power-cuts-data/records?limit=0",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": {
       "url": "https://www.northernpowergrid.com/rss.xml",
@@ -443,7 +440,7 @@
     "news_aliases": [
       "Northern Powergrid"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -486,21 +483,22 @@
     "category": "Energy",
     "sector": "energy",
     "website": "https://octopus.energy/",
-    "status": "https://status.octopus.energy/",
+    "status": "https://octopus.energy/smart-tariff-service-status/",
     "newsroom": "",
     "status_page": {
-      "url": "https://status.octopus.energy/",
-      "kind": "html",
+      "url": "https://octopus.energy/smart-tariff-service-status/",
+      "scope": "Smart tariff service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://octopus.energy/smart-tariff-service-status/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Octopus Energy"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -596,10 +594,8 @@
     "status_page": {
       "url": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -751,17 +747,18 @@
     "newsroom": "",
     "status_page": {
       "url": "https://www.ukpowernetworks.co.uk/power-cut",
-      "kind": "html",
+      "scope": "UK Power Networks planned and unplanned power cuts.",
+      "kind": "json-api",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-live-faults/records?limit=0",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "UK Power Networks"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1472,10 +1469,8 @@
     "status_page": {
       "url": "https://status.adyen.com/",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -1529,14 +1524,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.bankofscotland.co.uk/",
-    "status": "",
+    "status": "https://www.bankofscotland.co.uk/helpcentre/service-status.html",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.bankofscotland.co.uk/helpcentre/service-status.html",
+      "scope": "Published banking service and planned-work notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.bankofscotland.co.uk/helpcentre/service-status.html",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Bank of Scotland"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1554,14 +1557,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.barclays.co.uk/",
-    "status": "",
+    "status": "https://status.uk.barclays/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.uk.barclays/",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.uk.barclays/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Barclays"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1636,14 +1647,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.co-operativebank.co.uk/",
-    "status": "",
+    "status": "https://www.co-operativebank.co.uk/help-and-support/service-status/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.co-operativebank.co.uk/help-and-support/service-status/",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.co-operativebank.co.uk/help-and-support/service-status/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Co-operative Bank"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1779,14 +1798,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.hsbc.co.uk/",
-    "status": "",
+    "status": "https://www.hsbc.co.uk/service-status/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.hsbc.co.uk/service-status/",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.hsbc.co.uk/service-status/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "HSBC UK"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1804,14 +1831,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.halifax.co.uk/",
-    "status": "",
+    "status": "https://www.halifax.co.uk/helpcentre/service-status.html",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.halifax.co.uk/helpcentre/service-status.html",
+      "scope": "Published banking service and planned-work notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.halifax.co.uk/helpcentre/service-status.html",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Halifax bank"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1855,14 +1890,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.lloydsbank.com/",
-    "status": "",
+    "status": "https://www.lloydsbank.com/help-guidance/service-status.html",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.lloydsbank.com/help-guidance/service-status.html",
+      "scope": "Published banking service and planned-work notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.lloydsbank.com/help-guidance/service-status.html",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Lloyds Bank"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1928,14 +1971,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.metrobankonline.co.uk/",
-    "status": "",
+    "status": "https://www.metrobankonline.co.uk/service-status/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.metrobankonline.co.uk/service-status/",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.metrobankonline.co.uk/service-status/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Metro Bank"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -1985,14 +2036,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.natwest.com/",
-    "status": "",
+    "status": "https://www.natwest.com/service-status.html",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.natwest.com/service-status.html",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.natwest.com/service-status.html",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "NatWest"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2010,9 +2069,14 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.nationwide.co.uk/",
-    "status": "",
+    "status": "https://www.nationwide.co.uk/ways-to-bank/service-status",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.nationwide.co.uk/ways-to-bank/service-status",
+      "kind": "html",
+      "machine_readable": false,
+      "verified": false
+    },
     "news_feed": null,
     "news_aliases": [
       "Nationwide Building Society"
@@ -2158,16 +2222,13 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.revolut.com/en-GB/",
-    "status": "https://status.revolut.com/",
+    "status": "https://www.revolut.com/en-GB/system-status/",
     "newsroom": "",
     "status_page": {
-      "url": "https://status.revolut.com/",
+      "url": "https://www.revolut.com/en-GB/system-status/",
       "kind": "html",
-      "verified": false,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -2191,14 +2252,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.rbs.co.uk/",
-    "status": "",
+    "status": "https://www.rbs.co.uk/service-status.html",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.rbs.co.uk/service-status.html",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.rbs.co.uk/service-status.html",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Royal Bank of Scotland"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2216,14 +2285,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.santander.co.uk/",
-    "status": "",
+    "status": "https://www.santander.co.uk/personal/support/customer-support/service-status",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.santander.co.uk/personal/support/customer-support/service-status",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.santander.co.uk/personal/support/customer-support/service-status",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Santander UK"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2312,14 +2389,22 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.tsb.co.uk/",
-    "status": "",
+    "status": "https://www.tsb.co.uk/help-and-support/service-message.html",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.tsb.co.uk/help-and-support/service-message.html",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.tsb.co.uk/help-and-support/service-message.html",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "TSB Bank"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2641,16 +2726,16 @@
     "category": "Government",
     "sector": "government",
     "website": "https://www.gov.uk/government/organisations/companies-house",
-    "status": "https://status.company-information.service.gov.uk/",
+    "status": "https://www.gov.uk/government/organisations/companies-house/about/about-our-services",
     "newsroom": "https://www.gov.uk/government/organisations/companies-house.atom",
     "status_page": {
-      "url": "https://status.company-information.service.gov.uk/",
-      "kind": "html",
-      "verified": false,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+      "url": "https://www.gov.uk/government/organisations/companies-house/about/about-our-services",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.gov.uk/government/organisations/companies-house/about/about-our-services",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": {
       "url": "https://www.gov.uk/government/organisations/companies-house.atom",
@@ -2663,7 +2748,7 @@
     "news_aliases": [
       "Companies House"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4003,18 +4088,19 @@
     "newsroom": "",
     "status_page": {
       "url": "https://www.apple.com/uk/support/systemstatus/",
-      "kind": "html",
+      "scope": "Apple consumer services, UK edition (also linked by Apple Support South Africa).",
+      "kind": "json-api",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.apple.com/support/systemstatus/data/system_status_en_GB.js",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Apple outage",
       "iCloud outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4262,14 +4348,22 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.evri.com/",
-    "status": "",
+    "status": "https://www.evri.com/service-status",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.evri.com/service-status",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.evri.com/service-status",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Evri courier"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4466,18 +4560,19 @@
     "newsroom": "",
     "status_page": {
       "url": "https://status.cloud.microsoft/",
-      "kind": "html",
+      "scope": "Access to Service health in the Microsoft 365 admin center.",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://status.cloud.microsoft/api/feed/mac",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Microsoft 365 outage",
       "Outlook outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4564,10 +4659,8 @@
     "status_page": {
       "url": "https://status.o2.co.uk/",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -4754,14 +4847,22 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.talktalk.co.uk/",
-    "status": "",
+    "status": "https://help-centre.talktalk.co.uk/Service_Status",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://help-centre.talktalk.co.uk/Service_Status",
+      "scope": "Published service notices.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://help-centre.talktalk.co.uk/Service_Status",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "TalkTalk"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4854,15 +4955,13 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.virginmedia.com/",
-    "status": "https://www.virginmedia.com/help/service-status",
+    "status": "https://www.virginmedia.com/help/check/status",
     "newsroom": "",
     "status_page": {
-      "url": "https://www.virginmedia.com/help/service-status",
+      "url": "https://www.virginmedia.com/help/check/status",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -4891,10 +4990,8 @@
     "status_page": {
       "url": "https://www.vodafone.co.uk/network/status-checker",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -5400,15 +5497,13 @@
     "category": "Transport",
     "sector": "transport",
     "website": "https://nationalhighways.co.uk/",
-    "status": "https://www.trafficengland.com/",
+    "status": "https://nationalhighways.co.uk/travel-updates/",
     "newsroom": "",
     "status_page": {
-      "url": "https://www.trafficengland.com/",
+      "url": "https://nationalhighways.co.uk/travel-updates/",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -5432,15 +5527,13 @@
     "category": "Transport",
     "sector": "transport",
     "website": "https://www.nationalrail.co.uk/",
-    "status": "https://www.nationalrail.co.uk/status-and-disruptions/",
+    "status": "https://www.nationalrail.co.uk/disruptions/",
     "newsroom": "",
     "status_page": {
-      "url": "https://www.nationalrail.co.uk/status-and-disruptions/",
+      "url": "https://www.nationalrail.co.uk/disruptions/",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -6118,17 +6211,9 @@
     "category": "Food",
     "sector": "food",
     "website": "https://www.ubereats.com/gb",
-    "status": "https://status.uber.com/",
+    "status": "",
     "newsroom": "",
-    "status_page": {
-      "url": "https://status.uber.com/",
-      "kind": "html",
-      "verified": false,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
-    },
+    "status_page": null,
     "news_feed": null,
     "news_aliases": [
       "Uber Eats"
@@ -9346,14 +9431,22 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.afrihost.com/",
-    "status": "",
+    "status": "https://www.afrihost.com/status",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.afrihost.com/status",
+      "scope": "Outage counts on the public Afrihost list.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.afrihost.com/status",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Afrihost"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -9447,18 +9540,19 @@
     "newsroom": "",
     "status_page": {
       "url": "https://www.apple.com/uk/support/systemstatus/",
-      "kind": "html",
+      "scope": "Apple consumer services, UK edition (also linked by Apple Support South Africa).",
+      "kind": "json-api",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.apple.com/support/systemstatus/data/system_status_en_GB.js",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Apple outage",
       "iCloud outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -9752,18 +9846,19 @@
     "newsroom": "",
     "status_page": {
       "url": "https://status.cloud.microsoft/",
-      "kind": "html",
+      "scope": "Access to Service health in the Microsoft 365 admin center.",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://status.cloud.microsoft/api/feed/mac",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Microsoft 365 outage",
       "Outlook outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -9877,9 +9972,17 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.rsaweb.co.za/",
-    "status": "",
+    "status": "https://netnotice.rsaweb.co.za/",
     "newsroom": "https://shop.rsaweb.co.za/feed/",
-    "status_page": null,
+    "status_page": {
+      "url": "https://netnotice.rsaweb.co.za/",
+      "scope": "RSAWEB consumer network status.",
+      "kind": "json-api",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://netnotice.rsaweb.co.za/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": {
       "url": "https://shop.rsaweb.co.za/feed/",
       "kind": "rss",
@@ -9891,7 +9994,7 @@
     "news_aliases": [
       "RSAWEB"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -10096,9 +10199,14 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.vumatel.co.za/",
-    "status": "",
+    "status": "https://vumatel.co.za/network-status",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://vumatel.co.za/network-status",
+      "kind": "html",
+      "machine_readable": false,
+      "verified": false
+    },
     "news_feed": null,
     "news_aliases": [
       "Vumatel"
@@ -11638,10 +11746,8 @@
     "status_page": {
       "url": "https://www.ausgrid.com.au/Outages",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -11736,9 +11842,14 @@
     "category": "Energy",
     "sector": "energy",
     "website": "https://www.endeavourenergy.com.au/",
-    "status": "",
+    "status": "https://www.endeavourenergy.com.au/power-outages/outage-map",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.endeavourenergy.com.au/power-outages/outage-map",
+      "kind": "html",
+      "machine_readable": false,
+      "verified": false
+    },
     "news_feed": null,
     "news_aliases": [
       "Endeavour Energy"
@@ -11766,11 +11877,8 @@
     "status_page": {
       "url": "https://www.energex.com.au/outages",
       "kind": "html",
-      "verified": false,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused, reset or timeout). Treat as a candidate and recheck in a browser."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -12673,9 +12781,14 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.asx.com.au/",
-    "status": "",
+    "status": "https://www.asx.com.au/markets/market-resources/system-status",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.asx.com.au/markets/market-resources/system-status",
+      "kind": "html",
+      "machine_readable": false,
+      "verified": false
+    },
     "news_feed": null,
     "news_aliases": [
       "ASX",
@@ -13077,10 +13190,8 @@
     "status_page": {
       "url": "https://www.rba.gov.au/payments-and-infrastructure/",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Australian Government content is generally CC BY 4.0 (attribution). Check the licence line."
+      "verified": false
     },
     "news_feed": {
       "url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
@@ -13222,17 +13333,9 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://up.com.au/",
-    "status": "https://status.up.com.au/",
+    "status": "",
     "newsroom": "",
-    "status_page": {
-      "url": "https://status.up.com.au/",
-      "kind": "html",
-      "verified": false,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused, reset or timeout). Treat as a candidate and recheck in a browser."
-    },
+    "status_page": null,
     "news_feed": null,
     "news_aliases": [
       "Up Bank"
@@ -14107,9 +14210,17 @@
     "category": "Health",
     "sector": "health",
     "website": "https://bpsoftware.net/",
-    "status": "",
+    "status": "https://bestpracticesoftware.com/status/",
     "newsroom": "https://bpsoftware.net/feed/",
-    "status_page": null,
+    "status_page": {
+      "url": "https://bestpracticesoftware.com/status/",
+      "scope": "Best Practice Mobile and Best Health Booking.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://bestpracticesoftware.com/status/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": {
       "url": "https://bpsoftware.net/feed/",
       "kind": "rss",
@@ -14121,7 +14232,7 @@
     "news_aliases": [
       "Best Practice Software"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -14905,22 +15016,23 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.apple.com/uk/",
-    "status": "https://www.apple.com/uk/support/systemstatus/",
+    "status": "https://www.apple.com/au/support/systemstatus/",
     "newsroom": "",
     "status_page": {
-      "url": "https://www.apple.com/uk/support/systemstatus/",
-      "kind": "html",
+      "url": "https://www.apple.com/au/support/systemstatus/",
+      "scope": "Apple consumer services, Australian edition.",
+      "kind": "json-api",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.apple.com/support/systemstatus/data/system_status_en_AU.js",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Apple outage",
       "iCloud outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -14938,16 +15050,13 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.aussiebroadband.com.au/",
-    "status": "https://status.aussiebroadband.com.au/",
+    "status": "https://www.aussiebroadband.com.au/network/outages/",
     "newsroom": "",
     "status_page": {
-      "url": "https://status.aussiebroadband.com.au/",
+      "url": "https://www.aussiebroadband.com.au/network/outages/",
       "kind": "html",
-      "verified": false,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused, reset or timeout). Treat as a candidate and recheck in a browser."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -14971,21 +15080,22 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://auspost.com.au/",
-    "status": "https://auspost.com.au/service-updates",
+    "status": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
     "newsroom": "",
     "status_page": {
-      "url": "https://auspost.com.au/service-updates",
-      "kind": "html",
+      "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
+      "scope": "Dated Australia Post domestic delivery notices.",
+      "kind": "status-html",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Australia Post"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -15182,18 +15292,19 @@
     "newsroom": "",
     "status_page": {
       "url": "https://status.cloud.microsoft/",
-      "kind": "html",
+      "scope": "Access to Service health in the Microsoft 365 admin center.",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://status.cloud.microsoft/api/feed/mac",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Microsoft 365 outage",
       "Outlook outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -15255,10 +15366,8 @@
     "status_page": {
       "url": "https://www.nbnco.com.au/support/network-status",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -15315,15 +15424,13 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.optus.com.au/",
-    "status": "https://www.optus.com.au/support/network-status",
+    "status": "https://www.optus.com.au/living-network/service-status",
     "newsroom": "",
     "status_page": {
-      "url": "https://www.optus.com.au/support/network-status",
+      "url": "https://www.optus.com.au/living-network/service-status",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -15452,10 +15559,8 @@
     "status_page": {
       "url": "https://www.telstra.com.au/outages",
       "kind": "html",
-      "verified": true,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -15988,11 +16093,8 @@
     "status_page": {
       "url": "https://www.ptv.vic.gov.au/disruptions/",
       "kind": "html",
-      "verified": false,
       "machine_readable": false,
-      "machine_url": null,
-      "licence": "Australian Government content is generally CC BY 4.0 (attribution). Check the licence line.",
-      "note": "Not confirmed from our server (connection refused, reset or timeout). Treat as a candidate and recheck in a browser."
+      "verified": false
     },
     "news_feed": null,
     "news_aliases": [
@@ -16495,17 +16597,9 @@
     "category": "Food",
     "sector": "food",
     "website": "https://www.ubereats.com/au",
-    "status": "https://status.uber.com/",
+    "status": "",
     "newsroom": "",
-    "status_page": {
-      "url": "https://status.uber.com/",
-      "kind": "html",
-      "verified": false,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused, reset or timeout). Treat as a candidate and recheck in a browser."
-    },
+    "status_page": null,
     "news_feed": null,
     "news_aliases": [
       "Uber Eats Australia"
@@ -17521,7 +17615,7 @@
       "Apple Inc.",
       "Apple"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -18587,7 +18681,7 @@
       "Oracle Corporation",
       "Oracle"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -18841,7 +18935,7 @@
       "International Business Machines Corporation",
       "IBM"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -25413,14 +25507,14 @@
     "category": "AI providers",
     "sector": "companies",
     "website": "https://elevenlabs.io/",
-    "status": "https://status.elevenlabs.io/",
+    "status": "https://status.elevenlabs.io/united-states",
     "newsroom": "",
     "status_page": null,
     "news_feed": null,
     "news_aliases": [
       "ElevenLabs"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -25604,7 +25698,7 @@
     "news_aliases": [
       "OpenRouter"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -25689,14 +25783,14 @@
     "category": "AI providers",
     "sector": "companies",
     "website": "https://replicate.com/",
-    "status": "https://replicatestatus.com/",
+    "status": "https://www.cloudflarestatus.com/services?search=replicate",
     "newsroom": "",
     "status_page": null,
     "news_feed": null,
     "news_aliases": [
       "Replicate"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -25880,7 +25974,7 @@
     "news_aliases": [
       "Salesforce"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []

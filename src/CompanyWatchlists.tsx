@@ -249,6 +249,7 @@ export function CompanyWatchlists({
                   .
                 </p>
               )}
+              {service?.scope && <p>{service.scope}</p>}
               {c.ai?.status && (
                 <p>
                   <a href={c.ai.status} target="_blank" rel="noreferrer">

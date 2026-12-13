@@ -1,5 +1,6 @@
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { z } from "zod";
+import { publishedPage } from "./status-pages.mjs";
 
 const statusSchema = z.object({
   status: z.object({
@@ -42,11 +43,14 @@ export async function readFeed(source, fetcher = fetch) {
   const r = await fetcher(source.url, {
     signal: AbortSignal.timeout(15000),
     headers: {
-      "User-Agent": "ClearSkiesPrototype/0.1",
+      "User-Agent":
+        "ClearSkiesPrototype/0.3 (+https://github.com/BlueAuraDev/Clear-Skies)",
       Accept:
-        source.kind === "status" || source.format === "json-api"
-          ? "application/json"
-          : "application/rss+xml, application/atom+xml, application/xml, text/xml",
+        source.format === "status-html"
+          ? "text/html"
+          : source.kind === "status" || source.format === "json-api"
+            ? "application/json"
+            : "application/rss+xml, application/atom+xml, application/xml, text/xml",
     },
   });
   if (!r.ok) {
@@ -84,8 +88,120 @@ export async function readFeed(source, fetcher = fetch) {
   return parseFeed(source, body);
 }
 export function parseFeed(s, body) {
+  if (s.format === "status-html") return publishedPage(s, body);
   if (s.format === "json-api") {
     const data = JSON.parse(body);
+    if (s.owners.some((id) => ["GB:ukpn", "GB:npg"].includes(id))) {
+      const { total_count: count } = z
+        .object({
+          total_count: z.number().int().nonnegative(),
+          results: z.array(z.unknown()).length(0),
+        })
+        .parse(data);
+      return {
+        indicator: "advisory",
+        advisory: count
+          ? "The network lists local power-cut records. Check its map for current and restored services."
+          : "The network lists no power-cut records in this feed.",
+        items: [],
+      };
+    }
+    if (s.owners.includes("ZA:rsaweb")) {
+      const page = z
+        .object({
+          name: z.literal("RSAWEB Consumer Notices"),
+          status: z.enum(["UP", "HASISSUES", "UNDERMAINTENANCE"]),
+        })
+        .parse(data.page);
+      return {
+        indicator: {
+          UP: "none",
+          HASISSUES: "minor",
+          UNDERMAINTENANCE: "maintenance",
+        }[page.status],
+        items: [],
+      };
+    }
+    if (s.owners.includes("WW:replicate")) {
+      const c = z
+        .object({
+          id: z.literal("fvgfcmy66tdr"),
+          name: z.literal("Replicate"),
+          status: z.enum([
+            "operational",
+            "degraded_performance",
+            "partial_outage",
+            "major_outage",
+            "under_maintenance",
+          ]),
+        })
+        .parse(data.component);
+      return {
+        indicator: {
+          operational: "none",
+          degraded_performance: "minor",
+          partial_outage: "minor",
+          major_outage: "major",
+          under_maintenance: "maintenance",
+        }[c.status],
+        items: [],
+      };
+    }
+    if (s.owners.includes("WW:salesforce")) {
+      const incidents = z
+        .array(
+          z.object({
+            id: z.number().int().positive(),
+            status: z.literal("Active"),
+            updatedAt: z.iso.datetime({ offset: true }),
+          }),
+        )
+        .parse(data);
+      return {
+        indicator: incidents.length ? "minor" : "none",
+        items: incidents.map((i) => ({
+          title: "Salesforce incident " + i.id,
+          url: "https://status.salesforce.com/incidents/" + i.id,
+          date: i.updatedAt,
+          excerpt: "",
+        })),
+      };
+    }
+    if (
+      s.owners.some(
+        (id) => id.endsWith(":apple-services") || id === "WW:apple-inc",
+      )
+    ) {
+      const event = z.object({
+        eventStatus: z.enum(["ongoing", "resolved", "completed"]),
+        message: z.string().nullish(),
+        epochStartDate: z.number().finite(),
+      });
+      const page = z
+        .object({
+          drMessage: z.null(),
+          services: z
+            .array(
+              z.object({
+                serviceName: z.string().min(1),
+                events: z.array(event),
+              }),
+            )
+            .min(1),
+        })
+        .parse(data);
+      const active = page.services.flatMap((svc) =>
+        svc.events
+          .filter((e) => e.eventStatus === "ongoing")
+          .map((e) => ({
+            title: svc.serviceName + " service update",
+            url: s.home,
+            date: new Date(e.epochStartDate).toISOString(),
+            excerpt: clean(e.message),
+          })),
+      );
+      return { indicator: active.length ? "minor" : "none", items: active };
+    }
     if (s.owners.includes("ZA:eskom")) {
       if (!/^[1-9]$/.test(String(data))) throw Error("Unknown Eskom status");
       const stage = Number(data) - 1;

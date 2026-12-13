@@ -19,6 +19,36 @@
   },
   {
     "uids": [
+      "AU:apple-services"
+    ],
+    "page": "https://www.apple.com/au/support/systemstatus/",
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_AU.js",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Apple consumer services, Australian edition."
+  },
+  {
+    "uids": [
+      "AU:auspost"
+    ],
+    "page": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
+    "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
+    "format": "status-html",
+    "scope": "Dated Australia Post domestic delivery notices.",
+    "checkedAt": "2026-12-13T20:44:05.372Z"
+  },
+  {
+    "uids": [
+      "AU:best-practice"
+    ],
+    "page": "https://bestpracticesoftware.com/status/",
+    "url": "https://bestpracticesoftware.com/status/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Best Practice Mobile and Best Health Booking."
+  },
+  {
+    "uids": [
       "AU:hotdoc"
     ],
     "page": "https://status.hotdoc.com.au/",
@@ -55,12 +85,73 @@
   },
   {
     "uids": [
+      "GB:apple-services",
+      "ZA:apple-services"
+    ],
+    "page": "https://www.apple.com/uk/support/systemstatus/",
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_GB.js",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Apple consumer services, UK edition (also linked by Apple Support South Africa)."
+  },
+  {
+    "uids": [
+      "GB:bank-of-scotland"
+    ],
+    "page": "https://www.bankofscotland.co.uk/helpcentre/service-status.html",
+    "url": "https://www.bankofscotland.co.uk/helpcentre/service-status.html",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published banking service and planned-work notices."
+  },
+  {
+    "uids": [
+      "GB:barclays"
+    ],
+    "page": "https://status.uk.barclays/",
+    "url": "https://status.uk.barclays/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
       "GB:chase-uk"
     ],
     "page": "https://chaseuk.statuspage.io/",
     "url": "https://chaseuk.statuspage.io/api/v2/summary.json",
     "format": "statuspage-json",
     "checkedAt": "2026-12-13T20:01:55.938Z"
+  },
+  {
+    "uids": [
+      "GB:co-op-bank"
+    ],
+    "page": "https://www.co-operativebank.co.uk/help-and-support/service-status/",
+    "url": "https://www.co-operativebank.co.uk/help-and-support/service-status/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:companies-house"
+    ],
+    "page": "https://www.gov.uk/government/organisations/companies-house/about/about-our-services",
+    "url": "https://www.gov.uk/government/organisations/companies-house/about/about-our-services",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:evri"
+    ],
+    "page": "https://www.evri.com/service-status",
+    "url": "https://www.evri.com/service-status",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
   },
   {
     "uids": [
@@ -84,6 +175,88 @@
   },
   {
     "uids": [
+      "GB:halifax"
+    ],
+    "page": "https://www.halifax.co.uk/helpcentre/service-status.html",
+    "url": "https://www.halifax.co.uk/helpcentre/service-status.html",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published banking service and planned-work notices."
+  },
+  {
+    "uids": [
+      "GB:hsbc"
+    ],
+    "page": "https://www.hsbc.co.uk/service-status/",
+    "url": "https://www.hsbc.co.uk/service-status/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:lloyds"
+    ],
+    "page": "https://www.lloydsbank.com/help-guidance/service-status.html",
+    "url": "https://www.lloydsbank.com/help-guidance/service-status.html",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published banking service and planned-work notices."
+  },
+  {
+    "uids": [
+      "GB:m365",
+      "ZA:m365",
+      "AU:m365"
+    ],
+    "page": "https://status.cloud.microsoft/",
+    "url": "https://status.cloud.microsoft/api/feed/mac",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Access to Service health in the Microsoft 365 admin center."
+  },
+  {
+    "uids": [
+      "GB:metro-bank"
+    ],
+    "page": "https://www.metrobankonline.co.uk/service-status/",
+    "url": "https://www.metrobankonline.co.uk/service-status/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:natwest"
+    ],
+    "page": "https://www.natwest.com/service-status.html",
+    "url": "https://www.natwest.com/service-status.html",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:npg"
+    ],
+    "page": "https://www.northernpowergrid.com/power-cuts",
+    "url": "https://northernpowergrid.opendatasoft.com/api/explore/v2.1/catalog/datasets/live-power-cuts-data/records?limit=0",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Northern Powergrid local power-cut records, including recently restored services."
+  },
+  {
+    "uids": [
+      "GB:octopus"
+    ],
+    "page": "https://octopus.energy/smart-tariff-service-status/",
+    "url": "https://octopus.energy/smart-tariff-service-status/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Smart tariff service notices."
+  },
+  {
+    "uids": [
       "GB:paypal",
       "AU:paypal-au"
     ],
@@ -91,6 +264,26 @@
     "url": "https://www.paypal-status.com/feed/rss",
     "format": "rss",
     "checkedAt": "2026-12-13T20:01:56.927Z"
+  },
+  {
+    "uids": [
+      "GB:rbs"
+    ],
+    "page": "https://www.rbs.co.uk/service-status.html",
+    "url": "https://www.rbs.co.uk/service-status.html",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:santander-uk"
+    ],
+    "page": "https://www.santander.co.uk/personal/support/customer-support/service-status",
+    "url": "https://www.santander.co.uk/personal/support/customer-support/service-status",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
   },
   {
     "uids": [
@@ -112,6 +305,36 @@
   },
   {
     "uids": [
+      "GB:talktalk"
+    ],
+    "page": "https://help-centre.talktalk.co.uk/Service_Status",
+    "url": "https://help-centre.talktalk.co.uk/Service_Status",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:tsb"
+    ],
+    "page": "https://www.tsb.co.uk/help-and-support/service-message.html",
+    "url": "https://www.tsb.co.uk/help-and-support/service-message.html",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:ukpn"
+    ],
+    "page": "https://www.ukpowernetworks.co.uk/power-cut",
+    "url": "https://ukpowernetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/ukpn-live-faults/records?limit=0",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "UK Power Networks planned and unplanned power cuts."
+  },
+  {
+    "uids": [
       "GB:worldpay"
     ],
     "page": "https://status.worldpay.com/",
@@ -127,6 +350,26 @@
     "url": "https://status.absa.co.za/api/v2/summary.json",
     "format": "statuspage-json",
     "checkedAt": "2026-12-13T20:01:56.136Z"
+  },
+  {
+    "uids": [
+      "ZA:afrihost"
+    ],
+    "page": "https://www.afrihost.com/status",
+    "url": "https://www.afrihost.com/status",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Outage counts on the public Afrihost list."
+  },
+  {
+    "uids": [
+      "ZA:rsaweb"
+    ],
+    "page": "https://netnotice.rsaweb.co.za/",
+    "url": "https://netnotice.rsaweb.co.za/summary.json",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "RSAWEB consumer network status."
   },
   {
     "uids": [

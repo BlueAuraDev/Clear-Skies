@@ -418,3 +418,85 @@ test("all sector operators have one verified official feed with the advertised p
     assert.ok(directory.operatorGroups[c.sectorWatch.group]);
   }
 });
+
+test("the status-page review accounts for both lists and deduplicates shared subscriptions", async () => {
+  const { default: review } = await import(
+    "../shared/status-page-review.json",
+    { with: { type: "json" } }
+  );
+  const { default: verification } = await import(
+    "../shared/feed-verification.json",
+    { with: { type: "json" } }
+  );
+  assert.equal(new Set(review.entries.map((r) => r.uid)).size, 64);
+  assert.equal(
+    review.entries.filter((r) => r.group === "Candidate").length,
+    20,
+  );
+  for (const r of review.entries) {
+    const place = places.find((p) => p.uid === r.uid);
+    assert.ok(place);
+    const service = feeds.filter(
+      (f) => f.owners.includes(place.id) && f.role === "service",
+    );
+    if (r.outcome === "Connected") {
+      assert.equal(service.length, 1);
+      assert.equal(service[0].url, r.endpoint);
+      assert.equal(verification[r.endpoint].ok, true);
+    } else {
+      assert.equal(service.length, 0);
+      assert.ok(r.note);
+    }
+  }
+});
+test("published status tables are attributed, and missing or stale fields cannot imply availability", () => {
+  const place = places.find((p) => p.uid === "GB:tsb");
+  const source = feeds.find(
+    (f) => f.owners.includes(place.id) && f.role === "service",
+  );
+  const data = parseFeed(
+    source,
+    "<html><body><table><tr><td>Mobile banking</td><td>Temporarily unavailable</td></tr></table></body></html>",
+  );
+  assert.deepEqual(data.bulletins, [
+    { label: "Mobile banking", detail: "Temporarily unavailable" },
+  ]);
+  assert.throws(() =>
+    parseFeed(source, "<html><body>Everything is working</body></html>"),
+  );
+  const now = Date.now(),
+    check = { source, data, success: now, ok: true };
+  const view = (ok) =>
+    snapshot({ places: [place], checks: [{ ...check, ok }], now }).rows[0];
+  assert.equal(view(true).level, -4);
+  assert.equal(view(true).sources[0].bulletins.length, 1);
+  assert.equal(view(false).sources[0].bulletins, undefined);
+});
+test("Replicate accepts only its own component and power network adapters fail on unrelated responses", () => {
+  const source = feeds.find(
+    (f) => f.owners.includes("WW:replicate") && f.role === "service",
+  );
+  const component = {
+    id: "fvgfcmy66tdr",
+    name: "Replicate",
+    status: "partial_outage",
+  };
+  assert.equal(
+    parseFeed(source, JSON.stringify({ component })).indicator,
+    "minor",
+  );
+  assert.throws(() =>
+    parseFeed(
+      source,
+      JSON.stringify({ component: { ...component, name: "Other product" } }),
+    ),
+  );
+  const power = feeds.find(
+    (f) => f.owners.includes("GB:ukpn") && f.role === "service",
+  );
+  assert.equal(
+    parseFeed(power, '{"total_count":0,"results":[]}').indicator,
+    "advisory",
+  );
+  assert.throws(() => parseFeed(power, "{}"));
+});

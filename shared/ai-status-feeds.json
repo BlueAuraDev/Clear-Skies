@@ -20,6 +20,14 @@
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:12:51.699Z"
   },
+  "apple-inc": {
+    "page": "https://www.apple.com/support/systemstatus/",
+    "url": "https://www.apple.com/support/systemstatus/data/system_status_en_US.js",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Provider status",
+    "description": "Apple consumer services, US edition."
+  },
   "assemblyai": {
     "page": "https://status.assemblyai.com/",
     "url": "https://status.assemblyai.com/api/v2/summary.json",
@@ -69,6 +77,14 @@
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:12:52.876Z"
   },
+  "elevenlabs": {
+    "page": "https://status.elevenlabs.io/united-states",
+    "url": "https://status.elevenlabs.io/united-states/feed.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Provider status",
+    "description": "ElevenLabs global service, hosted in the United States. Enterprise regions have separate status pages."
+  },
   "fal-ai": {
     "page": "https://status.fal.ai/",
     "url": "https://status.fal.ai/history.rss",
@@ -96,6 +112,14 @@
     "format": "rss",
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:12:52.907Z"
+  },
+  "international-business-machines-corporation": {
+    "page": "https://cloud.ibm.com/status",
+    "url": "https://cloud.ibm.com/status/api/notifications/feed.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Cloud platform",
+    "description": "IBM Cloud public service notices."
   },
   "microsoft-corporation": {
     "page": "https://azure.status.microsoft/",
@@ -125,6 +149,22 @@
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:12:52.547Z"
   },
+  "openrouter": {
+    "page": "https://status.openrouter.ai/",
+    "url": "https://status.openrouter.ai/history.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Provider status",
+    "description": "OpenRouter public incident history."
+  },
+  "oracle-corporation": {
+    "page": "https://ocistatus.oraclecloud.com/",
+    "url": "https://ocistatus.oraclecloud.com/history.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Cloud platform",
+    "description": "Oracle Cloud Infrastructure incident history."
+  },
   "perplexity": {
     "page": "https://status.perplexity.com/",
     "url": "https://status.perplexity.com/feed.rss",
@@ -132,12 +172,28 @@
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:12:52.483Z"
   },
+  "replicate": {
+    "page": "https://www.cloudflarestatus.com/services?search=replicate",
+    "url": "https://www.cloudflarestatus.com/api/v2/components/fvgfcmy66tdr.json",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Provider status",
+    "description": "Replicate service component on Cloudflare Status."
+  },
   "runway": {
     "page": "https://status.runwayml.com/",
     "url": "https://status.runwayml.com/api/v2/summary.json",
     "format": "statuspage-json",
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:34:46.929Z"
+  },
+  "salesforce": {
+    "page": "https://status.salesforce.com/",
+    "url": "https://api.status.salesforce.com/v1/incidents/active",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T20:44:05.372Z",
+    "scope": "Provider status",
+    "description": "Salesforce Trust active incidents across instances. Check the incident for affected services."
   },
   "snowflake": {
     "page": "https://status.snowflake.com/",

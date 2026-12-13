@@ -1,0 +1,169 @@
+import { parseHTML } from "linkedom/worker";
+
+// Only extract the publisher's named service fields. Surrounding navigation,
+// help text and page availability do not describe an operational state.
+const bankCards = {
+  card: ".promo-box-v3 .content",
+  label: "h3.heading",
+  value: ".c-103-rich-text",
+  select:
+    /^(mobile (banking )?app|online banking|debit cards|credit cards|cash machines|cashpoints®?)$/i,
+};
+const natwestCards = {
+  card: ".single-content",
+  label: ".title-wrapper h3",
+  value: ".text-wrapper",
+};
+const layouts = {
+  "GB:bank-of-scotland": bankCards,
+  "GB:lloyds": bankCards,
+  "GB:halifax": bankCards,
+  "GB:barclays": {
+    card: ".c-alert:has(.c-alert__head #error-hd)",
+    fixed: "Service status",
+    value: ".c-alert__head",
+  },
+  "GB:hsbc": {
+    card: ".cc-column:has(.advanced-list .text-container)",
+    label: "h2",
+    value: ".advanced-list .text-container",
+  },
+  "GB:natwest": natwestCards,
+  "GB:rbs": natwestCards,
+  "GB:santander-uk": {
+    card: ".service-status--content",
+    label: "h3",
+    value: ".field--name-bp-service-status-item-text",
+  },
+  "GB:tsb": {
+    card: "table tr",
+    label: "td:first-child",
+    value: "td:nth-child(2)",
+    select: /banking|TSB Smart Agent/i,
+  },
+  "GB:evri": {
+    card: "#an-update-on-our-service + section",
+    fixed: "Delivery and collection update",
+    value: ".card__text",
+  },
+  "AU:best-practice": {
+    card: ".status__each-toprow",
+    label: ".each__title",
+    value: ".each__status",
+    omit: ".each__date",
+  },
+};
+const text = (node) => node?.textContent.replace(/\s+/g, " ").trim() || "";
+export function publishedPage(source, html) {
+  const doc = parseHTML(html).document;
+  const uid = source.owners[0].includes(":")
+    ? source.owners[0]
+    : "GB:" + source.owners[0];
+  let bulletins = [];
+  if (uid === "AU:auspost") {
+    for (const h of doc.querySelectorAll(
+      "main .cmp-text h2,main .cmp-text h3",
+    )) {
+      const date = h.nextElementSibling;
+      if (!/^\d{1,2} [A-Za-z]+ \d{4}$/.test(text(date))) continue;
+      bulletins.push({
+        label: text(h),
+        detail: text(date) + " · " + text(date.nextElementSibling),
+      });
+    }
+  } else if (uid === "GB:octopus") {
+    const h = [...doc.querySelectorAll("h2")].find(
+      (e) => text(e) === "Known problems",
+    );
+    for (const card of h?.parentElement?.nextElementSibling?.querySelectorAll(
+      '[data-part="card-root"]',
+    ) || []) {
+      bulletins.push({
+        label: text(card.querySelector('[data-part="card-headerTitle"]')),
+        detail: text(card.querySelector('[data-part="card-body"]')),
+      });
+    }
+  } else if (uid === "GB:companies-house") {
+    let n = doc.querySelector(
+      "#service-availability-and-planned-maintenance",
+    )?.nextElementSibling;
+    while (n && n.tagName !== "H2") {
+      if (n.tagName === "H3" && n.nextElementSibling?.tagName === "P")
+        bulletins.push({ label: text(n), detail: text(n.nextElementSibling) });
+      n = n.nextElementSibling;
+    }
+  } else if (uid === "GB:co-op-bank") {
+    let section = "";
+    for (const n of doc.querySelectorAll(
+      "#layout__body h2, #layout__body .highlight-container__content",
+    )) {
+      if (n.tagName === "H2") {
+        section = /banking service status/i.test(text(n)) ? text(n) : "";
+        const note = n.parentElement?.querySelector(":scope > p");
+        if (section && text(note))
+          bulletins.push({ label: section, detail: text(note) });
+      } else if (section) {
+        const title = n.querySelector("strong");
+        if (!title) continue;
+        const label = text(title);
+        title.remove();
+        bulletins.push({ label: section + " · " + label, detail: text(n) });
+      }
+    }
+  } else if (uid === "GB:metro-bank") {
+    for (const cell of doc.querySelectorAll(".individual-services__item")) {
+      const icon =
+        cell
+          .querySelector('img[data-epi-property-name="Status"]')
+          ?.getAttribute("src") || "";
+      const state =
+        /\/servicestatus_(good|warning|bad|poor|down)\.png(?:\?|$)/i.exec(icon);
+      bulletins.push({
+        label: text(cell.querySelector("p")),
+        detail: state ? "Provider status icon · " + state[1] : "",
+      });
+    }
+  } else if (uid === "GB:talktalk") {
+    for (const cell of doc.querySelectorAll(".service-grid .service-data")) {
+      bulletins.push({
+        label: text(cell.previousElementSibling?.querySelector("h3")),
+        detail: text(cell),
+      });
+    }
+  } else if (uid === "ZA:afrihost") {
+    for (const section of doc.querySelectorAll(
+      "section:has(> .status-header)",
+    )) {
+      const heading = text(section.querySelector(".status-header h2"));
+      const count = section.querySelectorAll(".card-notice.--outage").length;
+      if (/^outages\b/i.test(heading) && count)
+        bulletins.push({
+          label: heading,
+          detail: count + " outage notices on the published list.",
+        });
+    }
+  } else {
+    const layout = layouts[uid];
+    if (!layout) throw Error("Unknown status page");
+    for (const cell of doc.querySelectorAll(layout.card)) {
+      if (layout.omit) cell.querySelector(layout.omit)?.remove();
+      const label = layout.fixed || text(cell.querySelector(layout.label));
+      if (!layout.select || layout.select.test(label))
+        bulletins.push({
+          label,
+          detail: text(cell.querySelector(layout.value)),
+        });
+    }
+  }
+  if (!bulletins.length || bulletins.some((b) => !b.label || !b.detail))
+    throw Error("Status fields unavailable");
+  return {
+    items: [],
+    bulletins: bulletins
+      .slice(0, 20)
+      .map(({ label, detail }) => ({
+        label: label.slice(0, 90),
+        detail: detail.length > 220 ? detail.slice(0, 217) + "…" : detail,
+      })),
+  };
+}

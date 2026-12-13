@@ -291,8 +291,22 @@ function Detail({
               <Outside url={s.url}>{s.name}</Outside>
               {s.feedUrl && (
                 <div>
-                  <Outside url={s.feedUrl}>Official status feed</Outside>
+                  <Outside url={s.feedUrl}>
+                    {s.pageRead
+                      ? "Official service page"
+                      : "Official status feed"}
+                  </Outside>
                 </div>
+              )}
+              {s.scope && <small>{s.scope}</small>}
+              {!!s.bulletins?.length && (
+                <ul>
+                  {s.bulletins.map((b, i) => (
+                    <li key={i}>
+                      <strong>{b.label}</strong> · {b.detail}
+                    </li>
+                  ))}
+                </ul>
               )}
               {!!s.updates?.length && (
                 <ul className="stories" aria-label={s.name + " updates"}>
