@@ -74,7 +74,10 @@ const places = organisations.map((o) => ({
   website: o.website,
   status: o.status_page?.url || "",
   newsroom:
-    reviewedPages.get(o.uid)?.publisherEndpoint || o.news_feed?.url || "",
+    reviewedPages.get(o.uid)?.publisherPage ||
+    reviewedPages.get(o.uid)?.publisherEndpoint ||
+    o.news_feed?.url ||
+    "",
   ...(reviewedPages.get(o.uid)?.referenceLabel
     ? {
         alternative: {
@@ -115,9 +118,11 @@ function add(o, s, role, url, home, format) {
           : fallback || national
             ? "news"
             : "company",
-      name: fallback
-        ? "Google News search (fallback) · " + o.name
-        : o.name + (service ? " service feed" : " updates"),
+      name:
+        s?.name ||
+        (fallback
+          ? "Google News search (fallback) · " + o.name
+          : o.name + (service ? " service feed" : " updates")),
       verified,
       licence: fallback
         ? "Google News search is a prototype fallback."
@@ -131,6 +136,7 @@ function add(o, s, role, url, home, format) {
     };
     resources.set(url, f);
   }
+  if (s?.announcementsOnly) f.announcementsOnly = true;
   if (s?.keepAnnouncements) f.keepAnnouncements = true;
   if (!f.countries.includes(o.country)) f.countries.push(o.country);
   if (!f.owners.includes(id)) f.owners.push(id);
@@ -152,13 +158,16 @@ for (const o of organisations) {
         machine_readable: true,
         keepAnnouncements: true,
         interval: 360,
+        announcementsOnly: true,
+        name: review.publisherName,
         scope: review.note,
-        licence: "Uber newsroom. Headline, publication date and link only.",
+        licence:
+          "Official publisher announcements. Headline, publication date and link only.",
       },
       "publisher",
       review.publisherEndpoint,
-      review.publisherEndpoint,
-      "uber-newsroom",
+      review.publisherPage || review.publisherEndpoint,
+      review.publisherFormat || "uber-newsroom",
     );
   if (n?.machine_readable) add(o, n, "publisher", n.url, o.website, n.kind);
   if (!o.needs_picker && !o.news_feed?.verified)
@@ -250,7 +259,10 @@ for (const entry of watchlists.companies) {
       {
         verified: true,
         machine_readable: true,
-        keepAnnouncements: operator?.role === "publisher",
+        keepAnnouncements:
+          operator?.role === "publisher" || press.announcementsOnly === true,
+        announcementsOnly: press.announcementsOnly,
+        scope: press.scope,
         licence: "Company announcements. Headline, attribution and link only.",
       },
       "publisher",

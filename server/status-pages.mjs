@@ -60,7 +60,73 @@ export function publishedPage(source, html) {
     ? source.owners[0]
     : "GB:" + source.owners[0];
   let bulletins = [];
-  if (uid === "GB:national-rail") {
+  if (uid === "AU:ptv") {
+    for (const line of doc.querySelectorAll(
+      '[id="planned-disruptions-main"]',
+    )) {
+      const label = text(line.querySelector("h2"));
+      if (!label) continue;
+      const notices = [
+        ...line.querySelectorAll(
+          'li:has(h4 a[href^="/Service-Changes/planned-disruptions/"])',
+        ),
+      ];
+      for (const n of notices) {
+        const title = text(n.querySelector("h4")),
+          period = text(n.querySelector(".caption"));
+        if (title && period)
+          bulletins.push({ label, detail: title + " · " + period });
+      }
+      if (
+        !notices.length &&
+        text(line).replace(label, "").trim() === "No planned disruptions"
+      )
+        bulletins.push({
+          label,
+          detail: "V/Line lists no planned disruptions for this line.",
+        });
+    }
+  } else if (uid === "AU:telstra") {
+    const heading = [...doc.querySelectorAll("main h3")].find(
+      (h) =>
+        text(h) === "Active Locations:" &&
+        /Temporary Disaster Roaming currently active/.test(
+          text(h.previousElementSibling),
+        ),
+    );
+    const list = heading?.nextElementSibling;
+    if (list?.tagName === "UL")
+      bulletins = [...list.querySelectorAll("li")].map((li) => ({
+        label: "Temporary Disaster Roaming",
+        detail: text(li),
+      }));
+  } else if (uid === "AU:aussie-broadband") {
+    const current = [...doc.querySelectorAll("h2")].find(
+      (h) => text(h) === "Current Outages",
+    );
+    const register = current?.parentElement?.nextElementSibling?.querySelector(
+      ".tr-wrap.w-dyn-list",
+    );
+    if (
+      register &&
+      text(register.querySelector(":scope > .w-dyn-empty")) ===
+        "No items found."
+    )
+      bulletins = [
+        {
+          label: "Symbio major outages",
+          detail:
+            "Symbio lists no current entries in its major outage register.",
+        },
+      ];
+    else if (register)
+      bulletins = [...register.querySelectorAll(".tr-title")]
+        .filter((n) => text(n))
+        .map((n) => ({
+          label: "Symbio major outage register",
+          detail: text(n),
+        }));
+  } else if (uid === "GB:national-rail") {
     for (const list of doc.querySelectorAll("main ul[aria-label]")) {
       const label = list.getAttribute("aria-label");
       if (

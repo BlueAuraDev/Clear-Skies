@@ -49,6 +49,16 @@
   },
   {
     "uids": [
+      "AU:aussie-broadband"
+    ],
+    "page": "https://www.symbio.global/major-outages-register",
+    "url": "https://www.symbio.global/major-outages-register",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "scope": "Major outage notices for Aussie Broadband Group’s Symbio business. Aussie Broadband retail connections use a separate checker."
+  },
+  {
+    "uids": [
       "AU:best-practice"
     ],
     "page": "https://bestpracticesoftware.com/status/",
@@ -88,6 +98,26 @@
   },
   {
     "uids": [
+      "AU:optus"
+    ],
+    "page": "https://status.sms.optus.com.au/",
+    "url": "https://status.sms.optus.com.au/api/v2/summary.json",
+    "format": "scoped-statuspage",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "scope": "Business SMS Suite and its messaging APIs. Household broadband and mobile coverage use the Optus network checker."
+  },
+  {
+    "uids": [
+      "AU:ptv"
+    ],
+    "page": "https://www.vline.com.au/servicechanges",
+    "url": "https://www.vline.com.au/servicechanges",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "scope": "V/Line planned regional train and coach disruptions in Victoria. Other operators and unplanned incidents are outside this feed."
+  },
+  {
+    "uids": [
       "AU:rba"
     ],
     "page": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
@@ -96,6 +126,16 @@
     "checkedAt": "2026-12-13T20:58:44.283Z",
     "scope": "Latest published quarter of availability for the RITS settlement systems listed in the report.",
     "interval": 1440
+  },
+  {
+    "uids": [
+      "AU:telstra"
+    ],
+    "page": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
+    "url": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "scope": "Telstra’s Temporary Disaster Roaming activation notices. Ordinary mobile, fixed-line and broadband outages use the service checker."
   },
   {
     "uids": [
@@ -300,6 +340,17 @@
   },
   {
     "uids": [
+      "GB:nationwide"
+    ],
+    "page": "https://www.nationwide.co.uk/ways-to-bank/service-status",
+    "url": "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf",
+    "format": "pdf-report",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "scope": "The bank’s Open Banking channel performance PDF. The date is the server’s file modification date. The reporting period and figures are inside the document.",
+    "interval": 1440
+  },
+  {
+    "uids": [
       "GB:natwest"
     ],
     "page": "https://www.natwest.com/service-status.html",
@@ -368,6 +419,17 @@
     "format": "status-html",
     "checkedAt": "2026-12-13T20:44:05.372Z",
     "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:spen"
+    ],
+    "page": "https://spenergynetworks.opendatasoft.com/explore/dataset/all-lv-faults-spd-spm/",
+    "url": "https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/all-lv-faults-spd-spm",
+    "format": "catalogue-report",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "scope": "Public catalogue size and processing date for historical low-voltage fault records. Individual incidents and current supply are outside this report.",
+    "interval": 1440
   },
   {
     "uids": [

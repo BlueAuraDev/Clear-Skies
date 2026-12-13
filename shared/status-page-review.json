@@ -8,14 +8,22 @@
       "listed": "https://www.enwl.co.uk/power-cuts/",
       "page": "https://www.enwl.co.uk/power-cuts/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The public fault list loads in a browser. The published live incident API still returned HTTP 403.",
+      "outcome": "Announcements",
+      "note": "Electricity North West newsroom, including storm response and other network announcements.",
       "reference": "https://www.enwl.co.uk/power-cuts/power-cuts-power-cuts-live-power-cut-information-fault-list/fault-list/",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "referenceLabel": "Fault list"
+      "referenceLabel": "Fault list",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.enwl.co.uk/power-cuts/"
+      },
+      "publisherEndpoint": "https://news.enwl.co.uk/feed/rss",
+      "publisherFormat": "rss",
+      "publisherPage": "https://news.enwl.co.uk/news/"
     },
     {
       "uid": "GB:nie",
@@ -24,14 +32,22 @@
       "listed": "https://www.nienetworks.co.uk/power-cuts",
       "page": "https://www.nienetworks.co.uk/power-cuts",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "Powercheck offers local updates. The initial page contains placeholder alerts without a verified current observation.",
+      "outcome": "Announcements",
+      "note": "Dated NIE Networks announcements, including published storm updates.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://powercheck.nienetworks.co.uk/",
-      "referenceLabel": "Powercheck"
+      "referenceLabel": "Powercheck",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.nienetworks.co.uk/power-cuts"
+      },
+      "publisherEndpoint": "https://www.nienetworks.co.uk/news",
+      "publisherFormat": "nie-news",
+      "publisherPage": "https://www.nienetworks.co.uk/news"
     },
     {
       "uid": "GB:npg",
@@ -61,16 +77,22 @@
       "name": "SP Energy Networks",
       "group": "Known",
       "listed": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
-      "page": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
+      "page": "https://spenergynetworks.opendatasoft.com/explore/dataset/all-lv-faults-spd-spm/",
       "http": 403,
-      "outcome": "Manual page",
-      "note": "The official catalogue lists the dataset. Its public records request returned HTTP 403.",
+      "outcome": "Connected",
+      "note": "Public catalogue size and processing date for historical low-voltage fault records. Individual incidents and current supply are outside this report.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "reference": "https://spenergynetworks.opendatasoft.com/explore/dataset/distribution-network-live-outages/",
-      "referenceLabel": "Live outages dataset"
+      "reference": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
+      "referenceLabel": "Original service checker",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx"
+      },
+      "endpoint": "https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/all-lv-faults-spd-spm"
     },
     {
       "uid": "GB:ukpn",
@@ -194,14 +216,20 @@
       "listed": "https://www.nationwide.co.uk/ways-to-bank/service-status",
       "page": "https://www.nationwide.co.uk/ways-to-bank/service-status",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The bank publishes a performance PDF and a browser status panel. A stable structured current reading was not verified.",
+      "outcome": "Connected",
+      "note": "The bank’s Open Banking channel performance PDF. The date is the server’s file modification date. The reporting period and figures are inside the document.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf",
-      "referenceLabel": "Open Banking performance report (PDF)"
+      "referenceLabel": "Open Banking performance report (PDF)",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.nationwide.co.uk/ways-to-bank/service-status"
+      },
+      "endpoint": "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf"
     },
     {
       "uid": "GB:revolut",
@@ -304,14 +332,23 @@
       "listed": "https://status.o2.co.uk/",
       "page": "https://status.o2.co.uk/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "O2 offers location-specific network checks and customer notifications.",
+      "outcome": "Announcements",
+      "note": "Joint Virgin Media O2 newsroom announcements. Customer broadband and mobile availability are checked separately by address.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://www.o2.co.uk/help/international-and-network/network-and-coverage/network-support",
-      "referenceLabel": "Network support and local alerts"
+      "referenceLabel": "Network support and local alerts",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://status.o2.co.uk/"
+      },
+      "publisherEndpoint": "https://news.virginmediao2.co.uk/feed/",
+      "publisherFormat": "rss",
+      "publisherPage": "https://news.virginmediao2.co.uk/",
+      "publisherName": "Virgin Media O2 newsroom"
     },
     {
       "uid": "GB:talktalk",
@@ -331,14 +368,23 @@
       "listed": "https://www.virginmedia.com/help/service-status",
       "page": "https://www.virginmedia.com/help/check/status",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The service checker requires customer or address details.",
+      "outcome": "Announcements",
+      "note": "Joint Virgin Media O2 newsroom announcements. Customer broadband and mobile availability are checked separately by address.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://www.virginmedia.com/help/check/status",
-      "referenceLabel": "Check your service"
+      "referenceLabel": "Check your service",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.virginmedia.com/help/check/status"
+      },
+      "publisherEndpoint": "https://news.virginmediao2.co.uk/feed/",
+      "publisherFormat": "rss",
+      "publisherPage": "https://news.virginmediao2.co.uk/",
+      "publisherName": "Virgin Media O2 newsroom"
     },
     {
       "uid": "GB:vodafone",
@@ -347,14 +393,22 @@
       "listed": "https://www.vodafone.co.uk/network/status-checker",
       "page": "https://www.vodafone.co.uk/network/status-checker",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "Vodafone offers mobile notifications for a selected location.",
+      "outcome": "Announcements",
+      "note": "Official Vodafone UK network news. Local mobile outages still use the postcode checker.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://www.vodafone.co.uk/help/mobile/signal-issues",
-      "referenceLabel": "Signal checker and local alerts"
+      "referenceLabel": "Signal checker and local alerts",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.vodafone.co.uk/network/status-checker"
+      },
+      "publisherEndpoint": "https://www.vodafone.co.uk/newscentre/our-network/feed/",
+      "publisherFormat": "rss",
+      "publisherPage": "https://www.vodafone.co.uk/newscentre/our-network/"
     },
     {
       "uid": "GB:national-highways",
@@ -457,14 +511,22 @@
       "listed": "https://vumatel.co.za/network-status",
       "page": "https://vumatel.co.za/network-status",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "Vumatel offers a local map. Cool Ideas publishes notices for its own customers on partner networks.",
+      "outcome": "Announcements",
+      "note": "Vumatel’s dated company announcements. The live fibre checker is local.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://help.coolideas.co.za/",
-      "referenceLabel": "Cool Ideas customer notices"
+      "referenceLabel": "Cool Ideas customer notices",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://vumatel.co.za/network-status"
+      },
+      "publisherEndpoint": "https://vumatel.co.za/news",
+      "publisherFormat": "vuma-news",
+      "publisherPage": "https://vumatel.co.za/news"
     },
     {
       "uid": "AU:ausgrid",
@@ -473,14 +535,22 @@
       "listed": "https://www.ausgrid.com.au/Outages",
       "page": "https://www.ausgrid.com.au/Outages",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The outage page initially displays loading placeholders. The map gives local results.",
+      "outcome": "Announcements",
+      "note": "Dated featured articles in Ausgrid’s newsroom. Check the outage map for current supply.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://www.ausgrid.com.au/Outages",
-      "referenceLabel": "Power outage checker"
+      "referenceLabel": "Power outage checker",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.ausgrid.com.au/Outages"
+      },
+      "publisherEndpoint": "https://www.ausgrid.com.au/about-us/newsroom",
+      "publisherFormat": "ausgrid-news",
+      "publisherPage": "https://www.ausgrid.com.au/about-us/newsroom"
     },
     {
       "uid": "AU:endeavour",
@@ -489,14 +559,22 @@
       "listed": "https://www.endeavourenergy.com.au/power-outages/outage-map",
       "page": "https://www.endeavourenergy.com.au/power-outages/outage-map",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The map loads local records in the browser. Its initial counters cannot confirm a current outage state.",
+      "outcome": "Announcements",
+      "note": "Endeavour Energy newsroom notices tagged Major incident updates. Dates refer to publication.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://www.endeavourenergy.com.au/outages",
-      "referenceLabel": "Outage map and alerts"
+      "referenceLabel": "Outage map and alerts",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.endeavourenergy.com.au/power-outages/outage-map"
+      },
+      "publisherEndpoint": "https://www.endeavourenergy.com.au/about-us/newsroom",
+      "publisherFormat": "endeavour-news",
+      "publisherPage": "https://www.endeavourenergy.com.au/about-us/newsroom"
     },
     {
       "uid": "AU:energex",
@@ -506,13 +584,19 @@
       "page": "https://www.energex.com.au/outages",
       "http": 403,
       "outcome": "Manual page",
-      "note": "The official text alternative returned HTTP 403 to the collector.",
+      "note": "Energex publishes dated restoration and planned-outage notices in its newsroom. Its news and emergency text pages returned HTTP 403 to the collector. The regulator’s annual filing index also failed the direct read.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "reference": "https://www.energex.com.au/outages/outage-finder/emergency-outages-text-view",
-      "referenceLabel": "Emergency outages text view"
+      "reference": "https://www.energex.com.au/news",
+      "referenceLabel": "Energex storm and network updates",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.energex.com.au/outages",
+        "annualFilings": "https://www.aer.gov.au/publications/reports/performance/energex-network-information-annual-information-responses"
+      }
     },
     {
       "uid": "AU:asx",
@@ -592,16 +676,22 @@
       "name": "Aussie Broadband",
       "group": "Known",
       "listed": "https://status.aussiebroadband.com.au/",
-      "page": "https://www.aussiebroadband.com.au/network/outages/",
+      "page": "https://www.symbio.global/major-outages-register",
       "http": 0,
-      "outcome": "Manual page",
-      "note": "The network page challenged the automated browser. The provider offers customer-specific notifications.",
+      "outcome": "Connected",
+      "note": "Major outage notices for Aussie Broadband Group’s Symbio business. Aussie Broadband retail connections use a separate checker.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "reference": "https://www.aussiebroadband.com.au/help-centre/internet/will-i-be-notified-if-there-s-an-outage/",
-      "referenceLabel": "Customer outage notifications"
+      "reference": "https://www.aussiebroadband.com.au/network/outages/",
+      "referenceLabel": "Original service checker",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.aussiebroadband.com.au/network/outages/"
+      },
+      "endpoint": "https://www.symbio.global/major-outages-register"
     },
     {
       "uid": "AU:auspost",
@@ -647,48 +737,66 @@
       "name": "Optus",
       "group": "Known",
       "listed": "https://www.optus.com.au/support/network-status",
-      "page": "https://www.optus.com.au/living-network/service-status",
+      "page": "https://status.sms.optus.com.au/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The official register returned HTTP 403 to the collector. The main checker takes a location.",
+      "outcome": "Connected",
+      "note": "Business SMS Suite and its messaging APIs. Household broadband and mobile coverage use the Optus network checker.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "reference": "https://www.optus.com.au/living-network/service-status/national-outage-register",
-      "referenceLabel": "National outage register"
+      "reference": "https://www.optus.com.au/living-network/service-status",
+      "referenceLabel": "Original service checker",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.optus.com.au/living-network/service-status"
+      },
+      "endpoint": "https://status.sms.optus.com.au/api/v2/summary.json"
     },
     {
       "uid": "AU:telstra",
       "name": "Telstra",
       "group": "Known",
       "listed": "https://www.telstra.com.au/outages",
-      "page": "https://www.telstra.com.au/outages",
+      "page": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The official register uses an interactive date search. A stable public data feed was not verified.",
+      "outcome": "Connected",
+      "note": "Telstra’s Temporary Disaster Roaming activation notices. Ordinary mobile, fixed-line and broadband outages use the service checker.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "reference": "https://www.telstra.com.au/outages/outage-register",
-      "referenceLabel": "Historical outage register"
+      "reference": "https://www.telstra.com.au/outages",
+      "referenceLabel": "Original service checker",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.telstra.com.au/outages"
+      },
+      "endpoint": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation"
     },
     {
       "uid": "AU:ptv",
       "name": "Public Transport Victoria",
       "group": "Known",
       "listed": "https://www.ptv.vic.gov.au/disruptions/",
-      "page": "https://www.ptv.vic.gov.au/disruptions/",
+      "page": "https://www.vline.com.au/servicechanges",
       "http": 403,
-      "outcome": "Manual page",
-      "note": "Transport Victoria requires an API key for GTFS alerts. The public Big Build calendar returned HTTP 403.",
-      "reference": "https://opendata.transport.vic.gov.au/dataset/gtfs-realtime",
+      "outcome": "Connected",
+      "note": "V/Line planned regional train and coach disruptions in Victoria. Other operators and unplanned incidents are outside this feed.",
+      "reference": "https://www.ptv.vic.gov.au/disruptions/",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "referenceLabel": "GTFS Realtime service alerts"
+      "referenceLabel": "Original service checker",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://www.ptv.vic.gov.au/disruptions/"
+      },
+      "endpoint": "https://www.vline.com.au/servicechanges"
     },
     {
       "uid": "AU:uber-eats-au",
@@ -721,16 +829,22 @@
       "name": "Meta Platforms, Inc.",
       "group": "Known",
       "listed": "https://metastatus.com/",
-      "page": "https://metastatus.com/",
+      "page": "https://dev.meta.ai/status",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The public dashboards cover named business products. A status feed covering Meta AI or Llama was not verified.",
+      "outcome": "Connected",
+      "note": "Overall status of the hosted Meta Model API. Individual models, self-hosted Llama and consumer apps have separate availability.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://metastatus.com/",
-      "referenceLabel": "Business product status"
+      "referenceLabel": "Original service checker",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://metastatus.com/"
+      },
+      "endpoint": "https://api.meta.ai/v1/status"
     },
     {
       "uid": "WW:oracle-corporation",
@@ -818,14 +932,22 @@
       "listed": "https://status.adobe.com/",
       "page": "https://status.adobe.com/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "Adobe documents organisation credentials for API access. Its public product dashboards remain available.",
+      "outcome": "Announcements",
+      "note": "Publication updates to Adobe’s security bulletin index. Firefly availability still requires a separate status check.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
       "reference": "https://developer.adobe.com/adobe-status/support/",
-      "referenceLabel": "Adobe Status API access"
+      "referenceLabel": "Adobe Status API access",
+      "manualRecheck": {
+        "checkedAt": "2026-12-13T21:09:29.755Z",
+        "previousOutcome": "Manual page",
+        "previousPage": "https://status.adobe.com/"
+      },
+      "publisherEndpoint": "https://www.adobe.com/trust/security/bulletins-and-advisories.html",
+      "publisherFormat": "adobe-bulletin-index",
+      "publisherPage": "https://www.adobe.com/trust/security/bulletins-and-advisories.html"
     },
     {
       "uid": "WW:openrouter",

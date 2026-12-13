@@ -33,7 +33,7 @@ type Company = {
   };
 };
 const companies: Company[] = directory.companies;
-const feedInfo: Record<string, { scope: string }> = verified;
+const feedInfo: Record<string, { scope: string; page: string }> = verified;
 export function findCompanies(query: string) {
   const term = query.trim().toLowerCase();
   return companies.filter((c) =>
@@ -252,7 +252,11 @@ export function CompanyWatchlists({
               {service?.scope && <p>{service.scope}</p>}
               {c.ai?.status && (
                 <p>
-                  <a href={c.ai.status} target="_blank" rel="noreferrer">
+                  <a
+                    href={feedInfo[c.id]?.page || c.ai.status}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     Provider status page
                   </a>
                 </p>
@@ -265,6 +269,7 @@ export function CompanyWatchlists({
                   · {clockText(n.date, "UTC", true)}
                 </p>
               ))}
+              {press?.scope && <p>{press.scope}</p>}
               {press && (
                 <p>
                   <a href={press.url} target="_blank" rel="noreferrer">

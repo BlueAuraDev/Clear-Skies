@@ -194,7 +194,7 @@
     "sector": "energy",
     "website": "https://www.enwl.co.uk/",
     "status": "https://www.enwl.co.uk/power-cuts/",
-    "newsroom": "",
+    "newsroom": "https://news.enwl.co.uk/news/",
     "alternative": {
       "url": "https://www.enwl.co.uk/power-cuts/power-cuts-power-cuts-live-power-cut-information-fault-list/fault-list/",
       "label": "Fault list"
@@ -279,7 +279,7 @@
     "sector": "energy",
     "website": "https://www.nienetworks.co.uk/",
     "status": "https://www.nienetworks.co.uk/power-cuts",
-    "newsroom": "",
+    "newsroom": "https://www.nienetworks.co.uk/news",
     "alternative": {
       "url": "https://powercheck.nienetworks.co.uk/",
       "label": "Powercheck"
@@ -597,23 +597,27 @@
     "category": "Energy",
     "sector": "energy",
     "website": "https://www.spenergynetworks.co.uk/",
-    "status": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
+    "status": "https://spenergynetworks.opendatasoft.com/explore/dataset/all-lv-faults-spd-spm/",
     "newsroom": "",
     "alternative": {
-      "url": "https://spenergynetworks.opendatasoft.com/explore/dataset/distribution-network-live-outages/",
-      "label": "Live outages dataset"
+      "url": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
+      "label": "Original service checker"
     },
     "status_page": {
-      "url": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "url": "https://spenergynetworks.opendatasoft.com/explore/dataset/all-lv-faults-spd-spm/",
+      "scope": "Public catalogue size and processing date for historical low-voltage fault records. Individual incidents and current supply are outside this report.",
+      "interval": 1440,
+      "kind": "catalogue-report",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/all-lv-faults-spd-spm",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "SP Energy Networks"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2092,15 +2096,19 @@
     },
     "status_page": {
       "url": "https://www.nationwide.co.uk/ways-to-bank/service-status",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "scope": "The bank’s Open Banking channel performance PDF. The date is the server’s file modification date. The reporting period and figures are inside the document.",
+      "interval": 1440,
+      "kind": "pdf-report",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Nationwide Building Society"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4682,7 +4690,7 @@
     "sector": "communications",
     "website": "https://www.o2.co.uk/",
     "status": "https://status.o2.co.uk/",
-    "newsroom": "",
+    "newsroom": "https://news.virginmediao2.co.uk/",
     "alternative": {
       "url": "https://www.o2.co.uk/help/international-and-network/network-and-coverage/network-support",
       "label": "Network support and local alerts"
@@ -4987,7 +4995,7 @@
     "sector": "communications",
     "website": "https://www.virginmedia.com/",
     "status": "https://www.virginmedia.com/help/check/status",
-    "newsroom": "",
+    "newsroom": "https://news.virginmediao2.co.uk/",
     "alternative": {
       "url": "https://www.virginmedia.com/help/check/status",
       "label": "Check your service"
@@ -5021,7 +5029,7 @@
     "sector": "communications",
     "website": "https://www.vodafone.co.uk/",
     "status": "https://www.vodafone.co.uk/network/status-checker",
-    "newsroom": "",
+    "newsroom": "https://www.vodafone.co.uk/newscentre/our-network/",
     "alternative": {
       "url": "https://www.vodafone.co.uk/help/mobile/signal-issues",
       "label": "Signal checker and local alerts"
@@ -10253,7 +10261,7 @@
     "sector": "communications",
     "website": "https://www.vumatel.co.za/",
     "status": "https://vumatel.co.za/network-status",
-    "newsroom": "",
+    "newsroom": "https://vumatel.co.za/news",
     "alternative": {
       "url": "https://help.coolideas.co.za/",
       "label": "Cool Ideas customer notices"
@@ -11799,7 +11807,7 @@
     "sector": "energy",
     "website": "https://www.ausgrid.com.au/",
     "status": "https://www.ausgrid.com.au/Outages",
-    "newsroom": "",
+    "newsroom": "https://www.ausgrid.com.au/about-us/newsroom",
     "alternative": {
       "url": "https://www.ausgrid.com.au/Outages",
       "label": "Power outage checker"
@@ -11904,7 +11912,7 @@
     "sector": "energy",
     "website": "https://www.endeavourenergy.com.au/",
     "status": "https://www.endeavourenergy.com.au/power-outages/outage-map",
-    "newsroom": "",
+    "newsroom": "https://www.endeavourenergy.com.au/about-us/newsroom",
     "alternative": {
       "url": "https://www.endeavourenergy.com.au/outages",
       "label": "Outage map and alerts"
@@ -11940,8 +11948,8 @@
     "status": "https://www.energex.com.au/outages",
     "newsroom": "",
     "alternative": {
-      "url": "https://www.energex.com.au/outages/outage-finder/emergency-outages-text-view",
-      "label": "Emergency outages text view"
+      "url": "https://www.energex.com.au/news",
+      "label": "Energex storm and network updates"
     },
     "status_page": {
       "url": "https://www.energex.com.au/outages",
@@ -15147,23 +15155,26 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.aussiebroadband.com.au/",
-    "status": "https://www.aussiebroadband.com.au/network/outages/",
+    "status": "https://www.symbio.global/major-outages-register",
     "newsroom": "",
     "alternative": {
-      "url": "https://www.aussiebroadband.com.au/help-centre/internet/will-i-be-notified-if-there-s-an-outage/",
-      "label": "Customer outage notifications"
+      "url": "https://www.aussiebroadband.com.au/network/outages/",
+      "label": "Original service checker"
     },
     "status_page": {
-      "url": "https://www.aussiebroadband.com.au/network/outages/",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "url": "https://www.symbio.global/major-outages-register",
+      "scope": "Major outage notices for Aussie Broadband Group’s Symbio business. Aussie Broadband retail connections use a separate checker.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.symbio.global/major-outages-register",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Aussie Broadband"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -15533,23 +15544,26 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.optus.com.au/",
-    "status": "https://www.optus.com.au/living-network/service-status",
+    "status": "https://status.sms.optus.com.au/",
     "newsroom": "",
     "alternative": {
-      "url": "https://www.optus.com.au/living-network/service-status/national-outage-register",
-      "label": "National outage register"
+      "url": "https://www.optus.com.au/living-network/service-status",
+      "label": "Original service checker"
     },
     "status_page": {
-      "url": "https://www.optus.com.au/living-network/service-status",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "url": "https://status.sms.optus.com.au/",
+      "scope": "Business SMS Suite and its messaging APIs. Household broadband and mobile coverage use the Optus network checker.",
+      "kind": "scoped-statuspage",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.sms.optus.com.au/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Optus"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -15667,23 +15681,26 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.telstra.com.au/",
-    "status": "https://www.telstra.com.au/outages",
+    "status": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
     "newsroom": "",
     "alternative": {
-      "url": "https://www.telstra.com.au/outages/outage-register",
-      "label": "Historical outage register"
+      "url": "https://www.telstra.com.au/outages",
+      "label": "Original service checker"
     },
     "status_page": {
-      "url": "https://www.telstra.com.au/outages",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "url": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
+      "scope": "Telstra’s Temporary Disaster Roaming activation notices. Ordinary mobile, fixed-line and broadband outages use the service checker.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Telstra"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -16205,24 +16222,27 @@
     "category": "Transport",
     "sector": "transport",
     "website": "https://www.ptv.vic.gov.au/",
-    "status": "https://www.ptv.vic.gov.au/disruptions/",
+    "status": "https://www.vline.com.au/servicechanges",
     "newsroom": "",
     "alternative": {
-      "url": "https://opendata.transport.vic.gov.au/dataset/gtfs-realtime",
-      "label": "GTFS Realtime service alerts"
+      "url": "https://www.ptv.vic.gov.au/disruptions/",
+      "label": "Original service checker"
     },
     "status_page": {
-      "url": "https://www.ptv.vic.gov.au/disruptions/",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "url": "https://www.vline.com.au/servicechanges",
+      "scope": "V/Line planned regional train and coach disruptions in Victoria. Other operators and unplanned incidents are outside this feed.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.vline.com.au/servicechanges",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Public Transport Victoria",
       "Metro Trains"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -17879,7 +17899,7 @@
       "Meta Platforms, Inc.",
       "Meta"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []

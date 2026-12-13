@@ -4,6 +4,20 @@ import { publishedPage } from "./status-pages.mjs";
 
 import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
 
+import { publisherPage } from "./publisher-pages.mjs";
+const publisherPages = new Set([
+  "ausgrid-news",
+  "nie-news",
+  "endeavour-news",
+  "vuma-news",
+  "adobe-bulletin-index",
+]);
+export const historicalFormats = new Set([
+  "availability-report",
+  "pdf-report",
+  "catalogue-report",
+]);
+
 const statusSchema = z.object({
   status: z.object({
     indicator: z.enum(["none", "minor", "major", "critical", "maintenance"]),
@@ -47,16 +61,24 @@ export async function readFeed(source, fetcher = fetch) {
     headers: {
       "User-Agent":
         "ClearSkiesPrototype/0.3 (+https://github.com/BlueAuraDev/Clear-Skies)",
-      Accept: ["status-html", "availability-report", "uber-newsroom"].includes(
-        source.format,
-      )
-        ? "text/html"
-        : source.kind === "status" ||
-            ["json-api", "adyen-incidents", "asx-notices"].includes(
-              source.format,
-            )
-          ? "application/json"
-          : "application/rss+xml, application/atom+xml, application/xml, text/xml",
+      Accept:
+        source.format === "pdf-report"
+          ? "application/pdf"
+          : publisherPages.has(source.format) ||
+              ["status-html", "availability-report", "uber-newsroom"].includes(
+                source.format,
+              )
+            ? "text/html"
+            : source.kind === "status" ||
+                [
+                  "json-api",
+                  "adyen-incidents",
+                  "asx-notices",
+                  "catalogue-report",
+                  "scoped-statuspage",
+                ].includes(source.format)
+              ? "application/json"
+              : "application/rss+xml, application/atom+xml, application/xml, text/xml",
     },
   });
   if (!r.ok) {
@@ -91,9 +113,80 @@ export async function readFeed(source, fetcher = fetch) {
     body += decoder.decode(value, { stream: true });
   }
   body += decoder.decode();
+  if (source.format === "pdf-report") {
+    const modified = Date.parse(r.headers.get("last-modified"));
+    if (
+      r.headers.get("content-type")?.split(";")[0] !== "application/pdf" ||
+      !body.startsWith("%PDF-") ||
+      !body.trimEnd().endsWith("%%EOF") ||
+      !Number.isFinite(modified)
+    )
+      throw Error("Report document unavailable");
+    return {
+      items: [],
+      bulletins: [
+        {
+          label: "Open Banking performance report",
+          detail:
+            "Document last modified " +
+            new Date(modified).toISOString().slice(0, 10) +
+            ". Open the PDF for its reporting period and figures.",
+        },
+      ],
+    };
+  }
   return parseFeed(source, body);
 }
 export function parseFeed(s, body) {
+  if (publisherPages.has(s.format)) return publisherPage(s, body);
+  if (s.format === "catalogue-report") {
+    const {
+      metas: { default: meta },
+    } = z
+      .object({
+        dataset_id: z.literal("all-lv-faults-spd-spm"),
+        metas: z.object({
+          default: z.object({
+            records_count: z.number().int().nonnegative(),
+            data_processed: z.iso.datetime({ offset: true }),
+          }),
+        }),
+      })
+      .parse(JSON.parse(body));
+    return {
+      items: [],
+      bulletins: [
+        {
+          label: "Historic low-voltage fault register",
+          detail:
+            meta.records_count.toLocaleString("en-GB") +
+            " records in the published catalogue. Data processed " +
+            meta.data_processed.slice(0, 10) +
+            ".",
+        },
+      ],
+    };
+  }
+  if (s.format === "scoped-statuspage") {
+    const page = z
+      .object({
+        page: z.object({
+          id: z.literal("q3vx3n2yhxf2"),
+          url: z.literal("https://status.sms.optus.com.au"),
+        }),
+        status: z.object({ description: z.string().trim().min(1) }),
+      })
+      .parse(JSON.parse(body));
+    return {
+      items: [],
+      bulletins: [
+        {
+          label: "Optus business SMS platform",
+          detail: page.status.description,
+        },
+      ],
+    };
+  }
   if (s.format === "availability-report") return availabilityReport(s, body);
   if (s.format === "uber-newsroom") return uberNewsroom(s, body);
   if (s.format === "asx-notices") {
@@ -152,12 +245,10 @@ export function parseFeed(s, body) {
     return {
       items: [],
       bulletins: active.length
-        ? active
-            .slice(0, 20)
-            .map((i) => ({
-              label: "Active incident",
-              detail: i.date.slice(0, 10) + " · " + i.title.slice(0, 190),
-            }))
+        ? active.slice(0, 20).map((i) => ({
+            label: "Active incident",
+            detail: i.date.slice(0, 10) + " · " + i.title.slice(0, 190),
+          }))
         : [
             {
               label: "Active incidents",
@@ -169,6 +260,31 @@ export function parseFeed(s, body) {
   if (s.format === "status-html") return publishedPage(s, body);
   if (s.format === "json-api") {
     const data = JSON.parse(body);
+    if (s.owners.includes("WW:meta-platforms-inc")) {
+      const api = z
+        .object({
+          is_alive: z.boolean(),
+          service_status: z.enum([
+            "operational",
+            "degraded",
+            "outage",
+            "maintenance",
+          ]),
+          model_statuses: z.array(z.unknown()),
+        })
+        .parse(data);
+      if (!api.is_alive && api.service_status === "operational")
+        throw Error("Inconsistent Model API status");
+      return {
+        items: [],
+        indicator: {
+          operational: "none",
+          degraded: "minor",
+          outage: "major",
+          maintenance: "maintenance",
+        }[api.service_status],
+      };
+    }
     if (s.owners.some((id) => ["GB:ukpn", "GB:npg"].includes(id))) {
       const { total_count: count } = z
         .object({

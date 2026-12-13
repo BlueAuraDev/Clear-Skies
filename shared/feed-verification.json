@@ -2107,5 +2107,126 @@
     "owners": [
       "AU:asx"
     ]
+  },
+  "https://news.enwl.co.uk/feed/rss": {
+    "ok": true,
+    "at": "2026-12-13T21:09:38.406Z",
+    "items": 10,
+    "owners": [
+      "GB:enwl"
+    ]
+  },
+  "https://www.nienetworks.co.uk/news": {
+    "ok": true,
+    "at": "2026-12-13T21:09:38.592Z",
+    "items": 5,
+    "owners": [
+      "GB:nie"
+    ]
+  },
+  "https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/all-lv-faults-spd-spm": {
+    "ok": true,
+    "at": "2026-12-13T21:09:38.602Z",
+    "items": 0,
+    "owners": [
+      "GB:spen"
+    ]
+  },
+  "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf": {
+    "ok": true,
+    "at": "2026-12-13T21:09:38.656Z",
+    "items": 0,
+    "owners": [
+      "GB:nationwide"
+    ]
+  },
+  "https://www.vodafone.co.uk/newscentre/our-network/feed/": {
+    "ok": true,
+    "at": "2026-12-13T21:09:38.776Z",
+    "items": 10,
+    "owners": [
+      "vodafone"
+    ]
+  },
+  "https://vumatel.co.za/news": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.020Z",
+    "items": 15,
+    "owners": [
+      "ZA:vumatel"
+    ]
+  },
+  "https://news.virginmediao2.co.uk/feed/": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.048Z",
+    "items": 10,
+    "owners": [
+      "GB:o2",
+      "GB:virgin-media"
+    ]
+  },
+  "https://www.symbio.global/major-outages-register": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.177Z",
+    "items": 0,
+    "owners": [
+      "AU:aussie-broadband"
+    ]
+  },
+  "https://status.sms.optus.com.au/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.547Z",
+    "items": 0,
+    "owners": [
+      "AU:optus"
+    ]
+  },
+  "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.672Z",
+    "items": 0,
+    "owners": [
+      "AU:telstra"
+    ]
+  },
+  "https://www.ausgrid.com.au/about-us/newsroom": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.810Z",
+    "items": 3,
+    "owners": [
+      "AU:ausgrid"
+    ]
+  },
+  "https://api.meta.ai/v1/status": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.941Z",
+    "items": 0,
+    "owners": [
+      "WW:meta-platforms-inc"
+    ]
+  },
+  "https://www.endeavourenergy.com.au/about-us/newsroom": {
+    "ok": true,
+    "at": "2026-12-13T21:09:39.957Z",
+    "items": 9,
+    "owners": [
+      "AU:endeavour"
+    ]
+  },
+  "https://www.adobe.com/trust/security/bulletins-and-advisories.html": {
+    "ok": true,
+    "at": "2026-12-13T21:09:40.021Z",
+    "items": 1,
+    "owners": [
+      "WW:adobe"
+    ]
+  },
+  "https://www.vline.com.au/servicechanges": {
+    "ok": true,
+    "at": "2026-12-13T21:09:41.762Z",
+    "items": 0,
+    "owners": [
+      "AU:ptv"
+    ]
   }
 }

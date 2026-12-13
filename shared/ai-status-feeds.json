@@ -129,6 +129,14 @@
     "scope": "Cloud platform",
     "description": "IBM Cloud public service notices."
   },
+  "meta-platforms-inc": {
+    "page": "https://dev.meta.ai/status",
+    "url": "https://api.meta.ai/v1/status",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "scope": "Provider status",
+    "description": "Overall status of the hosted Meta Model API. Individual models, self-hosted Llama and consumer apps have separate availability."
+  },
   "microsoft-corporation": {
     "page": "https://azure.status.microsoft/",
     "url": "https://rssfeed.azure.status.microsoft/en-gb/status/feed/",

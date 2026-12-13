@@ -5,6 +5,14 @@
     "format": "rss",
     "checkedAt": "2026-12-13T20:18:35.966Z"
   },
+  "adobe": {
+    "page": "https://www.adobe.com/trust/security/bulletins-and-advisories.html",
+    "url": "https://www.adobe.com/trust/security/bulletins-and-advisories.html",
+    "format": "adobe-bulletin-index",
+    "checkedAt": "2026-12-13T21:09:29.755Z",
+    "announcementsOnly": true,
+    "scope": "Publication updates to Adobe’s security bulletin index. Firefly availability still requires a separate status check."
+  },
   "alphabet-inc": {
     "page": "https://blog.google/",
     "url": "https://blog.google/rss/",

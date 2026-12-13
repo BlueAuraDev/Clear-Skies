@@ -570,3 +570,106 @@ test("scoped incident feeds reject unrelated channels and malformed notices", ()
   for (const format of ["asx-notices", "adyen-incidents"])
     assert.throws(() => parseFeed({ format }, "{}"));
 });
+
+test("the manual recheck attaches verified updates to their owners and polls the joint newsroom once", async () => {
+  const { default: review } = await import(
+    "../shared/status-page-review.json",
+    { with: { type: "json" } }
+  );
+  const { default: checks } = await import("../shared/feed-verification.json", {
+    with: { type: "json" },
+  });
+  const rows = review.entries.filter((e) => e.manualRecheck);
+  assert.equal(rows.length, 17);
+  for (const row of rows.filter((r) => r.outcome !== "Manual page")) {
+    const place = places.find((p) => p.uid === row.uid);
+    const source = feeds.find(
+      (s) => s.url === (row.endpoint || row.publisherEndpoint),
+    );
+    assert.ok(checks[source.url].ok && source.owners.includes(place.id));
+    if (row.outcome === "Announcements") assert.ok(source.announcementsOnly);
+  }
+  const joint = feeds.filter(
+    (s) => s.url === "https://news.virginmediao2.co.uk/feed/",
+  );
+  assert.equal(joint.length, 1);
+  assert.equal(joint[0].owners.length, 2);
+});
+
+test("scoped services and historical reports cannot imply nationwide availability", async () => {
+  const sms = feeds.find((s) => s.format === "scoped-statuspage");
+  const parseSms = (id) =>
+    parseFeed(
+      sms,
+      JSON.stringify({
+        page: { id, url: "https://status.sms.optus.com.au" },
+        status: { description: "All Systems Operational" },
+      }),
+    );
+  assert.throws(() => parseSms("unrelated"));
+  const data = parseSms("q3vx3n2yhxf2");
+  const now = Date.now(),
+    place = places.find((p) => p.uid === "AU:optus");
+  const row = snapshot({
+    now,
+    places: [place],
+    checks: [{ source: sms, data, ok: true, success: now }],
+  }).rows[0];
+  assert.equal(row.level, -4);
+  assert.match(row.sources[0].bulletins[0].label, /SMS/);
+  const { readFeed } = await import("../server/feed.mjs");
+  const pdf = feeds.find((s) => s.format === "pdf-report");
+  const fetcher = (body, type) => async () =>
+    new Response(body, {
+      headers: {
+        "Content-Type": type,
+        "Last-Modified": "Tue, 01 Dec 2026 14:00:00 GMT",
+      },
+    });
+  assert.match(
+    (await readFeed(pdf, fetcher("%PDF-1.5\n%%EOF", "application/pdf")))
+      .bulletins[0].detail,
+    /2026-12-01/,
+  );
+  await assert.rejects(
+    readFeed(pdf, fetcher("Temporary maintenance", "text/html")),
+  );
+  await assert.rejects(
+    readFeed(pdf, fetcher("%PDF-1.5\ntruncated", "application/pdf")),
+  );
+  const meta = feeds.find(
+    (s) => s.owners.includes("WW:meta-platforms-inc") && s.role === "service",
+  );
+  assert.throws(() =>
+    parseFeed(
+      meta,
+      JSON.stringify({
+        is_alive: false,
+        service_status: "operational",
+        model_statuses: [],
+      }),
+    ),
+  );
+});
+
+test("only dated major incident posts from Endeavour's own newsroom can appear", () => {
+  const src = feeds.find((s) => s.format === "endeavour-news");
+  const card = (tag, href) =>
+    `<div class="article-card-content"><div class="article-tag">${tag}</div><h4 class="ee-typography--h4">Restoration update</h4><span class="article-date">Published 4 Nov 2026, 06:00 AEDT</span><a href="${href}">Read article</a></div>`;
+  const url = "/about-us/newsroom/storm-update";
+  const irrelevant =
+    card("Company news", url) +
+    card("Major incident updates", "https://example.org" + url);
+  assert.throws(() => parseFeed(src, irrelevant));
+  assert.deepEqual(
+    parseFeed(src, irrelevant + card("Major incident updates", url)).items,
+    [
+      {
+        title: "Restoration update",
+        url: "https://www.endeavourenergy.com.au" + url,
+        date: "2026-11-04",
+        excerpt: "",
+      },
+    ],
+  );
+});

@@ -178,6 +178,33 @@
     "interval": 30
   },
   {
+    "id": "enwl-publisher",
+    "url": "https://news.enwl.co.uk/feed/rss",
+    "home": "https://news.enwl.co.uk/news/",
+    "format": "rss",
+    "role": "publisher",
+    "scope": "Electricity North West newsroom, including storm response and other network announcements.",
+    "kind": "company",
+    "name": "Electricity North West updates",
+    "verified": true,
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:enwl"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official publisher announcements. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
+  },
+  {
     "id": "enwl-fallback",
     "url": "https://news.google.com/rss/search?q=%22Electricity%20North%20West%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Electricity%20North%20West%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -243,6 +270,33 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "nie-publisher",
+    "url": "https://www.nienetworks.co.uk/news",
+    "home": "https://www.nienetworks.co.uk/news",
+    "format": "nie-news",
+    "role": "publisher",
+    "scope": "Dated NIE Networks announcements, including published storm updates.",
+    "kind": "company",
+    "name": "NIE Networks updates",
+    "verified": true,
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:nie"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official publisher announcements. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
   },
   {
     "id": "nie-fallback",
@@ -544,6 +598,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "spen-service",
+    "url": "https://spenergynetworks.opendatasoft.com/api/explore/v2.1/catalog/datasets/all-lv-faults-spd-spm",
+    "home": "https://spenergynetworks.opendatasoft.com/explore/dataset/all-lv-faults-spd-spm/",
+    "format": "catalogue-report",
+    "role": "service",
+    "scope": "Public catalogue size and processing date for historical low-voltage fault records. Individual incidents and current supply are outside this report.",
+    "kind": "company",
+    "name": "SP Energy Networks service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:spen"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 1440
   },
   {
     "id": "spen-fallback",
@@ -2054,6 +2133,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "nationwide-service",
+    "url": "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf",
+    "home": "https://www.nationwide.co.uk/ways-to-bank/service-status",
+    "format": "pdf-report",
+    "role": "service",
+    "scope": "The bank’s Open Banking channel performance PDF. The date is the server’s file modification date. The reporting period and figures are inside the document.",
+    "kind": "company",
+    "name": "Nationwide Building Society service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:nationwide"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 1440
   },
   {
     "id": "nationwide-fallback",
@@ -4519,6 +4622,34 @@
     "interval": 30
   },
   {
+    "id": "o2-publisher",
+    "url": "https://news.virginmediao2.co.uk/feed/",
+    "home": "https://news.virginmediao2.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "scope": "Joint Virgin Media O2 newsroom announcements. Customer broadband and mobile availability are checked separately by address.",
+    "kind": "company",
+    "name": "Virgin Media O2 newsroom",
+    "verified": true,
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:o2",
+      "GB:virgin-media"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official publisher announcements. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
+  },
+  {
     "id": "o2-fallback",
     "url": "https://news.google.com/rss/search?q=%22O2%22%20OR%20%22Virgin%20Media%20O2%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22O2%22%20OR%20%22Virgin%20Media%20O2%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -4811,6 +4942,33 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "vodafone-publisher",
+    "url": "https://www.vodafone.co.uk/newscentre/our-network/feed/",
+    "home": "https://www.vodafone.co.uk/newscentre/our-network/",
+    "format": "rss",
+    "role": "publisher",
+    "scope": "Official Vodafone UK network news. Local mobile outages still use the postcode checker.",
+    "kind": "company",
+    "name": "Vodafone UK updates",
+    "verified": true,
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "vodafone"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official publisher announcements. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
   },
   {
     "id": "vodafone-fallback",
@@ -5947,7 +6105,7 @@
     "kind": "company",
     "name": "Uber Eats updates",
     "verified": true,
-    "licence": "Uber newsroom. Headline, publication date and link only.",
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
     "countries": [
       "GB"
     ],
@@ -5958,9 +6116,10 @@
     "licences": [
       "Public web page. Link to it. Do not copy its text.",
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
-      "Uber newsroom. Headline, publication date and link only."
+      "Official publisher announcements. Headline, publication date and link only."
     ],
     "interval": 360,
+    "announcementsOnly": true,
     "keepAnnouncements": true
   },
   {
@@ -9216,6 +9375,32 @@
     "interval": 30
   },
   {
+    "id": "ZA:vumatel-publisher",
+    "url": "https://vumatel.co.za/news",
+    "home": "https://vumatel.co.za/news",
+    "format": "vuma-news",
+    "role": "publisher",
+    "scope": "Vumatel’s dated company announcements. The live fibre checker is local.",
+    "kind": "company",
+    "name": "Vumatel updates",
+    "verified": true,
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
+    "countries": [
+      "ZA"
+    ],
+    "owners": [
+      "ZA:vumatel"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official publisher announcements. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
+  },
+  {
     "id": "ZA:vumatel-fallback",
     "url": "https://news.google.com/rss/search?q=%22Vumatel%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
     "home": "https://news.google.com/rss/search?q=%22Vumatel%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
@@ -10543,6 +10728,33 @@
     "interval": 30
   },
   {
+    "id": "AU:ausgrid-publisher",
+    "url": "https://www.ausgrid.com.au/about-us/newsroom",
+    "home": "https://www.ausgrid.com.au/about-us/newsroom",
+    "format": "ausgrid-news",
+    "role": "publisher",
+    "scope": "Dated featured articles in Ausgrid’s newsroom. Check the outage map for current supply.",
+    "kind": "company",
+    "name": "Ausgrid updates",
+    "verified": true,
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:ausgrid"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official publisher announcements. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
+  },
+  {
     "id": "AU:ausgrid-fallback",
     "url": "https://news.google.com/rss/search?q=%22Ausgrid%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22Ausgrid%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -10634,6 +10846,32 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:endeavour-publisher",
+    "url": "https://www.endeavourenergy.com.au/about-us/newsroom",
+    "home": "https://www.endeavourenergy.com.au/about-us/newsroom",
+    "format": "endeavour-news",
+    "role": "publisher",
+    "scope": "Endeavour Energy newsroom notices tagged Major incident updates. Dates refer to publication.",
+    "kind": "company",
+    "name": "Endeavour Energy updates",
+    "verified": true,
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:endeavour"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official publisher announcements. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
   },
   {
     "id": "AU:endeavour-fallback",
@@ -13523,6 +13761,31 @@
     "interval": 30
   },
   {
+    "id": "AU:aussie-broadband-service",
+    "url": "https://www.symbio.global/major-outages-register",
+    "home": "https://www.symbio.global/major-outages-register",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Major outage notices for Aussie Broadband Group’s Symbio business. Aussie Broadband retail connections use a separate checker.",
+    "kind": "company",
+    "name": "Aussie Broadband service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:aussie-broadband"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:aussie-broadband-fallback",
     "url": "https://news.google.com/rss/search?q=%22Aussie%20Broadband%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22Aussie%20Broadband%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -13733,6 +13996,31 @@
     "interval": 30
   },
   {
+    "id": "AU:optus-service",
+    "url": "https://status.sms.optus.com.au/api/v2/summary.json",
+    "home": "https://status.sms.optus.com.au/",
+    "format": "scoped-statuspage",
+    "role": "service",
+    "scope": "Business SMS Suite and its messaging APIs. Household broadband and mobile coverage use the Optus network checker.",
+    "kind": "company",
+    "name": "Optus service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:optus"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:optus-fallback",
     "url": "https://news.google.com/rss/search?q=%22Optus%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22Optus%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -13842,6 +14130,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:telstra-service",
+    "url": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
+    "home": "https://www.telstra.com.au/exchange/temporary-disaster-roaming-activation",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Telstra’s Temporary Disaster Roaming activation notices. Ordinary mobile, fixed-line and broadband outages use the service checker.",
+    "kind": "company",
+    "name": "Telstra service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:telstra"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "AU:telstra-fallback",
@@ -14293,6 +14606,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:ptv-service",
+    "url": "https://www.vline.com.au/servicechanges",
+    "home": "https://www.vline.com.au/servicechanges",
+    "format": "status-html",
+    "role": "service",
+    "scope": "V/Line planned regional train and coach disruptions in Victoria. Other operators and unplanned incidents are outside this feed.",
+    "kind": "company",
+    "name": "Public Transport Victoria service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:ptv"
+    ],
+    "sectors": [],
+    "licences": [
+      "Australian Government content is generally CC BY 4.0 (attribution). Check the licence line.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "AU:ptv-fallback",
@@ -14755,7 +15093,7 @@
     "kind": "company",
     "name": "Uber Eats Australia updates",
     "verified": true,
-    "licence": "Uber newsroom. Headline, publication date and link only.",
+    "licence": "Official publisher announcements. Headline, publication date and link only.",
     "countries": [
       "AU"
     ],
@@ -14766,9 +15104,10 @@
     "licences": [
       "Public web page. Link to it. Do not copy its text.",
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
-      "Uber newsroom. Headline, publication date and link only."
+      "Official publisher announcements. Headline, publication date and link only."
     ],
     "interval": 360,
+    "announcementsOnly": true,
     "keepAnnouncements": true
   },
   {
@@ -15891,6 +16230,29 @@
     "sectors": [],
     "licences": [],
     "interval": 30
+  },
+  {
+    "id": "WW:meta-platforms-inc-service",
+    "url": "https://api.meta.ai/v1/status",
+    "home": "https://dev.meta.ai/status",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Overall status of the hosted Meta Model API. Individual models, self-hosted Llama and consumer apps have separate availability.",
+    "kind": "status",
+    "name": "Meta Platforms, Inc. service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:meta-platforms-inc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
   },
   {
     "id": "WW:meta-platforms-inc-publisher",
@@ -23250,6 +23612,31 @@
     "sectors": [],
     "licences": [],
     "interval": 30
+  },
+  {
+    "id": "WW:adobe-publisher",
+    "url": "https://www.adobe.com/trust/security/bulletins-and-advisories.html",
+    "home": "https://www.adobe.com/trust/security/bulletins-and-advisories.html",
+    "format": "adobe-bulletin-index",
+    "role": "publisher",
+    "scope": "Publication updates to Adobe’s security bulletin index. Firefly availability still requires a separate status check.",
+    "kind": "company",
+    "name": "Adobe updates",
+    "verified": true,
+    "licence": "Company announcements. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:adobe"
+    ],
+    "sectors": [],
+    "licences": [
+      "Company announcements. Headline, attribution and link only."
+    ],
+    "interval": 30,
+    "announcementsOnly": true,
+    "keepAnnouncements": true
   },
   {
     "id": "WW:adobe-fallback",

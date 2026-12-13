@@ -1,5 +1,6 @@
 import { matches } from "./match.mjs";
 import { blank, quiet, describe, commonNotes, banned } from "./public-copy.mjs";
+import { historicalFormats } from "./feed.mjs";
 const DAY = 86400000;
 export const londonDay = (ms) =>
   new Intl.DateTimeFormat("en-CA", {
@@ -55,12 +56,15 @@ export function snapshot({
         url: c.source.home,
         kind: c.source.kind,
         ok: c.ok,
-        ...(c.source.format === "uber-newsroom"
+        ...(c.source.announcementsOnly && c.source.scope
+          ? { scope: c.source.scope }
+          : {}),
+        ...(c.source.announcementsOnly && p.country !== "WW"
           ? {
-              scope: c.source.scope,
               announcements: c.ok
                 ? c.data.items
                     .filter((i) => Date.parse(i.date) <= now)
+                    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
                     .slice(0, 5)
                     .map((i) => ({
                       title: titleFor(i),
@@ -75,13 +79,14 @@ export function snapshot({
               feedUrl: c.source.url,
               ...([
                 "status-html",
-                "availability-report",
+                ...historicalFormats,
+                "scoped-statuspage",
                 "adyen-incidents",
                 "asx-notices",
               ].includes(c.source.format)
                 ? {
                     pageRead: true,
-                    report: c.source.format === "availability-report",
+                    report: historicalFormats.has(c.source.format),
                     ...(c.ok
                       ? {
                           bulletins: (c.data.bulletins || []).map((b) => ({
@@ -300,15 +305,13 @@ export function snapshot({
           checkedAt: new Date(bulletin.success).toISOString(),
           source: bulletin.source.name,
           evidence: bulletin.source.home,
-          summary:
-            bulletin.source.format === "availability-report"
-              ? "The provider has published a historical report. Current availability is unknown."
-              : "The provider has published updates for its listed services.",
+          summary: historicalFormats.has(bulletin.source.format)
+            ? "The provider has published a historical report. Current availability is unknown."
+            : "The provider has published updates for its listed services.",
           action: "Read the service details below.",
-          confidence:
-            bulletin.source.format === "availability-report"
-              ? "Historical report"
-              : "Official service page",
+          confidence: historicalFormats.has(bulletin.source.format)
+            ? "Historical report"
+            : "Official service page",
         };
       if (!complete) {
         if (
