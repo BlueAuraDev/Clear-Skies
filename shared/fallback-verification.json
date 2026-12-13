@@ -272,9 +272,9 @@
     ]
   },
   "https://news.google.com/rss/search?q=%22Scottish%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
-    "ok": false,
-    "at": "2026-12-13T19:41:08.819Z",
-    "reason": "Source returned 429",
+    "ok": true,
+    "at": "2026-12-13T19:51:10.983Z",
+    "items": 37,
     "owners": [
       "GB:scottish-water"
     ]
@@ -1501,6 +1501,2342 @@
     "items": 47,
     "owners": [
       "john-lewis"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Astron%20Energy%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:08.824Z",
+    "items": 0,
+    "owners": [
+      "ZA:astron"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AEMO%22%20OR%20%22Australian%20Energy%20Market%20Operator%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:10.147Z",
+    "items": 7,
+    "owners": [
+      "AU:aemo"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22City%20Power%20Johannesburg%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:11.956Z",
+    "items": 2,
+    "owners": [
+      "ZA:city-power"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AGL%20Energy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:12.891Z",
+    "items": 10,
+    "owners": [
+      "AU:agl"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22City%20of%20Cape%20Town%20load-shedding%22%20OR%20%22Cape%20Town%20electricity%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:13.741Z",
+    "items": 0,
+    "owners": [
+      "ZA:cape-town-electricity"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22APA%20Group%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:14.581Z",
+    "items": 9,
+    "owners": [
+      "AU:apa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Department%20of%20Mineral%20Resources%20and%20Energy%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:15.403Z",
+    "items": 2,
+    "owners": [
+      "ZA:dmre"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Alinta%20Energy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:16.242Z",
+    "items": 4,
+    "owners": [
+      "AU:alinta"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Engen%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:17.042Z",
+    "items": 11,
+    "owners": [
+      "ZA:engen"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ampol%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:17.994Z",
+    "items": 12,
+    "owners": [
+      "AU:ampol"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NERSA%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:18.838Z",
+    "items": 12,
+    "owners": [
+      "ZA:nersa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AusNet%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:19.682Z",
+    "items": 3,
+    "owners": [
+      "AU:ausnet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shell%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:20.512Z",
+    "items": 3,
+    "owners": [
+      "ZA:shell-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ausgrid%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:21.342Z",
+    "items": 1,
+    "owners": [
+      "AU:ausgrid"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22bp%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:22.153Z",
+    "items": 0,
+    "owners": [
+      "ZA:bp-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Energy%20Regulator%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:22.975Z",
+    "items": 8,
+    "owners": [
+      "AU:aer"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22eThekwini%20electricity%22%20OR%20%22Durban%20electricity%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:23.834Z",
+    "items": 0,
+    "owners": [
+      "ZA:ethekwini-electricity"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CitiPower%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:24.702Z",
+    "items": 0,
+    "owners": [
+      "AU:citipower"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Amatola%20Water%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:25.517Z",
+    "items": 1,
+    "owners": [
+      "ZA:amatola-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DCCEEW%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:26.383Z",
+    "items": 1,
+    "owners": [
+      "AU:dcceew"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cape%20Town%20water%22%20OR%20%22Cape%20Town%20dam%20levels%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:27.233Z",
+    "items": 6,
+    "owners": [
+      "ZA:cape-town-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Endeavour%20Energy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:28.197Z",
+    "items": 1,
+    "owners": [
+      "AU:endeavour"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Department%20of%20Water%20and%20Sanitation%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:29.012Z",
+    "items": 14,
+    "owners": [
+      "ZA:dws"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Energex%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:29.893Z",
+    "items": 0,
+    "owners": [
+      "AU:energex"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Lepelle%20Northern%20Water%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:30.700Z",
+    "items": 3,
+    "owners": [
+      "ZA:lepelle"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22EnergyAustralia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:31.551Z",
+    "items": 0,
+    "owners": [
+      "AU:energyaustralia"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mhlathuze%20Water%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:32.350Z",
+    "items": 0,
+    "owners": [
+      "ZA:mhlathuze-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ergon%20Energy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:33.163Z",
+    "items": 0,
+    "owners": [
+      "AU:ergon"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Overberg%20Water%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:33.958Z",
+    "items": 1,
+    "owners": [
+      "ZA:overberg-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Essential%20Energy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:34.841Z",
+    "items": 10,
+    "owners": [
+      "AU:essential-energy"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Rand%20Water%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:35.706Z",
+    "items": 14,
+    "owners": [
+      "ZA:rand-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Evoenergy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:36.568Z",
+    "items": 0,
+    "owners": [
+      "AU:evoenergy"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sedibeng%20Water%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:37.382Z",
+    "items": 0,
+    "owners": [
+      "ZA:sedibeng-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Horizon%20Power%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:38.187Z",
+    "items": 3,
+    "owners": [
+      "AU:horizon-power"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Umgeni-uThukela%20Water%22%20OR%20%22Umgeni%20Water%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:39.161Z",
+    "items": 1,
+    "owners": [
+      "ZA:umgeni-uthukela"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Jemena%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:40.016Z",
+    "items": 1,
+    "owners": [
+      "AU:jemena"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Absa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:40.857Z",
+    "items": 35,
+    "owners": [
+      "ZA:absa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Origin%20Energy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:41.744Z",
+    "items": 11,
+    "owners": [
+      "AU:origin"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22African%20Bank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:42.579Z",
+    "items": 9,
+    "owners": [
+      "ZA:african-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Power%20and%20Water%20Corporation%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:43.438Z",
+    "items": 2,
+    "owners": [
+      "AU:power-water-nt"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BankservAfrica%22%20OR%20%22Bankserv%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:44.286Z",
+    "items": 0,
+    "owners": [
+      "ZA:bankservafrica"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Powercor%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:45.105Z",
+    "items": 1,
+    "owners": [
+      "AU:powercor"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Capitec%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:45.914Z",
+    "items": 12,
+    "owners": [
+      "ZA:capitec"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SA%20Power%20Networks%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:46.814Z",
+    "items": 1,
+    "owners": [
+      "AU:sa-power-networks"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Discovery%20Bank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:47.652Z",
+    "items": 9,
+    "owners": [
+      "ZA:discovery-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TasNetworks%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:48.650Z",
+    "items": 0,
+    "owners": [
+      "AU:tasnetworks"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22FNB%22%20OR%20%22First%20National%20Bank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:49.445Z",
+    "items": 45,
+    "owners": [
+      "ZA:fnb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transgrid%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:50.437Z",
+    "items": 4,
+    "owners": [
+      "AU:transgrid"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22FSCA%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:51.281Z",
+    "items": 6,
+    "owners": [
+      "ZA:fsca"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Viva%20Energy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:52.205Z",
+    "items": 10,
+    "owners": [
+      "AU:viva-energy"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Investec%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:53.034Z",
+    "items": 60,
+    "owners": [
+      "ZA:investec-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Western%20Power%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:54.013Z",
+    "items": 6,
+    "owners": [
+      "AU:western-power"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mastercard%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:54.849Z",
+    "items": 65,
+    "owners": [
+      "ZA:mastercard-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22bp%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:55.960Z",
+    "items": 3,
+    "owners": [
+      "AU:bp-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Treasury%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:56.803Z",
+    "items": 24,
+    "owners": [
+      "ZA:treasury-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Hunter%20Water%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:57.779Z",
+    "items": 3,
+    "owners": [
+      "AU:hunter-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Nedbank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:58.623Z",
+    "items": 33,
+    "owners": [
+      "ZA:nedbank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SA%20Water%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:51:59.548Z",
+    "items": 3,
+    "owners": [
+      "AU:sa-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ozow%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:00.373Z",
+    "items": 1,
+    "owners": [
+      "ZA:ozow"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Seqwater%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:01.195Z",
+    "items": 5,
+    "owners": [
+      "AU:seqwater"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Payments%20Association%20of%20South%20Africa%22%20OR%20%22PASA%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:02.015Z",
+    "items": 13,
+    "owners": [
+      "ZA:payinc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20East%20Water%20Victoria%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:03.039Z",
+    "items": 0,
+    "owners": [
+      "AU:south-east-water-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PayShap%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:03.896Z",
+    "items": 0,
+    "owners": [
+      "ZA:payshap"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sydney%20Water%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:04.704Z",
+    "items": 8,
+    "owners": [
+      "AU:sydney-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Postbank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:05.526Z",
+    "items": 1,
+    "owners": [
+      "ZA:postbank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TasWater%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:06.354Z",
+    "items": 1,
+    "owners": [
+      "AU:taswater"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SnapScan%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:07.176Z",
+    "items": 1,
+    "owners": [
+      "ZA:snapscan"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Unitywater%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:08.027Z",
+    "items": 0,
+    "owners": [
+      "AU:unitywater"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20African%20Reserve%20Bank%22%20OR%20%22SARB%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:08.826Z",
+    "items": 8,
+    "owners": [
+      "ZA:sarb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Urban%20Utilities%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:09.680Z",
+    "items": 4,
+    "owners": [
+      "AU:urban-utilities"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Standard%20Bank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:10.612Z",
+    "items": 28,
+    "owners": [
+      "ZA:standard-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Water%20Corporation%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:11.645Z",
+    "items": 7,
+    "owners": [
+      "AU:water-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TymeBank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:12.549Z",
+    "items": 0,
+    "owners": [
+      "ZA:tymebank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22WaterNSW%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:13.346Z",
+    "items": 1,
+    "owners": [
+      "AU:waternsw"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Visa%20card%20payments%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:14.145Z",
+    "items": 4,
+    "owners": [
+      "ZA:visa-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Yarra%20Valley%20Water%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:15.120Z",
+    "items": 1,
+    "owners": [
+      "AU:yarra-valley-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Yoco%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:15.992Z",
+    "items": 3,
+    "owners": [
+      "ZA:yoco"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Financial%20Complaints%20Authority%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:16.851Z",
+    "items": 3,
+    "owners": [
+      "AU:afca"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22City%20of%20Cape%20Town%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:17.717Z",
+    "items": 95,
+    "owners": [
+      "ZA:za-council-cape-town"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ANZ%20bank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:18.807Z",
+    "items": 9,
+    "owners": [
+      "AU:anz-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ekurhuleni%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:19.701Z",
+    "items": 31,
+    "owners": [
+      "ZA:za-council-ekurhuleni"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ASIC%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:20.701Z",
+    "items": 39,
+    "owners": [
+      "AU:asic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Home%20Affairs%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:21.714Z",
+    "items": 44,
+    "owners": [
+      "ZA:home-affairs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ASX%22%20OR%20%22Australian%20Securities%20Exchange%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:22.758Z",
+    "items": 100,
+    "owners": [
+      "AU:asx"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22IEC%22%20OR%20%22Electoral%20Commission%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:23.780Z",
+    "items": 58,
+    "owners": [
+      "ZA:iec"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AUSTRAC%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:24.898Z",
+    "items": 11,
+    "owners": [
+      "AU:austrac"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mangaung%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:25.795Z",
+    "items": 5,
+    "owners": [
+      "ZA:za-council-mangaung"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Afterpay%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:26.662Z",
+    "items": 9,
+    "owners": [
+      "AU:afterpay"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NSFAS%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:27.527Z",
+    "items": 11,
+    "owners": [
+      "ZA:nsfas"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BPAY%22%20OR%20%22Osko%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:28.534Z",
+    "items": 1,
+    "owners": [
+      "AU:bpay"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Nelson%20Mandela%20Bay%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:29.406Z",
+    "items": 21,
+    "owners": [
+      "ZA:za-council-nmb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bank%20of%20Queensland%22%20OR%20%22BOQ%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:30.357Z",
+    "items": 8,
+    "owners": [
+      "AU:boq"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22RTMC%22%20OR%20%22eNaTIS%22%20OR%20%22driving%20licence%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:31.202Z",
+    "items": 51,
+    "owners": [
+      "ZA:rtmc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bankwest%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:32.227Z",
+    "items": 3,
+    "owners": [
+      "AU:bankwest"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SASSA%22%20OR%20%22social%20grants%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:33.090Z",
+    "items": 46,
+    "owners": [
+      "ZA:sassa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bendigo%20Bank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:34.116Z",
+    "items": 3,
+    "owners": [
+      "AU:bendigo"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22UIF%22%20OR%20%22Unemployment%20Insurance%20Fund%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:34.974Z",
+    "items": 7,
+    "owners": [
+      "ZA:uif"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Commonwealth%20Bank%22%20OR%20%22CommBank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:35.857Z",
+    "items": 48,
+    "owners": [
+      "AU:commbank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22eThekwini%22%20OR%20%22Durban%20municipality%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:36.832Z",
+    "items": 48,
+    "owners": [
+      "ZA:za-council-ethekwini"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ING%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:37.847Z",
+    "items": 1,
+    "owners": [
+      "AU:ing-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Clicks%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:38.701Z",
+    "items": 65,
+    "owners": [
+      "ZA:clicks"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Macquarie%20Bank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:39.880Z",
+    "items": 10,
+    "owners": [
+      "AU:macquarie-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Dis-Chem%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:40.745Z",
+    "items": 10,
+    "owners": [
+      "ZA:dis-chem"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mastercard%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:41.571Z",
+    "items": 66,
+    "owners": [
+      "AU:mastercard-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Discovery%20Health%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:42.608Z",
+    "items": 6,
+    "owners": [
+      "ZA:discovery-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NAB%22%20OR%20%22National%20Australia%20Bank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:43.523Z",
+    "items": 100,
+    "owners": [
+      "AU:nab"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Life%20Healthcare%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:44.676Z",
+    "items": 9,
+    "owners": [
+      "ZA:life-healthcare"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22New%20Payments%20Platform%22%20OR%20%22PayID%22%20OR%20%22Osko%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:45.568Z",
+    "items": 5,
+    "owners": [
+      "AU:npp"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mediclinic%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:46.421Z",
+    "items": 4,
+    "owners": [
+      "ZA:mediclinic-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PayPal%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:47.259Z",
+    "items": 0,
+    "owners": [
+      "AU:paypal-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Netcare%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:48.064Z",
+    "items": 1,
+    "owners": [
+      "ZA:netcare"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22St.George%20Bank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:48.890Z",
+    "items": 3,
+    "owners": [
+      "AU:st-george"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20African%20National%20Blood%20Service%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:49.743Z",
+    "items": 1,
+    "owners": [
+      "ZA:sanbs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Suncorp%20Bank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:50.595Z",
+    "items": 10,
+    "owners": [
+      "AU:suncorp-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Afrihost%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:51.457Z",
+    "items": 0,
+    "owners": [
+      "ZA:afrihost"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Treasury%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:52.255Z",
+    "items": 7,
+    "owners": [
+      "AU:treasury-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Akamai%20outage%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:53.119Z",
+    "items": 0,
+    "owners": [
+      "ZA:akamai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Up%20Bank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:53.983Z",
+    "items": 12,
+    "owners": [
+      "AU:up-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:54.865Z",
+    "items": 1,
+    "owners": [
+      "ZA:apple-services"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Visa%20card%20payments%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:55.695Z",
+    "items": 4,
+    "owners": [
+      "AU:visa-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cell%20C%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:56.546Z",
+    "items": 9,
+    "owners": [
+      "ZA:cell-c"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Westpac%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:57.411Z",
+    "items": 33,
+    "owners": [
+      "AU:westpac"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cloudflare%20outage%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:58.349Z",
+    "items": 4,
+    "owners": [
+      "ZA:cloudflare"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22eftpos%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:52:59.182Z",
+    "items": 2,
+    "owners": [
+      "AU:eftpos"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DStv%22%20OR%20%22MultiChoice%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:00.013Z",
+    "items": 52,
+    "owners": [
+      "ZA:multichoice"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ubank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:01.015Z",
+    "items": 1,
+    "owners": [
+      "AU:ubank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ICASA%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:01.861Z",
+    "items": 8,
+    "owners": [
+      "ZA:icasa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ACT%20Government%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:02.774Z",
+    "items": 47,
+    "owners": [
+      "AU:act-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22JINX%20internet%20exchange%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:03.800Z",
+    "items": 0,
+    "owners": [
+      "ZA:jinx"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ATO%22%20OR%20%22Australian%20Taxation%20Office%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:04.622Z",
+    "items": 45,
+    "owners": [
+      "AU:ato"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22MTN%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:05.665Z",
+    "items": 8,
+    "owners": [
+      "ZA:mtn-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Bureau%20of%20Statistics%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:06.509Z",
+    "items": 25,
+    "owners": [
+      "AU:abs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Microsoft%20365%20outage%22%20OR%20%22Outlook%20outage%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:07.440Z",
+    "items": 19,
+    "owners": [
+      "ZA:m365"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Business%20Register%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:08.377Z",
+    "items": 2,
+    "owners": [
+      "AU:abr"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Openserve%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:09.242Z",
+    "items": 2,
+    "owners": [
+      "ZA:openserve"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Electoral%20Commission%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:10.077Z",
+    "items": 3,
+    "owners": [
+      "AU:aec"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SEACOM%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:10.881Z",
+    "items": 1,
+    "owners": [
+      "ZA:seacom"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Passport%20Office%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:11.695Z",
+    "items": 1,
+    "owners": [
+      "AU:passports-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20African%20Post%20Office%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:12.534Z",
+    "items": 1,
+    "owners": [
+      "ZA:sapo"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Signals%20Directorate%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:13.352Z",
+    "items": 29,
+    "owners": [
+      "AU:asd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Telkom%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:14.287Z",
+    "items": 12,
+    "owners": [
+      "ZA:telkom"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Brisbane%20City%20Council%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:15.154Z",
+    "items": 7,
+    "owners": [
+      "AU:au-council-brisbane"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The%20Courier%20Guy%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:16.006Z",
+    "items": 1,
+    "owners": [
+      "ZA:courier-guy"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22City%20of%20Adelaide%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:16.815Z",
+    "items": 4,
+    "owners": [
+      "AU:au-council-adelaide"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vodacom%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:17.662Z",
+    "items": 72,
+    "owners": [
+      "ZA:vodacom"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22City%20of%20Melbourne%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:18.711Z",
+    "items": 8,
+    "owners": [
+      "AU:au-council-melbourne"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vumatel%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:19.655Z",
+    "items": 3,
+    "owners": [
+      "ZA:vumatel"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22City%20of%20Perth%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:20.503Z",
+    "items": 9,
+    "owners": [
+      "AU:au-council-perth"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Webafrica%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:21.374Z",
+    "items": 0,
+    "owners": [
+      "ZA:webafrica"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22City%20of%20Sydney%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:22.167Z",
+    "items": 17,
+    "owners": [
+      "AU:au-council-sydney"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ZACR%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:23.063Z",
+    "items": 0,
+    "owners": [
+      "ZA:zacr"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Department%20of%20Home%20Affairs%22%20OR%20%22ImmiAccount%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:23.867Z",
+    "items": 15,
+    "owners": [
+      "AU:home-affairs-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22rain%20network%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:24.795Z",
+    "items": 0,
+    "owners": [
+      "ZA:rain"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Western%20Australian%20Government%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:25.586Z",
+    "items": 8,
+    "owners": [
+      "AU:wa-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ACSA%22%20OR%20%22Airports%20Company%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:26.416Z",
+    "items": 31,
+    "owners": [
+      "ZA:acsa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Northern%20Territory%20Government%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:27.352Z",
+    "items": 7,
+    "owners": [
+      "AU:nt-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ATNS%22%20OR%20%22air%20traffic%20navigation%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:28.197Z",
+    "items": 2,
+    "owners": [
+      "ZA:atns"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22OAIC%22%20OR%20%22Office%20of%20the%20Australian%20Information%20Commissioner%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:29.015Z",
+    "items": 8,
+    "owners": [
+      "AU:oaic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cape%20Town%20airport%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:29.959Z",
+    "items": 6,
+    "owners": [
+      "ZA:cape-town-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Queensland%20Government%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:30.824Z",
+    "items": 39,
+    "owners": [
+      "AU:qld-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22FlySafair%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:31.807Z",
+    "items": 11,
+    "owners": [
+      "ZA:flysafair"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Scamwatch%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:32.646Z",
+    "items": 4,
+    "owners": [
+      "AU:scamwatch"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Gautrain%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:33.522Z",
+    "items": 3,
+    "owners": [
+      "ZA:gautrain"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Service%20Victoria%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:34.528Z",
+    "items": 5,
+    "owners": [
+      "AU:service-vic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Intercape%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:35.408Z",
+    "items": 0,
+    "owners": [
+      "ZA:intercape"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Services%20Australia%22%20OR%20%22Centrelink%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:36.196Z",
+    "items": 20,
+    "owners": [
+      "AU:services-australia"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22King%20Shaka%20airport%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:37.151Z",
+    "items": 3,
+    "owners": [
+      "ZA:king-shaka"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20Australian%20Government%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:38.001Z",
+    "items": 10,
+    "owners": [
+      "AU:sa-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22LIFT%20airline%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:38.864Z",
+    "items": 6,
+    "owners": [
+      "ZA:lift"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tasmanian%20Government%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:39.698Z",
+    "items": 34,
+    "owners": [
+      "AU:tas-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22MyCiTi%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:40.594Z",
+    "items": 7,
+    "owners": [
+      "ZA:myciti"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22myGov%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:41.593Z",
+    "items": 9,
+    "owners": [
+      "AU:mygov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22OR%20Tambo%20airport%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:42.515Z",
+    "items": 14,
+    "owners": [
+      "ZA:or-tambo"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22myGovID%22%20OR%20%22Digital%20ID%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:43.366Z",
+    "items": 32,
+    "owners": [
+      "AU:mygovid"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PRASA%22%20OR%20%22Metrorail%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:44.390Z",
+    "items": 12,
+    "owners": [
+      "ZA:prasa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Clinical%20Labs%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:45.268Z",
+    "items": 8,
+    "owners": [
+      "AU:clinical-labs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SANRAL%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:46.117Z",
+    "items": 8,
+    "owners": [
+      "ZA:sanral"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Digital%20Health%20Agency%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:46.968Z",
+    "items": 1,
+    "owners": [
+      "AU:digital-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20African%20Airways%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:47.808Z",
+    "items": 7,
+    "owners": [
+      "ZA:saa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bupa%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:48.701Z",
+    "items": 0,
+    "owners": [
+      "AU:bupa-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transnet%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:49.668Z",
+    "items": 14,
+    "owners": [
+      "ZA:transnet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Chemist%20Warehouse%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:50.540Z",
+    "items": 20,
+    "owners": [
+      "AU:chemist-warehouse"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transnet%20Freight%20Rail%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:51.421Z",
+    "items": 4,
+    "owners": [
+      "ZA:transnet-freight-rail"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Fred%20IT%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:52.287Z",
+    "items": 5,
+    "owners": [
+      "AU:fred-it"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transnet%20National%20Ports%20Authority%22%20OR%20%22Durban%20port%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:53.114Z",
+    "items": 5,
+    "owners": [
+      "ZA:tnpa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22HCF%20health%20fund%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:53.975Z",
+    "items": 0,
+    "owners": [
+      "AU:hcf"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transnet%20Port%20Terminals%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:54.803Z",
+    "items": 7,
+    "owners": [
+      "ZA:tpt"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Healius%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:55.656Z",
+    "items": 4,
+    "owners": [
+      "AU:healius"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Boxer%20Stores%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:56.499Z",
+    "items": 1,
+    "owners": [
+      "ZA:boxer"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22HotDoc%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:57.365Z",
+    "items": 1,
+    "owners": [
+      "AU:hotdoc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Checkers%20Sixty60%22%20OR%20%22Checkers%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:58.187Z",
+    "items": 45,
+    "owners": [
+      "ZA:checkers"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Medibank%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:53:59.267Z",
+    "items": 8,
+    "owners": [
+      "AU:medibank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Department%20of%20Agriculture%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:00.119Z",
+    "items": 0,
+    "owners": [
+      "ZA:dalrrd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Medicare%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:00.939Z",
+    "items": 1,
+    "owners": [
+      "AU:medicare"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Makro%22%20OR%20%22Massmart%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:01.781Z",
+    "items": 7,
+    "owners": [
+      "ZA:makro"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22My%20Health%20Record%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:02.773Z",
+    "items": 1,
+    "owners": [
+      "AU:my-health-record"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mr%20D%20Food%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:03.615Z",
+    "items": 0,
+    "owners": [
+      "ZA:mr-d"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NSW%20Health%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:04.405Z",
+    "items": 52,
+    "owners": [
+      "AU:nsw-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pick%20n%20Pay%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:05.463Z",
+    "items": 10,
+    "owners": [
+      "ZA:pick-n-pay"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Priceline%20Pharmacy%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:06.333Z",
+    "items": 4,
+    "owners": [
+      "AU:priceline"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SPAR%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:07.184Z",
+    "items": 0,
+    "owners": [
+      "ZA:spar-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Queensland%20Health%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:08.014Z",
+    "items": 7,
+    "owners": [
+      "AU:qld-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shoprite%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:08.896Z",
+    "items": 20,
+    "owners": [
+      "ZA:shoprite"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SA%20Health%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:09.801Z",
+    "items": 52,
+    "owners": [
+      "AU:sa-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Uber%20Eats%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:10.775Z",
+    "items": 1,
+    "owners": [
+      "ZA:uber-eats-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sonic%20Healthcare%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:11.630Z",
+    "items": 10,
+    "owners": [
+      "AU:sonic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Woolworths%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:12.464Z",
+    "items": 5,
+    "owners": [
+      "ZA:woolworths-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TGA%22%20OR%20%22Therapeutic%20Goods%20Administration%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:13.349Z",
+    "items": 100,
+    "owners": [
+      "AU:tga"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ER24%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:14.405Z",
+    "items": 1,
+    "owners": [
+      "ZA:er24"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Victoria%20Department%20of%20Health%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:15.253Z",
+    "items": 0,
+    "owners": [
+      "AU:vic-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NSRI%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:16.075Z",
+    "items": 17,
+    "owners": [
+      "ZA:nsri"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22WA%20Health%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:16.964Z",
+    "items": 10,
+    "owners": [
+      "AU:wa-health"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Disaster%20Management%20Centre%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:17.862Z",
+    "items": 1,
+    "owners": [
+      "ZA:ndmc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22healthdirect%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:18.704Z",
+    "items": 5,
+    "owners": [
+      "AU:healthdirect"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Netcare%20911%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:19.519Z",
+    "items": 3,
+    "owners": [
+      "ZA:netcare-911"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22nib%20health%20insurance%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:20.368Z",
+    "items": 0,
+    "owners": [
+      "AU:nib"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SAPS%22%20OR%20%2210111%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:21.172Z",
+    "items": 48,
+    "owners": [
+      "ZA:saps"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AARNet%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:22.270Z",
+    "items": 0,
+    "owners": [
+      "AU:aarnet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20African%20Weather%20Service%22%20OR%20%22SAWS%20warning%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:23.066Z",
+    "items": 8,
+    "owners": [
+      "ZA:saws"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ABC%20emergency%20broadcaster%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:23.981Z",
+    "items": 0,
+    "owners": [
+      "AU:abc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Koeberg%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:24.789Z",
+    "items": 1,
+    "owners": [
+      "ZA:koeberg"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Akamai%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:25.643Z",
+    "items": 0,
+    "owners": [
+      "AU:akamai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AECI%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:26.482Z",
+    "items": 9,
+    "owners": [
+      "ZA:aeci"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:27.314Z",
+    "items": 1,
+    "owners": [
+      "AU:apple-services"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Omnia%20Holdings%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:28.129Z",
+    "items": 0,
+    "owners": [
+      "ZA:omnia"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Aussie%20Broadband%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:28.938Z",
+    "items": 10,
+    "owners": [
+      "AU:aussie-broadband"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Armscor%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:29.779Z",
+    "items": 1,
+    "owners": [
+      "ZA:armscor"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australia%20Post%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:30.607Z",
+    "items": 47,
+    "owners": [
+      "AU:auspost"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Denel%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:31.623Z",
+    "items": 7,
+    "owners": [
+      "ZA:denel"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Belong%20broadband%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:32.443Z",
+    "items": 0,
+    "owners": [
+      "AU:belong"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SANDF%22%20OR%20%22Department%20of%20Defence%20South%20Africa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:33.279Z",
+    "items": 8,
+    "owners": [
+      "ZA:dod-za"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cloudflare%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:34.136Z",
+    "items": 4,
+    "owners": [
+      "AU:cloudflare"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Takealot%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:35.030Z",
+    "items": 4,
+    "owners": [
+      "ZA:takealot"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Microsoft%20365%20outage%22%20OR%20%22Outlook%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:35.860Z",
+    "items": 19,
+    "owners": [
+      "AU:m365"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NBN%20Co%22%20OR%20%22nbn%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:36.749Z",
+    "items": 2,
+    "owners": [
+      "AU:nbn"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Optus%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:37.635Z",
+    "items": 28,
+    "owners": [
+      "AU:optus"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sendle%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:38.577Z",
+    "items": 0,
+    "owners": [
+      "AU:sendle"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22StarTrack%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:39.377Z",
+    "items": 0,
+    "owners": [
+      "AU:startrack"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Superloop%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:40.180Z",
+    "items": 5,
+    "owners": [
+      "AU:superloop"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TPG%20Telecom%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:40.997Z",
+    "items": 10,
+    "owners": [
+      "AU:tpg"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Telstra%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:41.863Z",
+    "items": 21,
+    "owners": [
+      "AU:telstra"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vodafone%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:42.753Z",
+    "items": 1,
+    "owners": [
+      "AU:vodafone-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22auDA%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:43.644Z",
+    "items": 17,
+    "owners": [
+      "AU:auda"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22iiNet%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:44.533Z",
+    "items": 0,
+    "owners": [
+      "AU:iinet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Adelaide%20Airport%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:45.338Z",
+    "items": 3,
+    "owners": [
+      "AU:adelaide-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Adelaide%20Metro%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:46.169Z",
+    "items": 1,
+    "owners": [
+      "AU:adelaide-metro"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Brisbane%20Airport%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:47.152Z",
+    "items": 7,
+    "owners": [
+      "AU:brisbane-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DP%20World%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:48.004Z",
+    "items": 0,
+    "owners": [
+      "AU:dp-world-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Jetstar%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:48.838Z",
+    "items": 15,
+    "owners": [
+      "AU:jetstar"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Linkt%20toll%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:49.720Z",
+    "items": 0,
+    "owners": [
+      "AU:linkt"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Live%20Traffic%20NSW%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:50.547Z",
+    "items": 3,
+    "owners": [
+      "AU:nsw-livetraffic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Main%20Roads%20Western%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:51.361Z",
+    "items": 1,
+    "owners": [
+      "AU:main-roads-wa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Melbourne%20Airport%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:52.182Z",
+    "items": 8,
+    "owners": [
+      "AU:melbourne-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Perth%20Airport%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:53.059Z",
+    "items": 20,
+    "owners": [
+      "AU:perth-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Public%20Transport%20Victoria%22%20OR%20%22Metro%20Trains%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:53.940Z",
+    "items": 4,
+    "owners": [
+      "AU:ptv"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22QLDTraffic%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:54.821Z",
+    "items": 0,
+    "owners": [
+      "AU:qld-traffic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Qantas%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:55.619Z",
+    "items": 43,
+    "owners": [
+      "AU:qantas"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Rex%20airline%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:56.629Z",
+    "items": 0,
+    "owners": [
+      "AU:rex"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sydney%20Airport%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:54:57.627Z",
+    "items": 21,
+    "owners": [
+      "AU:sydney-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transperth%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:07.451Z",
+    "items": 2,
+    "owners": [
+      "AU:transperth"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transport%20Canberra%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:08.291Z",
+    "items": 3,
+    "owners": [
+      "AU:canberra-transport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22VicRoads%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:09.142Z",
+    "items": 0,
+    "owners": [
+      "AU:vic-traffic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Virgin%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:09.964Z",
+    "items": 19,
+    "owners": [
+      "AU:virgin-australia"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Aldi%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:10.859Z",
+    "items": 2,
+    "owners": [
+      "AU:aldi-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Coles%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:11.677Z",
+    "items": 41,
+    "owners": [
+      "AU:coles"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Costco%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:12.722Z",
+    "items": 2,
+    "owners": [
+      "AU:costco-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DoorDash%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:13.549Z",
+    "items": 5,
+    "owners": [
+      "AU:doordash-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22IGA%22%20OR%20%22Metcash%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:14.430Z",
+    "items": 56,
+    "owners": [
+      "AU:iga"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Menulog%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:15.482Z",
+    "items": 0,
+    "owners": [
+      "AU:menulog"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Uber%20Eats%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:16.281Z",
+    "items": 0,
+    "owners": [
+      "AU:uber-eats-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Woolworths%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:17.090Z",
+    "items": 43,
+    "owners": [
+      "AU:woolworths-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ACT%20Emergency%20Services%20Agency%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:17.997Z",
+    "items": 0,
+    "owners": [
+      "AU:act-esa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ambulance%20NSW%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:18.797Z",
+    "items": 3,
+    "owners": [
+      "AU:nsw-ambulance"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ambulance%20Victoria%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:19.615Z",
+    "items": 8,
+    "owners": [
+      "AU:ambulance-vic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Federal%20Police%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:20.451Z",
+    "items": 10,
+    "owners": [
+      "AU:afp"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DFES%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:21.371Z",
+    "items": 2,
+    "owners": [
+      "AU:dfes-wa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Geoscience%20Australia%22%20OR%20%22earthquake%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:22.253Z",
+    "items": 100,
+    "owners": [
+      "AU:geoscience-aus"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NSW%20Police%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:23.324Z",
+    "items": 87,
+    "owners": [
+      "AU:nsw-police"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Queensland%20Ambulance%20Service%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:24.468Z",
+    "items": 9,
+    "owners": [
+      "AU:qas"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Queensland%20disaster%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:25.318Z",
+    "items": 1,
+    "owners": [
+      "AU:qld-disaster"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Country%20Fire%20Service%20SA%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:26.166Z",
+    "items": 0,
+    "owners": [
+      "AU:sa-cfs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tasmania%20Fire%20Service%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:26.987Z",
+    "items": 10,
+    "owners": [
+      "AU:tas-fire"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Victoria%20Police%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:27.828Z",
+    "items": 29,
+    "owners": [
+      "AU:vic-police"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Chemistry%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:28.915Z",
+    "items": 0,
+    "owners": [
+      "AU:chemistry-australia"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Dyno%20Nobel%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:29.758Z",
+    "items": 10,
+    "owners": [
+      "AU:dyno-nobel"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Orica%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:30.616Z",
+    "items": 2,
+    "owners": [
+      "AU:orica"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BAE%20Systems%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:31.480Z",
+    "items": 3,
+    "owners": [
+      "AU:bae-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian%20Defence%20Force%22%20OR%20%22Department%20of%20Defence%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:32.319Z",
+    "items": 10,
+    "owners": [
+      "AU:defence-au"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Department%20of%20Veterans%20Affairs%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:33.217Z",
+    "items": 0,
+    "owners": [
+      "AU:dva"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22space%20weather%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:34.015Z",
+    "items": 0,
+    "owners": [
+      "AU:bom-space-weather"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CSIRO%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:34.822Z",
+    "items": 12,
+    "owners": [
+      "AU:csiro"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GPS%20positioning%20Australia%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en": {
+    "ok": true,
+    "at": "2026-12-13T19:55:35.656Z",
+    "items": 0,
+    "owners": [
+      "AU:geoscience-gnss"
     ]
   }
 }
