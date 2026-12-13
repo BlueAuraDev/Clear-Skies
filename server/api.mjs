@@ -1,25 +1,43 @@
+import {
+  providerReviews,
+  additions,
+  isPublished,
+} from "./provider-reviews.mjs";
 import { providerRequest } from "./provider-requests.mjs";
 import { communityReports } from "./community-reports.mjs";
 import places from "../shared/places.json" with { type: "json" };
 import { readSnapshot } from "./collect.mjs";
-export async function api(req, db) {
+export async function api(req, db, env = {}) {
   const path = new URL(req.url).pathname;
   const reply = (body, status = 200) =>
     Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (path === "/api/admin/provider-requests")
+    return providerReviews(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);
   if (path === "/api/provider-requests") return providerRequest(req, db);
   if (path.startsWith("/api/community-reports/"))
     return communityReports(req, db);
-  if (path === "/api/forecast" && req.method === "GET")
-    return reply((await readSnapshot(db)) ?? { rows: [], at: null });
+  if (path === "/api/forecast" && req.method === "GET") {
+    const [snapshot, approved] = await Promise.all([
+      readSnapshot(db),
+      additions(db),
+    ]);
+    return reply({
+      ...snapshot,
+      at: snapshot?.at ?? null,
+      approvedPlaces: approved.approvedPlaces,
+      rows: [...(snapshot?.rows || []), ...approved.rows],
+    });
+  }
   if (path.startsWith("/api/history/") && req.method === "GET") {
     const raw = decodeURIComponent(path.slice("/api/history/".length));
-    const id = places.find(
-      (p) =>
-        p.id === raw ||
-        p.uid === raw ||
-        (p.country === "GB" && p.oldId === raw),
-    )?.id;
-    if (!places.some((p) => p.id === id && !p.local)) return reply({}, 404);
+    const id =
+      places.find(
+        (p) =>
+          p.id === raw ||
+          p.uid === raw ||
+          (p.country === "GB" && p.oldId === raw),
+      )?.id ?? raw;
+    if (!(await isPublished(db, id))) return reply({}, 404);
     return reply(
       (
         await db.all(
@@ -43,7 +61,8 @@ export async function api(req, db) {
       return reply({}, 400);
     }
     if (
-      !places.some((p) => p.id === data?.id) ||
+      (!places.some((p) => p.id === data?.id) &&
+        !(await isPublished(db, data?.id))) ||
       typeof data.message !== "string" ||
       !data.message.trim() ||
       data.message.length > 500

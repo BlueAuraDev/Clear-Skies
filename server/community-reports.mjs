@@ -1,5 +1,5 @@
 import { reply, readSubmission } from "./submissions.mjs";
-import places from "../shared/places.json" with { type: "json" };
+import { isPublished } from "./provider-reviews.mjs";
 import policy from "../shared/community-report-policy.json" with { type: "json" };
 
 const activeMs = policy.activeHours * 3600000;
@@ -7,12 +7,15 @@ export const historyMs = policy.historyDays * 86400000;
 const pageSize = 20;
 export async function communityReports(req, db, now = Date.now()) {
   const url = new URL(req.url);
-  const place = places.find(
-    (p) =>
-      !p.local &&
-      url.pathname === "/api/community-reports/" + encodeURIComponent(p.id),
-  );
-  if (!place) return reply({}, 404);
+  let id;
+  try {
+    id = decodeURIComponent(
+      url.pathname.slice("/api/community-reports/".length),
+    );
+  } catch {
+    return reply({}, 400);
+  }
+  if (!(await isPublished(db, id))) return reply({}, 404);
   if (req.method === "GET") {
     const before = url.searchParams.get("before");
     if (
@@ -22,14 +25,14 @@ export async function communityReports(req, db, now = Date.now()) {
       return reply({}, 400);
     const rows = await db.all(
       "SELECT id,category,created FROM community_reports WHERE organisation=? AND created>? AND id<? ORDER BY id DESC LIMIT ?",
-      place.id,
+      id,
       now - historyMs,
       before === null ? Number.MAX_SAFE_INTEGER : Number(before),
       pageSize + 1,
     );
     const { total } = await db.get(
       "SELECT COUNT(*) AS total FROM community_reports WHERE organisation=? AND created>?",
-      place.id,
+      id,
       now - activeMs,
     );
     const reports = rows.slice(0, pageSize).map((r) => ({
@@ -62,10 +65,10 @@ export async function communityReports(req, db, now = Date.now()) {
   const saved = await db.run(
     "INSERT INTO community_reports(submission,organisation,category,created) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM community_reports WHERE organisation=? AND created>?) < 10 ON CONFLICT(submission) DO NOTHING",
     body.submission,
-    place.id,
+    id,
     body.category,
     now,
-    place.id,
+    id,
     now - 60000,
   );
   if (saved.changes) return reply({ saved: true }, 201);
@@ -74,7 +77,7 @@ export async function communityReports(req, db, now = Date.now()) {
     body.submission,
   );
   if (prior)
-    return prior.organisation === place.id && prior.category === body.category
+    return prior.organisation === id && prior.category === body.category
       ? reply({ saved: true })
       : reply({}, 409);
   return reply({ saved: false }, 429, { "Retry-After": "60" });

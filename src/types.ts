@@ -36,6 +36,7 @@ export type Row = {
   evidence?: string;
 };
 export type Snapshot = {
+  approvedPlaces?: Place[];
   version: number;
   at: string;
   day: string;

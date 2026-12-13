@@ -1,4 +1,4 @@
-import { readSubmission, reply } from "./submissions.mjs";
+import { readSubmission, reply, validWebsite } from "./submissions.mjs";
 
 export async function providerRequest(req, db) {
   if (req.method !== "POST") return reply({}, 405, { Allow: "POST" });
@@ -14,15 +14,7 @@ export async function providerRequest(req, db) {
   const name = body.name.trim().replace(/\s+/g, " "),
     website = body.website.trim();
   if (!name || name.length > 120 || website.length > 500) return reply({}, 400);
-  if (website) {
-    try {
-      const u = new URL(website);
-      if (!["http:", "https:"].includes(u.protocol) || u.username || u.password)
-        return reply({}, 400);
-    } catch {
-      return reply({}, 400);
-    }
-  }
+  if (website && !validWebsite(website)) return reply({}, 400);
   const now = Date.now();
   const result = await db.run(
     "INSERT INTO provider_requests(name,country,website,created) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM provider_requests WHERE created>?) < 10 ON CONFLICT(name,country) DO NOTHING",

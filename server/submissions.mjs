@@ -32,3 +32,14 @@ export async function readSubmission(req, limit) {
   }
   return { body };
 }
+
+export function validWebsite(value) {
+  try {
+    const u = new URL(value);
+    return (
+      ["http:", "https:"].includes(u.protocol) && !u.username && !u.password
+    );
+  } catch {
+    return false;
+  }
+}

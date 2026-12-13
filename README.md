@@ -18,7 +18,16 @@ For development, run the server on port 8787 and start `pnpm dev` in a second te
 
 ## Personal feed and community reports
 
-Open **Manage providers** to search regional listings and company watchlists, hide providers, and restore them. Preferences are saved in this browser. The new-provider form records a name, coverage area and optional official website for review. Maintainers can read the private request queue in SQLite or D1 with `SELECT name, country, website, created FROM provider_requests ORDER BY created DESC`.
+Open **Manage providers** to search regional listings and company watchlists, hide providers, and restore them. Preferences are saved in this browser. The new-provider form records a name, coverage area and optional official website for review.
+
+### Review provider requests
+
+Open **Provider admin** in the footer (or `/#admin`) and enter the server’s admin key. The Pending queue shows the submitted name, coverage area, website and date. Choose a sector, verify or clear the website, then select **Approve and add to feed**. **Decline** removes a request from the queue. The status selector shows previous decisions. Only the first decision takes effect.
+
+Approved regional providers appear in the selected country's sector. New worldwide listings appear under **Worldwide providers** in the forecast. Each accepts community reports immediately. Connecting an automated official source remains a separate catalogue change. Approving a request matching an existing name and region keeps the existing listing.
+
+Set `CLEAR_SKIES_ADMIN_TOKEN` in the local ignored `.env` and restart the server. Generate a key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. The local server applies migration 0006 on startup. For Cloudflare, apply the D1 migrations with `wrangler d1 migrations apply clear-skies --remote` and set the key with `wrangler secret put CLEAR_SKIES_ADMIN_TOKEN`. Use HTTPS on hosted instances. The review API requires the key on every request. The browser discards it when you sign out or leave the admin page.
+
 
 Open a regional place or expand a company, then choose **Report an incident or view community reports**. Reports contain a problem category and submission time. They are active for 24 hours, then shown as past self-reports until 30 days after submission. Expiry does not confirm that service has recovered. The collector removes expired records. The provider’s forecast uses its existing sources independently of these reports. Shared reporting and requests require the running server.
 

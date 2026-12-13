@@ -1281,3 +1281,9 @@ textarea {
 .provider-request { gap: 1rem; }
 .provider-request button { justify-self: start; }
 .provider-request input, .provider-request select, .provider-field input { padding: .55rem; max-width: 100%; border: 1px solid #9daeb6; border-radius: .35rem; }
+
+.provider-admin { max-width: 52rem; margin: 2rem auto; }
+.provider-admin h1 { margin-bottom: 1rem; }
+.provider-admin form { max-width: 32rem; }
+.review-entry { margin: 1rem 0; padding: 1.2rem; border: 1px solid #9daeb6; border-radius: .5rem; overflow-wrap: anywhere; }
+.review-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }

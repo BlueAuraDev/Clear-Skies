@@ -45,6 +45,7 @@ const server = http.createServer(async (req, res) => {
           body: chunks.length ? Buffer.concat(chunks) : undefined,
         }),
         db,
+        process.env,
       );
       res
         .writeHead(result.status, Object.fromEntries(result.headers))

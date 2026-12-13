@@ -26,7 +26,7 @@ function database(d1) {
 export default {
   fetch(req, env) {
     return new URL(req.url).pathname.startsWith("/api/")
-      ? api(req, database(env.DB))
+      ? api(req, database(env.DB), env)
       : env.ASSETS.fetch(req);
   },
   scheduled(event, env, ctx) {

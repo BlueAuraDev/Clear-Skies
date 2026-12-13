@@ -4,6 +4,7 @@ import {
   readHidden,
   saveHidden,
 } from "./FeedSettings";
+import { ProviderAdmin } from "./ProviderAdmin";
 import { CommunityReports } from "./CommunityReports";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -32,11 +33,26 @@ const standalone = location.protocol === "file:";
 const key = "clear-skies.forecast.v3";
 function valid(v: unknown): v is Snapshot {
   const f = v as Snapshot;
+  const approved = f?.approvedPlaces ?? [];
+  if (
+    !Array.isArray(approved) ||
+    !approved.every(
+      (p) =>
+        p &&
+        typeof p.id === "string" &&
+        /^(GB|ZA|AU|WW):submitted-[0-9a-f-]{36}$/.test(p.id) &&
+        p.id.startsWith(p.country + ":") &&
+        typeof p.name === "string" &&
+        Array.isArray(p.news_aliases) &&
+        sectors.some((s) => s.id === p.sector),
+    )
+  )
+    return false;
   if (
     f?.version !== 3 ||
     !Number.isFinite(Date.parse(f.at)) ||
     !Array.isArray(f.rows) ||
-    f.rows.length !== livePlaces.length
+    f.rows.length !== livePlaces.length + approved.length
   )
     return false;
   const ids = new Set(
@@ -51,7 +67,10 @@ function valid(v: unknown): v is Snapshot {
       )
       .map((r) => r.id),
   );
-  return livePlaces.every((p) => ids.has(p.id));
+  return (
+    ids.size === f.rows.length &&
+    [...livePlaces, ...approved].every((p) => ids.has(p.id))
+  );
 }
 function saved(): Snapshot {
   try {
@@ -353,13 +372,15 @@ function Detail({
             </li>
           ))}
         </ul>
-        <Outside url={p.status || p.website}>
-          {p.status
-            ? r.sources.some((s) => s.report)
-              ? "Official historical report"
-              : "Official service page"
-            : "Official website"}
-        </Outside>
+        {(p.status || p.website) && (
+          <Outside url={p.status || p.website}>
+            {p.status
+              ? r.sources.some((s) => s.report)
+                ? "Official historical report"
+                : "Official service page"
+              : "Official website"}
+          </Outside>
+        )}
         {p.alternative && p.alternative.url !== p.status && !example && (
           <div>
             <Outside url={p.alternative.url}>{p.alternative.label}</Outside>
@@ -486,7 +507,11 @@ function getPins(): string[] {
                       p.id === id ||
                       p.uid === id ||
                       (p.country === "GB" && p.oldId === id),
-                  )?.id,
+                  )?.id ??
+                  (typeof id === "string" &&
+                  /^(GB|ZA|AU|WW):submitted-[0-9a-f-]{36}$/.test(id)
+                    ? id
+                    : undefined),
               )
               .filter((id): id is string => !!id),
           ),
@@ -528,9 +553,14 @@ function App() {
   const example = !!replayRoute,
     frame = Number(replayRoute?.[1] || 0);
   const view: Snapshot = example ? replay.frames[frame] : live;
-  const allPlaces: Place[] = example ? replay.places : livePlaces;
+  const allPlaces: Place[] = example
+    ? replay.places
+    : [...livePlaces, ...(live.approvedPlaces || [])];
   const directory = allPlaces.filter(
-    (p) => selected.includes(p.country) && (example || !hidden.includes(p.id)),
+    (p) =>
+      (selected.includes(p.country) ||
+        (!example && p.country === "WW" && p.id.startsWith("WW:submitted-"))) &&
+      (example || !hidden.includes(p.id)),
   );
   const p = directory.find((p) =>
     example
@@ -539,6 +569,7 @@ function App() {
           (id) => id && hash === "#place/" + id,
         ),
   );
+  const admin = !standalone && hash === "#admin";
   const companiesView = /^#companies(?:\/|$)/.test(hash);
   const isGuide = hash === "#guide",
     personal = hash === "#personal",
@@ -595,11 +626,27 @@ function App() {
           signal: c.signal,
         });
         if (!res.ok) throw Error();
-        const v = await res.json();
+        let v = await res.json();
+        const hasSnapshot = !!v.at;
+        if (
+          !hasSnapshot &&
+          Array.isArray(v.approvedPlaces) &&
+          Array.isArray(v.rows)
+        ) {
+          const fallback = saved();
+          const baseRows = fallback.rows.filter(
+            (r) => !r.id.includes(":submitted-"),
+          );
+          v = {
+            ...fallback,
+            approvedPlaces: v.approvedPlaces,
+            rows: [...baseRows, ...v.rows],
+          };
+        }
         if (!valid(v)) throw Error();
         if (alive) {
           setLive(v);
-          setOnline(true);
+          setOnline(hasSnapshot);
           try {
             localStorage.setItem(key, JSON.stringify(v));
           } catch {}
@@ -608,11 +655,13 @@ function App() {
         if (alive) setOnline(false);
       }
     }
+    window.addEventListener("provider-published", update);
     void update();
     const tick = setInterval(() => setNow(Date.now()), 30000),
       refresh = setInterval(update, 60000);
     return () => {
       alive = false;
+      window.removeEventListener("provider-published", update);
       c.abort();
       clearInterval(tick);
       clearInterval(refresh);
@@ -713,16 +762,28 @@ function App() {
   return (
     <>
       <a
-        href={companiesView ? "#companies-title" : "#places"}
+        href={
+          admin
+            ? "#admin-title"
+            : companiesView
+              ? "#companies-title"
+              : "#places"
+        }
         className="skip"
         onClick={(e) => {
-          if (companiesView) {
+          if (admin || companiesView) {
             e.preventDefault();
-            document.getElementById("companies-title")?.focus();
+            document
+              .getElementById(admin ? "admin-title" : "companies-title")
+              ?.focus();
           }
         }}
       >
-        {companiesView ? "Skip to companies" : "Skip to places"}
+        {admin
+          ? "Skip to provider requests"
+          : companiesView
+            ? "Skip to companies"
+            : "Skip to places"}
       </a>
       <header>
         <div className="mast">
@@ -738,6 +799,7 @@ function App() {
                 !manage &&
                 !about &&
                 !example &&
+                !admin &&
                 !personal &&
                 !isGuide
                   ? "current"
@@ -761,7 +823,13 @@ function App() {
         </div>
       </header>
       <main className="wrap">
-        {companiesView ? (
+        {admin ? (
+          <ProviderAdmin
+            onPublish={() =>
+              window.dispatchEvent(new Event("provider-published"))
+            }
+          />
+        ) : companiesView ? (
           <CompanyWatchlists
             hash={hash}
             rows={byId}
@@ -1034,6 +1102,12 @@ function App() {
                     </Disclosure>
                   );
                 })}
+              {filtered.some((p) => p.country === "WW") && (
+                <section>
+                  <h3>Worldwide providers</h3>
+                  {cards(filtered.filter((p) => p.country === "WW"))}
+                </section>
+              )}
               {!example &&
                 query.trim() &&
                 findCompanies(query).some(
@@ -1089,6 +1163,7 @@ function App() {
           <span>
             <Mark /> Clear Skies
           </span>
+          {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
           <a href="#guide">Weather guide</a>
         </div>
@@ -1117,7 +1192,7 @@ function App() {
           {manage ? (
             <>
               <FeedSettings
-                places={livePlaces}
+                places={allPlaces}
                 hidden={hidden}
                 toggle={toggleHidden}
               />
