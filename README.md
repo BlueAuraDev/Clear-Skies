@@ -18,16 +18,18 @@ For development, run the server on port 8787 and start `pnpm dev` in a second te
 
 ## Coverage at the 13 December 2026 check
 
-| Country | Directory entries | Visible places | Places with a working first-party feed | Places with a working first-party or local search feed |
-| --- | ---: | ---: | ---: | ---: |
-| United Kingdom | 261 | 257 | 78 | 257 |
-| South Africa | 159 | 157 | 42 | 157 |
-| Australia | 224 | 221 | 46 | 219 |
-| **Total** | **644** | **635** | **166** | **633** |
+| Country | Directory entries | Visible places | Places with a working official status feed | Places with a working first-party feed of any kind | Places with a working first-party or local search feed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| United Kingdom | 261 | 257 | 21 | 83 | 257 |
+| South Africa | 159 | 157 | 13 | 46 | 157 |
+| Australia | 224 | 221 | 14 | 49 | 218 |
+| **Total** | **644** | **635** | **48** | **178** | **632** |
 
-The supplied directory marked 168 organisations as having at least one machine-readable first-party feed. In the local audit, Australia’s Emergency Alert endpoint returned HTTP 403 and ASC returned an HTML-wrapped response. Both checks are recorded as unsuccessful. A shared URL counts once per endpoint and once for each organisation it covers in the country totals. The last column counts each place once across its first-party and local search feeds. A working search feed can return zero relevant reports. Nine local entries, including 112 and 000, appear under Coming soon.
+Clear Skies follows 32 distinct official service feeds. The source review added 17 subscriptions covering 20 country entries. The collector reads shared endpoints once per cycle. Open a place and look under **Where this comes from** for its official status feed, last check and recent dated notices. Notices can describe planned work, resolved issues or events in a different region. Translink's feed omits individual notice dates, so its card links to the current route notices.
 
-The source of truth is `shared/coverage-all.json`. Run `pnpm directory` to rebuild the directory and URL registry. The first 20 GB entries retain their existing IDs. The other entries use their country-prefixed UIDs. Old UK bookmarks, pinned-place IDs and event history are mapped to the new directory.
+The first-party audit also includes publisher feeds. Emergency Alert Australia returned HTTP 403. ASC and the Port of Melbourne did not return a usable feed in this check. The last column counts each place once across its first-party and local search feeds. A working search feed can return zero relevant reports. Nine local entries appear under Coming soon.
+
+The original directory is `shared/coverage-all.json`. Verified status subscriptions discovered on official websites are in `shared/status-subscriptions.json`, with their country-specific place IDs, public page, endpoint and check date. Run `pnpm directory` to rebuild the directory and URL registry. The first 20 GB entries retain their existing IDs. The other entries use their country-prefixed UIDs. Old UK bookmarks, pinned-place IDs and event history are mapped to the new directory.
 
 The audit results are in `shared/feed-verification.json` and `shared/fallback-verification.json`. Run `node scripts/check-sources.mjs` to repeat the public first-party checks. The optional `--fallback` audit checks local Google News editions separately. Google rate-limited the first search sweep. After the retry window, verification finished with a successful recorded check for all 480 search URLs. Search results can change and Google can rate-limit later requests. The collector honours publisher retry delays. After an audit, run `pnpm directory` and `node scripts/save-first-forecast.mjs` to update the saved forecast.
 
@@ -44,7 +46,7 @@ The audit results are in `shared/feed-verification.json` and `shared/fallback-ve
 
 ## Collection and history
 
-The server reads verified RSS, Atom and API entries. Structured adapters cover Statuspage, TfL, Environment Agency notices, FSA, Eskom and the NSW and Victoria emergency feeds. Public emergency notices describe local conditions. They do not imply that the reporting service is unavailable. Polls share a cache and a lease. Each tick selects up to 20 service sources, 55 publisher or national news sources and 28 search fallbacks, with four simultaneous reads. Service sources become eligible every 10 minutes and news sources, including search fallbacks, every 30 minutes. The oldest eligible sources run first. Capacity and publisher retry delays can lengthen these intervals. The app preserves the timestamp of the last successful source check.
+The server reads verified RSS, Atom and API entries. Structured adapters cover Statuspage, TfL, Environment Agency notices, FSA, Eskom and the NSW and Victoria emergency feeds. Public emergency notices describe local conditions. They do not imply that the reporting service is unavailable. Polls share a cache and a lease. Each tick selects up to 40 service sources, 55 publisher or national news sources and 28 search fallbacks, with four simultaneous reads. Service sources become eligible every 10 minutes and news sources, including search fallbacks, every 30 minutes. The oldest eligible sources run first. Capacity and publisher retry delays can lengthen these intervals. The app preserves the timestamp of the last successful source check.
 
 Reports about several places share a classification. Up to ten new items per run can be classified by the test adapter. In this step, the classifier runs only in tests against a mocked JSON response. The running app makes no model requests. Items needing classification remain pending. Structured service indicators can still produce a live level.
 

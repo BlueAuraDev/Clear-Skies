@@ -3,6 +3,8 @@ export type Source = {
   url: string;
   kind: string;
   attribution?: string;
+  feedUrl?: string;
+  updates?: Array<Omit<Story, "source">>;
   ok: boolean;
   checkedAt: string | null;
 };

@@ -30,7 +30,13 @@ test("directory preserves legacy IDs, all sectors, labels, licence notes and loc
   assert.equal(new Set(places.map((p) => p.sector)).size, 14);
   assert.equal(places.filter((p) => p.local).length, 9);
   assert.equal(initial.rows.length, 635);
-  assert.equal(places.filter((p) => p.coverage === "News only").length, 451);
+  for (const p of places.filter((p) => p.coverage === "Service feed and news"))
+    assert.ok(
+      feeds.some(
+        (f) => f.role === "service" && f.verified && f.owners.includes(p.id),
+      ),
+      p.name,
+    );
   assert.equal(new Set(feeds.map((s) => s.url)).size, feeds.length);
   for (const o of coverage.organisations) {
     const registered = feeds.filter((s) =>

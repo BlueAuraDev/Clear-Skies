@@ -1,0 +1,158 @@
+[
+  {
+    "uids": [
+      "AU:aarnet"
+    ],
+    "page": "https://status.aarnet.edu.au/",
+    "url": "https://status.aarnet.edu.au/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:56.309Z"
+  },
+  {
+    "uids": [
+      "AU:afterpay"
+    ],
+    "page": "https://status.afterpay.com/australia",
+    "url": "https://status.afterpay.com/australia/feed.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:01:57.050Z"
+  },
+  {
+    "uids": [
+      "AU:hotdoc"
+    ],
+    "page": "https://status.hotdoc.com.au/",
+    "url": "https://status.hotdoc.com.au/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:56.114Z"
+  },
+  {
+    "uids": [
+      "AU:medicaldirector"
+    ],
+    "page": "https://medicaldirector.statuspage.io/",
+    "url": "https://medicaldirector.statuspage.io/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:55.948Z"
+  },
+  {
+    "uids": [
+      "AU:translink"
+    ],
+    "page": "https://translink.com.au/service-updates",
+    "url": "https://translink.com.au/service-updates/rss",
+    "format": "translink-rss",
+    "checkedAt": "2026-12-13T20:01:58.237Z"
+  },
+  {
+    "uids": [
+      "AU:tyro"
+    ],
+    "page": "https://status.tyro.com/",
+    "url": "https://status.tyro.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:56.290Z"
+  },
+  {
+    "uids": [
+      "GB:chase-uk"
+    ],
+    "page": "https://chaseuk.statuspage.io/",
+    "url": "https://chaseuk.statuspage.io/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:55.938Z"
+  },
+  {
+    "uids": [
+      "GB:fastly",
+      "ZA:fastly",
+      "AU:fastly"
+    ],
+    "page": "https://www.fastlystatus.com/",
+    "url": "https://www.fastlystatus.com/rss/",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:01:56.894Z"
+  },
+  {
+    "uids": [
+      "GB:gov-pay"
+    ],
+    "page": "https://payments.statuspage.io/",
+    "url": "https://payments.statuspage.io/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:55.810Z"
+  },
+  {
+    "uids": [
+      "GB:paypal",
+      "AU:paypal-au"
+    ],
+    "page": "https://www.paypal-status.com/product/production",
+    "url": "https://www.paypal-status.com/feed/rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:01:56.927Z"
+  },
+  {
+    "uids": [
+      "GB:starling"
+    ],
+    "page": "https://starlingbank.statuspage.io/",
+    "url": "https://starlingbank.statuspage.io/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:55.806Z"
+  },
+  {
+    "uids": [
+      "GB:stripe"
+    ],
+    "page": "https://status.stripe.com/",
+    "url": "https://status.stripe.com/current/atom.xml",
+    "format": "atom",
+    "checkedAt": "2026-12-13T20:01:56.288Z"
+  },
+  {
+    "uids": [
+      "GB:worldpay"
+    ],
+    "page": "https://status.worldpay.com/",
+    "url": "https://status.worldpay.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:55.814Z"
+  },
+  {
+    "uids": [
+      "ZA:absa"
+    ],
+    "page": "https://status.absa.co.za/",
+    "url": "https://status.absa.co.za/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:56.136Z"
+  },
+  {
+    "uids": [
+      "ZA:standard-bank"
+    ],
+    "page": "https://statuspage.standardbank.co.za/",
+    "url": "https://statuspage.standardbank.co.za/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:01:59.058Z"
+  },
+  {
+    "uids": [
+      "ZA:yoco"
+    ],
+    "page": "https://status.yoco.com/",
+    "url": "https://status.yoco.com/feed.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:01:57.023Z"
+  },
+  {
+    "uids": [
+      "ZA:zacr"
+    ],
+    "page": "https://status.zarc.net.za/",
+    "url": "https://status.zarc.net.za/rss-feed",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:01:56.945Z"
+  }
+]

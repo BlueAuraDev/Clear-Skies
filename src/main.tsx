@@ -286,6 +286,21 @@ function Detail({
           {r.sources.map((s) => (
             <li key={s.name}>
               <Outside url={s.url}>{s.name}</Outside>
+              {s.feedUrl && (
+                <div>
+                  <Outside url={s.feedUrl}>Official status feed</Outside>
+                </div>
+              )}
+              {!!s.updates?.length && (
+                <ul className="stories" aria-label={s.name + " updates"}>
+                  {s.updates.map((notice) => (
+                    <li key={notice.url}>
+                      <small>{clockText(notice.date, p.timezone, true)}</small>
+                      <Outside url={notice.url}>{notice.title}</Outside>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <small>
                 {s.ok ? "" : "Latest check unavailable · "}
                 {checked(s.checkedAt, now, p.timezone)} {s.attribution}

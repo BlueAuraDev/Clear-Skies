@@ -54,6 +54,23 @@ export function snapshot({
         url: c.source.home,
         kind: c.source.kind,
         ok: c.ok,
+        ...(c.source.role === "service" && c.source.url
+          ? {
+              feedUrl: c.source.url,
+              updates: c.data.items
+                .filter(
+                  (i) =>
+                    Date.parse(i.date) >= now - 3 * DAY &&
+                    Date.parse(i.date) <= now + 300000,
+                )
+                .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+                .filter(
+                  (i, n, all) => all.findIndex((v) => v.url === i.url) === n,
+                )
+                .slice(0, 5)
+                .map((i) => ({ title: titleFor(i), date: i.date, url: i.url })),
+            }
+          : {}),
         checkedAt: c.success ? new Date(c.success).toISOString() : null,
         attribution: c.source.licence?.includes("TfL")
           ? "Powered by TfL Data"

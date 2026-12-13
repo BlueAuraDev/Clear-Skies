@@ -1,5 +1,26 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import coverage from "../shared/coverage-all.json" with { type: "json" };
+import subscriptions from "../shared/status-subscriptions.json" with { type: "json" };
+const byUid = new Map(
+  subscriptions.flatMap((s) => s.uids.map((uid) => [uid, s])),
+);
+const organisations = coverage.organisations.map((o) => {
+  const subscription = byUid.get(o.uid);
+  if (!subscription) return o;
+  return {
+    ...o,
+    status_page: {
+      url: subscription.page,
+      kind: subscription.format,
+      machine_readable: true,
+      verified: true,
+      machine_url: subscription.url,
+      licence:
+        "Official public status updates. Show attribution and link to the publisher.",
+    },
+    suggested_coverage_label: "Service feed and news",
+  };
+});
 const folder = new URL("../shared/", import.meta.url);
 const save = (name, data) =>
   writeFileSync(new URL(name, folder), JSON.stringify(data, null, 2) + "\n");
@@ -18,7 +39,7 @@ const sectors = coverage.sectors.map((s) => ({
   id: s.id,
   name: s.id === "retail" ? "Retail" : s.name,
 }));
-const places = coverage.organisations.map((o) => ({
+const places = organisations.map((o) => ({
   id: o.existing_place_id || o.uid,
   uid: o.uid,
   oldId: o.id,
@@ -85,7 +106,7 @@ function add(o, s, role, url, home, format) {
   for (const n of [...o.licence_notes, s?.licence].filter(Boolean))
     if (!f.licences.includes(n)) f.licences.push(n);
 }
-for (const o of coverage.organisations) {
+for (const o of organisations) {
   const s = o.status_page,
     n = o.news_feed;
   if (s?.machine_readable) add(o, s, "service", s.machine_url, s.url, s.kind);

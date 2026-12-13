@@ -223,3 +223,59 @@ test("watch publisher headlines remain attributed without a classifier or a weat
   assert.equal(v.rows[0].news[0].source, s.name);
   assert.equal(v.rows[0].news[0].url, item.url);
 });
+
+test("official status subscriptions reach place details while classification is pending", async () => {
+  const f = feeds.find(
+    (s) => s.role === "service" && s.owners.includes("GB:stripe"),
+  );
+  const p = places.find((p) => p.id === "GB:stripe");
+  const now = Date.now();
+  const url = new URL("/test-notice", f.home).href;
+  const data = {
+    items: [
+      {
+        title: "Possible delays to transfers",
+        date: new Date(now).toISOString(),
+        url,
+        excerpt: "",
+      },
+    ],
+  };
+  const db = localDB(":memory:");
+  try {
+    const view = await collect(
+      db,
+      {},
+      { now, places: [p], feeds: [f], read: async () => data },
+    );
+    const row = view.rows[0];
+    assert.equal(row.level, -1);
+    const [source] = row.sources;
+    assert.equal(source.feedUrl, f.url);
+    assert.equal(source.checkedAt, new Date(now).toISOString());
+    assert.equal(source.updates[0].url, url);
+    assert.equal(source.updates[0].title, data.items[0].title);
+  } finally {
+    db.close();
+  }
+});
+
+test("Translink's undated route notices stay advisory and do not inherit the channel date", () => {
+  const f = feeds.find((s) => s.format === "translink-rss");
+  const channel = (item) =>
+    "<rss><channel><link>https://translink.com.au/service-updates</link><pubDate>Sun, 13 Dec 2026 09:00:00 GMT</pubDate>" +
+    item +
+    "</channel></rss>";
+  const notice = parseFeed(
+    f,
+    channel(
+      "<item><title>Timetable change</title><link>https://translink.com.au/updates/123</link></item>",
+    ),
+  );
+  assert.equal(notice.indicator, "advisory");
+  assert.equal(notice.items.length, 0);
+  assert.equal(parseFeed(f, channel("")).indicator, "advisory");
+  assert.throws(() =>
+    parseFeed(f, channel("<item><title>Unrelated</title></item>")),
+  );
+});

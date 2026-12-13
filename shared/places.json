@@ -1604,14 +1604,21 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.chase.co.uk/",
-    "status": "",
+    "status": "https://chaseuk.statuspage.io/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://chaseuk.statuspage.io/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://chaseuk.statuspage.io/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Chase UK"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2098,17 +2105,17 @@
     "newsroom": "",
     "status_page": {
       "url": "https://www.paypal-status.com/product/production",
-      "kind": "html",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.paypal-status.com/feed/rss",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "PayPal"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2234,16 +2241,15 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.starlingbank.com/",
-    "status": "https://status.starlingbank.com/",
+    "status": "https://starlingbank.statuspage.io/",
     "newsroom": "https://www.starlingbank.com/rss-news.xml",
     "status_page": {
-      "url": "https://status.starlingbank.com/",
-      "kind": "html",
-      "verified": false,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+      "url": "https://starlingbank.statuspage.io/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://starlingbank.statuspage.io/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": {
       "url": "https://www.starlingbank.com/rss-news.xml",
@@ -2256,7 +2262,7 @@
     "news_aliases": [
       "Starling Bank"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2278,17 +2284,17 @@
     "newsroom": "",
     "status_page": {
       "url": "https://status.stripe.com/",
-      "kind": "html",
+      "kind": "atom",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://status.stripe.com/current/atom.xml",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Stripe payments"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2468,14 +2474,21 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.worldpay.com/en-gb",
-    "status": "",
+    "status": "https://status.worldpay.com/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.worldpay.com/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.worldpay.com/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Worldpay"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2861,22 +2874,21 @@
     "category": "Government",
     "sector": "government",
     "website": "https://www.payments.service.gov.uk/",
-    "status": "https://status.pay.service.gov.uk/",
+    "status": "https://payments.statuspage.io/",
     "newsroom": "",
     "status_page": {
-      "url": "https://status.pay.service.gov.uk/",
-      "kind": "html",
-      "verified": false,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text.",
-      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+      "url": "https://payments.statuspage.io/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://payments.statuspage.io/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "GOV.UK Pay"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4279,11 +4291,11 @@
     "newsroom": "https://www.fastly.com/blog_rss.xml",
     "status_page": {
       "url": "https://www.fastlystatus.com/",
-      "kind": "html",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.fastlystatus.com/rss/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": {
       "url": "https://www.fastly.com/blog_rss.xml",
@@ -4296,7 +4308,7 @@
     "news_aliases": [
       "Fastly outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -7866,14 +7878,21 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.absa.co.za/",
-    "status": "",
+    "status": "https://status.absa.co.za/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.absa.co.za/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.absa.co.za/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Absa"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -8390,14 +8409,21 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.standardbank.co.za/",
-    "status": "",
+    "status": "https://statuspage.standardbank.co.za/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://statuspage.standardbank.co.za/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://statuspage.standardbank.co.za/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Standard Bank"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -8465,14 +8491,21 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.yoco.com/za/",
-    "status": "",
+    "status": "https://status.yoco.com/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.yoco.com/",
+      "kind": "rss",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.yoco.com/feed.rss",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Yoco"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -9528,11 +9561,11 @@
     "newsroom": "https://www.fastly.com/blog_rss.xml",
     "status_page": {
       "url": "https://www.fastlystatus.com/",
-      "kind": "html",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.fastlystatus.com/rss/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": {
       "url": "https://www.fastly.com/blog_rss.xml",
@@ -9545,7 +9578,7 @@
     "news_aliases": [
       "Fastly outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -10113,14 +10146,21 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.registry.net.za/",
-    "status": "",
+    "status": "https://status.zarc.net.za/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.zarc.net.za/",
+      "kind": "rss",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.zarc.net.za/rss-feed",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "ZACR"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -12680,14 +12720,21 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.afterpay.com/en-AU",
-    "status": "",
+    "status": "https://status.afterpay.com/australia",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.afterpay.com/australia",
+      "kind": "rss",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.afterpay.com/australia/feed.rss",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Afterpay"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -12997,17 +13044,17 @@
     "newsroom": "",
     "status_page": {
       "url": "https://www.paypal-status.com/product/production",
-      "kind": "html",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.paypal-status.com/feed/rss",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "PayPal Australia"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -13136,9 +13183,16 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.tyro.com/",
-    "status": "",
+    "status": "https://status.tyro.com/",
     "newsroom": "https://www.tyro.com/feed/",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.tyro.com/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.tyro.com/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": {
       "url": "https://www.tyro.com/feed/",
       "kind": "rss",
@@ -13150,7 +13204,7 @@
     "news_aliases": [
       "Tyro Payments"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -14240,14 +14294,21 @@
     "category": "Health",
     "sector": "health",
     "website": "https://www.hotdoc.com.au/",
-    "status": "",
+    "status": "https://status.hotdoc.com.au/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.hotdoc.com.au/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.hotdoc.com.au/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "HotDoc"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -14290,9 +14351,16 @@
     "category": "Health",
     "sector": "health",
     "website": "https://www.medicaldirector.com/",
-    "status": "",
+    "status": "https://medicaldirector.statuspage.io/",
     "newsroom": "https://www.medicaldirector.com/feed/",
-    "status_page": null,
+    "status_page": {
+      "url": "https://medicaldirector.statuspage.io/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://medicaldirector.statuspage.io/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": {
       "url": "https://www.medicaldirector.com/feed/",
       "kind": "rss",
@@ -14304,7 +14372,7 @@
     "news_aliases": [
       "MedicalDirector"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -14646,14 +14714,21 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.aarnet.edu.au/",
-    "status": "",
+    "status": "https://status.aarnet.edu.au/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://status.aarnet.edu.au/",
+      "kind": "statuspage-json",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.aarnet.edu.au/api/v2/summary.json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "AARNet"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -14989,11 +15064,11 @@
     "newsroom": "https://www.fastly.com/blog_rss.xml",
     "status_page": {
       "url": "https://www.fastlystatus.com/",
-      "kind": "html",
+      "kind": "rss",
+      "machine_readable": true,
       "verified": true,
-      "machine_readable": false,
-      "machine_url": null,
-      "licence": "Public web page. Link to it. Do not copy its text."
+      "machine_url": "https://www.fastlystatus.com/rss/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": {
       "url": "https://www.fastly.com/blog_rss.xml",
@@ -15006,7 +15081,7 @@
     "news_aliases": [
       "Fastly outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -16038,9 +16113,16 @@
     "category": "Transport",
     "sector": "transport",
     "website": "https://translink.com.au/",
-    "status": "",
+    "status": "https://translink.com.au/service-updates",
     "newsroom": "https://translink.com.au/service-updates/rss/train",
-    "status_page": null,
+    "status_page": {
+      "url": "https://translink.com.au/service-updates",
+      "kind": "translink-rss",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://translink.com.au/service-updates/rss",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": {
       "url": "https://translink.com.au/service-updates/rss/train",
       "kind": "rss",
@@ -16052,7 +16134,7 @@
     "news_aliases": [
       "TransLink Queensland"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [

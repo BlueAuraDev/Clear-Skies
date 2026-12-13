@@ -79,7 +79,7 @@ export async function poll(db, registry, now, read, limit) {
     ...due
       .filter((s) => s.role === "service")
       .sort(oldest)
-      .slice(0, 20),
+      .slice(0, 40),
     ...due
       .filter((s) => !["service", "fallback"].includes(s.role))
       .sort(oldest)
@@ -168,7 +168,7 @@ export async function collect(db, env, options = {}) {
       registry,
       now,
       options.read ?? readFeed,
-      options.limit ?? 103,
+      options.limit ?? 123,
     );
     const items = new Map();
     for (const c of checks.filter((c) => c.ok)) {

@@ -1374,6 +1374,29 @@
     "interval": 30
   },
   {
+    "id": "chase-uk-service",
+    "url": "https://chaseuk.statuspage.io/api/v2/summary.json",
+    "home": "https://chaseuk.statuspage.io/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Chase UK service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:chase-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "chase-uk-fallback",
     "url": "https://news.google.com/rss/search?q=%22Chase%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Chase%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -1781,6 +1804,32 @@
     "interval": 30
   },
   {
+    "id": "paypal-service",
+    "url": "https://www.paypal-status.com/feed/rss",
+    "home": "https://www.paypal-status.com/product/production",
+    "format": "rss",
+    "role": "service",
+    "kind": "company",
+    "name": "PayPal service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB",
+      "AU"
+    ],
+    "owners": [
+      "GB:paypal",
+      "AU:paypal-au"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "paypal-fallback",
     "url": "https://news.google.com/rss/search?q=%22PayPal%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22PayPal%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -1893,6 +1942,31 @@
     "interval": 30
   },
   {
+    "id": "starling-service",
+    "url": "https://starlingbank.statuspage.io/api/v2/summary.json",
+    "home": "https://starlingbank.statuspage.io/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Starling Bank service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:starling"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "starling-publisher",
     "url": "https://www.starlingbank.com/rss-news.xml",
     "home": "https://www.starlingbank.com/",
@@ -1915,6 +1989,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "stripe-service",
+    "url": "https://status.stripe.com/current/atom.xml",
+    "home": "https://status.stripe.com/",
+    "format": "atom",
+    "role": "service",
+    "kind": "company",
+    "name": "Stripe service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:stripe"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "stripe-fallback",
@@ -2095,6 +2193,29 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "worldpay-service",
+    "url": "https://status.worldpay.com/api/v2/summary.json",
+    "home": "https://status.worldpay.com/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Worldpay service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:worldpay"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "worldpay-fallback",
@@ -2460,6 +2581,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "gov-pay-service",
+    "url": "https://payments.statuspage.io/api/v2/summary.json",
+    "home": "https://payments.statuspage.io/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "GOV.UK Pay service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:gov-pay"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "gov-pay-fallback",
@@ -3629,6 +3774,35 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "fastly-service",
+    "url": "https://www.fastlystatus.com/rss/",
+    "home": "https://www.fastlystatus.com/",
+    "format": "rss",
+    "role": "service",
+    "kind": "company",
+    "name": "Fastly service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB",
+      "ZA",
+      "AU"
+    ],
+    "owners": [
+      "GB:fastly",
+      "ZA:fastly",
+      "AU:fastly"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "fastly-publisher",
@@ -6666,6 +6840,29 @@
     "interval": 30
   },
   {
+    "id": "ZA:absa-service",
+    "url": "https://status.absa.co.za/api/v2/summary.json",
+    "home": "https://status.absa.co.za/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Absa service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "ZA"
+    ],
+    "owners": [
+      "ZA:absa"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "ZA:absa-fallback",
     "url": "https://news.google.com/rss/search?q=%22Absa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
     "home": "https://news.google.com/rss/search?q=%22Absa%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
@@ -7140,6 +7337,29 @@
     "interval": 30
   },
   {
+    "id": "ZA:standard-bank-service",
+    "url": "https://statuspage.standardbank.co.za/api/v2/summary.json",
+    "home": "https://statuspage.standardbank.co.za/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Standard Bank service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "ZA"
+    ],
+    "owners": [
+      "ZA:standard-bank"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "ZA:standard-bank-fallback",
     "url": "https://news.google.com/rss/search?q=%22Standard%20Bank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
     "home": "https://news.google.com/rss/search?q=%22Standard%20Bank%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
@@ -7204,6 +7424,29 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "ZA:yoco-service",
+    "url": "https://status.yoco.com/feed.rss",
+    "home": "https://status.yoco.com/",
+    "format": "rss",
+    "role": "service",
+    "kind": "company",
+    "name": "Yoco service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "ZA"
+    ],
+    "owners": [
+      "ZA:yoco"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "ZA:yoco-fallback",
@@ -8354,6 +8597,29 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "ZA:zacr-service",
+    "url": "https://status.zarc.net.za/rss-feed",
+    "home": "https://status.zarc.net.za/",
+    "format": "rss",
+    "role": "service",
+    "kind": "company",
+    "name": "ZACR (.za registry) service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "ZA"
+    ],
+    "owners": [
+      "ZA:zacr"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "ZA:zacr-fallback",
@@ -10556,6 +10822,29 @@
     "interval": 30
   },
   {
+    "id": "AU:afterpay-service",
+    "url": "https://status.afterpay.com/australia/feed.rss",
+    "home": "https://status.afterpay.com/australia",
+    "format": "rss",
+    "role": "service",
+    "kind": "company",
+    "name": "Afterpay service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:afterpay"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:afterpay-fallback",
     "url": "https://news.google.com/rss/search?q=%22Afterpay%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22Afterpay%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -10936,6 +11225,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:tyro-service",
+    "url": "https://status.tyro.com/api/v2/summary.json",
+    "home": "https://status.tyro.com/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Tyro service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:tyro"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "AU:tyro-publisher",
@@ -11877,6 +12190,29 @@
     "interval": 30
   },
   {
+    "id": "AU:hotdoc-service",
+    "url": "https://status.hotdoc.com.au/api/v2/summary.json",
+    "home": "https://status.hotdoc.com.au/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "HotDoc service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:hotdoc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:hotdoc-fallback",
     "url": "https://news.google.com/rss/search?q=%22HotDoc%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22HotDoc%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -11919,6 +12255,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:medicaldirector-service",
+    "url": "https://medicaldirector.statuspage.io/api/v2/summary.json",
+    "home": "https://medicaldirector.statuspage.io/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "MedicalDirector (GP systems) service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:medicaldirector"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "AU:medicaldirector-publisher",
@@ -12208,6 +12568,29 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:aarnet-service",
+    "url": "https://status.aarnet.edu.au/api/v2/summary.json",
+    "home": "https://status.aarnet.edu.au/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "AARNet service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:aarnet"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "AU:aarnet-fallback",
@@ -13179,6 +13562,30 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:translink-service",
+    "url": "https://translink.com.au/service-updates/rss",
+    "home": "https://translink.com.au/service-updates",
+    "format": "translink-rss",
+    "role": "service",
+    "kind": "company",
+    "name": "TransLink Queensland service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:translink"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "AU:translink-publisher",

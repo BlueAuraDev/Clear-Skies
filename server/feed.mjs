@@ -195,6 +195,30 @@ export function parseFeed(s, body) {
   const doc = xml.parse(body);
   if (!doc.rss?.channel && !doc.feed && !doc["rdf:RDF"])
     throw Error("Unexpected feed");
+  if (s.format === "translink-rss") {
+    // Translink dates the channel, not each notice. Do not assign that date to individual reports.
+    const channel = doc.rss?.channel;
+    const notices = list(channel?.item);
+    if (
+      !channel ||
+      !secure(channel.link) ||
+      new URL(channel.link).hostname !== "translink.com.au" ||
+      notices.some(
+        (i) =>
+          !clean(i.title) ||
+          !secure(i.link) ||
+          new URL(i.link).hostname !== "translink.com.au",
+      )
+    )
+      throw Error("Unexpected Translink notice format");
+    return {
+      indicator: "advisory",
+      advisory: notices.length
+        ? "Translink lists service notices. Check its updates for the routes and dates involved."
+        : "Translink lists no notices in this feed. Check your route before travelling.",
+      items: [],
+    };
+  }
   return {
     items: list(
       doc.rss?.channel?.item ?? doc.feed?.entry ?? doc["rdf:RDF"]?.item,
