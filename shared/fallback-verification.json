@@ -6120,12 +6120,635 @@
     ]
   },
   "https://news.google.com/rss/search?q=%22TPG+Telecom+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
-    "ok": false,
-    "at": "2026-12-13T20:16:24.606Z",
-    "reason": "Source returned 429",
-    "retryAt": 1797193585011,
+    "ok": true,
+    "at": "2026-12-13T20:26:25.019Z",
+    "items": 7,
     "owners": [
       "WW:tpg-telecom-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Yancoal+Australia+Ltd%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:26.045Z",
+    "items": 4,
+    "owners": [
+      "WW:yancoal-australia-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Contact+Energy+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:26.871Z",
+    "items": 6,
+    "owners": [
+      "WW:contact-energy-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Challenger+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:27.707Z",
+    "items": 4,
+    "owners": [
+      "WW:challenger-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mineral+Resources+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:28.528Z",
+    "items": 9,
+    "owners": [
+      "WW:mineral-resources-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PLS+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:29.382Z",
+    "items": 9,
+    "owners": [
+      "WW:pls-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22JB+Hi-Fi+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:30.245Z",
+    "items": 8,
+    "owners": [
+      "WW:jb-hi-fi-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NexGen+Energy+Ltd.%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:31.090Z",
+    "items": 7,
+    "owners": [
+      "WW:nexgen-energy-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mirvac+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:31.941Z",
+    "items": 9,
+    "owners": [
+      "WW:mirvac-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Greatland+Resources+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:32.803Z",
+    "items": 8,
+    "owners": [
+      "WW:greatland-resources-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Capstone+Copper+Corp.%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:33.686Z",
+    "items": 9,
+    "owners": [
+      "WW:capstone-copper-corp"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Argo+Investments+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:34.557Z",
+    "items": 0,
+    "owners": [
+      "WW:argo-investments-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ramelius+Resources+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:35.362Z",
+    "items": 8,
+    "owners": [
+      "WW:ramelius-resources-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Capricorn+Metals+Ltd%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:36.195Z",
+    "items": 9,
+    "owners": [
+      "WW:capricorn-metals-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cleanaway+Waste+Management+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:37.024Z",
+    "items": 10,
+    "owners": [
+      "WW:cleanaway-waste-management-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DEXUS%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:37.865Z",
+    "items": 7,
+    "owners": [
+      "WW:dexus"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ansell+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:38.682Z",
+    "items": 3,
+    "owners": [
+      "WW:ansell-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Whitehaven+Coal+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:39.531Z",
+    "items": 7,
+    "owners": [
+      "WW:whitehaven-coal-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Aurizon+Holdings+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:40.354Z",
+    "items": 0,
+    "owners": [
+      "WW:aurizon-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Steadfast+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:41.202Z",
+    "items": 3,
+    "owners": [
+      "WW:steadfast-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AGL+Energy+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:42.026Z",
+    "items": 9,
+    "owners": [
+      "WW:agl-energy-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bendigo+and+Adelaide+Bank+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:42.848Z",
+    "items": 1,
+    "owners": [
+      "WW:bendigo-and-adelaide-bank-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Dyno+Nobel+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:43.677Z",
+    "items": 5,
+    "owners": [
+      "WW:dyno-nobel-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Atlas+Arteria+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:44.532Z",
+    "items": 1,
+    "owners": [
+      "WW:atlas-arteria-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vertex+Pharmaceuticals%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:45.334Z",
+    "items": 10,
+    "owners": [
+      "WW:vertex-pharmaceuticals"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sanofi%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:46.187Z",
+    "items": 36,
+    "owners": [
+      "WW:sanofi"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bristol-Myers+Squibb%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:47.088Z",
+    "items": 51,
+    "owners": [
+      "WW:bristol-myers-squibb-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Regeneron+Pharmaceuticals%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:48.032Z",
+    "items": 22,
+    "owners": [
+      "WW:regeneron-pharmaceuticals"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GSK+plc%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:48.894Z",
+    "items": 9,
+    "owners": [
+      "WW:gsk-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Moderna%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:49.714Z",
+    "items": 61,
+    "owners": [
+      "WW:moderna"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Chugai+Pharmaceutical%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:50.744Z",
+    "items": 7,
+    "owners": [
+      "WW:chugai-pharmaceutical-co-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Merck+KGaA%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:51.569Z",
+    "items": 11,
+    "owners": [
+      "WW:merck-kgaa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Argenx%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:52.421Z",
+    "items": 12,
+    "owners": [
+      "WW:argenx"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Takeda+Pharmaceutical%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:53.240Z",
+    "items": 20,
+    "owners": [
+      "WW:takeda-pharmaceutical-company-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22UCB%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:54.138Z",
+    "items": 14,
+    "owners": [
+      "WW:ucb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bayer%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:55.006Z",
+    "items": 100,
+    "owners": [
+      "WW:bayer"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Galderma+Group%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:55.993Z",
+    "items": 3,
+    "owners": [
+      "WW:galderma-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BeOne+Medicines%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:56.978Z",
+    "items": 18,
+    "owners": [
+      "WW:beone-medicines"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sun+Pharmaceutical%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:57.835Z",
+    "items": 32,
+    "owners": [
+      "WW:sun-pharmaceutical"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Jiangsu+Hengrui+Medicine%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:58.735Z",
+    "items": 1,
+    "owners": [
+      "WW:jiangsu-hengrui-medicine"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Biogen%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:26:59.540Z",
+    "items": 8,
+    "owners": [
+      "WW:biogen"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Teva+Pharmaceutical+Industries%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:00.390Z",
+    "items": 7,
+    "owners": [
+      "WW:teva-pharmaceutical-industries"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22OpenAI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:01.229Z",
+    "items": 100,
+    "owners": [
+      "WW:openai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Baidu%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:02.318Z",
+    "items": 47,
+    "owners": [
+      "WW:baidu"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ByteDance%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:03.282Z",
+    "items": 28,
+    "owners": [
+      "WW:bytedance"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Huawei%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:04.151Z",
+    "items": 100,
+    "owners": [
+      "WW:huawei"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22xAI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:05.274Z",
+    "items": 48,
+    "owners": [
+      "WW:xai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DeepSeek%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:06.212Z",
+    "items": 100,
+    "owners": [
+      "WW:deepseek"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mistral+AI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:07.267Z",
+    "items": 44,
+    "owners": [
+      "WW:mistral-ai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cohere%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:08.175Z",
+    "items": 33,
+    "owners": [
+      "WW:cohere"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Perplexity%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:09.108Z",
+    "items": 44,
+    "owners": [
+      "WW:perplexity"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AI21+Labs%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:10.144Z",
+    "items": 3,
+    "owners": [
+      "WW:ai21"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Moonshot+AI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:10.965Z",
+    "items": 21,
+    "owners": [
+      "WW:moonshot"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Z.ai%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:11.838Z",
+    "items": 38,
+    "owners": [
+      "WW:z-ai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22MiniMax%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:12.753Z",
+    "items": 48,
+    "owners": [
+      "WW:minimax"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Stability+AI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:13.707Z",
+    "items": 24,
+    "owners": [
+      "WW:stability-ai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Black+Forest+Labs%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:14.574Z",
+    "items": 12,
+    "owners": [
+      "WW:black-forest-labs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Runway%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:17.103Z",
+    "items": 100,
+    "owners": [
+      "WW:runway"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ElevenLabs%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:18.158Z",
+    "items": 43,
+    "owners": [
+      "WW:elevenlabs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Luma+AI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:19.176Z",
+    "items": 0,
+    "owners": [
+      "WW:luma-ai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Adobe%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:20.017Z",
+    "items": 100,
+    "owners": [
+      "WW:adobe"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Hugging+Face%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:21.039Z",
+    "items": 62,
+    "owners": [
+      "WW:hugging-face"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Groq%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:22.035Z",
+    "items": 4,
+    "owners": [
+      "WW:groq"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cerebras%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:22.914Z",
+    "items": 25,
+    "owners": [
+      "WW:cerebras"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Together+AI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:23.787Z",
+    "items": 20,
+    "owners": [
+      "WW:together-ai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Fireworks+AI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:24.674Z",
+    "items": 35,
+    "owners": [
+      "WW:fireworks-ai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22OpenRouter%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:25.571Z",
+    "items": 48,
+    "owners": [
+      "WW:openrouter"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Deepgram%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:26.492Z",
+    "items": 2,
+    "owners": [
+      "WW:deepgram"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AssemblyAI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:27.306Z",
+    "items": 2,
+    "owners": [
+      "WW:assemblyai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22fal%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:28.124Z",
+    "items": 38,
+    "owners": [
+      "WW:fal-ai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Replicate%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:29.079Z",
+    "items": 43,
+    "owners": [
+      "WW:replicate"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Databricks%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:30.035Z",
+    "items": 40,
+    "owners": [
+      "WW:databricks"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Snowflake%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:30.997Z",
+    "items": 91,
+    "owners": [
+      "WW:snowflake"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Midjourney%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:31.992Z",
+    "items": 11,
+    "owners": [
+      "WW:midjourney"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Kuaishou%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:32.853Z",
+    "items": 6,
+    "owners": [
+      "WW:kuaishou"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ideogram%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:33.685Z",
+    "items": 5,
+    "owners": [
+      "WW:ideogram"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Recraft%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:34.518Z",
+    "items": 1,
+    "owners": [
+      "WW:recraft"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cloudflare%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:35.366Z",
+    "items": 100,
+    "owners": [
+      "WW:cloudflare"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Salesforce%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:27:36.518Z",
+    "items": 100,
+    "owners": [
+      "WW:salesforce"
     ]
   }
 }
