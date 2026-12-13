@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import coverage from "../shared/uk-coverage.json" with { type: "json" };
+import coverage from "../shared/coverage-all.json" with { type: "json" };
 import places from "../shared/places.json" with { type: "json" };
 import feeds from "../shared/feeds.json" with { type: "json" };
 import replay from "../shared/replay.json" with { type: "json" };
@@ -24,16 +24,18 @@ const legacy =
     " ",
   );
 test("directory preserves legacy IDs, all sectors, labels, licence notes and local placeholders", () => {
-  assert.equal(places.length, 261);
-  assert.equal(new Set(places.map((p) => p.id)).size, 261);
+  assert.equal(places.length, 644);
+  assert.equal(new Set(places.map((p) => p.id)).size, 644);
   assert.ok(legacy.every((id) => places.some((p) => p.id === id)));
   assert.equal(new Set(places.map((p) => p.sector)).size, 14);
-  assert.equal(places.filter((p) => p.local).length, 4);
-  assert.equal(initial.rows.length, 257);
-  assert.equal(places.filter((p) => p.coverage === "News only").length, 168);
+  assert.equal(places.filter((p) => p.local).length, 9);
+  assert.equal(initial.rows.length, 635);
+  assert.equal(places.filter((p) => p.coverage === "News only").length, 451);
   assert.equal(new Set(feeds.map((s) => s.url)).size, feeds.length);
   for (const o of coverage.organisations) {
-    const registered = feeds.filter((s) => s.owners.includes(o.id));
+    const registered = feeds.filter((s) =>
+      s.owners.includes(o.existing_place_id || o.uid),
+    );
     for (const s of registered)
       for (const note of o.licence_notes) assert.ok(s.licences.includes(note));
   }
@@ -56,7 +58,7 @@ const ambiguous = [
 ];
 test("ambiguous names need company context", () => {
   for (const [id, no, yes] of ambiguous) {
-    const p = places.find((p) => p.id === id);
+    const p = places.find((p) => p.oldId === id);
     assert.equal(matches(p, { title: no }), false, no);
     assert.equal(matches(p, { title: yes }), true, yes);
   }
@@ -99,6 +101,7 @@ test("templates, fixtures, fallbacks and emitted forecast copy pass the wording 
     }
   for (const file of [
     "src/main.tsx",
+    "src/CountryOverview.tsx",
     "src/Personal.tsx",
     "src/types.ts",
     "src/password.ts",
@@ -214,7 +217,7 @@ test("unverified URLs are never polled and public feed reads are staggered", asy
 });
 test("service API adapters distinguish transport disruption, flood notices and food news", () => {
   const tfl = feeds.find(
-    (s) => s.owners.includes("tfl") && s.role === "service",
+    (s) => s.owners.includes("GB:tfl") && s.role === "service",
   );
   assert.equal(
     parseFeed(tfl, '[{"lineStatuses":[{"statusSeverity":10}]}]').indicator,
@@ -224,13 +227,13 @@ test("service API adapters distinguish transport disruption, flood notices and f
     parseFeed(tfl, '[{"lineStatuses":[{"statusSeverity":6}]}]').indicator,
     "minor",
   );
-  const flood = feeds.find((s) => s.owners.includes("ea-floods"));
+  const flood = feeds.find((s) => s.owners.includes("GB:ea-floods"));
   assert.equal(
     parseFeed(flood, '{"items":[{"severityLevel":2}]}').indicator,
     "advisory",
   );
   const fsa = feeds.find(
-    (s) => s.owners.includes("fsa") && s.role === "publisher",
+    (s) => s.owners.includes("GB:fsa") && s.role === "publisher",
   );
   assert.throws(() => parseFeed(fsa, "{}"));
 });

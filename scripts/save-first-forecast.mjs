@@ -25,7 +25,10 @@ try {
         : null,
     );
   }
-  const view = await collect(db, {}, { limit: 0 });
+  const lastCheck = Math.max(
+    ...Object.values(checks).map((c) => Date.parse(c.at)),
+  );
+  const view = await collect(db, {}, { limit: 0, now: lastCheck });
   writeFileSync("shared/first-forecast.json", JSON.stringify(view) + "\n");
   console.log(view.rows.length, view.daily);
 } finally {

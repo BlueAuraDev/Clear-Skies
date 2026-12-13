@@ -3,6 +3,7 @@ export const banned =
 export function blank(p) {
   return {
     id: p.id,
+    country: p.country,
     level: -1,
     summary: "The source check is still incomplete.",
     unknown: "How the service is running is still unclear.",
@@ -80,14 +81,16 @@ export function commonNotes(places, rows) {
   const groups = new Map();
   for (const p of places.filter((p) => active.has(p.id)))
     for (const group of p.groups) {
-      const list = groups.get(group) || [];
+      const key = p.country + "|" + group;
+      const list = groups.get(key) || [];
       list.push(p);
-      groups.set(group, list);
+      groups.set(key, list);
     }
   return [...groups]
     .filter(([, ps]) => ps.length >= 3)
     .map(([group, ps]) => ({
-      group,
+      group: group.split("|")[1],
+      country: ps[0].country,
       count: ps.length,
       providers: ps.map((p) => ({ name: p.name, url: p.status || p.website })),
       text: "Several services may be affected by a shared provider.",

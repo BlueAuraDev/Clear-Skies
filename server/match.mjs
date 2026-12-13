@@ -1,4 +1,11 @@
 const strict = {
+  rain: /\brain (?:mobile network|network|5G|broadband)\b/i,
+  telkom: /\bTelkom (?:SA|South Africa|Mobile|broadband|customers)\b/i,
+  origin: /\bOrigin Energy\b/i,
+  "up-bank": /\bUp (?:Bank|banking app)\b/,
+  rex: /\b(?:Rex (?:Airlines?|flights?)|Regional Express Airlines)\b/i,
+  belong: /\bBelong (?:broadband|Mobile|internet)\b/i,
+  optus: /\bOptus (?:Australia|network|broadband|mobile|customers|services)\b/i,
   next: /\b(?:next (?:plc|retail|stores?|shoppers)|(?:retailer|fashion chain) next|next\.co\.uk)\b/i,
   three:
     /\b(?:Three UK(?! (?:banks|companies|people|firms|places|cities))|Three (?:Mobile|Network)|(?:mobile operator|mobile network) Three)\b/,
@@ -19,8 +26,35 @@ const strict = {
 const norm = (s) =>
   s.normalize("NFKC").replace(/[’‘]/g, "'").replace(/[‐‑–]/g, "-");
 const cache = new Map();
-export function matches(p, item) {
-  let re = strict[p.id] ?? cache.get(p.id);
+export function matches(p, item, source) {
+  const text = norm(item.title + " " + (item.excerpt || ""));
+  if (source && !source.countries.includes(p.country)) return false;
+  const regions = {
+    GB: /\b(?:UK|Britain|British|United Kingdom)\b/i,
+    ZA: /\b(?:South Africa[n]?|Johannesburg|Cape Town|Pretoria)\b/i,
+    AU: /\b(?:Australia[n]?|Sydney|Melbourne|Brisbane|Perth)\b/i,
+  };
+  if (
+    source?.role === "fallback" &&
+    strict[p.oldId ?? p.id] &&
+    !regions[p.country].test(text)
+  )
+    return false;
+  if (
+    strict[p.oldId ?? p.id] &&
+    Object.entries(regions).some(
+      ([country, re]) => country !== p.country && re.test(text),
+    ) &&
+    !regions[p.country].test(text)
+  )
+    return false;
+  if (
+    p.oldId === "telkom" &&
+    /\b(?:Kenya|Indonesia)\b/i.test(text) &&
+    !regions.ZA.test(text)
+  )
+    return false;
+  let re = strict[p.oldId ?? p.id] ?? cache.get(p.id);
   if (!re) {
     const phrases = p.news_aliases.map((a) =>
       norm(a).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),

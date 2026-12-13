@@ -1,5 +1,16 @@
 import { defineConfig } from "vite";
 export default defineConfig({
   server: { proxy: { "/api": "http://127.0.0.1:8787" } },
-  build: { target: "es2022" },
+  build: {
+    target: "es2022",
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.endsWith("/shared/first-forecast.json"))
+            return "saved-forecast";
+          if (id.endsWith("/shared/places.json")) return "directory";
+        },
+      },
+    },
+  },
 });

@@ -34,9 +34,19 @@ async function register(db, registry, directory) {
     for (let i = 0; i < list.length; i += 20) {
       const sql =
         table === "sources"
-          ? "INSERT OR REPLACE INTO sources SELECT json_extract(value,'$.id'),json_extract(value,'$.url'),value FROM json_each(?)"
-          : "INSERT OR REPLACE INTO organisations SELECT json_extract(value,'$.id'),json_extract(value,'$.name'),json_extract(value,'$.sector'),value FROM json_each(?)";
-      await db.run(sql, JSON.stringify(list.slice(i, i + 20)));
+          ? "INSERT OR REPLACE INTO sources(id,url,data,country) SELECT json_extract(value,'$.id'),json_extract(value,'$.url'),value,json_extract(value,'$.country') FROM json_each(?)"
+          : "INSERT OR REPLACE INTO organisations(id,name,sector,data,country) SELECT json_extract(value,'$.id'),json_extract(value,'$.name'),json_extract(value,'$.sector'),value,json_extract(value,'$.country') FROM json_each(?)";
+      const batch = list.slice(i, i + 20);
+      await db.run(
+        sql,
+        JSON.stringify(
+          table === "sources"
+            ? batch.flatMap((s) =>
+                s.countries.map((country) => ({ ...s, country })),
+              )
+            : batch,
+        ),
+      );
     }
   }
   await db.run(
@@ -49,8 +59,18 @@ export async function poll(db, registry, now, read, limit) {
   const saved = new Map(
     (await db.all("SELECT * FROM feed_checks")).map((r) => [r.id, r]),
   );
+  const pauses = new Map(
+    (await db.all("SELECT * FROM source_pauses WHERE until_ms>?", now)).map(
+      (p) => [p.id, p.until_ms],
+    ),
+  );
+  const host = (s) => new URL(s.url).hostname;
   const due = registry.filter(
-    (s) => s.verified && (!saved.has(s.id) || saved.get(s.id).due <= now),
+    (s) =>
+      s.verified &&
+      (s.resumeAfter ?? 0) <= now &&
+      !pauses.has(host(s)) &&
+      (!saved.has(s.id) || saved.get(s.id).due <= now),
   );
   // Oldest due first within each pool. Separate slots keep search fallbacks from delaying status checks.
   const oldest = (a, b) =>
@@ -59,20 +79,21 @@ export async function poll(db, registry, now, read, limit) {
     ...due
       .filter((s) => s.role === "service")
       .sort(oldest)
-      .slice(0, 14),
+      .slice(0, 20),
     ...due
       .filter((s) => !["service", "fallback"].includes(s.role))
       .sort(oldest)
-      .slice(0, 24),
+      .slice(0, 55),
     ...due
       .filter((s) => s.role === "fallback")
       .sort(oldest)
-      .slice(0, 7),
+      .slice(0, 28),
   ].slice(0, limit);
   let cursor = 0;
   async function worker() {
     while (cursor < selection.length) {
       const source = selection[cursor++];
+      if (pauses.has(host(source))) continue;
       let dueAt = now + source.interval * MIN,
         ok = 0,
         success = saved.get(source.id)?.success ?? null,
@@ -92,6 +113,14 @@ export async function poll(db, registry, now, read, limit) {
         ok = 1;
       } catch (e) {
         dueAt = Math.max(dueAt, e.retryAt || 0);
+        if (e.retryAt && source.role === "fallback") {
+          pauses.set(host(source), e.retryAt);
+          await db.run(
+            "INSERT OR REPLACE INTO source_pauses VALUES(?,?)",
+            host(source),
+            e.retryAt,
+          );
+        }
       }
       await db.run(
         "INSERT OR REPLACE INTO feed_checks VALUES(?,?,?,?,?,?)",
@@ -139,7 +168,7 @@ export async function collect(db, env, options = {}) {
       registry,
       now,
       options.read ?? readFeed,
-      options.limit ?? 45,
+      options.limit ?? 103,
     );
     const items = new Map();
     for (const c of checks.filter((c) => c.ok)) {
@@ -150,11 +179,12 @@ export async function collect(db, env, options = {}) {
         const candidates = directory.filter(
           (p) =>
             !p.local &&
+            c.source.countries.includes(p.country) &&
             ((c.source.owners.includes(p.id) && c.source.role !== "fallback") ||
               ((c.source.role === "national" ||
                 c.source.owners.includes(p.id) ||
                 sectorSource(c.source, p)) &&
-                matches(p, item))),
+                matches(p, item, c.source))),
         );
         if (!candidates.length) continue;
         const key = JSON.stringify([item.url, item.title, item.date]);
@@ -213,14 +243,14 @@ export async function collect(db, env, options = {}) {
     }
     const view = snapshot({
       places: directory,
-      prior: prior?.version === 2 ? prior : null,
+      prior: prior?.version === 3 ? prior : null,
       checks,
       signals,
       pending,
       now,
     });
     const priorById = new Map(
-      (prior?.version === 2 ? prior.rows : []).map((r) => [r.id, r]),
+      (prior?.version === 3 ? prior.rows : []).map((r) => [r.id, r]),
     );
     const changes = view.rows
       .filter(
@@ -232,6 +262,7 @@ export async function collect(db, env, options = {}) {
       .map((r) => ({
         id: r.id + "-" + view.at,
         org: r.id,
+        country: r.country,
         observed: view.at,
         level: r.level,
         summary: r.summary,
@@ -239,7 +270,7 @@ export async function collect(db, env, options = {}) {
       }));
     for (let i = 0; i < changes.length; i += 30)
       await db.run(
-        "INSERT OR IGNORE INTO events SELECT json_extract(value,'$.id'),json_extract(value,'$.org'),json_extract(value,'$.observed'),json_extract(value,'$.level'),value FROM json_each(?)",
+        "INSERT OR IGNORE INTO events SELECT json_extract(value,'$.id'),json_extract(value,'$.org'),json_extract(value,'$.observed'),json_extract(value,'$.level'),value,json_extract(value,'$.country') FROM json_each(?)",
         JSON.stringify(changes.slice(i, i + 30)),
       );
     const json = JSON.stringify(view);

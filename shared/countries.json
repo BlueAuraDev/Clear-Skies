@@ -1,0 +1,17 @@
+[
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "timezone": "Europe/London"
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "timezone": "Africa/Johannesburg"
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "timezone": "Australia/Sydney"
+  }
+]

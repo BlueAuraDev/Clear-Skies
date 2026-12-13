@@ -7,7 +7,13 @@ export async function api(req, db) {
   if (path === "/api/forecast" && req.method === "GET")
     return reply((await readSnapshot(db)) ?? { rows: [], at: null });
   if (path.startsWith("/api/history/") && req.method === "GET") {
-    const id = path.slice("/api/history/".length);
+    const raw = decodeURIComponent(path.slice("/api/history/".length));
+    const id = places.find(
+      (p) =>
+        p.id === raw ||
+        p.uid === raw ||
+        (p.country === "GB" && p.oldId === raw),
+    )?.id;
     if (!places.some((p) => p.id === id && !p.local)) return reply({}, 404);
     return reply(
       (

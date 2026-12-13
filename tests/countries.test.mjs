@@ -1,0 +1,225 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import places from "../shared/places.json" with { type: "json" };
+import feeds from "../shared/feeds.json" with { type: "json" };
+import replay from "../shared/replay.json" with { type: "json" };
+import { matches, collect } from "../server/collect.mjs";
+import { parseFeed } from "../server/feed.mjs";
+import { localDB } from "../server/local-db.mjs";
+import { commonNotes } from "../server/public-copy.mjs";
+import { snapshot } from "../server/forecast.mjs";
+test("all countries keep stable IDs, local exclusions and place time zones", () => {
+  for (const [country, total, picker] of [
+    ["GB", 261, 4],
+    ["ZA", 159, 2],
+    ["AU", 224, 3],
+  ]) {
+    const list = places.filter((p) => p.country === country);
+    assert.equal(list.length, total);
+    assert.equal(list.filter((p) => p.local).length, picker);
+    for (const p of list) {
+      assert.equal(p.uid, country + ":" + p.oldId);
+      assert.doesNotThrow(
+        () => new Intl.DateTimeFormat("en", { timeZone: p.timezone }),
+      );
+      if (country !== "GB") assert.equal(p.id, p.uid);
+    }
+  }
+});
+test("each new ambiguous name needs company and country context", () => {
+  for (const [uid, good, bad] of [
+    ["ZA:rain", "rain 5G network reports delays", "heavy rain next week"],
+    [
+      "ZA:telkom",
+      "Telkom South Africa mobile customers",
+      "Telkom Kenya mobile customers",
+    ],
+    ["AU:origin", "Origin Energy in Australia", "the origin of a storm"],
+    [
+      "AU:up-bank",
+      "Up Bank customers report delays",
+      "up the road to the bank",
+    ],
+    ["AU:rex", "Rex Airlines delays in Sydney", "a dog named Rex"],
+    ["AU:belong", "Belong broadband customers", "the devices belong here"],
+    ["AU:optus", "Optus mobile customers", "an Optus painting"],
+  ]) {
+    const p = places.find((p) => p.uid === uid);
+    assert.ok(matches(p, { title: good }, { countries: [p.country] }));
+    assert.ok(!matches(p, { title: bad }, { countries: [p.country] }));
+    assert.ok(!matches(p, { title: good }, { countries: ["GB"] }));
+  }
+});
+test("shared service feed is fetched once and stored against each country", async () => {
+  const source = feeds.find(
+    (f) => f.role === "service" && f.owners.includes("AU:cloudflare"),
+  );
+  assert.equal(source.owners.length, 3);
+  const ps = places.filter((p) => source.owners.includes(p.id));
+  let reads = 0;
+  const db = localDB(":memory:");
+  const v = await collect(
+    db,
+    {},
+    {
+      feeds: [source],
+      places: ps,
+      read: async () => {
+        reads++;
+        return { indicator: "minor", items: [] };
+      },
+    },
+  );
+  assert.equal(reads, 1);
+  assert.equal(v.rows.length, 3);
+  assert.ok(v.rows.every((r) => r.level === 2));
+  for (const table of ["organisations", "sources", "events"])
+    assert.equal(db.get("SELECT COUNT(DISTINCT country) n FROM " + table).n, 3);
+  db.close();
+});
+test("replay reaches all levels within each country and groups never pool countries", () => {
+  for (const c of ["GB", "ZA", "AU"])
+    assert.deepEqual(
+      replay.frames.map((f) =>
+        Math.max(...f.rows.filter((r) => r.country === c).map((r) => r.level)),
+      ),
+      [0, 1, 2, 3, 4],
+    );
+  const ps = replay.places
+    .filter((p) => p.id === "example-0" || p.country !== "GB")
+    .map((p) => ({ ...p, groups: ["Same group"] }));
+  assert.equal(commonNotes(ps, replay.frames[2].rows).length, 0);
+  assert.deepEqual(
+    replay.frames[2].groups.map((g) => g.country),
+    ["GB"],
+  );
+});
+test("information and sector watch entries never acquire weather even with official reports", () => {
+  for (const p of places.filter((p) => p.watch || p.info)) {
+    const sp = { ...p, local: false };
+    const s = {
+      ...feeds[0],
+      owners: [p.id],
+      countries: [p.country],
+      kind: "status",
+      role: "service",
+    };
+    const v = snapshot({
+      places: [sp],
+      checks: [
+        {
+          source: s,
+          ok: true,
+          success: Date.now(),
+          data: { indicator: "major", items: [] },
+        },
+      ],
+      now: Date.now(),
+    });
+    assert.equal(v.rows[0].level, -4);
+  }
+});
+test("Eskom and Australian public notices retain their actual scope", () => {
+  const es = feeds.find(
+    (s) => s.owners.includes("ZA:eskom") && s.role === "service",
+  );
+  assert.equal(parseFeed(es, "1").indicator, "none");
+  assert.match(parseFeed(es, "3").serviceText, /Stage 2/);
+  assert.throws(() => parseFeed(es, "0"));
+  for (const uid of ["AU:nsw-rfs", "AU:vic-emergency"]) {
+    const f = feeds.find((s) => s.owners.includes(uid));
+    assert.equal(
+      parseFeed(f, '{"type":"FeatureCollection","features":[]}').indicator,
+      "advisory",
+    );
+    assert.throws(() => parseFeed(f, "{}"));
+  }
+});
+test("old local database retains its GB event history after migration and reopening", () => {
+  const dir = mkdtempSync(join(tmpdir(), "clear-skies-migration-")),
+    file = join(dir, "test.sqlite");
+  try {
+    const db = new DatabaseSync(file);
+    for (const m of ["0001_initial", "0002_coverage"])
+      db.exec(
+        readFileSync(
+          new URL("../migrations/" + m + ".sql", import.meta.url),
+          "utf8",
+        ),
+      );
+    db.prepare("INSERT INTO events VALUES(?,?,?,?,?)").run(
+      "old",
+      "three",
+      "2025-01-01",
+      2,
+      '{"org":"three"}',
+    );
+    db.close();
+    for (let i = 0; i < 2; i++) {
+      const migrated = localDB(file);
+      assert.deepEqual(
+        {
+          ...migrated.get(
+            "SELECT organisation,country FROM events WHERE id=?",
+            "old",
+          ),
+        },
+        { organisation: "GB:three", country: "GB" },
+      );
+      migrated.close();
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+test("national and sector reports from another country never complete a local check", () => {
+  const p = places.find((p) => p.uid === "AU:optus"),
+    s = { ...feeds[0], sectors: [p.sector], owners: ["GB:ico"] };
+  const v = snapshot({
+    places: [p],
+    checks: [{ source: s, ok: true, success: Date.now(), data: { items: [] } }],
+    now: Date.now(),
+  });
+  assert.equal(v.rows[0].level, -1);
+  assert.deepEqual(v.rows[0].sources, []);
+});
+test("a search edition alone is insufficient evidence for an ambiguous company", () => {
+  const p = places.find((p) => p.uid === "ZA:telkom"),
+    f = { role: "fallback", countries: ["ZA"] };
+  assert.equal(
+    matches(p, { title: "Telkom mobile customers see delays" }, f),
+    false,
+  );
+  assert.equal(
+    matches(
+      p,
+      { title: "Telkom mobile customers in South Africa see delays" },
+      f,
+    ),
+    true,
+  );
+});
+test("watch publisher headlines remain attributed without a classifier or a weather rating", () => {
+  const p = places.find((p) => p.watch && !p.local && p.news_feed?.verified),
+    s = feeds.find((s) => s.role === "publisher" && s.owners.includes(p.id)),
+    now = Date.now();
+  const item = {
+    title: "Example public update",
+    date: new Date(now).toISOString(),
+    url: "https://example.org/update",
+    excerpt: "",
+  };
+  const v = snapshot({
+    places: [p],
+    checks: [{ source: s, ok: true, success: now, data: { items: [item] } }],
+    pending: new Set([p.id]),
+    now,
+  });
+  assert.equal(v.rows[0].level, -4);
+  assert.equal(v.rows[0].news[0].source, s.name);
+  assert.equal(v.rows[0].news[0].url, item.url);
+});

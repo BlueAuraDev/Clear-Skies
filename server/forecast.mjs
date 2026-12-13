@@ -10,8 +10,9 @@ export const londonDay = (ms) =>
 export const titleFor = (item) =>
   banned.test(item.title) ? "Read the publisher’s update" : item.title;
 export const sectorSource = (s, p) =>
-  s.sectors.includes(p.sector) ||
-  s.owners.some((o) => ["ncsc", "ico"].includes(o));
+  s.countries.includes(p.country) &&
+  (s.sectors.includes(p.sector) ||
+    s.owners.some((o) => ["GB:ncsc", "GB:ico"].includes(o)));
 export function snapshot({
   places,
   checks,
@@ -24,19 +25,47 @@ export function snapshot({
     .filter((p) => !p.local)
     .map((p) => {
       const relevant = checks.filter(
-        (c) => c.source.owners.includes(p.id) || c.source.role === "national",
+        (c) =>
+          c.source.owners.includes(p.id) ||
+          (c.source.role === "national" &&
+            c.source.countries.includes(p.country)),
       );
+      // Verified sector publishers provide limited news coverage where a place has no working search feed.
+      if (
+        !relevant.some(
+          (c) => c.ok && ["national", "fallback"].includes(c.source.role),
+        )
+      ) {
+        relevant.push(
+          ...checks
+            .filter(
+              (c) =>
+                c.ok &&
+                !relevant.includes(c) &&
+                c.source.kind === "news" &&
+                sectorSource(c.source, p),
+            )
+            .slice(0, 2)
+            .map((c) => ({ ...c, source: { ...c.source, role: "national" } })),
+        );
+      }
       const summaries = relevant.map((c) => ({
         name: c.source.name,
         url: c.source.home,
         kind: c.source.kind,
         ok: c.ok,
         checkedAt: c.success ? new Date(c.success).toISOString() : null,
-        attribution: c.source.owners.includes("tfl")
+        attribution: c.source.licence?.includes("TfL")
           ? "Powered by TfL Data"
-          : c.source.licences.some((t) => t.includes("Open Government Licence"))
+          : c.source.licence?.includes("Open Government Licence")
             ? "Contains public sector information licensed under the Open Government Licence v3.0."
-            : "",
+            : c.source.licence?.includes("CC BY")
+              ? "Source: " +
+                c.source.name +
+                ". Check the publisher’s CC BY 4.0 attribution and terms."
+              : c.source.licence?.includes("BoM")
+                ? "Bureau of Meteorology · Personal and non-commercial use only."
+                : "",
       }));
       const own = relevant.filter(
         (c) => c.source.role !== "fallback" && c.source.role !== "national",
@@ -91,13 +120,73 @@ export function snapshot({
           date: s.item.date,
           url: s.item.url,
         }));
+      if (p.watch || p.info) {
+        const publisherNews = successful
+          .filter(
+            (c) =>
+              c.source.role === "publisher" && c.source.owners.includes(p.id),
+          )
+          .flatMap((c) =>
+            c.data.items
+              .filter(
+                (i) =>
+                  Date.parse(i.date) >= now - 3 * DAY &&
+                  Date.parse(i.date) <= now + 300000,
+              )
+              .map((i) => ({
+                title: titleFor(i),
+                source: c.source.name,
+                url: i.url,
+                date: i.date,
+              })),
+          );
+        const headlines = [...row.news, ...publisherNews].sort(
+          (a, b) => Date.parse(b.date) - Date.parse(a.date),
+        );
+        row.news = headlines
+          .filter((s, i) => headlines.findIndex((x) => x.url === s.url) === i)
+          .slice(0, 5);
+        const last = successful.length
+          ? Math.max(...successful.map((c) => c.success))
+          : null;
+        return {
+          ...row,
+          level: -4,
+          partial: !complete,
+          confidence: p.info ? "Information only" : "Sector watch",
+          summary: p.info
+            ? "Official contact information. Use the linked service for local guidance."
+            : "Sector news only. There is no public service status for this card.",
+          unknown: "This card does not measure service availability.",
+          action: "Read updates from the official source.",
+          checkedAt: last ? new Date(last).toISOString() : row.checkedAt,
+        };
+      }
+      const notice = successful.find((c) => c.data.indicator === "advisory");
+      if (notice)
+        return {
+          ...row,
+          level: -3,
+          source: notice.source.name,
+          evidence: notice.source.home,
+          summary: notice.data.advisory,
+          unknown: "Conditions where you are may differ.",
+          action: "Check the official notices for your area.",
+          confidence: "Official notices",
+          checkedAt: new Date(notice.success).toISOString(),
+        };
       if (status && !["none", "advisory"].includes(status.data.indicator)) {
         active.push({
           level: 2,
-          summary: status.source.name + " lists a possible service change.",
+          summary:
+            status.data.serviceText ||
+            status.source.name +
+              (status.source.countries.length > 1
+                ? " lists a change on its worldwide page. Local effects are unclear."
+                : " lists a possible service change."),
           unknown: "Some parts may still be working.",
           action: "Check the service page before you use it.",
-          use: "partly",
+          use: status.source.countries.length > 1 ? "unknown" : "partly",
           source: status.source.name,
           evidence: status.source.home,
           confidence: "Stated by the service",
@@ -129,38 +218,33 @@ export function snapshot({
           Math.min(...times.map((c) => c.success)),
         ).toISOString(),
       };
-      if (status?.data.indicator === "advisory") {
-        value.level = -3;
-        value.summary = status.data.advisory;
-        value.confidence = "Official notices";
-        value.action = "Check local notices before travelling.";
-        value.unknown = "Conditions where you are may differ.";
-      }
+      if (status?.data.serviceText) value.summary = status.data.serviceText;
       return value;
     });
   const sectorNews = {};
   for (const c of checks.filter((c) => c.ok && c.source.sectors.length)) {
-    for (const sector of c.source.owners.some((x) =>
-      ["ncsc", "ico"].includes(x),
-    )
-      ? [...new Set(places.map((p) => p.sector))]
-      : c.source.sectors) {
-      const entries = (sectorNews[sector] ??= []);
-      for (const i of c.data.items) {
-        if (
-          now - Date.parse(i.date) > 3 * DAY ||
-          Date.parse(i.date) > now + 300000 ||
-          entries.some((e) => e.url === i.url)
-        )
-          continue;
-        entries.push({
-          title: titleFor(i),
-          source: c.source.name,
-          date: i.date,
-          url: i.url,
-        });
+    for (const country of c.source.countries)
+      for (const sector of c.source.owners.some((x) =>
+        ["GB:ncsc", "GB:ico"].includes(x),
+      )
+        ? [...new Set(places.map((p) => p.sector))]
+        : c.source.sectors) {
+        const entries = (sectorNews[country + ":" + sector] ??= []);
+        for (const i of c.data.items) {
+          if (
+            now - Date.parse(i.date) > 3 * DAY ||
+            Date.parse(i.date) > now + 300000 ||
+            entries.some((e) => e.url === i.url)
+          )
+            continue;
+          entries.push({
+            title: titleFor(i),
+            source: c.source.name,
+            date: i.date,
+            url: i.url,
+          });
+        }
       }
-    }
   }
   for (const k of Object.keys(sectorNews))
     sectorNews[k] = sectorNews[k]
@@ -174,7 +258,7 @@ export function snapshot({
     advisories: rows.filter((r) => r.level === -3).length,
   };
   return {
-    version: 2,
+    version: 3,
     at: new Date(now).toISOString(),
     day: londonDay(now),
     rows,

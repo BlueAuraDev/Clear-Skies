@@ -3,6 +3,8 @@
     {
       "id": "example-0",
       "name": "Willow Pay",
+      "country": "GB",
+      "timezone": "Europe/London",
       "sector": "finance",
       "category": "Finance",
       "coverage": "Service feed and news",
@@ -11,6 +13,7 @@
       ],
       "local": false,
       "watch": false,
+      "info": false,
       "status": "#replay-provider",
       "website": "#replay-provider",
       "newsroom": "",
@@ -21,6 +24,8 @@
     {
       "id": "example-1",
       "name": "Meadow Pay",
+      "country": "GB",
+      "timezone": "Europe/London",
       "sector": "finance",
       "category": "Finance",
       "coverage": "Service feed and news",
@@ -29,6 +34,7 @@
       ],
       "local": false,
       "watch": false,
+      "info": false,
       "status": "#replay-provider",
       "website": "#replay-provider",
       "newsroom": "",
@@ -39,6 +45,8 @@
     {
       "id": "example-2",
       "name": "Harbour Pay",
+      "country": "GB",
+      "timezone": "Europe/London",
       "sector": "finance",
       "category": "Finance",
       "coverage": "Service feed and news",
@@ -47,22 +55,66 @@
       ],
       "local": false,
       "watch": false,
+      "info": false,
       "status": "#replay-provider",
       "website": "#replay-provider",
       "newsroom": "",
       "news_aliases": [
         "Harbour Pay"
       ]
+    },
+    {
+      "id": "example-za",
+      "name": "Aloe Power",
+      "country": "ZA",
+      "timezone": "Africa/Johannesburg",
+      "sector": "energy",
+      "category": "Energy",
+      "coverage": "Service feed and news",
+      "groups": [
+        "Energy suppliers"
+      ],
+      "local": false,
+      "watch": false,
+      "info": false,
+      "status": "#replay-provider",
+      "website": "#replay-provider",
+      "newsroom": "",
+      "news_aliases": [
+        "Aloe Power"
+      ]
+    },
+    {
+      "id": "example-au",
+      "name": "Wattle Broadband",
+      "country": "AU",
+      "timezone": "Australia/Sydney",
+      "sector": "communications",
+      "category": "Communications",
+      "coverage": "Service feed and news",
+      "groups": [
+        "Mobile and broadband"
+      ],
+      "local": false,
+      "watch": false,
+      "info": false,
+      "status": "#replay-provider",
+      "website": "#replay-provider",
+      "newsroom": "",
+      "news_aliases": [
+        "Wattle Broadband"
+      ]
     }
   ],
   "frames": [
     {
-      "version": 2,
+      "version": 3,
       "at": "2026-12-11T09:00:00.000Z",
       "day": "2026-12-11",
       "rows": [
         {
           "id": "example-0",
+          "country": "GB",
           "level": 0,
           "summary": "Willow Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -87,6 +139,7 @@
         },
         {
           "id": "example-1",
+          "country": "GB",
           "level": 0,
           "summary": "Meadow Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -111,6 +164,7 @@
         },
         {
           "id": "example-2",
+          "country": "GB",
           "level": 0,
           "summary": "Harbour Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -132,10 +186,60 @@
           ],
           "partial": false,
           "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-za",
+          "country": "ZA",
+          "level": 0,
+          "summary": "Aloe Power status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:00:00.000Z",
+          "source": "Aloe Power status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Aloe Power status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:00:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-au",
+          "country": "AU",
+          "level": 0,
+          "summary": "Wattle Broadband status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:00:00.000Z",
+          "source": "Wattle Broadband status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Wattle Broadband status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:00:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
         }
       ],
       "daily": {
-        "clear": 3,
+        "clear": 5,
         "quiet": 0,
         "updates": 0,
         "pending": 0,
@@ -145,12 +249,13 @@
       "sectorNews": {}
     },
     {
-      "version": 2,
+      "version": 3,
       "at": "2026-12-11T09:10:00.000Z",
       "day": "2026-12-11",
       "rows": [
         {
           "id": "example-0",
+          "country": "GB",
           "level": 1,
           "summary": "Example News reports some people may have trouble using the service.",
           "unknown": "It is unclear how widely this affects people.",
@@ -161,7 +266,7 @@
           "source": "Example News",
           "news": [
             {
-              "title": "Possible payment delays",
+              "title": "Possible delays reported",
               "source": "Example News",
               "date": "2026-12-11T09:10:00.000Z",
               "url": "#replay-provider"
@@ -182,6 +287,7 @@
         },
         {
           "id": "example-1",
+          "country": "GB",
           "level": 0,
           "summary": "Meadow Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -206,6 +312,7 @@
         },
         {
           "id": "example-2",
+          "country": "GB",
           "level": 0,
           "summary": "Harbour Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -227,12 +334,76 @@
           ],
           "partial": false,
           "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-za",
+          "country": "ZA",
+          "level": 1,
+          "summary": "Example News reports some people may have trouble using the service.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "unknown",
+          "confidence": "Reported by news",
+          "checkedAt": "2026-12-11T09:10:00.000Z",
+          "source": "Example News",
+          "news": [
+            {
+              "title": "Possible delays reported",
+              "source": "Example News",
+              "date": "2026-12-11T09:10:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Aloe Power status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:10:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-au",
+          "country": "AU",
+          "level": 1,
+          "summary": "Example News reports some people may have trouble using the service.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "unknown",
+          "confidence": "Reported by news",
+          "checkedAt": "2026-12-11T09:10:00.000Z",
+          "source": "Example News",
+          "news": [
+            {
+              "title": "Possible delays reported",
+              "source": "Example News",
+              "date": "2026-12-11T09:10:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Wattle Broadband status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:10:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
         }
       ],
       "daily": {
         "clear": 2,
         "quiet": 0,
-        "updates": 1,
+        "updates": 3,
         "pending": 0,
         "advisories": 0
       },
@@ -240,12 +411,13 @@
       "sectorNews": {}
     },
     {
-      "version": 2,
+      "version": 3,
       "at": "2026-12-11T09:20:00.000Z",
       "day": "2026-12-11",
       "rows": [
         {
           "id": "example-0",
+          "country": "GB",
           "level": 2,
           "summary": "Willow Pay reports part of the service may be unavailable.",
           "unknown": "It is unclear how widely this affects people.",
@@ -277,6 +449,7 @@
         },
         {
           "id": "example-1",
+          "country": "GB",
           "level": 2,
           "summary": "Meadow Pay reports part of the service may be unavailable.",
           "unknown": "It is unclear how widely this affects people.",
@@ -308,6 +481,7 @@
         },
         {
           "id": "example-2",
+          "country": "GB",
           "level": 2,
           "summary": "Harbour Pay reports part of the service may be unavailable.",
           "unknown": "It is unclear how widely this affects people.",
@@ -336,18 +510,83 @@
           ],
           "partial": false,
           "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-za",
+          "country": "ZA",
+          "level": 2,
+          "summary": "Aloe Power reports part of the service may be unavailable.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:20:00.000Z",
+          "source": "Aloe Power",
+          "news": [
+            {
+              "title": "Power may pause during scheduled load shedding",
+              "source": "Aloe Power",
+              "date": "2026-12-11T09:20:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Aloe Power status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:20:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-au",
+          "country": "AU",
+          "level": 2,
+          "summary": "Wattle Broadband reports part of the service may be unavailable.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:20:00.000Z",
+          "source": "Wattle Broadband",
+          "news": [
+            {
+              "title": "National broadband connections may be slow",
+              "source": "Wattle Broadband",
+              "date": "2026-12-11T09:20:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Wattle Broadband status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:20:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
         }
       ],
       "daily": {
         "clear": 0,
         "quiet": 0,
-        "updates": 3,
+        "updates": 5,
         "pending": 0,
         "advisories": 0
       },
       "groups": [
         {
           "group": "Payments",
+          "country": "GB",
           "count": 3,
           "providers": [
             {
@@ -369,12 +608,13 @@
       "sectorNews": {}
     },
     {
-      "version": 2,
+      "version": 3,
       "at": "2026-12-11T09:30:00.000Z",
       "day": "2026-12-11",
       "rows": [
         {
           "id": "example-0",
+          "country": "GB",
           "level": 3,
           "summary": "Willow Pay reports there may be a security issue.",
           "unknown": "The full picture is still unclear.",
@@ -406,6 +646,7 @@
         },
         {
           "id": "example-1",
+          "country": "GB",
           "level": 0,
           "summary": "Meadow Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -430,6 +671,7 @@
         },
         {
           "id": "example-2",
+          "country": "GB",
           "level": 0,
           "summary": "Harbour Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -451,12 +693,76 @@
           ],
           "partial": false,
           "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-za",
+          "country": "ZA",
+          "level": 3,
+          "summary": "Aloe Power reports there may be a security issue.",
+          "unknown": "The full picture is still unclear.",
+          "action": "Look for updates on the official page.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:30:00.000Z",
+          "source": "Aloe Power",
+          "news": [
+            {
+              "title": "Possible security issue reported",
+              "source": "Aloe Power",
+              "date": "2026-12-11T09:30:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Aloe Power status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:30:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-au",
+          "country": "AU",
+          "level": 3,
+          "summary": "Wattle Broadband reports there may be a security issue.",
+          "unknown": "The full picture is still unclear.",
+          "action": "Look for updates on the official page.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:30:00.000Z",
+          "source": "Wattle Broadband",
+          "news": [
+            {
+              "title": "Possible security issue reported",
+              "source": "Wattle Broadband",
+              "date": "2026-12-11T09:30:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Wattle Broadband status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:30:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
         }
       ],
       "daily": {
         "clear": 2,
         "quiet": 0,
-        "updates": 1,
+        "updates": 3,
         "pending": 0,
         "advisories": 0
       },
@@ -464,12 +770,13 @@
       "sectorNews": {}
     },
     {
-      "version": 2,
+      "version": 3,
       "at": "2026-12-11T09:40:00.000Z",
       "day": "2026-12-11",
       "rows": [
         {
           "id": "example-0",
+          "country": "GB",
           "level": 4,
           "summary": "Willow Pay reports some customer details may have been affected.",
           "unknown": "The full picture is still unclear.",
@@ -480,7 +787,7 @@
           "source": "Willow Pay",
           "news": [
             {
-              "title": "Some customer details may be affected",
+              "title": "Some customer details may have been affected",
               "source": "Willow Pay",
               "date": "2026-12-11T09:40:00.000Z",
               "url": "#replay-provider"
@@ -501,6 +808,7 @@
         },
         {
           "id": "example-1",
+          "country": "GB",
           "level": 0,
           "summary": "Meadow Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -525,6 +833,7 @@
         },
         {
           "id": "example-2",
+          "country": "GB",
           "level": 0,
           "summary": "Harbour Pay status lists no current problems.",
           "unknown": "This check covers the services listed by the source.",
@@ -546,12 +855,76 @@
           ],
           "partial": false,
           "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-za",
+          "country": "ZA",
+          "level": 4,
+          "summary": "Aloe Power reports some customer details may have been affected.",
+          "unknown": "The full picture is still unclear.",
+          "action": "Read the company’s advice and check for unexpected messages.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:40:00.000Z",
+          "source": "Aloe Power",
+          "news": [
+            {
+              "title": "Some customer details may have been affected",
+              "source": "Aloe Power",
+              "date": "2026-12-11T09:40:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Aloe Power status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:40:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-au",
+          "country": "AU",
+          "level": 4,
+          "summary": "Wattle Broadband reports some customer details may have been affected.",
+          "unknown": "The full picture is still unclear.",
+          "action": "Read the company’s advice and check for unexpected messages.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:40:00.000Z",
+          "source": "Wattle Broadband",
+          "news": [
+            {
+              "title": "Some customer details may have been affected",
+              "source": "Wattle Broadband",
+              "date": "2026-12-11T09:40:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Wattle Broadband status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:40:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
         }
       ],
       "daily": {
         "clear": 2,
         "quiet": 0,
-        "updates": 1,
+        "updates": 3,
         "pending": 0,
         "advisories": 0
       },

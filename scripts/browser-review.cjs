@@ -14,6 +14,7 @@ const dest = path.resolve(__dirname, "../screenshots");
   try {
     const context = await browser.newContext({
         reducedMotion: "reduce",
+        timezoneId: "Europe/London",
         viewport: { width: 1440, height: 900 },
       }),
       page = await context.newPage();
@@ -22,7 +23,75 @@ const dest = path.resolve(__dirname, "../screenshots");
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
     await page.waitForSelector(".card");
-    assert.equal(await page.locator(".card").count(), 257);
+    assert.equal(await page.locator(".country-card").count(), 3);
+    const minContrast = await page.evaluate(() => {
+      const lum = (rgb) => {
+        const v = rgb
+          .match(/[\d.]+/g)
+          .slice(0, 3)
+          .map((x) => Number(x) / 255)
+          .map((x) =>
+            x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4,
+          );
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+      };
+      return Math.min(
+        ...[
+          ...document.querySelectorAll(
+            ".country-header time,.scope-count,.sector-grid small,.coverage-label,.card .checked",
+          ),
+        ]
+          .filter((el) => el.getClientRects().length)
+          .map((el) => {
+            let bg = el;
+            while (
+              bg.parentElement &&
+              getComputedStyle(bg).backgroundColor === "rgba(0, 0, 0, 0)"
+            )
+              bg = bg.parentElement;
+            const a = lum(getComputedStyle(el).color),
+              b = lum(getComputedStyle(bg).backgroundColor);
+            return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+          }),
+      );
+    });
+    assert.ok(minContrast >= 4.5, "Small-label contrast " + minContrast);
+    const countries = page.getByRole("group", { name: "Countries to show" });
+    await countries.getByRole("button", { name: "Australia" }).focus();
+    await page.keyboard.press("Space");
+    await countries.getByRole("button", { name: "South Africa" }).click();
+    await page.reload();
+    await page.waitForFunction(
+      () => document.querySelectorAll(".country-card").length === 1,
+    );
+    await countries.getByRole("button", { name: "United Kingdom" }).focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator(".country-card").count(), 1);
+    await countries.getByRole("button", { name: "South Africa" }).click();
+    await countries.getByRole("button", { name: "Australia" }).click();
+    const cell = page
+      .locator('.country-card[data-country="ZA"] .sector-grid button')
+      .filter({ hasText: "Finance" });
+    await cell.focus();
+    await page.keyboard.press("Enter");
+    await page
+      .getByRole("button", { name: "Clear ZA sector filter" })
+      .waitFor();
+    assert.equal(await cell.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator(".country-fold").count(), 1);
+    await page.getByRole("button", { name: "Clear ZA sector filter" }).click();
+    await page.getByRole("link", { name: "About", exact: true }).click();
+    await page.getByRole("heading", { name: "About these sources" }).waitFor();
+    await page.keyboard.press("Escape");
+    await page.getByLabel("Find a place").fill("eskom");
+    await page.locator('[data-place="ZA:eskom"]').first().click();
+    await page.locator("dialog[open] .detail-lead").waitFor();
+    assert.match(
+      await page.locator("dialog").innerText(),
+      /Africa\/Johannesburg/,
+    );
+    await page.keyboard.press("Escape");
+    await page.getByLabel("Find a place").fill("");
     await page.getByLabel("Sector", { exact: true }).focus();
     await page.keyboard.press("f");
     await page.keyboard.press("Enter");
@@ -93,26 +162,35 @@ const dest = path.resolve(__dirname, "../screenshots");
     })) {
       await page.setViewportSize(viewport);
       for (let i = 0; i < frames.length; i++) {
-        await page.goto(base + "/#replay/" + i + "/example-0");
-        await page
-          .locator("dialog[open] .pill")
-          .filter({
-            hasText: ["Clear", "Cloudy", "Rain", "Storm", "Worth checking"][i],
-          })
-          .waitFor();
+        await page.goto(base + "/#replay/" + i);
+        const expected = [
+          "Clear in checked services",
+          "Cloudy",
+          "Rain",
+          "Storm",
+          "Worth checking",
+        ][i];
+        await page.waitForFunction(
+          (text) =>
+            [...document.querySelectorAll(".country-card>.pill")].length ===
+              3 &&
+            [...document.querySelectorAll(".country-card>.pill")].every(
+              (e) => e.textContent === text,
+            ),
+          expected,
+        );
         assert.doesNotMatch(
-          await page.locator("dialog").innerText(),
+          await page.locator(".forecast-board").innerText(),
           /\b(hack|hacked|breach|attack|stolen)\b/i,
         );
-        await page.screenshot({
+        await page.locator(".forecast-board").screenshot({
           path: path.join(dest, device + "-" + frames[i] + ".png"),
           animations: "disabled",
         });
-        await page.keyboard.press("Escape");
         if (i === 2) {
           await page.locator(".common").waitFor();
           assert.equal(await page.locator(".common").count(), 1);
-          await page.screenshot({
+          await page.locator(".common").screenshot({
             path: path.join(dest, device + "-shared-provider.png"),
           });
         }
@@ -157,7 +235,41 @@ const dest = path.resolve(__dirname, "../screenshots");
     await context.setOffline(true);
     await page.reload();
     await page.locator(".card").first().waitFor();
-    assert.equal(await page.locator(".card").count(), 257);
+    assert.equal(await page.locator(".country-card").count(), 3);
+    // A fixed offline timestamp tests local dates and half-hour offsets independently of live reports.
+    const fixture = require("../shared/first-forecast.json"),
+      directory = require("../shared/places.json");
+    const stamp = "2026-12-14T14:45:00.000Z";
+    await page.evaluate(
+      ({ fixture, stamp }) => {
+        fixture.at = stamp;
+        for (const r of fixture.rows) r.checkedAt = stamp;
+        localStorage.setItem(
+          "clear-skies.forecast.v3",
+          JSON.stringify(fixture),
+        );
+      },
+      { fixture, stamp },
+    );
+    await page.reload();
+    for (const zone of [...new Set(directory.map((p) => p.timezone))]) {
+      const p = directory.find((p) => !p.local && p.timezone === zone);
+      await page.goto(base + "/#place/" + p.id);
+      const line = page.locator("dialog[open] .checked").first();
+      await line.waitFor();
+      const expected = new Intl.DateTimeFormat("en-GB", {
+        timeZone: zone,
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).format(new Date(stamp));
+      assert.ok((await line.innerText()).includes(expected + " " + zone), zone);
+      if (zone !== "Europe/London")
+        assert.ok((await line.innerText()).includes("Your time"));
+      await page.keyboard.press("Escape");
+    }
     assert.deepEqual(errors, []);
     console.log(
       "Passed desktop and mobile replay, keyboard filter, focus return, pins, password prefix and padding, 200% zoom, reduced motion and offline reload.",

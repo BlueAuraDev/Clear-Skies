@@ -2,20 +2,30 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import places from "../shared/places.json";
 import first from "../shared/first-forecast.json";
-import { checked, when, explanations, levels, statusName } from "./types";
+import {
+  checked,
+  clockText,
+  when,
+  explanations,
+  levels,
+  statusName,
+} from "./types";
 import type { Row, Place, Snapshot } from "./types";
 import { Icon, Mark, Weather } from "./icons";
 import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
 import { Personal } from "./Personal";
+import { CountryOverview, About } from "./CountryOverview";
+import { Disclosure } from "./Disclosure";
+import countries from "../shared/countries.json";
 import "./style.css";
 
 const standalone = location.protocol === "file:";
-const key = "clear-skies.forecast.v2";
+const key = "clear-skies.forecast.v3";
 function valid(v: unknown): v is Snapshot {
   const f = v as Snapshot;
   return (
-    f?.version === 2 &&
+    f?.version === 3 &&
     Number.isFinite(Date.parse(f.at)) &&
     Array.isArray(f.rows) &&
     f.rows.length === places.filter((p) => !p.local).length &&
@@ -25,7 +35,7 @@ function valid(v: unknown): v is Snapshot {
         f.rows.some(
           (r) =>
             r.id === p.id &&
-            r.level >= -3 &&
+            r.level >= -4 &&
             r.level <= 4 &&
             Array.isArray(r.sources) &&
             Array.isArray(r.news),
@@ -84,7 +94,9 @@ function Card({
       <div className="card-head">
         <Weather level={r.level} />
         <div>
-          <span className="type">{p.category}</span>
+          <span className="type">
+            {p.country} · {p.category}
+          </span>
           <h3>{p.name}</h3>
         </div>
         <span className="card-arrow">
@@ -97,7 +109,7 @@ function Card({
       <p className="action">{r.action}</p>
       <div className="checked">
         <Icon name="clock" size={14} />
-        {checked(r.checkedAt, now)}
+        {checked(r.checkedAt, now, p.timezone)}
         {r.partial && r.checkedAt ? " · partial update" : ""}
       </div>
     </a>
@@ -191,7 +203,9 @@ function Detail({
       <div className="detail-intro">
         <Weather level={r.level} size={54} />
         <div>
-          <div className="type">{p.category}</div>
+          <div className="type">
+            {p.country} · {p.category}
+          </div>
           <h2 id="dialog-title">{p.name}</h2>
         </div>
       </div>
@@ -215,7 +229,7 @@ function Detail({
       <p className="detail-lead">{r.summary}</p>
       <p className="checked">
         <Icon name="clock" />
-        {checked(r.checkedAt, now)}
+        {checked(r.checkedAt, now, p.timezone)}
       </p>
       {r.partial && (
         <p className="notice">
@@ -254,8 +268,7 @@ function Detail({
               {r.news.map((s) => (
                 <li key={s.url}>
                   <small>
-                    {s.source} ·{" "}
-                    {when(s.date, { dateStyle: "medium", timeStyle: "short" })}
+                    {s.source} · {clockText(s.date, p.timezone, true)}
                   </small>
                   <Outside url={s.url}>{s.title}</Outside>
                 </li>
@@ -275,7 +288,7 @@ function Detail({
               <Outside url={s.url}>{s.name}</Outside>
               <small>
                 {s.ok ? "" : "Latest check unavailable · "}
-                {checked(s.checkedAt, now)} {s.attribution}
+                {checked(s.checkedAt, now, p.timezone)} {s.attribution}
               </small>
             </li>
           ))}
@@ -300,7 +313,7 @@ function Detail({
             {sectorNews.map((s) => (
               <li key={s.url}>
                 <small>
-                  {s.source} · {when(s.date, { dateStyle: "medium" })}
+                  {s.source} · {clockText(s.date, p.timezone, true)}
                 </small>
                 <Outside url={s.url}>{s.title}</Outside>
               </li>
@@ -310,7 +323,7 @@ function Detail({
       )}
       {!example && (
         <>
-          <History id={p.id} />
+          <History id={p.id} timezone={p.timezone} />
           <p>
             <a className="out" href="#personal">
               Am I affected? Free checks
@@ -359,7 +372,7 @@ function Guide() {
     </>
   );
 }
-function History({ id }: { id: string }) {
+function History({ id, timezone }: { id: string; timezone: string }) {
   const [entries, setEntries] = useState<
     { observed: string; summary: string }[]
   >([]);
@@ -380,9 +393,7 @@ function History({ id }: { id: string }) {
       <ul className="stories">
         {entries.map((e) => (
           <li key={e.observed}>
-            <small>
-              {when(e.observed, { dateStyle: "medium", timeStyle: "short" })}
-            </small>
+            <small>{clockText(e.observed, timezone, true)}</small>
             {e.summary}
           </li>
         ))}
@@ -396,16 +407,44 @@ function getPins(): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(pinKey) || "[]");
     return Array.isArray(v)
-      ? v.filter((id) => livePlaces.some((p) => p.id === id))
+      ? [
+          ...new Set<string>(
+            v
+              .map(
+                (id) =>
+                  livePlaces.find(
+                    (p) =>
+                      p.id === id ||
+                      p.uid === id ||
+                      (p.country === "GB" && p.oldId === id),
+                  )?.id,
+              )
+              .filter((id): id is string => !!id),
+          ),
+        ]
       : [];
   } catch {
     return [];
   }
 }
+function getCountries(): string[] {
+  try {
+    const raw = JSON.parse(
+      localStorage.getItem("clear-skies.countries") || "null",
+    );
+    const ids = countries
+      .filter((c) => Array.isArray(raw) && raw.includes(c.code))
+      .map((c) => c.code);
+    if (ids.length) return ids;
+  } catch {}
+  return countries.map((c) => c.code);
+}
 function App() {
   const [live, setLive] = useState<Snapshot>(saved),
     [online, setOnline] = useState(false),
     [now, setNow] = useState(Date.now),
+    [selected, setSelected] = useState(getCountries),
+    [area, setArea] = useState("all"),
     [sector, setSector] = useState("all"),
     [level, setLevel] = useState("all"),
     [query, setQuery] = useState(""),
@@ -413,19 +452,24 @@ function App() {
     [pins, setPins] = useState(getPins);
   const dialog = useRef<HTMLDialogElement>(null),
     opener = useRef<HTMLElement | null>(null);
-  const replayRoute = /^#replay(?:\/([0-4]))?(?:\/(example-[0-2]))?$/.exec(
-    hash,
-  );
+  const replayRoute =
+    /^#replay(?:\/([0-4]))?(?:\/(example-(?:[0-2]|za|au)))?$/.exec(hash);
   const example = !!replayRoute,
     frame = Number(replayRoute?.[1] || 0);
   const view: Snapshot = example ? replay.frames[frame] : live;
-  const directory: Place[] = example ? replay.places : livePlaces;
+  const allPlaces: Place[] = example ? replay.places : livePlaces;
+  const directory = allPlaces.filter((p) => selected.includes(p.country));
   const p = directory.find((p) =>
-    example ? p.id === replayRoute?.[2] : hash === "#place/" + p.id,
+    example
+      ? p.id === replayRoute?.[2]
+      : [p.id, p.uid, p.country === "GB" ? p.oldId : null].some(
+          (id) => id && hash === "#place/" + id,
+        ),
   );
   const isGuide = hash === "#guide",
     personal = hash === "#personal",
-    open = !!p || isGuide || personal;
+    about = hash === "#about",
+    open = !!p || isGuide || personal || about;
   const times = example ? Date.parse(view.at) : now;
   function toggle(id: string) {
     setPins((prev) => {
@@ -489,11 +533,13 @@ function App() {
     if (!open && d?.open) {
       d.close();
       const last = opener.current;
-      const target = last?.dataset.place
-        ? document.querySelector<HTMLElement>(
-            '[data-place="' + CSS.escape(last.dataset.place) + '"]',
-          )
-        : last;
+      const target = last?.isConnected
+        ? last
+        : last?.dataset.place
+          ? document.querySelector<HTMLElement>(
+              '[data-place="' + CSS.escape(last.dataset.place) + '"]',
+            )
+          : last;
       target?.focus({ preventScroll: true });
     }
     document.body.style.overflow = open ? "hidden" : "";
@@ -507,6 +553,7 @@ function App() {
     setHash(dest);
   }
   function reset() {
+    setArea("all");
     setSector("all");
     setLevel("all");
     setQuery("");
@@ -514,26 +561,54 @@ function App() {
   const byId = new Map(view.rows.map((r) => [r.id, r]));
   const filtered = directory.filter(
     (p) =>
-      (example || sector === "all" || p.sector === sector) &&
-      (example || level === "all" || byId.get(p.id)?.level === Number(level)) &&
-      (example ||
-        [p.name, ...p.news_aliases].some((n) =>
-          n.toLowerCase().includes(query.trim().toLowerCase()),
-        )),
+      (area === "all" || p.country === area) &&
+      (sector === "all" || p.sector === sector) &&
+      (level === "all" || byId.get(p.id)?.level === Number(level)) &&
+      [p.name, ...p.news_aliases].some((n) =>
+        n.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
   );
-  const pinned = example ? [] : filtered.filter((p) => pins.includes(p.id));
-  const groups = [
-    { name: "My places", members: pinned },
-    ...sectors.map((s) => ({
-      name: s.name,
-      members: filtered
-        .filter((p) => p.sector === s.id && !pinned.includes(p))
-        .sort(
-          (a, b) =>
-            (byId.get(b.id)?.level ?? -1) - (byId.get(a.id)?.level ?? -1),
-        ),
-    })),
-  ].filter((g) => g.members.length);
+  const pinned = example ? [] : directory.filter((p) => pins.includes(p.id));
+  const countryRows = view.rows.filter((r) =>
+    directory.some((p) => p.id === r.id),
+  );
+  function changeCountry(code: string) {
+    if (selected.includes(code) && selected.length === 1) return;
+    const next = selected.includes(code)
+      ? selected.filter((c) => c !== code)
+      : [...selected, code];
+    setSelected(next);
+    try {
+      localStorage.setItem("clear-skies.countries", JSON.stringify(next));
+    } catch {}
+    if (!next.includes(area)) setArea("all");
+  }
+  function drill(code: string, id: string) {
+    setArea(code);
+    setSector(id);
+    setLevel("all");
+    setQuery("");
+    requestAnimationFrame(() => {
+      const heading = document.getElementById("list-heading");
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "start" });
+    });
+  }
+  function cards(ps: Place[]) {
+    return (
+      <div className="grid-cards">
+        {ps.map((p) => (
+          <Card
+            key={p.id}
+            p={p}
+            r={byId.get(p.id)!}
+            href={example ? "#replay/" + frame + "/" + p.id : "#place/" + p.id}
+            now={times}
+          />
+        ))}
+      </div>
+    );
+  }
   const row = p ? byId.get(p.id) : null;
   return (
     <>
@@ -557,60 +632,77 @@ function App() {
               Am I affected?
             </a>
             <a href="#guide">Weather guide</a>
+            <a href="#about">About</a>
           </nav>
-          <span className="edition">
-            <Icon name="pin" />
-            United Kingdom
-          </span>
         </div>
       </header>
       <main className="wrap">
-        <section className="hero">
-          <div className="hero-inner">
-            <p className="dateline">
-              <span />
-              {example
-                ? "Fictional example forecast"
-                : when(view.at, {
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-            </p>
-            <h1>{example ? "Forecast replay" : "Your daily forecast"}</h1>
-            <p className="forecast-line">
-              {view.daily.updates}{" "}
-              {view.daily.updates === 1 ? "place has" : "places have"} a
-              reported change.
-            </p>
-            <p className="sub-line">
-              {view.daily.clear} with a clear service check · {view.daily.quiet}{" "}
-              with no recent news reports
-            </p>
-            <p className="sub-line">
-              {view.daily.pending} awaiting a check
-              {view.daily.advisories
-                ? " · " + view.daily.advisories + " with local notices"
-                : ""}
-            </p>
-            <div className="hero-stamp">
-              <Icon name="clock" />
-              {example
-                ? "Example time"
-                : online && now - Date.parse(live.at) < 1800000
-                  ? "Forecast updated"
-                  : "Saved forecast"}{" "}
-              · {when(view.at, { hour: "2-digit", minute: "2-digit" })} UK
+        <div className="forecast-board">
+          <section className="atlas-title">
+            <div>
+              <p className="dateline">
+                {example
+                  ? "FICTIONAL EXAMPLE FORECAST"
+                  : online
+                    ? "SERVICE FORECAST"
+                    : "SAVED SERVICE FORECAST"}
+              </p>
+              <h1>{example ? "Forecast replay" : "Your daily forecast"}</h1>
+              <p className="forecast-date">
+                {example ? "Example forecast" : "Latest collection"} ·{" "}
+                {clockText(
+                  view.at,
+                  Intl.DateTimeFormat().resolvedOptions().timeZone,
+                  true,
+                )}
+              </p>
             </div>
+            <div
+              className="country-toggles"
+              role="group"
+              aria-label="Countries to show"
+            >
+              {countries.map((c) => (
+                <button
+                  key={c.code}
+                  aria-label={c.name}
+                  aria-pressed={selected.includes(c.code)}
+                  aria-disabled={
+                    selected.length === 1 && selected.includes(c.code)
+                  }
+                  onClick={() => changeCountry(c.code)}
+                >
+                  {c.code}
+                </button>
+              ))}
+            </div>
+          </section>
+          {pinned.length > 0 && (
+            <section className="pinned">
+              <h2>My places</h2>
+              {cards(pinned)}
+            </section>
+          )}
+          <div className="country-summaries">
+            {countries
+              .filter((c) => selected.includes(c.code))
+              .map((c) => (
+                <CountryOverview
+                  key={c.code}
+                  code={c.code}
+                  members={directory.filter((p) => p.country === c.code)}
+                  rows={byId}
+                  now={times}
+                  drill={area + ":" + sector}
+                  select={(id) => drill(c.code, id)}
+                />
+              ))}
           </div>
-        </section>
+        </div>
         <span className="sr-only" role="status" aria-live="polite">
-          {"Forecast updated " +
-            view.at +
-            ". " +
-            view.daily.updates +
-            " places with a reported change."}
+          Forecast updated {view.at}.{" "}
+          {countryRows.filter((r) => r.level > 0).length} places with a reported
+          change.
         </span>
         <div className="replay-bar">
           {example ? (
@@ -632,39 +724,45 @@ function App() {
                   ))}
                 </select>
               </label>
-              <a href="#">Return to UK forecast</a>
+              <a href="#">Return to forecast</a>
             </>
           ) : (
             <>
-              <span>{livePlaces.length} places · 13 sectors and Retail</span>
+              <span>
+                {directory.length} listed places · 13 sectors and Retail
+              </span>
               <a href="#replay/0">Try the fictional replay →</a>
             </>
           )}
         </div>
-        {view.groups.map((g) => (
-          <div className="common" key={g.group}>
-            <strong>
-              {g.group} · {g.count} reports
-            </strong>
-            <p>{g.text}</p>
-            <details>
-              <summary>Provider updates</summary>
-              {g.providers.map((v) => (
-                <Outside key={v.name} url={v.url}>
-                  {v.name}
-                </Outside>
-              ))}
-            </details>
-          </div>
-        ))}
+        {view.groups
+          .filter((g) => selected.includes(g.country))
+          .map((g) => (
+            <div className="common" key={g.country + g.group}>
+              <strong>
+                {g.country} · {g.group} · {g.count} reports
+              </strong>
+              <p>{g.text}</p>
+              <details>
+                <summary>Provider updates</summary>
+                {g.providers.map((v) => (
+                  <Outside key={v.name} url={v.url}>
+                    {v.name}
+                  </Outside>
+                ))}
+              </details>
+            </div>
+          ))}
         <section id="places">
           <div className="section-heading">
             <div className="title-line">
-              <h2>{example ? "Example places" : "Your places"}</h2>
+              <h2 id="list-heading" tabIndex={-1}>
+                {example ? "Example places" : "All places"}
+              </h2>
               <span className="count">{filtered.length}</span>
             </div>
           </div>
-          {!example && (
+          {
             <div className="search-tools">
               <label>
                 Find a place
@@ -680,13 +778,16 @@ function App() {
                 <select
                   aria-label="Sector"
                   value={sector}
-                  onChange={(e) => setSector(e.target.value)}
+                  onChange={(e) => {
+                    setArea("all");
+                    setSector(e.target.value);
+                  }}
                 >
-                  <option value="all">All sectors ({livePlaces.length})</option>
+                  <option value="all">All sectors ({directory.length})</option>
                   {sectors.map((s) => (
                     <option value={s.id} key={s.id}>
                       {s.name} (
-                      {livePlaces.filter((p) => p.sector === s.id).length})
+                      {directory.filter((p) => p.sector === s.id).length})
                     </option>
                   ))}
                 </select>
@@ -699,7 +800,7 @@ function App() {
                   onChange={(e) => setLevel(e.target.value)}
                 >
                   <option value="all">All levels</option>
-                  {[-1, -2, -3, 0, 1, 2, 3, 4].map((i) => (
+                  {[-1, -2, -3, -4, 0, 1, 2, 3, 4].map((i) => (
                     <option value={i} key={i}>
                       {statusName(i)}
                     </option>
@@ -707,35 +808,70 @@ function App() {
                 </select>
               </label>
             </div>
+          }
+          {area !== "all" && (
+            <button className="pin" onClick={reset}>
+              Clear {area} sector filter
+            </button>
           )}
-          {groups.map((g) => (
-            <section className="place-group" key={g.name}>
-              <h3>
-                {g.name} <span className="count">{g.members.length}</span>
-              </h3>
-              {g.members.every((p) => p.watch) && (
-                <p className="group-note">
-                  Sector watch. There is no public service page for this sector.
-                </p>
-              )}
-              <div className="grid-cards">
-                {g.members.map((p) => (
-                  <Card
-                    key={p.id}
-                    p={p}
-                    r={byId.get(p.id)!}
-                    href={
-                      example
-                        ? "#replay/" + frame + "/" + p.id
-                        : "#place/" + p.id
-                    }
-                    now={times}
-                  />
-                ))}
-              </div>
-            </section>
-          ))}
-          {!groups.length && (
+          {countries
+            .filter((c) => selected.includes(c.code))
+            .map((c) => {
+              const ps = filtered.filter((p) => p.country === c.code);
+              if (!ps.length) return null;
+              const reveal = !!query || sector !== "all" || level !== "all";
+              const changing = (p: Place) =>
+                ![0, -2].includes(byId.get(p.id)!.level);
+              return (
+                <Disclosure
+                  key={[
+                    c.code,
+                    sector,
+                    level,
+                    !!query,
+                    area,
+                    example,
+                    frame,
+                  ].join("/")}
+                  title={c.name + " · " + ps.length}
+                  initial={reveal || ps.some(changing)}
+                  className="country-fold"
+                >
+                  {sectors.map((s) => {
+                    const ss = ps.filter((p) => p.sector === s.id);
+                    if (!ss.length) return null;
+                    const active = ss
+                        .filter(changing)
+                        .sort(
+                          (a, b) =>
+                            byId.get(b.id)!.level - byId.get(a.id)!.level,
+                        ),
+                      quiet = ss.filter((p) => !changing(p));
+                    return (
+                      <Disclosure
+                        key={s.id}
+                        title={s.name + " · " + ss.length}
+                        initial={reveal || active.length > 0}
+                      >
+                        {active.length > 0 && cards(active)}
+                        {quiet.length > 0 &&
+                          (reveal || !active.length ? (
+                            cards(quiet)
+                          ) : (
+                            <Disclosure
+                              title={quiet.length + " without reported changes"}
+                              initial={false}
+                            >
+                              {cards(quiet)}
+                            </Disclosure>
+                          ))}
+                      </Disclosure>
+                    );
+                  })}
+                </Disclosure>
+              );
+            })}
+          {!filtered.length && (
             <div className="empty">
               <h3>No matching places</h3>
               <button className="primary" onClick={reset}>
@@ -745,11 +881,24 @@ function App() {
           )}
           {!example && (
             <details className="coming">
-              <summary>Coming soon · 4 local services</summary>
-              <p>
-                Local councils, NHS trusts, police and ambulance services will
-                appear when you can choose your area on this device.
-              </p>
+              <summary>
+                Coming soon ·{" "}
+                {
+                  places.filter((p) => p.local && selected.includes(p.country))
+                    .length
+                }{" "}
+                local entries
+              </summary>
+              <ul>
+                {places
+                  .filter((p) => p.local && selected.includes(p.country))
+                  .map((p) => (
+                    <li key={p.id}>
+                      {p.country} · {p.name}
+                      {p.info ? " · information only" : ""}
+                    </li>
+                  ))}
+              </ul>
             </details>
           )}
         </section>
@@ -784,7 +933,9 @@ function App() {
               <Icon name="close" />
             </button>
           </div>
-          {isGuide ? (
+          {about ? (
+            <About />
+          ) : isGuide ? (
             <Guide />
           ) : personal ? (
             <Personal />
@@ -796,7 +947,7 @@ function App() {
               example={example}
               pinned={pins.includes(p.id)}
               toggle={() => toggle(p.id)}
-              sectorNews={view.sectorNews[p.sector] || []}
+              sectorNews={view.sectorNews[p.country + ":" + p.sector] || []}
             />
           ) : null}
         </article>

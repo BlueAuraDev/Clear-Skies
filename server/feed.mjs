@@ -72,7 +72,9 @@ export async function readFeed(source, fetcher = fetch) {
     const { done, value } = await reader.read();
     if (done) break;
     size += value.length;
-    if (size > (source.owners?.includes("northern") ? 6_000_000 : 2_000_000)) {
+    if (
+      size > (source.owners?.includes("GB:northern") ? 6_000_000 : 2_000_000)
+    ) {
       await reader.cancel();
       throw Error("Feed too large");
     }
@@ -84,7 +86,39 @@ export async function readFeed(source, fetcher = fetch) {
 export function parseFeed(s, body) {
   if (s.format === "json-api") {
     const data = JSON.parse(body);
-    if (s.owners.includes("tfl")) {
+    if (s.owners.includes("ZA:eskom")) {
+      if (!/^[1-9]$/.test(String(data))) throw Error("Unknown Eskom status");
+      const stage = Number(data) - 1;
+      return {
+        indicator: stage ? "minor" : "none",
+        serviceText: stage
+          ? "Eskom lists Stage " +
+            stage +
+            " load shedding. Local power times may vary."
+          : "Eskom lists no national load shedding. Local power conditions may vary.",
+        items: [],
+      };
+    }
+    if (
+      s.owners.some((id) => ["AU:nsw-rfs", "AU:vic-emergency"].includes(id))
+    ) {
+      if (
+        data.type !== "FeatureCollection" ||
+        !Array.isArray(data.features) ||
+        data.features.some((f) => f?.type !== "Feature")
+      )
+        throw Error("Unknown public notice format");
+      return {
+        indicator: "advisory",
+        advisory:
+          s.name +
+          (data.features.length
+            ? " lists local notices. Check its official map for your area."
+            : " lists no current notices."),
+        items: [],
+      };
+    }
+    if (s.owners.includes("GB:tfl")) {
       if (
         !Array.isArray(data) ||
         !data.length ||
@@ -117,7 +151,7 @@ export function parseFeed(s, body) {
       };
     }
     if (!Array.isArray(data.items)) throw Error("Invalid advisory feed");
-    if (s.owners.includes("fsa")) {
+    if (s.owners.includes("GB:fsa")) {
       return {
         items: data.items
           .map((i) => ({

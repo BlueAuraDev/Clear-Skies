@@ -1003,3 +1003,198 @@ textarea {
     font-size: 22px;
   }
 }
+.atlas-title,
+.country-header,
+.country-toggles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.atlas-title {
+  margin: 20px 0 14px;
+  background: #e5ecdf url("/coast.webp") center 52% / cover;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 16px 24px;
+}
+.atlas-title h1 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 4px 0;
+}
+.country-toggles {
+  gap: 4px;
+  padding: 4px;
+  background: #f9faf4;
+  border: 1px solid #aab9a9;
+  border-radius: 24px;
+}
+.country-toggles button {
+  border-radius: 20px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  font-weight: 650;
+  font-size: 13px;
+}
+.country-toggles [aria-pressed="true"] {
+  color: #fff;
+  background: #325847;
+}
+.country-summaries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.country-card {
+  padding: 16px;
+  background: #fffef9;
+  border: 1px solid #cdd8c8;
+  border-radius: 12px;
+}
+.country-header {
+  align-items: flex-start;
+}
+.country-header h2,
+.pinned h2 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+.country-header time {
+  display: block;
+  font-size: 11px;
+  color: #43594b;
+  margin: 3px 0 9px;
+}
+.scope-count,
+.sector-grid small {
+  font-size: 11px;
+  color: #40574b;
+  line-height: 1.35;
+}
+.scope-count {
+  margin: 7px 0 10px;
+}
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.sector-grid button {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 1px 5px;
+  align-content: center;
+  text-align: left;
+  border: 1px solid #dce1d6;
+  background: #f6f7f1;
+  border-radius: 5px;
+  padding: 5px;
+  min-height: 45px;
+  line-height: 1.2;
+}
+.sector-grid button:hover,
+.sector-grid button[aria-pressed="true"] {
+  border-color: #496e55;
+  background: #e8eee4;
+}
+.sector-grid button > span {
+  color: #55665d;
+  grid-row: span 2;
+}
+.sector-grid strong {
+  font-size: 12px;
+  color: #294939;
+}
+.sector-grid .has-reports {
+  background: #f5eddf;
+  border-color: #d6c7a9;
+}
+.pinned {
+  margin: 12px 0;
+}
+.pinned .grid-cards {
+  margin-top: 8px;
+}
+.fold {
+  margin: 5px 0;
+}
+.fold-title {
+  padding: 8px 9px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 15px;
+  font-weight: 600;
+}
+.country-fold {
+  background: #fffef9;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+.country-fold > .fold-title {
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+.fold .grid-cards {
+  padding: 8px 0;
+}
+.fold [hidden] {
+  display: none;
+}
+.w-4,
+.p-4 {
+  background: #ebefe7;
+  color: #455f51;
+}
+.checked {
+  overflow-wrap: anywhere;
+}
+.country-header time {
+  overflow-wrap: anywhere;
+}
+.pinned .card {
+  max-width: 440px;
+}
+@media (max-width: 680px) {
+  .atlas-title {
+    align-items: flex-start;
+    padding: 12px;
+    flex-wrap: wrap;
+  }
+  .country-summaries {
+    grid-template-columns: 1fr;
+  }
+  .country-card {
+    padding: 12px;
+  }
+  .country-header h2 {
+    font-size: 24px;
+  }
+  .sector-grid button {
+    min-height: 43px;
+  }
+  .country-toggles button {
+    padding: 5px 10px;
+  }
+  .mast nav {
+    flex-wrap: wrap;
+  }
+  .fold .card {
+    min-width: 0;
+  }
+}
+
+.forecast-date {
+  font-size: 12px;
+  color: #354e41;
+  margin-top: 5px;
+}

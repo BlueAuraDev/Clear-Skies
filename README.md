@@ -1,6 +1,6 @@
 # Clear Skies
 
-A local-first UK service forecast. Search for a place, filter by sector and weather level, and open a card to see the source, check time and practical next step. Pin a place from its detail panel to keep it at the top on this device.
+A service forecast for the United Kingdom, South Africa and Australia. Choose any combination of countries. The overview shows each country’s local time, highest reported level and coverage by sector. Select a sector cell to open its country and sector in the directory. Search, filter and pin places on your device.
 
 ## Run the app
 
@@ -18,52 +18,50 @@ For development, run the server on port 8787 and start `pnpm dev` in a second te
 
 ## Coverage at the 13 December 2026 check
 
-| Measurement | Result |
-| --- | ---: |
-| Organisations in the supplied directory | 261 |
-| Searchable cards across the 13 infrastructure sectors and Retail | 257 |
-| Local service entries reserved for a future area picker | 4 |
-| Organisations with a working first-party machine-readable source | 78 |
-| Organisations with a machine-readable service feed | 14 |
-| Organisations with a machine-readable news feed | 69 |
-| Distinct first-party endpoints read successfully | 77 |
-| Verified Google News search feeds available as prototype fallbacks | 188 |
+| Country | Directory entries | Visible places | Places with a working first-party feed |
+| --- | ---: | ---: | ---: |
+| United Kingdom | 261 | 257 | 78 |
+| South Africa | 159 | 157 | 42 |
+| Australia | 224 | 221 | 46 |
+| **Total** | **644** | **635** | **166** |
 
-The 14 and 69 counts overlap. Some organisations share the same endpoint. Checking a feed means the app successfully read its format on the recorded date. It does not establish the completeness of the publisher's reporting. The four local entries remain under Coming soon.
+The supplied directory marked 168 organisations as having at least one machine-readable first-party feed. In the local audit, Australia’s Emergency Alert endpoint returned HTTP 403 and ASC returned an HTML-wrapped response. Both checks are recorded as unsuccessful. A shared URL counts once per endpoint and once for each organisation it covers in the country totals. Search fallbacks are excluded from these totals. Nine local entries, including 112 and 000, appear under Coming soon.
 
-The source of truth is `shared/uk-coverage.json`. Run `pnpm directory` to regenerate the places, sectors and deduplicated feed registry. The original 20 place IDs still work. First-party observations and fallback checks are recorded in `shared/feed-verification.json` and `shared/fallback-verification.json`. To repeat the network audit, run `node scripts/check-sources.mjs`, then `node scripts/check-sources.mjs --fallback`, `pnpm directory` and `node scripts/save-first-forecast.mjs`.
+The source of truth is `shared/coverage-all.json`. Run `pnpm directory` to rebuild the directory and URL registry. The first 20 GB entries retain their existing IDs. The other entries use their country-prefixed UIDs. Old UK bookmarks, pinned-place IDs and event history are mapped to the new directory.
+
+The audit results are in `shared/feed-verification.json` and `shared/fallback-verification.json`. Run `node scripts/check-sources.mjs` to repeat the public first-party checks. The optional `--fallback` audit checks local Google News editions separately. The current search sweep paused when Google returned HTTP 429. Unchecked search URLs remain ineligible for collection. Previously verified results retain their check dates. After an audit, run `pnpm directory` and `node scripts/save-first-forecast.mjs` to update the saved forecast.
 
 ## Reading the forecast
 
 - Each card distinguishes a checked service feed, an official page, company news and news-only coverage. Official HTML pages are links for the reader.
 - Only an explicit structured service check can show a sun. Quiet news uses **No recent news reports**. Missing checks remain pending. Civil nuclear, chemicals and defence are sector watches.
-- Regulator updates appear under **Sector news** in place details. A related-sector article does not automatically change every organisation in that sector. NCSC and ICO updates can apply across sectors. The directory supplies search fallbacks for regulators without a verified first-party feed.
+- Regulator updates appear under **Sector news** in place details. A related-sector article does not automatically change every organisation in that sector. NCSC and ICO updates can apply across UK sectors. National news stays within its country. The directory supplies search fallbacks for regulators without a verified first-party feed.
 - Flood notices concern local conditions. The app displays them as notices and links to the source. It does not label the Environment Agency service as down.
-- Three or more current reports within a shared dependency group produce one qualified note with links to the named services. A shared cause remains a possibility.
-- **Try the fictional replay** opens five worked examples using the same forecast rules as the live cards. Switch levels and open Willow Pay. The Rain example includes three payment services. The replay uses fictional source notices and never changes the real forecast or its history.
+- Three or more current reports within a shared dependency group and country produce one qualified note with links to the named services. A shared cause remains a possibility.
+- **Try the fictional replay** opens five worked examples using the same forecast rules as the live cards. Switch levels to compare the country summaries. Rain includes three fictional payment providers in GB, planned power interruptions in South Africa and a broadband disruption in Australia. The replay uses fictional source notices and never changes the real forecast or its history.
 
 [Desktop and mobile screenshots](screenshots/)
 
 ## Collection and history
 
-The server reads verified API, RSS and Atom entries, including distinct adapters for Statuspage, TfL, Environment Agency notices and FSA food alerts. Polls share a cache and a lease. Each tick selects up to 14 service sources, 24 publisher or national news sources and seven search fallbacks, with four simultaneous reads. Sources become eligible after 10, 30 or 180 minutes respectively. The oldest eligible sources run first. Capacity and publisher retry delays can lengthen these intervals. The app preserves the timestamp of the last successful source check.
+The server reads verified RSS, Atom and API entries. Structured adapters cover Statuspage, TfL, Environment Agency notices, FSA, Eskom and the NSW and Victoria emergency feeds. Public emergency notices describe local conditions. They do not imply that the reporting service is unavailable. Polls share a cache and a lease. Each tick selects up to 20 service sources, 55 publisher or national news sources and 28 search fallbacks, with four simultaneous reads. Service sources become eligible every 10 minutes and news sources, including search fallbacks, every 30 minutes. The oldest eligible sources run first. Capacity and publisher retry delays can lengthen these intervals. The app preserves the timestamp of the last successful source check.
 
 Reports about several places share a classification. Up to ten new items per run can be classified by the test adapter. In this step, the classifier runs only in tests against a mocked JSON response. The running app makes no model requests. Items needing classification remain pending. Structured service indicators can still produce a live level.
 
-The SQLite database under `.data/` stores organisations, sources, feed checks, event history, corrections and snapshots. Local startup applies both schema migrations. The Worker/D1 adapter is included for the existing architecture. No deployment is part of Step 2. The corrections endpoint accepts up to ten valid submissions per minute across the prototype without tracking individuals.
+The SQLite database under `.data/` stores organisations, sources, feed checks, event history, corrections and snapshots. Local startup applies the schema migrations, including the UK history upgrade. Organisation and event rows have a country column. Sources have one catalogue row per country and one shared polling record per endpoint. The Worker/D1 adapter is included for the existing architecture. No deployment is part of Step 2. The corrections endpoint accepts up to ten valid submissions per minute across the prototype without tracking individuals.
 
 ## Personal checks and device storage
 
-The **Am I affected?** panel opens Have I Been Pwned or Mozilla Monitor for an email check on the provider's own site. For a password check, the browser sends only the first five characters of a SHA-1 digest to the free Pwned Passwords range API. It requests padded results, compares the remainder locally, ignores zero-count padding and clears the input after submission. A result covers known public lists only. Clear Skies does not collect a password or email address. Pinned places and the cached public forecast stay in browser storage.
+The **Am I affected?** panel opens Have I Been Pwned or Mozilla Monitor for an email check on the provider's own site. For a password check, the browser sends only the first five characters of a SHA-1 digest to the free Pwned Passwords range API. It requests padded results, compares the remainder locally, ignores zero-count padding and clears the input after submission. A result covers known public lists only. Clear Skies does not collect a password or email address. Country choices, pinned places and the cached public forecast stay in browser storage.
 
 ## Licence and wording review
 
-The feed registry carries the licence notes from the coverage file. GOV.UK and Environment Agency data need attribution under the Open Government Licence. Transport for London data carries the “Powered by TfL Data” attribution. Publisher feeds with unstated reuse terms are limited to source labels, headlines and links in the interface. The file flags Google News search as prototype-only and BBC feeds for non-commercial use. Commercial reuse remains unreviewed.
+The feed registry carries the licence notes from the coverage file. GOV.UK and Environment Agency data need attribution under the Open Government Licence. Transport for London data carries the “Powered by TfL Data” attribution. Publisher feeds with unstated reuse terms are limited to source labels, headlines and links in the interface. The file flags Google News search as prototype-only and BBC feeds for non-commercial use. The About screen also describes Australian CC BY 4.0 attribution, the Bureau of Meteorology’s personal and non-commercial RSS terms, and South African government headline-and-link use. Publisher-specific commercial reuse remains unreviewed.
 
 For a headline containing a prohibited word, the panel shows a neutral link to the original article. Controlled templates keep service availability separate from possible security concerns. The replay demonstrates higher levels without making fictional claims about real organisations.
 
 ## Browser verification
 
-The review exercises desktop and mobile layouts, keyboard sector selection, dialog focus return, saved pins, 200% page zoom, reduced motion, offline reload and a mocked password range response. It captures each replay level and the shared-provider example. With Playwright and Chromium available, start the app and run `node scripts/browser-review.cjs`. Set `REVIEW_URL` or `REVIEW_CHROMIUM` for a different local host or browser executable.
+The review exercises desktop and mobile layouts, keyboard country and sector selection, one-country minimum, local and device dates across all nine time zones, dialog focus return, saved pins, 200% page zoom, reduced motion, offline reload and a mocked password range response. It captures all three summaries at each replay level and the shared-provider example. With Playwright and Chromium available, start the app and run `node scripts/browser-review.cjs`. Set `REVIEW_URL` or `REVIEW_CHROMIUM` for a different local host or browser executable.
 
 The area picker and live model configuration remain future work. Push notifications, native widgets and payments are outside this step.

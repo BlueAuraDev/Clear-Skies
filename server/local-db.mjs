@@ -20,6 +20,26 @@ export function localDB(path) {
       "utf8",
     ),
   );
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    if (
+      !db
+        .prepare(
+          "SELECT name FROM pragma_table_info('events') WHERE name='country'",
+        )
+        .get()
+    )
+      db.exec(
+        readFileSync(
+          new URL("../migrations/0003_countries.sql", import.meta.url),
+          "utf8",
+        ),
+      );
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
   return {
     all: (sql, ...args) => db.prepare(sql).all(...args),
     get: (sql, ...args) => db.prepare(sql).get(...args),

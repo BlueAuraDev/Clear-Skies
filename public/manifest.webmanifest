@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Clear Skies",
   "short_name": "Clear Skies",
-  "description": "Your daily service forecast",
+  "description": "Your daily service forecast for GB, ZA and AU",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

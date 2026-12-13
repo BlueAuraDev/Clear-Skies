@@ -40,6 +40,7 @@ export type Snapshot = {
   };
   rows: Row[];
   groups: {
+    country: string;
     group: string;
     count: number;
     text: string;
@@ -48,6 +49,11 @@ export type Snapshot = {
   sectorNews: Record<string, Story[]>;
 };
 export type Place = {
+  country: string;
+  timezone: string;
+  info: boolean;
+  uid?: string;
+  oldId?: string;
   id: string;
   name: string;
   category: string;
@@ -70,29 +76,45 @@ export const explanations = [
   "The service says some customer details may have been affected. Check its advice for the next steps.",
 ];
 export const statusName = (n: number) =>
-  n === -2
-    ? "No recent news reports"
-    : n === -3
-      ? "Local notices"
-      : (levels[n] ?? "Awaiting a check");
+  n === -4
+    ? "Information only"
+    : n === -2
+      ? "No recent news reports"
+      : n === -3
+        ? "Local notices"
+        : (levels[n] ?? "Awaiting a check");
 export const when = (s: string, options: Intl.DateTimeFormatOptions) =>
   new Date(s).toLocaleString("en-GB", {
     timeZone: "Europe/London",
     ...options,
   });
-export function checked(s: string | null, now: number) {
-  if (!s) return "No completed check yet";
-  const min = Math.max(0, Math.floor((now - Date.parse(s)) / 60000));
-  if (min < 1) return "Checked just now";
-  if (min < 60) return "Checked " + min + " min ago";
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+export function clockText(time: string | number, zone: string, dated = false) {
+  function stamp(z: string) {
+    const key = z + dated;
+    let f = fmtCache.get(key);
+    if (!f) {
+      f = new Intl.DateTimeFormat("en-GB", {
+        timeZone: z,
+        ...(dated
+          ? ({ day: "numeric", month: "short", year: "numeric" } as const)
+          : {}),
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      fmtCache.set(key, f);
+    }
+    return f.format(new Date(time)) + " " + z;
+  }
   return (
-    "Checked " +
-    when(s, {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    })
+    stamp(zone) +
+    (deviceZone && deviceZone !== zone
+      ? " · Your time " + stamp(deviceZone)
+      : "")
   );
+}
+export function checked(s: string | null, now: number, zone: string) {
+  if (!s) return "No completed check yet";
+  return "Checked " + clockText(s, zone, true);
 }

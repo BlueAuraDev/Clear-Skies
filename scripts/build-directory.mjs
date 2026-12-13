@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import coverage from "../shared/uk-coverage.json" with { type: "json" };
+import coverage from "../shared/coverage-all.json" with { type: "json" };
 const folder = new URL("../shared/", import.meta.url);
 const save = (name, data) =>
   writeFileSync(new URL(name, folder), JSON.stringify(data, null, 2) + "\n");
@@ -7,13 +7,24 @@ const probesFile = new URL("fallback-verification.json", folder);
 const probes = existsSync(probesFile)
   ? JSON.parse(readFileSync(probesFile, "utf8"))
   : {};
+const searchResume = Math.max(
+  0,
+  ...Object.values(probes)
+    .filter((p) => p.reason === "Source returned 429")
+    .map((p) => p.retryAt || Date.parse(p.at) + 600000),
+);
 const resources = new Map();
 const sectors = coverage.sectors.map((s) => ({
   id: s.id,
   name: s.id === "retail" ? "Retail" : s.name,
 }));
 const places = coverage.organisations.map((o) => ({
-  id: o.existing_place_id || o.id,
+  id: o.existing_place_id || o.uid,
+  uid: o.uid,
+  oldId: o.id,
+  country: o.country,
+  timezone: o.timezone,
+  info: ["GB:999", "ZA:za-112", "AU:triple-zero"].includes(o.uid),
   name: o.name,
   category: sectors.find((s) => s.id === o.sector).name,
   sector: o.sector,
@@ -25,22 +36,22 @@ const places = coverage.organisations.map((o) => ({
   news_aliases: o.news_aliases,
   coverage: o.suggested_coverage_label,
   watch: ["chemicals", "nuclear", "defence"].includes(o.sector),
-  local: o.needs_postcode_picker,
+  local: o.needs_picker,
   groups: o.dependency_groups,
 }));
 function add(o, s, role, url, home, format) {
   if (!url) return;
-  const id = o.existing_place_id || o.id;
+  const id = o.existing_place_id || o.uid;
   let f = resources.get(url);
   if (!f) {
     const fallback = role === "fallback",
-      national = coverage.national_sources.includes(o.id);
+      national = o.regulator;
     const service = role === "service";
     const verified = fallback
       ? !!probes[url]?.ok
       : s.verified === true && s.machine_readable === true;
     f = {
-      id: id + "-" + role,
+      id: (o.country === "GB" ? o.id : o.uid) + "-" + role,
       url,
       home,
       format,
@@ -55,19 +66,21 @@ function add(o, s, role, url, home, format) {
         ? "Google News search (fallback) · " + o.name
         : o.name + (service ? " service feed" : " updates"),
       verified,
+      licence: fallback
+        ? "Google News search is a prototype fallback."
+        : s.licence,
+      ...(fallback && searchResume ? { resumeAfter: searchResume } : {}),
+      countries: [],
       owners: [],
       sectors: [],
       licences: [],
-      interval: service ? 10 : fallback ? 180 : 30,
+      interval: service ? 10 : 30,
     };
     resources.set(url, f);
   }
+  if (!f.countries.includes(o.country)) f.countries.push(o.country);
   if (!f.owners.includes(id)) f.owners.push(id);
-  if (
-    coverage.national_sources.includes(o.id) &&
-    role !== "service" &&
-    !f.sectors.includes(o.sector)
-  )
+  if (o.regulator && role !== "service" && !f.sectors.includes(o.sector))
     f.sectors.push(o.sector);
   for (const n of [...o.licence_notes, s?.licence].filter(Boolean))
     if (!f.licences.includes(n)) f.licences.push(n);
@@ -77,11 +90,12 @@ for (const o of coverage.organisations) {
     n = o.news_feed;
   if (s?.machine_readable) add(o, s, "service", s.machine_url, s.url, s.kind);
   if (n?.machine_readable) add(o, n, "publisher", n.url, o.website, n.kind);
-  if (!o.needs_postcode_picker && !o.news_feed?.verified)
+  if (!o.needs_picker && !o.news_feed?.verified)
     add(o, null, "fallback", o.news_search_feed, o.news_search_feed, "rss");
 }
 const bbc = {
   id: "bbc",
+  countries: ["GB"],
   name: "BBC Business",
   url: "https://feeds.bbci.co.uk/news/business/rss.xml",
   home: "https://www.bbc.co.uk/news/business",
@@ -91,11 +105,20 @@ const bbc = {
   owners: [],
   sectors: [],
   verified: true,
+  licence: "BBC Business feed for non-commercial prototype use.",
   interval: 30,
   licences: [
     "BBC feeds for the non-commercial prototype. Check terms before any paid version.",
   ],
 };
+save(
+  "countries.json",
+  coverage.countries.map(({ code, name, timezone }) => ({
+    code,
+    name,
+    timezone,
+  })),
+);
 save("places.json", places);
 save("feeds.json", [bbc, ...resources.values()]);
 save("sectors.json", sectors);
