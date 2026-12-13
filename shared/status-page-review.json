@@ -581,22 +581,28 @@
       "name": "Energex",
       "group": "Known",
       "listed": "https://www.energex.com.au/outages",
-      "page": "https://www.energex.com.au/outages",
+      "page": "https://www.energex.com.au/outages/outage-finder",
       "http": 403,
-      "outcome": "Manual page",
-      "note": "Energex publishes dated restoration and planned-outage notices in its newsroom. Its news and emergency text pages returned HTTP 403 to the collector. The regulator’s annual filing index also failed the direct read.",
+      "outcome": "Connected",
+      "note": "Energex – Energy Queensland publishes whether planned and unplanned outage areas are listed as in progress in South East Queensland. Check Outage Finder for an address.",
       "followUp": {
         "checkedAt": "2026-12-13T20:58:44.283Z",
         "previousOutcome": "Manual page"
       },
-      "reference": "https://www.energex.com.au/news",
-      "referenceLabel": "Energex storm and network updates",
+      "reference": "https://www.arcgis.com/home/item.html?id=d274bb72e1cf4cd1a724b1861f8a353e",
+      "referenceLabel": "Energex public outage dataset",
       "manualRecheck": {
         "checkedAt": "2026-12-13T21:09:29.755Z",
         "previousOutcome": "Manual page",
         "previousPage": "https://www.energex.com.au/outages",
         "annualFilings": "https://www.aer.gov.au/publications/reports/performance/energex-network-information-annual-information-responses"
-      }
+      },
+      "energexRecheck": {
+        "checkedAt": "2026-12-13T21:22:34.649Z",
+        "previousOutcome": "Manual page",
+        "previousNote": "Energex publishes dated restoration and planned-outage notices in its newsroom. Its news and emergency text pages returned HTTP 403 to the collector. The regulator’s annual filing index also failed the direct read."
+      },
+      "endpoint": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=TYPE,STATUS&returnDistinctValues=true&returnGeometry=false&f=json"
     },
     {
       "uid": "AU:asx",

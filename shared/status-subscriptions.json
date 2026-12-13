@@ -69,6 +69,16 @@
   },
   {
     "uids": [
+      "AU:energex"
+    ],
+    "page": "https://www.energex.com.au/outages/outage-finder",
+    "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=TYPE,STATUS&returnDistinctValues=true&returnGeometry=false&f=json",
+    "format": "json-api",
+    "checkedAt": "2026-12-13T21:22:34.649Z",
+    "scope": "Energex – Energy Queensland publishes whether planned and unplanned outage areas are listed as in progress in South East Queensland. Check Outage Finder for an address."
+  },
+  {
+    "uids": [
       "AU:hotdoc"
     ],
     "page": "https://status.hotdoc.com.au/",

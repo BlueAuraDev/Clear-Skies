@@ -1,9 +1,14 @@
+import { providerRequest } from "./provider-requests.mjs";
+import { communityReports } from "./community-reports.mjs";
 import places from "../shared/places.json" with { type: "json" };
 import { readSnapshot } from "./collect.mjs";
 export async function api(req, db) {
   const path = new URL(req.url).pathname;
   const reply = (body, status = 200) =>
     Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (path === "/api/provider-requests") return providerRequest(req, db);
+  if (path.startsWith("/api/community-reports/"))
+    return communityReports(req, db);
   if (path === "/api/forecast" && req.method === "GET")
     return reply((await readSnapshot(db)) ?? { rows: [], at: null });
   if (path.startsWith("/api/history/") && req.method === "GET") {

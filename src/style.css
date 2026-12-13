@@ -1264,3 +1264,20 @@ textarea {
 .watch-coverage {
   display: inline-block;
 }
+
+.community-reports {
+  margin: 1rem 0;
+  border-block: 1px solid #cbd7db;
+  padding: .8rem 0;
+}
+.community-reports > summary { cursor: pointer; font-weight: 650; }
+.community-panel form { display: grid; gap: .55rem; justify-items: start; }
+.community-panel select { max-width: 100%; padding: .55rem; border: 1px solid #9daeb6; border-radius: .35rem; background: white; color: #192f3b; }
+.community-panel .text-button + .text-button { margin-inline-start: 1rem; }
+
+.provider-choices { list-style: none; padding: 0; }
+.provider-choices li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid #dbe4e6; }
+.provider-request, .provider-request label, .provider-field { display: grid; gap: .5rem; }
+.provider-request { gap: 1rem; }
+.provider-request button { justify-self: start; }
+.provider-request input, .provider-request select, .provider-field input { padding: .55rem; max-width: 100%; border: 1px solid #9daeb6; border-radius: .35rem; }

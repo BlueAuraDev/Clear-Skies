@@ -1,0 +1,10 @@
+{
+  "activeHours": 24,
+  "historyDays": 30,
+  "categories": {
+    "unavailable": "Service unavailable",
+    "intermittent": "Intermittent service",
+    "slow": "Slow service",
+    "sign-in": "Unable to sign in"
+  }
+}

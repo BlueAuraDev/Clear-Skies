@@ -16,24 +16,30 @@ Open **http://127.0.0.1:8787**. Set `PORT` to use another port. The first page i
 
 For development, run the server on port 8787 and start `pnpm dev` in a second terminal. `pnpm test` runs the offline tests. `pnpm collect` runs a bounded public-feed collection immediately. The server runs one at startup and every ten minutes.
 
+## Personal feed and community reports
+
+Open **Manage providers** to search regional listings and company watchlists, hide providers, and restore them. Preferences are saved in this browser. The new-provider form records a name, coverage area and optional official website for review. Maintainers can read the private request queue in SQLite or D1 with `SELECT name, country, website, created FROM provider_requests ORDER BY created DESC`.
+
+Open a regional place or expand a company, then choose **Report an incident or view community reports**. Reports contain a problem category and submission time. They are active for 24 hours, then shown as past self-reports until 30 days after submission. Expiry does not confirm that service has recovered. The collector removes expired records. The provider’s forecast uses its existing sources independently of these reports. Shared reporting and requests require the running server.
+
 ## Coverage at the 13 December 2026 check
 
 | Country | Directory entries | Visible places | Places with an official service feed or report | Places with a working first-party feed of any kind | Places with a working first-party or local search feed |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | United Kingdom | 261 | 257 | 46 | 112 | 257 |
 | South Africa | 159 | 157 | 17 | 50 | 157 |
-| Australia | 224 | 221 | 26 | 62 | 218 |
-| **Total** | **644** | **635** | **89** | **224** | **632** |
+| Australia | 224 | 221 | 27 | 63 | 218 |
+| **Total** | **644** | **635** | **90** | **225** | **632** |
 
-The three regional directories follow 70 distinct official service feeds, reports and status pages covering 89 country entries. The collector reads shared endpoints once per cycle. Open a place and look under **Where this comes from** for its official status feed, last check and recent dated notices. Notices can describe planned work, resolved issues or events in a different region. Translink's feed omits individual notice dates, so its card links to the current route notices.
+The three regional directories follow 71 distinct official service feeds, reports and status pages covering 90 country entries. The collector reads shared endpoints once per cycle. Open a place and look under **Where this comes from** for its official status feed, last check and recent dated notices. Notices can describe planned work, resolved issues or events in a different region. Translink's feed omits individual notice dates, so its card links to the current route notices.
 
 The first-party audit also includes publisher feeds. Emergency Alert Australia returned HTTP 403. ASC and the Port of Melbourne did not return a usable feed in this check. The last column counts each place once across its first-party and local search feeds. A working search feed can return zero relevant reports. Nine local entries appear under Coming soon.
 
 The [status-page review](shared/status-page-review.json) records all 20 candidate entries and 44 previously listed entries, including replacement links, subscription endpoints, scope and unresolved checks. The collector reads selected publisher status tables as service bulletins and preserves their wording and service labels. A missing status field leaves the source unavailable.
 
-A follow-up on 27 manual pages and three unreachable listings added seven operational notice sources, four retrospective reports and two regional Uber Eats newsrooms. The four reports retain the publisher’s dates. The UK and Australian newsrooms publish Eats-tagged announcements and do not determine delivery availability. The next review covered the remaining 17 manual entries. Sixteen now receive official updates from 15 endpoints. O2 and Virgin Media share one newsroom subscription.
+A follow-up on 27 manual pages and three unreachable listings added seven operational notice sources, four retrospective reports and two regional Uber Eats newsrooms. The four reports retain the publisher’s dates. The UK and Australian newsrooms publish Eats-tagged announcements and do not determine delivery availability. The next review covered the remaining 17 manual entries. All 17 now receive official updates from 16 endpoints. O2 and Virgin Media share one newsroom subscription.
 
-Five of the new sources cover specific services: the hosted Meta Model API, V/Line planned disruptions, Optus business SMS, Telstra Temporary Disaster Roaming and the Symbio major outage register within Aussie Broadband Group. Nationwide’s Open Banking report and SP Energy Networks’ historical fault catalogue retain their document or data processing dates. Nine listings have publisher announcements, including Adobe’s dated bulletin index. Energex links to its outage checker and official storm notices. Both require a manual visit.
+Five of the new sources cover specific services: the hosted Meta Model API, V/Line planned disruptions, Optus business SMS, Telstra Temporary Disaster Roaming and the Symbio major outage register within Aussie Broadband Group. Nationwide’s Open Banking report and SP Energy Networks’ historical fault catalogue retain their document or data processing dates. Nine listings have publisher announcements, including Adobe’s dated bulletin index. The Energex card reads the distinct outage types and statuses from Energy Queensland’s public outage-area dataset and links to Outage Finder for address-level checks. Scheduled, completed and cancelled entries do not count as outages in progress.
 
 The original directory is `shared/coverage-all.json`. Verified status subscriptions discovered on official websites are in `shared/status-subscriptions.json`, with their country-specific place IDs, public page, endpoint and check date. Run `pnpm directory` to rebuild the directory and URL registry. The first 20 GB entries retain their existing IDs. The other entries use their country-prefixed UIDs. Old UK bookmarks, pinned-place IDs and event history are mapped to the new directory.
 

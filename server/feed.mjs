@@ -260,6 +260,51 @@ export function parseFeed(s, body) {
   if (s.format === "status-html") return publishedPage(s, body);
   if (s.format === "json-api") {
     const data = JSON.parse(body);
+    if (s.owners.includes("AU:energex")) {
+      const page = z
+        .object({
+          fields: z.array(z.object({ name: z.string() })),
+          exceededTransferLimit: z.literal(false).optional(),
+          features: z.array(
+            z.object({
+              attributes: z.object({
+                TYPE: z.enum(["PLANNED", "UNPLANNED"]),
+                STATUS: z.enum([
+                  "Scheduled",
+                  "In Progress",
+                  "Completed",
+                  "Cancelled",
+                ]),
+              }),
+            }),
+          ),
+        })
+        .parse(data);
+      if (
+        !["TYPE", "STATUS"].every((name) =>
+          page.fields.some((f) => f.name === name),
+        )
+      )
+        throw Error("Missing Energex outage fields");
+      const active = new Set(
+        page.features
+          .filter((f) => f.attributes.STATUS === "In Progress")
+          .map((f) => f.attributes.TYPE),
+      );
+      const types = ["UNPLANNED", "PLANNED"]
+        .filter((t) => active.has(t))
+        .map((t) => t.toLowerCase())
+        .join(" and ");
+      return {
+        indicator: "advisory",
+        advisory: types
+          ? "Energex lists " +
+            types +
+            " outages in progress in South East Queensland. Check Outage Finder for your address."
+          : "Energex lists no outage areas marked in progress. Check Outage Finder for your address.",
+        items: [],
+      };
+    }
     if (s.owners.includes("WW:meta-platforms-inc")) {
       const api = z
         .object({

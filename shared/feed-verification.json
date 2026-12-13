@@ -2228,5 +2228,13 @@
     "owners": [
       "AU:ptv"
     ]
+  },
+  "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=TYPE,STATUS&returnDistinctValues=true&returnGeometry=false&f=json": {
+    "ok": true,
+    "at": "2026-12-13T21:24:13.907Z",
+    "items": 0,
+    "owners": [
+      "AU:energex"
+    ]
   }
 }

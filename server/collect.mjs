@@ -1,3 +1,4 @@
+import { historyMs } from "./community-reports.mjs";
 import places from "../shared/places.json" with { type: "json" };
 import feeds from "../shared/feeds.json" with { type: "json" };
 import { readFeed } from "./feed.mjs";
@@ -288,6 +289,10 @@ export async function collect(db, env, options = {}) {
       json,
       view.day,
       json,
+    );
+    await db.run(
+      "DELETE FROM community_reports WHERE created<=?",
+      now - historyMs,
     );
     await db.run("DELETE FROM cache WHERE created<?", now - 30 * DAY);
     await db.run(

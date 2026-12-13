@@ -10896,6 +10896,31 @@
     "interval": 30
   },
   {
+    "id": "AU:energex-service",
+    "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=TYPE,STATUS&returnDistinctValues=true&returnGeometry=false&f=json",
+    "home": "https://www.energex.com.au/outages/outage-finder",
+    "format": "json-api",
+    "role": "service",
+    "scope": "Energex – Energy Queensland publishes whether planned and unplanned outage areas are listed as in progress in South East Queensland. Check Outage Finder for an address.",
+    "kind": "status",
+    "name": "Energex service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:energex"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:energex-fallback",
     "url": "https://news.google.com/rss/search?q=%22Energex%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22Energex%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",

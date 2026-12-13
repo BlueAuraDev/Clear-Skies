@@ -1,3 +1,4 @@
+import { CommunityReports } from "./CommunityReports";
 import { useState } from "react";
 import directory from "../shared/company-watchlists.json";
 import verified from "../shared/ai-status-feeds.json";
@@ -51,11 +52,13 @@ export function CompanyWatchlists({
   hash,
   rows,
   pins,
+  hidden,
   togglePin,
 }: {
   hash: string;
   rows: Map<string, Row>;
   pins: string[];
+  hidden: string[];
   togglePin: (id: string) => void;
 }) {
   const [path, params] = hash.split("?");
@@ -73,7 +76,9 @@ export function CompanyWatchlists({
         : group === "tech"
           ? !!c.technology
           : !!c.memberships[group as Market]);
-  const shown = findCompanies(query).filter(inGroup);
+  const shown = findCompanies(query).filter(
+    (c) => inGroup(c) && !hidden.includes("WW:" + c.id),
+  );
   const market = group in directory.sources ? (group as Market) : undefined;
   shown.sort((a, b) =>
     market
@@ -196,6 +201,7 @@ export function CompanyWatchlists({
               >
                 {pinned ? "Remove from My places" : "Pin to My places"}
               </button>
+              <CommunityReports id={"WW:" + c.id} timezone="UTC" />
               {c.sectorWatch && (
                 <p>
                   {c.sectorWatch.description}{" "}

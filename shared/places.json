@@ -11945,23 +11945,26 @@
     "category": "Energy",
     "sector": "energy",
     "website": "https://www.energex.com.au/",
-    "status": "https://www.energex.com.au/outages",
+    "status": "https://www.energex.com.au/outages/outage-finder",
     "newsroom": "",
     "alternative": {
-      "url": "https://www.energex.com.au/news",
-      "label": "Energex storm and network updates"
+      "url": "https://www.arcgis.com/home/item.html?id=d274bb72e1cf4cd1a724b1861f8a353e",
+      "label": "Energex public outage dataset"
     },
     "status_page": {
-      "url": "https://www.energex.com.au/outages",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "url": "https://www.energex.com.au/outages/outage-finder",
+      "scope": "Energex – Energy Queensland publishes whether planned and unplanned outage areas are listed as in progress in South East Queensland. Check Outage Finder for an address.",
+      "kind": "json-api",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=1%3D1&outFields=TYPE,STATUS&returnDistinctValues=true&returnGeometry=false&f=json",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Energex"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [

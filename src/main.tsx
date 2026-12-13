@@ -1,3 +1,10 @@
+import {
+  FeedSettings,
+  hiddenPreference,
+  readHidden,
+  saveHidden,
+} from "./FeedSettings";
+import { CommunityReports } from "./CommunityReports";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import places from "../shared/places.json";
@@ -224,6 +231,7 @@ function Detail({
           {pinned ? "Remove from My places" : "Pin to My places"}
         </button>
       )}
+      {!example && <CommunityReports id={p.id} timezone={p.timezone} />}
       {p.watch && (
         <p className="notice">
           Sector watch. There is no public service page for this sector.
@@ -510,7 +518,9 @@ function App() {
     [level, setLevel] = useState("all"),
     [query, setQuery] = useState(""),
     [hash, setHash] = useState(location.hash),
-    [pins, setPins] = useState(getPins);
+    [pins, setPins] = useState(getPins),
+    [hidden, setHidden] = useState(readHidden),
+    [preferenceError, setPreferenceError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null),
     opener = useRef<HTMLElement | null>(null);
   const replayRoute =
@@ -519,7 +529,9 @@ function App() {
     frame = Number(replayRoute?.[1] || 0);
   const view: Snapshot = example ? replay.frames[frame] : live;
   const allPlaces: Place[] = example ? replay.places : livePlaces;
-  const directory = allPlaces.filter((p) => selected.includes(p.country));
+  const directory = allPlaces.filter(
+    (p) => selected.includes(p.country) && (example || !hidden.includes(p.id)),
+  );
   const p = directory.find((p) =>
     example
       ? p.id === replayRoute?.[2]
@@ -531,8 +543,23 @@ function App() {
   const isGuide = hash === "#guide",
     personal = hash === "#personal",
     about = hash === "#about",
-    open = !!p || isGuide || personal || about;
+    manage = hash === "#providers",
+    open = !!p || isGuide || personal || about || manage;
   const times = example ? Date.parse(view.at) : now;
+  function toggleHidden(id: string) {
+    const next = hidden.includes(id)
+      ? hidden.filter((item) => item !== id)
+      : [...hidden, id];
+    setHidden(next);
+    try {
+      saveHidden(next);
+      setPreferenceError("");
+    } catch {
+      setPreferenceError(
+        "Changes apply for this session. The browser could not save them.",
+      );
+    }
+  }
   function toggle(id: string) {
     setPins((prev) => {
       const next = prev.includes(id)
@@ -552,6 +579,10 @@ function App() {
       const a = (e.target as HTMLElement).closest<HTMLElement>('a[href^="#"]');
       if (a && !dialog.current?.open) opener.current = a;
     };
+    const syncHidden = (e: StorageEvent) => {
+      if (!e.key || e.key === hiddenPreference) setHidden(readHidden());
+    };
+    window.addEventListener("storage", syncHidden);
     window.addEventListener("hashchange", nav);
     document.addEventListener("click", remember);
     let alive = true;
@@ -585,6 +616,7 @@ function App() {
       c.abort();
       clearInterval(tick);
       clearInterval(refresh);
+      window.removeEventListener("storage", syncHidden);
       window.removeEventListener("hashchange", nav);
       document.removeEventListener("click", remember);
     };
@@ -633,7 +665,10 @@ function App() {
   const pinned = example ? [] : directory.filter((p) => pins.includes(p.id));
   const pinnedCompanies = example
     ? []
-    : livePlaces.filter((p) => p.country === "WW" && pins.includes(p.id));
+    : livePlaces.filter(
+        (p) =>
+          p.country === "WW" && pins.includes(p.id) && !hidden.includes(p.id),
+      );
   const countryRows = view.rows.filter((r) =>
     directory.some((p) => p.id === r.id),
   );
@@ -699,7 +734,12 @@ function App() {
             <a
               href="#"
               className={
-                !companiesView && !about && !example && !personal && !isGuide
+                !companiesView &&
+                !manage &&
+                !about &&
+                !example &&
+                !personal &&
+                !isGuide
                   ? "current"
                   : ""
               }
@@ -712,6 +752,9 @@ function App() {
             <a href="#personal" className={personal ? "current" : ""}>
               Am I affected?
             </a>
+            <a href="#providers" className={manage ? "current" : ""}>
+              Manage providers
+            </a>
             <a href="#guide">Weather guide</a>
             <a href="#about">About</a>
           </nav>
@@ -723,6 +766,7 @@ function App() {
             hash={hash}
             rows={byId}
             pins={pins}
+            hidden={hidden}
             togglePin={toggle}
           />
         ) : (
@@ -842,6 +886,16 @@ function App() {
             </div>
             {view.groups
               .filter((g) => selected.includes(g.country))
+              .map((g) => {
+                if (example || !hidden.length) return g;
+                const providers = g.providers.filter((v) =>
+                  directory.some(
+                    (p) => p.country === g.country && p.name === v.name,
+                  ),
+                );
+                return { ...g, providers, count: providers.length };
+              })
+              .filter((g) => g.count >= 3)
               .map((g) => (
                 <div className="common" key={g.country + g.group}>
                   <strong>
@@ -980,17 +1034,21 @@ function App() {
                     </Disclosure>
                   );
                 })}
-              {!example && query.trim() && findCompanies(query).length > 0 && (
-                <p>
-                  <a
-                    href={
-                      "#companies/all?q=" + encodeURIComponent(query.trim())
-                    }
-                  >
-                    See company watchlist results for “{query.trim()}”
-                  </a>
-                </p>
-              )}
+              {!example &&
+                query.trim() &&
+                findCompanies(query).some(
+                  (c) => !hidden.includes("WW:" + c.id),
+                ) && (
+                  <p>
+                    <a
+                      href={
+                        "#companies/all?q=" + encodeURIComponent(query.trim())
+                      }
+                    >
+                      See company watchlist results for “{query.trim()}”
+                    </a>
+                  </p>
+                )}
               {!filtered.length && (
                 <div className="empty">
                   <h3>No matching places</h3>
@@ -1056,7 +1114,16 @@ function App() {
               <Icon name="close" />
             </button>
           </div>
-          {about ? (
+          {manage ? (
+            <>
+              <FeedSettings
+                places={livePlaces}
+                hidden={hidden}
+                toggle={toggleHidden}
+              />
+              {preferenceError && <p role="alert">{preferenceError}</p>}
+            </>
+          ) : about ? (
             <About />
           ) : isGuide ? (
             <Guide />
