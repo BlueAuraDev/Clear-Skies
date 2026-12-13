@@ -1,0 +1,58 @@
+[
+  {
+    "id": "energy",
+    "name": "Energy"
+  },
+  {
+    "id": "water",
+    "name": "Water"
+  },
+  {
+    "id": "finance",
+    "name": "Finance"
+  },
+  {
+    "id": "government",
+    "name": "Government"
+  },
+  {
+    "id": "health",
+    "name": "Health"
+  },
+  {
+    "id": "communications",
+    "name": "Communications"
+  },
+  {
+    "id": "transport",
+    "name": "Transport"
+  },
+  {
+    "id": "food",
+    "name": "Food"
+  },
+  {
+    "id": "emergency",
+    "name": "Emergency services"
+  },
+  {
+    "id": "nuclear",
+    "name": "Civil nuclear"
+  },
+  {
+    "id": "chemicals",
+    "name": "Chemicals"
+  },
+  {
+    "id": "defence",
+    "name": "Defence"
+  },
+  {
+    "id": "space",
+    "name": "Space"
+  },
+  {
+    "id": "retail",
+    "name": "Retail"
+  }
+]

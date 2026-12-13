@@ -1,0 +1,4960 @@
+[
+  {
+    "id": "bbc",
+    "name": "BBC Business",
+    "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "home": "https://www.bbc.co.uk/news/business",
+    "format": "rss",
+    "kind": "news",
+    "role": "national",
+    "owners": [],
+    "sectors": [],
+    "verified": true,
+    "interval": 30,
+    "licences": [
+      "BBC feeds for the non-commercial prototype. Check terms before any paid version."
+    ]
+  },
+  {
+    "id": "british-gas-fallback",
+    "url": "https://news.google.com/rss/search?q=%22British%20Gas%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22British%20Gas%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · British Gas",
+    "verified": true,
+    "owners": [
+      "british-gas"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "cadent-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Cadent%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Cadent%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Cadent Gas",
+    "verified": true,
+    "owners": [
+      "cadent"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "centrica-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Centrica%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Centrica%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Centrica",
+    "verified": true,
+    "owners": [
+      "centrica"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "desnz-publisher",
+    "url": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom",
+    "home": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Department for Energy Security and Net Zero updates",
+    "verified": true,
+    "owners": [
+      "desnz"
+    ],
+    "sectors": [
+      "energy"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "drax-publisher",
+    "url": "https://www.drax.com/feed/",
+    "home": "https://www.drax.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Drax updates",
+    "verified": true,
+    "owners": [
+      "drax"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "eon-next-fallback",
+    "url": "https://news.google.com/rss/search?q=%22E.ON%20Next%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22E.ON%20Next%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · E.ON Next",
+    "verified": true,
+    "owners": [
+      "eon-next"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "edf-fallback",
+    "url": "https://news.google.com/rss/search?q=%22EDF%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22EDF%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · EDF (supplier)",
+    "verified": true,
+    "owners": [
+      "edf"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "enwl-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Electricity%20North%20West%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Electricity%20North%20West%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Electricity North West",
+    "verified": true,
+    "owners": [
+      "enwl"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "esso-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Esso%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Esso%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Esso",
+    "verified": true,
+    "owners": [
+      "esso"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "neso-fallback",
+    "url": "https://news.google.com/rss/search?q=%22National%20Grid%20ESO%22%20OR%20%22NESO%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22National%20Grid%20ESO%22%20OR%20%22NESO%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NESO (National Energy System Operator)",
+    "verified": true,
+    "owners": [
+      "neso"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nie-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NIE%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NIE%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NIE Networks",
+    "verified": true,
+    "owners": [
+      "nie"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "national-gas-publisher",
+    "url": "https://www.nationalgas.com/rss.xml",
+    "home": "https://www.nationalgas.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "National Gas Transmission updates",
+    "verified": true,
+    "owners": [
+      "national-gas"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "national-grid-et-fallback",
+    "url": "https://news.google.com/rss/search?q=%22National%20Grid%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22National%20Grid%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · National Grid (electricity transmission)",
+    "verified": true,
+    "owners": [
+      "national-grid-et"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nged-fallback",
+    "url": "https://news.google.com/rss/search?q=%22National%20Grid%20Electricity%20Distribution%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22National%20Grid%20Electricity%20Distribution%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · National Grid Electricity Distribution",
+    "verified": true,
+    "owners": [
+      "nged"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ngn-publisher",
+    "url": "https://www.northerngasnetworks.co.uk/feed/",
+    "home": "https://www.northerngasnetworks.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Northern Gas Networks updates",
+    "verified": true,
+    "owners": [
+      "ngn"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "npg-publisher",
+    "url": "https://www.northernpowergrid.com/rss.xml",
+    "home": "https://www.northernpowergrid.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Northern Powergrid updates",
+    "verified": true,
+    "owners": [
+      "npg"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "ovo-fallback",
+    "url": "https://news.google.com/rss/search?q=%22OVO%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22OVO%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · OVO Energy",
+    "verified": true,
+    "owners": [
+      "ovo"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "octopus-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Octopus%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Octopus%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Octopus Energy",
+    "verified": true,
+    "owners": [
+      "octopus"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ofgem-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Ofgem%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Ofgem%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Ofgem",
+    "verified": true,
+    "owners": [
+      "ofgem"
+    ],
+    "sectors": [
+      "energy"
+    ],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "pra-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Petrol%20Retailers%20Association%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Petrol%20Retailers%20Association%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Petrol Retailers Association",
+    "verified": true,
+    "owners": [
+      "pra"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "sgn-fallback",
+    "url": "https://news.google.com/rss/search?q=%22SGN%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22SGN%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · SGN",
+    "verified": true,
+    "owners": [
+      "sgn"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "spen-fallback",
+    "url": "https://news.google.com/rss/search?q=%22SP%20Energy%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22SP%20Energy%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · SP Energy Networks",
+    "verified": true,
+    "owners": [
+      "spen"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "sse-fallback",
+    "url": "https://news.google.com/rss/search?q=%22SSE%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22SSE%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · SSE",
+    "verified": true,
+    "owners": [
+      "sse"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ssen-fallback",
+    "url": "https://news.google.com/rss/search?q=%22SSEN%22%20OR%20%22Scottish%20and%20Southern%20Electricity%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22SSEN%22%20OR%20%22Scottish%20and%20Southern%20Electricity%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · SSEN Distribution",
+    "verified": true,
+    "owners": [
+      "ssen"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "scottishpower-fallback",
+    "url": "https://news.google.com/rss/search?q=%22ScottishPower%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22ScottishPower%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · ScottishPower",
+    "verified": true,
+    "owners": [
+      "scottishpower"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "shell-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Shell%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Shell%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Shell (UK forecourts)",
+    "verified": true,
+    "owners": [
+      "shell-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "shell-energy-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Shell%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Shell%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Shell Energy",
+    "verified": true,
+    "owners": [
+      "shell-energy"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ukpn-fallback",
+    "url": "https://news.google.com/rss/search?q=%22UK%20Power%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22UK%20Power%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · UK Power Networks",
+    "verified": true,
+    "owners": [
+      "ukpn"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "utilita-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Utilita%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Utilita%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Utilita",
+    "verified": true,
+    "owners": [
+      "utilita"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "wwu-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Wales%20and%20West%20Utilities%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Wales%20and%20West%20Utilities%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Wales & West Utilities",
+    "verified": true,
+    "owners": [
+      "wwu"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "bp-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22bp%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22bp%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · bp (UK forecourts)",
+    "verified": true,
+    "owners": [
+      "bp-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "affinity-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Affinity%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Affinity%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Affinity Water",
+    "verified": true,
+    "owners": [
+      "affinity-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "anglian-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Anglian%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Anglian%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Anglian Water",
+    "verified": true,
+    "owners": [
+      "anglian-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "bristol-water-publisher",
+    "url": "https://www.bristolwater.co.uk/news/rss.xml",
+    "home": "https://www.bristolwater.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Bristol Water updates",
+    "verified": true,
+    "owners": [
+      "bristol-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "cambridge-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Cambridge%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Cambridge%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Cambridge Water",
+    "verified": true,
+    "owners": [
+      "cambridge-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "dwi-publisher",
+    "url": "https://www.dwi.gov.uk/feed/",
+    "home": "https://www.dwi.gov.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Drinking Water Inspectorate updates",
+    "verified": true,
+    "owners": [
+      "dwi"
+    ],
+    "sectors": [
+      "water"
+    ],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "welsh-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Welsh%20Water%22%20OR%20%22Dwr%20Cymru%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Welsh%20Water%22%20OR%20%22Dwr%20Cymru%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Dŵr Cymru Welsh Water",
+    "verified": true,
+    "owners": [
+      "welsh-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "environment-agency-service",
+    "url": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+    "home": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+    "format": "json-api",
+    "role": "service",
+    "kind": "status",
+    "name": "Environment Agency service feed",
+    "verified": true,
+    "owners": [
+      "environment-agency",
+      "ea-floods"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3. Free to reuse with attribution.",
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "environment-agency-publisher",
+    "url": "https://www.gov.uk/government/organisations/environment-agency.atom",
+    "home": "https://www.gov.uk/government/organisations/environment-agency",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Environment Agency updates",
+    "verified": true,
+    "owners": [
+      "environment-agency"
+    ],
+    "sectors": [
+      "water"
+    ],
+    "licences": [
+      "Open Government Licence v3. Free to reuse with attribution.",
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "hafren-dyfrdwy-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Hafren%20Dyfrdwy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Hafren%20Dyfrdwy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Hafren Dyfrdwy",
+    "verified": true,
+    "owners": [
+      "hafren-dyfrdwy"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ni-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NI%20Water%22%20OR%20%22Northern%20Ireland%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NI%20Water%22%20OR%20%22Northern%20Ireland%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NI Water",
+    "verified": true,
+    "owners": [
+      "ni-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "northumbrian-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Northumbrian%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Northumbrian%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Northumbrian Water",
+    "verified": true,
+    "owners": [
+      "northumbrian-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ofwat-publisher",
+    "url": "https://www.ofwat.gov.uk/feed/",
+    "home": "https://www.ofwat.gov.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Ofwat updates",
+    "verified": true,
+    "owners": [
+      "ofwat"
+    ],
+    "sectors": [
+      "water"
+    ],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "portsmouth-water-publisher",
+    "url": "https://www.portsmouthwater.co.uk/feed/",
+    "home": "https://www.portsmouthwater.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Portsmouth Water updates",
+    "verified": true,
+    "owners": [
+      "portsmouth-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "ses-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22SES%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22SES%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · SES Water",
+    "verified": true,
+    "owners": [
+      "ses-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "scottish-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Scottish%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Scottish%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Scottish Water",
+    "verified": true,
+    "owners": [
+      "scottish-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "severn-trent-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Severn%20Trent%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Severn%20Trent%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Severn Trent",
+    "verified": true,
+    "owners": [
+      "severn-trent"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "south-east-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22South%20East%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22South%20East%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · South East Water",
+    "verified": true,
+    "owners": [
+      "south-east-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "south-staffs-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22South%20Staffs%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22South%20Staffs%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · South Staffs Water",
+    "verified": true,
+    "owners": [
+      "south-staffs-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "south-west-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22South%20West%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22South%20West%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · South West Water",
+    "verified": true,
+    "owners": [
+      "south-west-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "southern-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Southern%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Southern%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Southern Water",
+    "verified": true,
+    "owners": [
+      "southern-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "thames-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Thames%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Thames%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Thames Water",
+    "verified": true,
+    "owners": [
+      "thames-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "united-utilities-fallback",
+    "url": "https://news.google.com/rss/search?q=%22United%20Utilities%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22United%20Utilities%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · United Utilities",
+    "verified": true,
+    "owners": [
+      "united-utilities"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "wessex-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Wessex%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Wessex%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Wessex Water",
+    "verified": true,
+    "owners": [
+      "wessex-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "yorkshire-water-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Yorkshire%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Yorkshire%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Yorkshire Water",
+    "verified": true,
+    "owners": [
+      "yorkshire-water"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "adyen-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Adyen%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Adyen%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Adyen",
+    "verified": true,
+    "owners": [
+      "adyen"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "boe-publisher",
+    "url": "https://www.bankofengland.co.uk/rss/news",
+    "home": "https://www.bankofengland.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Bank of England updates",
+    "verified": true,
+    "owners": [
+      "boe"
+    ],
+    "sectors": [
+      "finance"
+    ],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "bank-of-scotland-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Bank of Scotland",
+    "verified": true,
+    "owners": [
+      "bank-of-scotland"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "barclays-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Barclays%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Barclays%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Barclays",
+    "verified": true,
+    "owners": [
+      "barclays"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "chaps-fallback",
+    "url": "https://news.google.com/rss/search?q=%22CHAPS%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22CHAPS%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · CHAPS (Bank of England)",
+    "verified": true,
+    "owners": [
+      "chaps"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "chase-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Chase%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Chase%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Chase UK",
+    "verified": true,
+    "owners": [
+      "chase-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "co-op-bank-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Co-operative%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Co-operative%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Co-operative Bank",
+    "verified": true,
+    "owners": [
+      "co-op-bank"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "fps-publisher",
+    "url": "https://www.wearepay.uk/feed/",
+    "home": "https://www.wearepay.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Faster Payments updates",
+    "verified": true,
+    "owners": [
+      "fps",
+      "pay-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "fca-publisher",
+    "url": "https://www.fca.org.uk/news/rss.xml",
+    "home": "https://www.fca.org.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Financial Conduct Authority updates",
+    "verified": true,
+    "owners": [
+      "fca"
+    ],
+    "sectors": [
+      "finance"
+    ],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "first-direct-fallback",
+    "url": "https://news.google.com/rss/search?q=%22First%20Direct%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22First%20Direct%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · First Direct",
+    "verified": true,
+    "owners": [
+      "first-direct"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "hmt-publisher",
+    "url": "https://www.gov.uk/government/organisations/hm-treasury.atom",
+    "home": "https://www.gov.uk/government/organisations/hm-treasury",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "HM Treasury updates",
+    "verified": true,
+    "owners": [
+      "hmt"
+    ],
+    "sectors": [
+      "finance"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "hsbc-fallback",
+    "url": "https://news.google.com/rss/search?q=%22HSBC%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22HSBC%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · HSBC UK",
+    "verified": true,
+    "owners": [
+      "hsbc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "halifax-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Halifax%20bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Halifax%20bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Halifax",
+    "verified": true,
+    "owners": [
+      "halifax"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "link-fallback",
+    "url": "https://news.google.com/rss/search?q=%22LINK%20ATM%22%20OR%20%22LINK%20cash%20machines%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22LINK%20ATM%22%20OR%20%22LINK%20cash%20machines%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · LINK cash machines",
+    "verified": true,
+    "owners": [
+      "link"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "lloyds-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Lloyds%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Lloyds%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Lloyds Bank",
+    "verified": true,
+    "owners": [
+      "lloyds"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "lse-fallback",
+    "url": "https://news.google.com/rss/search?q=%22London%20Stock%20Exchange%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22London%20Stock%20Exchange%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · London Stock Exchange",
+    "verified": true,
+    "owners": [
+      "lse"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "mastercard-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Mastercard%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Mastercard%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Mastercard (UK)",
+    "verified": true,
+    "owners": [
+      "mastercard-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "metro-bank-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Metro%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Metro%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Metro Bank",
+    "verified": true,
+    "owners": [
+      "metro-bank"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "monzo-service",
+    "url": "https://monzo.statuspage.io/api/v2/summary.json",
+    "home": "https://monzo.statuspage.io/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Monzo service feed",
+    "verified": true,
+    "owners": [
+      "monzo"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "monzo-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Monzo%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Monzo%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Monzo",
+    "verified": true,
+    "owners": [
+      "monzo"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "natwest-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NatWest%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NatWest%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NatWest",
+    "verified": true,
+    "owners": [
+      "natwest"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nationwide-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Nationwide%20Building%20Society%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Nationwide%20Building%20Society%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Nationwide Building Society",
+    "verified": true,
+    "owners": [
+      "nationwide"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "open-banking-publisher",
+    "url": "https://www.openbanking.org.uk/feed/",
+    "home": "https://www.openbanking.org.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Open Banking updates",
+    "verified": true,
+    "owners": [
+      "open-banking"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "paypal-fallback",
+    "url": "https://news.google.com/rss/search?q=%22PayPal%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22PayPal%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · PayPal",
+    "verified": true,
+    "owners": [
+      "paypal"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "post-office-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Post%20Office%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Post%20Office%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Post Office (banking and cash)",
+    "verified": true,
+    "owners": [
+      "post-office"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "revolut-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Revolut%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Revolut%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Revolut",
+    "verified": true,
+    "owners": [
+      "revolut"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "rbs-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Royal%20Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Royal%20Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Royal Bank of Scotland",
+    "verified": true,
+    "owners": [
+      "rbs"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "santander-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Santander%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Santander%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Santander UK",
+    "verified": true,
+    "owners": [
+      "santander-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "starling-publisher",
+    "url": "https://www.starlingbank.com/rss-news.xml",
+    "home": "https://www.starlingbank.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Starling Bank updates",
+    "verified": true,
+    "owners": [
+      "starling"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "stripe-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Stripe%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Stripe%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Stripe",
+    "verified": true,
+    "owners": [
+      "stripe"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "tsb-fallback",
+    "url": "https://news.google.com/rss/search?q=%22TSB%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22TSB%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · TSB",
+    "verified": true,
+    "owners": [
+      "tsb"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "tesco-bank-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Tesco%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Tesco%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Tesco Bank",
+    "verified": true,
+    "owners": [
+      "tesco-bank"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "uk-finance-publisher",
+    "url": "https://www.ukfinance.org.uk/rss.xml",
+    "home": "https://www.ukfinance.org.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "UK Finance updates",
+    "verified": true,
+    "owners": [
+      "uk-finance"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "virgin-money-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Virgin%20Money%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Virgin%20Money%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Virgin Money",
+    "verified": true,
+    "owners": [
+      "virgin-money"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "visa-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Visa%20card%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Visa%20card%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Visa (UK)",
+    "verified": true,
+    "owners": [
+      "visa-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "wise-service",
+    "url": "https://status.wise.com/api/v2/summary.json",
+    "home": "https://status.wise.com/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Wise service feed",
+    "verified": true,
+    "owners": [
+      "wise"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "wise-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Wise%20money%20transfer%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Wise%20money%20transfer%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Wise",
+    "verified": true,
+    "owners": [
+      "wise"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "worldpay-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Worldpay%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Worldpay%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Worldpay",
+    "verified": true,
+    "owners": [
+      "worldpay"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "action-fraud-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Action%20Fraud%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Action%20Fraud%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Action Fraud",
+    "verified": true,
+    "owners": [
+      "action-fraud"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "council-birmingham-publisher",
+    "url": "https://www.birmingham.gov.uk/rss/news",
+    "home": "https://www.birmingham.gov.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Birmingham City Council updates",
+    "verified": true,
+    "owners": [
+      "council-birmingham"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "council-bristol-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Bristol%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Bristol%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Bristol City Council",
+    "verified": true,
+    "owners": [
+      "council-bristol"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "cabinet-office-publisher",
+    "url": "https://www.gov.uk/government/organisations/cabinet-office.atom",
+    "home": "https://www.gov.uk/government/organisations/cabinet-office",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Cabinet Office updates",
+    "verified": true,
+    "owners": [
+      "cabinet-office"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "council-cardiff-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Cardiff%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Cardiff%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Cardiff Council",
+    "verified": true,
+    "owners": [
+      "council-cardiff"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "companies-house-publisher",
+    "url": "https://www.gov.uk/government/organisations/companies-house.atom",
+    "home": "https://www.gov.uk/government/organisations/companies-house",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Companies House updates",
+    "verified": true,
+    "owners": [
+      "companies-house"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "dvla-publisher",
+    "url": "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency.atom",
+    "home": "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "DVLA updates",
+    "verified": true,
+    "owners": [
+      "dvla"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "dvsa-publisher",
+    "url": "https://www.gov.uk/government/organisations/driver-and-vehicle-standards-agency.atom",
+    "home": "https://www.gov.uk/government/organisations/driver-and-vehicle-standards-agency",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "DVSA updates",
+    "verified": true,
+    "owners": [
+      "dvsa"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "dwp-publisher",
+    "url": "https://www.gov.uk/government/organisations/department-for-work-pensions.atom",
+    "home": "https://www.gov.uk/government/organisations/department-for-work-pensions",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "DWP (Universal Credit and pensions) updates",
+    "verified": true,
+    "owners": [
+      "dwp"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "govuk-service",
+    "url": "https://status.publishing.service.gov.uk/api/v2/summary.json",
+    "home": "https://status.publishing.service.gov.uk/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "GOV.UK service feed",
+    "verified": true,
+    "owners": [
+      "govuk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "govuk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22GOV.UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22GOV.UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · GOV.UK",
+    "verified": true,
+    "owners": [
+      "govuk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "gov-notify-service",
+    "url": "https://status.notifications.service.gov.uk/api/v2/summary.json",
+    "home": "https://status.notifications.service.gov.uk/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "GOV.UK Notify service feed",
+    "verified": true,
+    "owners": [
+      "gov-notify"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "gov-notify-fallback",
+    "url": "https://news.google.com/rss/search?q=%22GOV.UK%20Notify%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22GOV.UK%20Notify%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · GOV.UK Notify",
+    "verified": true,
+    "owners": [
+      "gov-notify"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "one-login-service",
+    "url": "https://status.account.gov.uk/api/v2/summary.json",
+    "home": "https://status.account.gov.uk/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "GOV.UK One Login service feed",
+    "verified": true,
+    "owners": [
+      "one-login"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "one-login-fallback",
+    "url": "https://news.google.com/rss/search?q=%22GOV.UK%20One%20Login%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22GOV.UK%20One%20Login%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · GOV.UK One Login",
+    "verified": true,
+    "owners": [
+      "one-login"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "gov-pay-fallback",
+    "url": "https://news.google.com/rss/search?q=%22GOV.UK%20Pay%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22GOV.UK%20Pay%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · GOV.UK Pay",
+    "verified": true,
+    "owners": [
+      "gov-pay"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "council-glasgow-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Glasgow%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Glasgow%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Glasgow City Council",
+    "verified": true,
+    "owners": [
+      "council-glasgow"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "hmcts-publisher",
+    "url": "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service.atom",
+    "home": "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "HM Courts and Tribunals Service updates",
+    "verified": true,
+    "owners": [
+      "hmcts"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "land-registry-publisher",
+    "url": "https://www.gov.uk/government/organisations/land-registry.atom",
+    "home": "https://www.gov.uk/government/organisations/land-registry",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "HM Land Registry updates",
+    "verified": true,
+    "owners": [
+      "land-registry"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "hmpo-publisher",
+    "url": "https://www.gov.uk/government/organisations/hm-passport-office.atom",
+    "home": "https://www.gov.uk/government/organisations/hm-passport-office",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "HM Passport Office updates",
+    "verified": true,
+    "owners": [
+      "hmpo"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "hmrc-publisher",
+    "url": "https://www.gov.uk/government/organisations/hm-revenue-customs.atom",
+    "home": "https://www.gov.uk/government/organisations/hm-revenue-customs",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "HMRC updates",
+    "verified": true,
+    "owners": [
+      "hmrc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "home-office-publisher",
+    "url": "https://www.gov.uk/government/organisations/home-office.atom",
+    "home": "https://www.gov.uk/government/organisations/home-office",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Home Office updates",
+    "verified": true,
+    "owners": [
+      "home-office"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "ico-fallback",
+    "url": "https://news.google.com/rss/search?q=%22ICO%22%20OR%20%22Information%20Commissioner%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22ICO%22%20OR%20%22Information%20Commissioner%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · ICO",
+    "verified": true,
+    "owners": [
+      "ico"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "council-leeds-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Leeds%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Leeds%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Leeds City Council",
+    "verified": true,
+    "owners": [
+      "council-leeds"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "council-liverpool-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Liverpool%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Liverpool%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Liverpool City Council",
+    "verified": true,
+    "owners": [
+      "council-liverpool"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "council-manchester-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Manchester%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Manchester%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Manchester City Council",
+    "verified": true,
+    "owners": [
+      "council-manchester"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ncsc-publisher",
+    "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+    "home": "https://www.ncsc.gov.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "news",
+    "name": "NCSC updates",
+    "verified": true,
+    "owners": [
+      "ncsc"
+    ],
+    "sectors": [
+      "government"
+    ],
+    "licences": [
+      "NCSC site terms apply. Check before reuse; headline and link only.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "nidirect-publisher",
+    "url": "https://www.nidirect.gov.uk/rss.xml",
+    "home": "https://www.nidirect.gov.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "NI Direct updates",
+    "verified": true,
+    "owners": [
+      "nidirect"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "scot-gov-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Scottish%20Government%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Scottish%20Government%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Scottish Government",
+    "verified": true,
+    "owners": [
+      "scot-gov"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "council-sheffield-publisher",
+    "url": "https://www.sheffield.gov.uk/rss.xml",
+    "home": "https://www.sheffield.gov.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Sheffield City Council updates",
+    "verified": true,
+    "owners": [
+      "council-sheffield"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "slc-publisher",
+    "url": "https://www.gov.uk/government/organisations/student-loans-company.atom",
+    "home": "https://www.gov.uk/government/organisations/student-loans-company",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Student Loans Company updates",
+    "verified": true,
+    "owners": [
+      "slc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "ukvi-publisher",
+    "url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom",
+    "home": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "UK Visas and Immigration updates",
+    "verified": true,
+    "owners": [
+      "ukvi"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "welsh-gov-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Welsh%20Government%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Welsh%20Government%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Welsh Government",
+    "verified": true,
+    "owners": [
+      "welsh-gov"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "oneadvanced-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Advanced%20software%20NHS%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Advanced%20software%20NHS%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Advanced (NHS software)",
+    "verified": true,
+    "owners": [
+      "oneadvanced"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "boots-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Boots%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Boots%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Boots",
+    "verified": true,
+    "owners": [
+      "boots"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "emis-fallback",
+    "url": "https://news.google.com/rss/search?q=%22EMIS%20Health%22%20OR%20%22EMIS%20Web%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22EMIS%20Health%22%20OR%20%22EMIS%20Web%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · EMIS Health (GP systems)",
+    "verified": true,
+    "owners": [
+      "emis"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "hscni-publisher",
+    "url": "https://online.hscni.net/feed/",
+    "home": "https://online.hscni.net/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Health and Social Care Northern Ireland updates",
+    "verified": true,
+    "owners": [
+      "hscni"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "mhra-publisher",
+    "url": "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency.atom",
+    "home": "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "MHRA updates",
+    "verified": true,
+    "owners": [
+      "mhra"
+    ],
+    "sectors": [
+      "health"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "nhs-111-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NHS%20111%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NHS%20111%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NHS 111",
+    "verified": true,
+    "owners": [
+      "nhs-111"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nhs-wales-111-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NHS%20111%20Wales%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NHS%20111%20Wales%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NHS 111 Wales",
+    "verified": true,
+    "owners": [
+      "nhs-wales-111"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nhs-24-publisher",
+    "url": "https://www.nhs24.scot/feed/",
+    "home": "https://www.nhs24.scot/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "NHS 24 (Scotland) updates",
+    "verified": true,
+    "owners": [
+      "nhs-24"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "nhs-app-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NHS%20App%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NHS%20App%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NHS App",
+    "verified": true,
+    "owners": [
+      "nhs-app"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nhsbt-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NHS%20Blood%20and%20Transplant%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NHS%20Blood%20and%20Transplant%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NHS Blood and Transplant",
+    "verified": true,
+    "owners": [
+      "nhsbt"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nhs-england-publisher",
+    "url": "https://www.england.nhs.uk/feed/",
+    "home": "https://www.england.nhs.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "NHS England updates",
+    "verified": true,
+    "owners": [
+      "nhs-england"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "nhs-login-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NHS%20login%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NHS%20login%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NHS login",
+    "verified": true,
+    "owners": [
+      "nhs-login"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nhs-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22NHS%20website%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22NHS%20website%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · NHS website (nhs.uk)",
+    "verified": true,
+    "owners": [
+      "nhs-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "patient-access-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Patient%20Access%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Patient%20Access%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Patient Access",
+    "verified": true,
+    "owners": [
+      "patient-access"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "pharmacy2u-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Pharmacy2U%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Pharmacy2U%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Pharmacy2U",
+    "verified": true,
+    "owners": [
+      "pharmacy2u"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "synnovis-publisher",
+    "url": "https://synlab.co.uk/feed/",
+    "home": "https://www.synnovis.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Synnovis (NHS pathology) updates",
+    "verified": true,
+    "owners": [
+      "synnovis"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "tpp-publisher",
+    "url": "https://tpp-uk.com/feed/",
+    "home": "https://tpp-uk.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "TPP SystmOne (GP systems) updates",
+    "verified": true,
+    "owners": [
+      "tpp"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "ukhsa-publisher",
+    "url": "https://www.gov.uk/government/organisations/uk-health-security-agency.atom",
+    "home": "https://www.gov.uk/government/organisations/uk-health-security-agency",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "UK Health Security Agency updates",
+    "verified": true,
+    "owners": [
+      "ukhsa"
+    ],
+    "sectors": [
+      "health"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "akamai-service",
+    "url": "https://www.akamaistatus.com/api/v2/summary.json",
+    "home": "https://www.akamaistatus.com/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Akamai service feed",
+    "verified": true,
+    "owners": [
+      "akamai"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "akamai-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Akamai%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Akamai%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Akamai",
+    "verified": true,
+    "owners": [
+      "akamai"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "aws-service",
+    "url": "https://status.aws.amazon.com/rss/all.rss",
+    "home": "https://health.aws.amazon.com/health/status",
+    "format": "rss",
+    "role": "service",
+    "kind": "company",
+    "name": "Amazon Web Services service feed",
+    "verified": true,
+    "owners": [
+      "aws"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Provider terms apply. No stated reuse licence. Show status and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "apple-services-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Apple services (iCloud, Apple Pay)",
+    "verified": true,
+    "owners": [
+      "apple-services"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "bbc-fallback",
+    "url": "https://news.google.com/rss/search?q=%22BBC%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22BBC%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · BBC",
+    "verified": true,
+    "owners": [
+      "bbc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "bt-fallback",
+    "url": "https://news.google.com/rss/search?q=%22BT%20Group%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22BT%20Group%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · BT",
+    "verified": true,
+    "owners": [
+      "bt"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "cityfibre-fallback",
+    "url": "https://news.google.com/rss/search?q=%22CityFibre%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22CityFibre%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · CityFibre",
+    "verified": true,
+    "owners": [
+      "cityfibre"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "cloudflare-service",
+    "url": "https://www.cloudflarestatus.com/api/v2/summary.json",
+    "home": "https://www.cloudflarestatus.com/",
+    "format": "statuspage-json",
+    "role": "service",
+    "kind": "status",
+    "name": "Cloudflare service feed",
+    "verified": true,
+    "owners": [
+      "cloudflare"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "cloudflare-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Cloudflare%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Cloudflare%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Cloudflare",
+    "verified": true,
+    "owners": [
+      "cloudflare"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "community-fibre-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Community%20Fibre%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Community%20Fibre%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Community Fibre",
+    "verified": true,
+    "owners": [
+      "community-fibre"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "dhl-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22DHL%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22DHL%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · DHL Parcel UK",
+    "verified": true,
+    "owners": [
+      "dhl-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "dpd-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22DPD%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22DPD%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · DPD UK",
+    "verified": true,
+    "owners": [
+      "dpd-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ee-fallback",
+    "url": "https://news.google.com/rss/search?q=%22EE%20mobile%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22EE%20mobile%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · EE",
+    "verified": true,
+    "owners": [
+      "ee"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "emergency-alerts-fallback",
+    "url": "https://news.google.com/rss/search?q=%22UK%20emergency%20alert%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22UK%20emergency%20alert%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Emergency Alerts (phone alerts)",
+    "verified": true,
+    "owners": [
+      "emergency-alerts"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "evri-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Evri%20courier%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Evri%20courier%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Evri",
+    "verified": true,
+    "owners": [
+      "evri"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "fastly-publisher",
+    "url": "https://www.fastly.com/blog_rss.xml",
+    "home": "https://www.fastly.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Fastly updates",
+    "verified": true,
+    "owners": [
+      "fastly"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "gcp-service",
+    "url": "https://status.cloud.google.com/en/feed.atom",
+    "home": "https://status.cloud.google.com/",
+    "format": "atom",
+    "role": "service",
+    "kind": "company",
+    "name": "Google Cloud service feed",
+    "verified": true,
+    "owners": [
+      "gcp"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Provider terms apply. No stated reuse licence. Show status and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "google-workspace-service",
+    "url": "https://www.google.com/appsstatus/dashboard/en-GB/feed.atom",
+    "home": "https://www.google.com/appsstatus/dashboard/",
+    "format": "atom",
+    "role": "service",
+    "kind": "company",
+    "name": "Google Workspace and Gmail service feed",
+    "verified": true,
+    "owners": [
+      "google-workspace"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Provider terms apply. No stated reuse licence. Show status and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "hyperoptic-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Hyperoptic%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Hyperoptic%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Hyperoptic",
+    "verified": true,
+    "owners": [
+      "hyperoptic"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "linx-publisher",
+    "url": "https://www.linx.net/feed/",
+    "home": "https://www.linx.net/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "LINX (London Internet Exchange) updates",
+    "verified": true,
+    "owners": [
+      "linx"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "m365-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Microsoft%20365%20outage%22%20OR%20%22Outlook%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Microsoft%20365%20outage%22%20OR%20%22Outlook%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Microsoft 365",
+    "verified": true,
+    "owners": [
+      "m365"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "azure-service",
+    "url": "https://rssfeed.azure.status.microsoft/en-gb/status/feed/",
+    "home": "https://azure.status.microsoft/en-gb/status",
+    "format": "rss",
+    "role": "service",
+    "kind": "company",
+    "name": "Microsoft Azure service feed",
+    "verified": true,
+    "owners": [
+      "azure"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Provider terms apply. No stated reuse licence. Show status and link back.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "nominet-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Nominet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Nominet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Nominet (.uk domains)",
+    "verified": true,
+    "owners": [
+      "nominet"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "o2-fallback",
+    "url": "https://news.google.com/rss/search?q=%22O2%22%20OR%20%22Virgin%20Media%20O2%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22O2%22%20OR%20%22Virgin%20Media%20O2%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · O2 (Virgin Media O2)",
+    "verified": true,
+    "owners": [
+      "o2"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ofcom-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Ofcom%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Ofcom%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Ofcom",
+    "verified": true,
+    "owners": [
+      "ofcom"
+    ],
+    "sectors": [
+      "communications"
+    ],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "openreach-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Openreach%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Openreach%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Openreach",
+    "verified": true,
+    "owners": [
+      "openreach"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "parcelforce-publisher",
+    "url": "https://www.parcelforce.com/rss.xml",
+    "home": "https://www.parcelforce.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Parcelforce updates",
+    "verified": true,
+    "owners": [
+      "parcelforce"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "plusnet-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Plusnet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Plusnet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Plusnet",
+    "verified": true,
+    "owners": [
+      "plusnet"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "royal-mail-publisher",
+    "url": "https://www.royalmail.com/rss.xml",
+    "home": "https://www.royalmail.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Royal Mail updates",
+    "verified": true,
+    "owners": [
+      "royal-mail"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "sky-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Sky%20broadband%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Sky%20broadband%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Sky (broadband and mobile)",
+    "verified": true,
+    "owners": [
+      "sky"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "talktalk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22TalkTalk%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22TalkTalk%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · TalkTalk",
+    "verified": true,
+    "owners": [
+      "talktalk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "tesco-mobile-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Tesco%20Mobile%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Tesco%20Mobile%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Tesco Mobile",
+    "verified": true,
+    "owners": [
+      "tesco-mobile"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "three-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Three%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Three%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Three UK",
+    "verified": true,
+    "owners": [
+      "three"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ups-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22UPS%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22UPS%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · UPS UK",
+    "verified": true,
+    "owners": [
+      "ups-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "virgin-media-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Virgin%20Media%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Virgin%20Media%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Virgin Media",
+    "verified": true,
+    "owners": [
+      "virgin-media"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "vodafone-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Vodafone%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Vodafone%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Vodafone UK",
+    "verified": true,
+    "owners": [
+      "vodafone"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "yodel-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Yodel%20couriers%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Yodel%20couriers%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Yodel",
+    "verified": true,
+    "owners": [
+      "yodel"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "giffgaff-fallback",
+    "url": "https://news.google.com/rss/search?q=%22giffgaff%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22giffgaff%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · giffgaff",
+    "verified": true,
+    "owners": [
+      "giffgaff"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "avanti-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Avanti%20West%20Coast%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Avanti%20West%20Coast%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Avanti West Coast",
+    "verified": true,
+    "owners": [
+      "avanti"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "birmingham-airport-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Birmingham%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Birmingham%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Birmingham Airport",
+    "verified": true,
+    "owners": [
+      "birmingham-airport"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ba-fallback",
+    "url": "https://news.google.com/rss/search?q=%22British%20Airways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22British%20Airways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · British Airways",
+    "verified": true,
+    "owners": [
+      "ba"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "caa-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Civil%20Aviation%20Authority%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Civil%20Aviation%20Authority%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Civil Aviation Authority",
+    "verified": true,
+    "owners": [
+      "caa"
+    ],
+    "sectors": [
+      "transport"
+    ],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "crosscountry-fallback",
+    "url": "https://news.google.com/rss/search?q=%22CrossCountry%20trains%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22CrossCountry%20trains%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · CrossCountry",
+    "verified": true,
+    "owners": [
+      "crosscountry"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "dft-publisher",
+    "url": "https://www.gov.uk/government/organisations/department-for-transport.atom",
+    "home": "https://www.gov.uk/government/organisations/department-for-transport",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Department for Transport updates",
+    "verified": true,
+    "owners": [
+      "dft"
+    ],
+    "sectors": [
+      "transport"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "edinburgh-airport-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Edinburgh%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Edinburgh%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Edinburgh Airport",
+    "verified": true,
+    "owners": [
+      "edinburgh-airport"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "eurostar-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Eurostar%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Eurostar%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Eurostar",
+    "verified": true,
+    "owners": [
+      "eurostar"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "eurotunnel-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Eurotunnel%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Eurotunnel%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Eurotunnel Le Shuttle",
+    "verified": true,
+    "owners": [
+      "eurotunnel"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "gatwick-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Gatwick%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Gatwick%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Gatwick Airport",
+    "verified": true,
+    "owners": [
+      "gatwick"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "glasgow-airport-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Glasgow%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Glasgow%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Glasgow Airport",
+    "verified": true,
+    "owners": [
+      "glasgow-airport"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "gwr-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Great%20Western%20Railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Great%20Western%20Railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Great Western Railway",
+    "verified": true,
+    "owners": [
+      "gwr"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "heathrow-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Heathrow%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Heathrow%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Heathrow Airport",
+    "verified": true,
+    "owners": [
+      "heathrow"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "lner-fallback",
+    "url": "https://news.google.com/rss/search?q=%22LNER%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22LNER%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · LNER",
+    "verified": true,
+    "owners": [
+      "lner"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "luton-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Luton%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Luton%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · London Luton Airport",
+    "verified": true,
+    "owners": [
+      "luton"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "manchester-airport-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Manchester%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Manchester%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Manchester Airport",
+    "verified": true,
+    "owners": [
+      "manchester-airport"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nats-publisher",
+    "url": "https://www.nats.aero/feed/",
+    "home": "https://www.nats.aero/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "NATS (air traffic control) updates",
+    "verified": true,
+    "owners": [
+      "nats"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "national-highways-fallback",
+    "url": "https://news.google.com/rss/search?q=%22National%20Highways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22National%20Highways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · National Highways",
+    "verified": true,
+    "owners": [
+      "national-highways"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "national-rail-fallback",
+    "url": "https://news.google.com/rss/search?q=%22National%20Rail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22National%20Rail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · National Rail",
+    "verified": true,
+    "owners": [
+      "national-rail"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "network-rail-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Network%20Rail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Network%20Rail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Network Rail",
+    "verified": true,
+    "owners": [
+      "network-rail"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "northern-publisher",
+    "url": "https://www.northernrailway.co.uk/rss.xml",
+    "home": "https://www.northernrailway.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Northern Trains updates",
+    "verified": true,
+    "owners": [
+      "northern"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "dover-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Port%20of%20Dover%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Port%20of%20Dover%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Port of Dover",
+    "verified": true,
+    "owners": [
+      "dover"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "felixstowe-publisher",
+    "url": "https://www.portoffelixstowe.co.uk/feed/",
+    "home": "https://www.portoffelixstowe.co.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Port of Felixstowe updates",
+    "verified": true,
+    "owners": [
+      "felixstowe"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "scotrail-fallback",
+    "url": "https://news.google.com/rss/search?q=%22ScotRail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22ScotRail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · ScotRail",
+    "verified": true,
+    "owners": [
+      "scotrail"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "southeastern-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Southeastern%20railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Southeastern%20railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Southeastern",
+    "verified": true,
+    "owners": [
+      "southeastern"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "gtr-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Thameslink%22%20OR%20%22Southern%20Railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Thameslink%22%20OR%20%22Southern%20Railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Southern and Thameslink (GTR)",
+    "verified": true,
+    "owners": [
+      "gtr"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "stansted-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Stansted%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Stansted%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Stansted Airport",
+    "verified": true,
+    "owners": [
+      "stansted"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "transpennine-fallback",
+    "url": "https://news.google.com/rss/search?q=%22TransPennine%20Express%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22TransPennine%20Express%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · TransPennine Express",
+    "verified": true,
+    "owners": [
+      "transpennine"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "tfl-service",
+    "url": "https://api.tfl.gov.uk/Line/Mode/tube,dlr,overground,elizabeth-line,tram/Status",
+    "home": "https://tfl.gov.uk/tube-dlr-overground/status/",
+    "format": "json-api",
+    "role": "service",
+    "kind": "status",
+    "name": "Transport for London service feed",
+    "verified": true,
+    "owners": [
+      "tfl"
+    ],
+    "sectors": [],
+    "licences": [
+      "TfL open data terms. Needs attribution (Powered by TfL Data). Check terms before commercial use.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10
+  },
+  {
+    "id": "tfl-fallback",
+    "url": "https://news.google.com/rss/search?q=%22TfL%22%20OR%20%22Transport%20for%20London%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22TfL%22%20OR%20%22Transport%20for%20London%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Transport for London",
+    "verified": true,
+    "owners": [
+      "tfl"
+    ],
+    "sectors": [],
+    "licences": [
+      "TfL open data terms. Needs attribution (Powered by TfL Data). Check terms before commercial use.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "easyjet-fallback",
+    "url": "https://news.google.com/rss/search?q=%22easyJet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22easyJet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · easyJet",
+    "verified": true,
+    "owners": [
+      "easyjet"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "aldi-uk-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Aldi%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Aldi%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Aldi UK",
+    "verified": true,
+    "owners": [
+      "aldi-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "asda-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Asda%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Asda%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Asda",
+    "verified": true,
+    "owners": [
+      "asda"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "co-op-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Co-op%22%20OR%20%22Co-operative%20Group%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Co-op%22%20OR%20%22Co-operative%20Group%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Co-op",
+    "verified": true,
+    "owners": [
+      "co-op"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "defra-publisher",
+    "url": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs.atom",
+    "home": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Defra updates",
+    "verified": true,
+    "owners": [
+      "defra"
+    ],
+    "sectors": [
+      "food"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "deliveroo-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Deliveroo%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Deliveroo%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Deliveroo",
+    "verified": true,
+    "owners": [
+      "deliveroo"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "fsa-publisher",
+    "url": "https://data.food.gov.uk/food-alerts/id",
+    "home": "https://www.food.gov.uk/",
+    "format": "json-api",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Food Standards Agency updates",
+    "verified": true,
+    "owners": [
+      "fsa"
+    ],
+    "sectors": [
+      "food"
+    ],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "iceland-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Iceland%20Foods%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Iceland%20Foods%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Iceland Foods",
+    "verified": true,
+    "owners": [
+      "iceland"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "just-eat-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Just%20Eat%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Just%20Eat%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Just Eat",
+    "verified": true,
+    "owners": [
+      "just-eat"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "lidl-gb-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Lidl%20GB%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Lidl%20GB%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Lidl GB",
+    "verified": true,
+    "owners": [
+      "lidl-gb"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "marks-spencer-fallback",
+    "url": "https://news.google.com/rss/search?q=%22M%26S%22%20OR%20%22Marks%20and%20Spencer%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22M%26S%22%20OR%20%22Marks%20and%20Spencer%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · M&S",
+    "verified": true,
+    "owners": [
+      "marks-spencer"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "morrisons-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Morrisons%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Morrisons%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Morrisons",
+    "verified": true,
+    "owners": [
+      "morrisons"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ocado-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Ocado%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Ocado%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Ocado",
+    "verified": true,
+    "owners": [
+      "ocado"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "sainsburys-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Sainsbury%27s%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Sainsbury%27s%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Sainsbury’s",
+    "verified": true,
+    "owners": [
+      "sainsburys"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "tesco-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Tesco%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Tesco%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Tesco",
+    "verified": true,
+    "owners": [
+      "tesco"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "uber-eats-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Uber%20Eats%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Uber%20Eats%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Uber Eats",
+    "verified": true,
+    "owners": [
+      "uber-eats"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "waitrose-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Waitrose%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Waitrose%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Waitrose",
+    "verified": true,
+    "owners": [
+      "waitrose"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "999-fallback",
+    "url": "https://news.google.com/rss/search?q=%22999%20outage%22%20OR%20%22999%20emergency%20calls%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22999%20outage%22%20OR%20%22999%20emergency%20calls%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · 999 emergency calls",
+    "verified": true,
+    "owners": [
+      "999"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "airwave-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Airwave%20emergency%20radio%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Airwave%20emergency%20radio%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Airwave (emergency radio)",
+    "verified": true,
+    "owners": [
+      "airwave"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ea-floods-fallback",
+    "url": "https://news.google.com/rss/search?q=%22flood%20warning%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22flood%20warning%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Flood warnings (Environment Agency)",
+    "verified": true,
+    "owners": [
+      "ea-floods"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3. Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "london-ambulance-publisher",
+    "url": "https://www.londonambulance.nhs.uk/feed/",
+    "home": "https://www.londonambulance.nhs.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "London Ambulance Service updates",
+    "verified": true,
+    "owners": [
+      "london-ambulance"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "lfb-fallback",
+    "url": "https://news.google.com/rss/search?q=%22London%20Fire%20Brigade%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22London%20Fire%20Brigade%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · London Fire Brigade",
+    "verified": true,
+    "owners": [
+      "lfb"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "mca-publisher",
+    "url": "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency.atom",
+    "home": "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Maritime and Coastguard Agency updates",
+    "verified": true,
+    "owners": [
+      "mca"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "met-weather-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Met%20Office%20warning%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Met%20Office%20warning%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Met Office weather warnings",
+    "verified": true,
+    "owners": [
+      "met-weather"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "met-police-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Metropolitan%20Police%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Metropolitan%20Police%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Metropolitan Police",
+    "verified": true,
+    "owners": [
+      "met-police"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nfcc-publisher",
+    "url": "https://www.nationalfirechiefs.org.uk/feed/",
+    "home": "https://www.nationalfirechiefs.org.uk/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "National Fire Chiefs Council updates",
+    "verified": true,
+    "owners": [
+      "nfcc"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "rnli-fallback",
+    "url": "https://news.google.com/rss/search?q=%22RNLI%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22RNLI%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · RNLI",
+    "verified": true,
+    "owners": [
+      "rnli"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "edf-nuclear-fallback",
+    "url": "https://news.google.com/rss/search?q=%22EDF%20nuclear%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22EDF%20nuclear%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · EDF Nuclear Generation",
+    "verified": true,
+    "owners": [
+      "edf-nuclear"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "nda-publisher",
+    "url": "https://www.gov.uk/government/organisations/nuclear-decommissioning-authority.atom",
+    "home": "https://www.gov.uk/government/organisations/nuclear-decommissioning-authority",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Nuclear Decommissioning Authority updates",
+    "verified": true,
+    "owners": [
+      "nda"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "onr-publisher",
+    "url": "https://www.gov.uk/government/organisations/office-for-nuclear-regulation.atom",
+    "home": "https://www.onr.org.uk/",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "Office for Nuclear Regulation updates",
+    "verified": true,
+    "owners": [
+      "onr"
+    ],
+    "sectors": [
+      "nuclear"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "sellafield-publisher",
+    "url": "https://www.gov.uk/government/organisations/sellafield-ltd.atom",
+    "home": "https://www.gov.uk/government/organisations/sellafield-ltd",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Sellafield updates",
+    "verified": true,
+    "owners": [
+      "sellafield"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "urenco-publisher",
+    "url": "https://www.urenco.com/news/rss.xml",
+    "home": "https://www.urenco.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Urenco UK updates",
+    "verified": true,
+    "owners": [
+      "urenco"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "cf-fertilisers-fallback",
+    "url": "https://news.google.com/rss/search?q=%22CF%20Fertilisers%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22CF%20Fertilisers%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · CF Fertilisers UK",
+    "verified": true,
+    "owners": [
+      "cf-fertilisers"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "cia-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Chemical%20Industries%20Association%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Chemical%20Industries%20Association%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Chemical Industries Association",
+    "verified": true,
+    "owners": [
+      "cia"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "hse-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Health%20and%20Safety%20Executive%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Health%20and%20Safety%20Executive%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Health and Safety Executive",
+    "verified": true,
+    "owners": [
+      "hse"
+    ],
+    "sectors": [
+      "chemicals"
+    ],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "ineos-fallback",
+    "url": "https://news.google.com/rss/search?q=%22INEOS%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22INEOS%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · INEOS",
+    "verified": true,
+    "owners": [
+      "ineos"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "awe-publisher",
+    "url": "https://www.gov.uk/government/organisations/atomic-weapons-establishment.atom",
+    "home": "https://www.gov.uk/government/organisations/atomic-weapons-establishment",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Atomic Weapons Establishment updates",
+    "verified": true,
+    "owners": [
+      "awe"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "bae-fallback",
+    "url": "https://news.google.com/rss/search?q=%22BAE%20Systems%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22BAE%20Systems%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · BAE Systems",
+    "verified": true,
+    "owners": [
+      "bae"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "babcock-publisher",
+    "url": "https://www.babcockinternational.com/feed/",
+    "home": "https://www.babcockinternational.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Babcock International updates",
+    "verified": true,
+    "owners": [
+      "babcock"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "des-publisher",
+    "url": "https://www.gov.uk/government/organisations/defence-equipment-and-support.atom",
+    "home": "https://www.gov.uk/government/organisations/defence-equipment-and-support",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Defence Equipment and Support updates",
+    "verified": true,
+    "owners": [
+      "des"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "mod-publisher",
+    "url": "https://www.gov.uk/government/organisations/ministry-of-defence.atom",
+    "home": "https://www.gov.uk/government/organisations/ministry-of-defence",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Ministry of Defence updates",
+    "verified": true,
+    "owners": [
+      "mod"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "rolls-royce-publisher",
+    "url": "https://www.rolls-royce.com/rss.xml",
+    "home": "https://www.rolls-royce.com/",
+    "format": "rss",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Rolls-Royce updates",
+    "verified": true,
+    "owners": [
+      "rolls-royce"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "veterans-uk-publisher",
+    "url": "https://www.gov.uk/government/organisations/veterans-uk.atom",
+    "home": "https://www.gov.uk/government/organisations/veterans-uk",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "company",
+    "name": "Veterans UK updates",
+    "verified": true,
+    "owners": [
+      "veterans-uk"
+    ],
+    "sectors": [],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Sector watch: no public service status exists. Show news only and never a Clear sun."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "oneweb-fallback",
+    "url": "https://news.google.com/rss/search?q=%22OneWeb%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22OneWeb%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Eutelsat OneWeb",
+    "verified": true,
+    "owners": [
+      "oneweb"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "inmarsat-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Inmarsat%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Inmarsat%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Inmarsat",
+    "verified": true,
+    "owners": [
+      "inmarsat"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "met-space-weather-fallback",
+    "url": "https://news.google.com/rss/search?q=%22space%20weather%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22space%20weather%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Met Office space weather",
+    "verified": true,
+    "owners": [
+      "met-space-weather"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "npl-fallback",
+    "url": "https://news.google.com/rss/search?q=%22National%20Physical%20Laboratory%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22National%20Physical%20Laboratory%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · National Physical Laboratory (UK time)",
+    "verified": true,
+    "owners": [
+      "npl"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "os-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Ordnance%20Survey%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Ordnance%20Survey%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Ordnance Survey",
+    "verified": true,
+    "owners": [
+      "os"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "uk-space-agency-publisher",
+    "url": "https://www.gov.uk/government/organisations/uk-space-agency.atom",
+    "home": "https://www.gov.uk/government/organisations/uk-space-agency",
+    "format": "atom",
+    "role": "publisher",
+    "kind": "news",
+    "name": "UK Space Agency updates",
+    "verified": true,
+    "owners": [
+      "uk-space-agency"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "licences": [
+      "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 30
+  },
+  {
+    "id": "amazon-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Amazon%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Amazon%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Amazon UK",
+    "verified": true,
+    "owners": [
+      "amazon"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "cox-cox-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Cox%20and%20Cox%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Cox%20and%20Cox%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Cox & Cox",
+    "verified": true,
+    "owners": [
+      "cox-cox"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "john-lewis-fallback",
+    "url": "https://news.google.com/rss/search?q=%22John%20Lewis%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22John%20Lewis%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · John Lewis",
+    "verified": true,
+    "owners": [
+      "john-lewis"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  },
+  {
+    "id": "next-fallback",
+    "url": "https://news.google.com/rss/search?q=%22Next%20plc%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "home": "https://news.google.com/rss/search?q=%22Next%20plc%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
+    "format": "rss",
+    "role": "fallback",
+    "kind": "news",
+    "name": "Google News search (fallback) · Next",
+    "verified": true,
+    "owners": [
+      "next"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 180
+  }
+]

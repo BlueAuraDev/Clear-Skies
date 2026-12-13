@@ -1,0 +1,58 @@
+import places from "../shared/places.json" with { type: "json" };
+import { readSnapshot } from "./collect.mjs";
+export async function api(req, db) {
+  const path = new URL(req.url).pathname;
+  const reply = (body, status = 200) =>
+    Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (path === "/api/forecast" && req.method === "GET")
+    return reply((await readSnapshot(db)) ?? { rows: [], at: null });
+  if (path.startsWith("/api/history/") && req.method === "GET") {
+    const id = path.slice("/api/history/".length);
+    if (!places.some((p) => p.id === id && !p.local)) return reply({}, 404);
+    return reply(
+      (
+        await db.all(
+          "SELECT data FROM events WHERE organisation=? ORDER BY observed DESC LIMIT 12",
+          id,
+        )
+      ).map((r) => JSON.parse(r.data)),
+    );
+  }
+  if (path === "/api/corrections" && req.method === "POST") {
+    if (new URL(req.url).origin !== req.headers.get("origin"))
+      return reply({}, 403);
+    if (req.headers.get("content-type") !== "application/json")
+      return reply({}, 415);
+    const body = await req.text();
+    if (body.length > 1800) return reply({}, 413);
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      return reply({}, 400);
+    }
+    if (
+      !places.some((p) => p.id === data?.id) ||
+      typeof data.message !== "string" ||
+      !data.message.trim() ||
+      data.message.length > 500
+    )
+      return reply({}, 400);
+    const now = Date.now();
+    const saved = await db.run(
+      "INSERT INTO corrections SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM corrections WHERE created>?) < 10",
+      crypto.randomUUID(),
+      data.id,
+      data.message.trim(),
+      now,
+      now - 60000,
+    );
+    if (!saved.changes)
+      return Response.json(
+        { saved: false },
+        { status: 429, headers: { "Retry-After": "60" } },
+      );
+    return reply({ saved: true }, 201);
+  }
+  return reply({}, 404);
+}

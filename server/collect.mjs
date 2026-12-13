@@ -1,0 +1,262 @@
+import places from "../shared/places.json" with { type: "json" };
+import feeds from "../shared/feeds.json" with { type: "json" };
+import { readFeed } from "./feed.mjs";
+
+import { matches } from "./match.mjs";
+import { snapshot, londonDay, sectorSource } from "./forecast.mjs";
+export { matches, londonDay };
+export { blank } from "./public-copy.mjs";
+const MIN = 60000,
+  DAY = 1440 * MIN,
+  cap = 10;
+export async function readSnapshot(db) {
+  const r = await db.get("SELECT payload FROM snapshots WHERE id=?", "latest");
+  return r ? JSON.parse(r.payload) : null;
+}
+async function digest(value) {
+  return Array.from(
+    new Uint8Array(
+      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)),
+    ),
+    (b) => b.toString(16).padStart(2, "0"),
+  ).join("");
+}
+async function register(db, registry, directory) {
+  const raw = JSON.stringify(registry),
+    rawPlaces = JSON.stringify(directory),
+    key = await digest(raw + rawPlaces);
+  if (await db.get("SELECT id FROM snapshots WHERE id=?", "directory-" + key))
+    return;
+  for (const [table, list] of [
+    ["sources", registry],
+    ["organisations", directory],
+  ]) {
+    for (let i = 0; i < list.length; i += 20) {
+      const sql =
+        table === "sources"
+          ? "INSERT OR REPLACE INTO sources SELECT json_extract(value,'$.id'),json_extract(value,'$.url'),value FROM json_each(?)"
+          : "INSERT OR REPLACE INTO organisations SELECT json_extract(value,'$.id'),json_extract(value,'$.name'),json_extract(value,'$.sector'),value FROM json_each(?)";
+      await db.run(sql, JSON.stringify(list.slice(i, i + 20)));
+    }
+  }
+  await db.run(
+    "INSERT OR REPLACE INTO snapshots VALUES(?,?)",
+    "directory-" + key,
+    "{}",
+  );
+}
+export async function poll(db, registry, now, read, limit) {
+  const saved = new Map(
+    (await db.all("SELECT * FROM feed_checks")).map((r) => [r.id, r]),
+  );
+  const due = registry.filter(
+    (s) => s.verified && (!saved.has(s.id) || saved.get(s.id).due <= now),
+  );
+  // Oldest due first within each pool. Separate slots keep search fallbacks from delaying status checks.
+  const oldest = (a, b) =>
+    (saved.get(a.id)?.due ?? 0) - (saved.get(b.id)?.due ?? 0);
+  const selection = [
+    ...due
+      .filter((s) => s.role === "service")
+      .sort(oldest)
+      .slice(0, 14),
+    ...due
+      .filter((s) => !["service", "fallback"].includes(s.role))
+      .sort(oldest)
+      .slice(0, 24),
+    ...due
+      .filter((s) => s.role === "fallback")
+      .sort(oldest)
+      .slice(0, 7),
+  ].slice(0, limit);
+  let cursor = 0;
+  async function worker() {
+    while (cursor < selection.length) {
+      const source = selection[cursor++];
+      let dueAt = now + source.interval * MIN,
+        ok = 0,
+        success = saved.get(source.id)?.success ?? null,
+        data = saved.get(source.id)?.data ?? null;
+      try {
+        const result = await read(source);
+        data = JSON.stringify({
+          ...result,
+          items: result.items
+            .filter(
+              (i) =>
+                source.kind === "status" || Date.parse(i.date) >= now - 3 * DAY,
+            )
+            .slice(0, 60),
+        });
+        success = now;
+        ok = 1;
+      } catch (e) {
+        dueAt = Math.max(dueAt, e.retryAt || 0);
+      }
+      await db.run(
+        "INSERT OR REPLACE INTO feed_checks VALUES(?,?,?,?,?,?)",
+        source.id,
+        now,
+        success,
+        dueAt,
+        ok,
+        data,
+      );
+      saved.set(source.id, { success, ok, data });
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
+  return registry
+    .filter((s) => s.verified)
+    .map((source) => {
+      const s = saved.get(source.id);
+      return {
+        source,
+        data: s?.data ? JSON.parse(s.data) : { items: [] },
+        success: s?.success || null,
+        ok:
+          !!s?.ok && now - s.success <= Math.max(3 * source.interval, 40) * MIN,
+      };
+    });
+}
+export async function collect(db, env, options = {}) {
+  const now = options.now ?? Date.now(),
+    token = crypto.randomUUID(),
+    registry = options.feeds ?? feeds,
+    directory = options.places ?? places;
+  const lock = await db.run(
+    "INSERT INTO lease VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token,expires=excluded.expires WHERE lease.expires < ?",
+    token,
+    now + 10 * MIN,
+    now,
+  );
+  if (!lock.changes) return null;
+  try {
+    await register(db, registry, directory);
+    const prior = await readSnapshot(db);
+    const checks = await poll(
+      db,
+      registry,
+      now,
+      options.read ?? readFeed,
+      options.limit ?? 45,
+    );
+    const items = new Map();
+    for (const c of checks.filter((c) => c.ok)) {
+      for (const item of c.data.items) {
+        const age = now - Date.parse(item.date);
+        if (age < -5 * MIN || (c.source.kind !== "status" && age > 3 * DAY))
+          continue;
+        const candidates = directory.filter(
+          (p) =>
+            !p.local &&
+            ((c.source.owners.includes(p.id) && c.source.role !== "fallback") ||
+              ((c.source.role === "national" ||
+                c.source.owners.includes(p.id) ||
+                sectorSource(c.source, p)) &&
+                matches(p, item))),
+        );
+        if (!candidates.length) continue;
+        const key = JSON.stringify([item.url, item.title, item.date]);
+        const entry = items.get(key) || { item, contexts: new Map() };
+        for (const p of candidates) {
+          const owner = c.source.owners.includes(p.id),
+            source = owner ? c.source : { ...c.source, kind: "news" };
+          const prev = entry.contexts.get(p.id);
+          if (!prev || prev.source.kind === "news")
+            entry.contexts.set(p.id, { p, source, success: c.success });
+        }
+        items.set(key, entry);
+      }
+    }
+    const signals = [],
+      pending = new Set();
+    let calls = 0;
+    for (const [identity, entry] of items) {
+      const contexts = [...entry.contexts.values()],
+        key = await digest(
+          JSON.stringify([
+            3,
+            identity,
+            entry.item.excerpt,
+            contexts.map((c) => c.p.id).sort(),
+          ]),
+        );
+      const row = await db.get("SELECT result FROM cache WHERE id=?", key);
+      let result;
+      try {
+        if (row) result = JSON.parse(row.result);
+        else {
+          if (!options.classify || calls >= cap) throw Error("Pending");
+          calls++;
+          result = await options.classify(
+            env,
+            entry.item,
+            contexts.map((c) => c.p),
+            contexts[0].source,
+          );
+          await db.run(
+            "INSERT OR IGNORE INTO cache VALUES(?,?,?)",
+            key,
+            JSON.stringify(result),
+            now,
+          );
+        }
+      } catch {
+        for (const c of contexts) pending.add(c.p.id);
+        continue;
+      }
+      for (const report of result.reports) {
+        const c = entry.contexts.get(report.organisation);
+        if (c) signals.push({ ...c, report, item: entry.item });
+      }
+    }
+    const view = snapshot({
+      places: directory,
+      prior: prior?.version === 2 ? prior : null,
+      checks,
+      signals,
+      pending,
+      now,
+    });
+    const priorById = new Map(
+      (prior?.version === 2 ? prior.rows : []).map((r) => [r.id, r]),
+    );
+    const changes = view.rows
+      .filter(
+        (r) =>
+          r.level >= 0 &&
+          (priorById.get(r.id)?.level !== r.level ||
+            priorById.get(r.id)?.evidence !== r.evidence),
+      )
+      .map((r) => ({
+        id: r.id + "-" + view.at,
+        org: r.id,
+        observed: view.at,
+        level: r.level,
+        summary: r.summary,
+        url: r.evidence,
+      }));
+    for (let i = 0; i < changes.length; i += 30)
+      await db.run(
+        "INSERT OR IGNORE INTO events SELECT json_extract(value,'$.id'),json_extract(value,'$.org'),json_extract(value,'$.observed'),json_extract(value,'$.level'),value FROM json_each(?)",
+        JSON.stringify(changes.slice(i, i + 30)),
+      );
+    const json = JSON.stringify(view);
+    await db.run(
+      "INSERT OR REPLACE INTO snapshots VALUES(?,?),(?,?)",
+      "latest",
+      json,
+      view.day,
+      json,
+    );
+    await db.run("DELETE FROM cache WHERE created<?", now - 30 * DAY);
+    await db.run(
+      "DELETE FROM snapshots WHERE id GLOB '????-??-??' AND id<?",
+      londonDay(now - 30 * DAY),
+    );
+    return view;
+  } finally {
+    await db.run("DELETE FROM lease WHERE token=?", token);
+  }
+}

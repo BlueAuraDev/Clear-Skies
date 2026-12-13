@@ -1,0 +1,5839 @@
+[
+  {
+    "id": "british-gas",
+    "name": "British Gas",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.britishgas.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "British Gas"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "cadent",
+    "name": "Cadent Gas",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://cadentgas.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Cadent"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "centrica",
+    "name": "Centrica",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.centrica.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Centrica"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "desnz",
+    "name": "Department for Energy Security and Net Zero",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "DESNZ"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "drax",
+    "name": "Drax",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.drax.com/",
+    "status": "",
+    "newsroom": "https://www.drax.com/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.drax.com/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Drax"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "eon-next",
+    "name": "E.ON Next",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.eonnext.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "E.ON Next"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "edf",
+    "name": "EDF (supplier)",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.edfenergy.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "EDF Energy"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "enwl",
+    "name": "Electricity North West",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.enwl.co.uk/",
+    "status": "https://www.enwl.co.uk/power-cuts/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.enwl.co.uk/power-cuts/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Electricity North West"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "esso",
+    "name": "Esso",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.esso.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Esso"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Fuel"
+    ]
+  },
+  {
+    "id": "neso",
+    "name": "NESO (National Energy System Operator)",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.neso.energy/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "National Grid ESO",
+      "NESO"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "nie",
+    "name": "NIE Networks",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.nienetworks.co.uk/",
+    "status": "https://www.nienetworks.co.uk/power-cuts",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.nienetworks.co.uk/power-cuts",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "NIE Networks"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "national-gas",
+    "name": "National Gas Transmission",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.nationalgas.com/",
+    "status": "",
+    "newsroom": "https://www.nationalgas.com/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.nationalgas.com/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "National Gas"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "national-grid-et",
+    "name": "National Grid (electricity transmission)",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.nationalgrid.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "National Grid"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "nged",
+    "name": "National Grid Electricity Distribution",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.nationalgrid.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "National Grid Electricity Distribution"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "ngn",
+    "name": "Northern Gas Networks",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.northerngasnetworks.co.uk/",
+    "status": "",
+    "newsroom": "https://www.northerngasnetworks.co.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.northerngasnetworks.co.uk/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Northern Gas Networks"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "npg",
+    "name": "Northern Powergrid",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.northernpowergrid.com/",
+    "status": "https://www.northernpowergrid.com/power-cuts",
+    "newsroom": "https://www.northernpowergrid.com/rss.xml",
+    "status_page": {
+      "url": "https://www.northernpowergrid.com/power-cuts",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": {
+      "url": "https://www.northernpowergrid.com/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Northern Powergrid"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "ovo",
+    "name": "OVO Energy",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.ovoenergy.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "OVO Energy"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "octopus",
+    "name": "Octopus Energy",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://octopus.energy/",
+    "status": "https://status.octopus.energy/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.octopus.energy/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Octopus Energy"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "ofgem",
+    "name": "Ofgem",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.ofgem.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Ofgem"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "pra",
+    "name": "Petrol Retailers Association",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.pra.org.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Petrol Retailers Association"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Fuel"
+    ]
+  },
+  {
+    "id": "sgn",
+    "name": "SGN",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.sgn.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "SGN"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "spen",
+    "name": "SP Energy Networks",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.spenergynetworks.co.uk/",
+    "status": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "SP Energy Networks"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "sse",
+    "name": "SSE",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.sse.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "SSE"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "ssen",
+    "name": "SSEN Distribution",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.ssen.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "SSEN",
+      "Scottish and Southern Electricity Networks"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "scottishpower",
+    "name": "ScottishPower",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.scottishpower.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "ScottishPower"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "shell-uk",
+    "name": "Shell (UK forecourts)",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.shell.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Shell UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Fuel"
+    ]
+  },
+  {
+    "id": "shell-energy",
+    "name": "Shell Energy",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.shellenergy.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Shell Energy"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "ukpn",
+    "name": "UK Power Networks",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.ukpowernetworks.co.uk/",
+    "status": "https://www.ukpowernetworks.co.uk/power-cut",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.ukpowernetworks.co.uk/power-cut",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "UK Power Networks"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "utilita",
+    "name": "Utilita",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://utilita.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Utilita"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Energy suppliers"
+    ]
+  },
+  {
+    "id": "wwu",
+    "name": "Wales & West Utilities",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.wwutilities.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Wales and West Utilities"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Grid and networks"
+    ]
+  },
+  {
+    "id": "bp-uk",
+    "name": "bp (UK forecourts)",
+    "category": "Energy",
+    "sector": "energy",
+    "website": "https://www.bp.com/en_gb/united-kingdom.html",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "bp UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Fuel"
+    ]
+  },
+  {
+    "id": "affinity-water",
+    "name": "Affinity Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.affinitywater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Affinity Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "anglian-water",
+    "name": "Anglian Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.anglianwater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Anglian Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "bristol-water",
+    "name": "Bristol Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.bristolwater.co.uk/",
+    "status": "",
+    "newsroom": "https://www.bristolwater.co.uk/news/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.bristolwater.co.uk/news/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Bristol Water"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "cambridge-water",
+    "name": "Cambridge Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.cambridge-water.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Cambridge Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "dwi",
+    "name": "Drinking Water Inspectorate",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.dwi.gov.uk/",
+    "status": "",
+    "newsroom": "https://www.dwi.gov.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.dwi.gov.uk/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Drinking Water Inspectorate"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "welsh-water",
+    "name": "Dŵr Cymru Welsh Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.dwrcymru.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Welsh Water",
+      "Dwr Cymru"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "environment-agency",
+    "name": "Environment Agency",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.gov.uk/government/organisations/environment-agency",
+    "status": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+    "newsroom": "https://www.gov.uk/government/organisations/environment-agency.atom",
+    "status_page": {
+      "url": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+      "kind": "json-api",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+      "licence": "Open Government Licence v3. Free to reuse with attribution."
+    },
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/environment-agency.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Environment Agency"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "hafren-dyfrdwy",
+    "name": "Hafren Dyfrdwy",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.hdcymru.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Hafren Dyfrdwy"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "ni-water",
+    "name": "NI Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.niwater.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NI Water",
+      "Northern Ireland Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "northumbrian-water",
+    "name": "Northumbrian Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.nwl.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Northumbrian Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "ofwat",
+    "name": "Ofwat",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.ofwat.gov.uk/",
+    "status": "",
+    "newsroom": "https://www.ofwat.gov.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.ofwat.gov.uk/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Ofwat"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "portsmouth-water",
+    "name": "Portsmouth Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.portsmouthwater.co.uk/",
+    "status": "",
+    "newsroom": "https://www.portsmouthwater.co.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.portsmouthwater.co.uk/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Portsmouth Water"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "ses-water",
+    "name": "SES Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.seswater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "SES Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "scottish-water",
+    "name": "Scottish Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.scottishwater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Scottish Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "severn-trent",
+    "name": "Severn Trent",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.stwater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Severn Trent"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "south-east-water",
+    "name": "South East Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.southeastwater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "South East Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "south-staffs-water",
+    "name": "South Staffs Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.south-staffs-water.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "South Staffs Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "south-west-water",
+    "name": "South West Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.southwestwater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "South West Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "southern-water",
+    "name": "Southern Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.southernwater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Southern Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "thames-water",
+    "name": "Thames Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.thameswater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Thames Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "united-utilities",
+    "name": "United Utilities",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.unitedutilities.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "United Utilities"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "wessex-water",
+    "name": "Wessex Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.wessexwater.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Wessex Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "yorkshire-water",
+    "name": "Yorkshire Water",
+    "category": "Water",
+    "sector": "water",
+    "website": "https://www.yorkshirewater.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Yorkshire Water"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Water companies"
+    ]
+  },
+  {
+    "id": "adyen",
+    "name": "Adyen",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.adyen.com/",
+    "status": "https://status.adyen.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.adyen.com/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Adyen"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "boe",
+    "name": "Bank of England",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.bankofengland.co.uk/",
+    "status": "",
+    "newsroom": "https://www.bankofengland.co.uk/rss/news",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.bankofengland.co.uk/rss/news",
+      "kind": "rss",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Bank of England"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "bank-of-scotland",
+    "name": "Bank of Scotland",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.bankofscotland.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Bank of Scotland"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "barclays",
+    "name": "Barclays",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.barclays.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Barclays"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "chaps",
+    "name": "CHAPS (Bank of England)",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.bankofengland.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "CHAPS payments"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "chase-uk",
+    "name": "Chase UK",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.chase.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Chase UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "co-op-bank",
+    "name": "Co-operative Bank",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.co-operativebank.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Co-operative Bank"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "fps",
+    "name": "Faster Payments",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.wearepay.uk/",
+    "status": "",
+    "newsroom": "https://www.wearepay.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.wearepay.uk/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Faster Payments"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "fca",
+    "name": "Financial Conduct Authority",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.fca.org.uk/",
+    "status": "",
+    "newsroom": "https://www.fca.org.uk/news/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.fca.org.uk/news/rss.xml",
+      "kind": "rss",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "FCA",
+      "Financial Conduct Authority"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "first-direct",
+    "name": "First Direct",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.firstdirect.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "First Direct"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "hmt",
+    "name": "HM Treasury",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.gov.uk/government/organisations/hm-treasury",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/hm-treasury.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/hm-treasury.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "HM Treasury"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "hsbc",
+    "name": "HSBC UK",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.hsbc.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "HSBC UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "halifax",
+    "name": "Halifax",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.halifax.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Halifax bank"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "link",
+    "name": "LINK cash machines",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.link.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "LINK ATM",
+      "LINK cash machines"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "lloyds",
+    "name": "Lloyds Bank",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.lloydsbank.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Lloyds Bank"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "lse",
+    "name": "London Stock Exchange",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.londonstockexchange.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "London Stock Exchange"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "mastercard-uk",
+    "name": "Mastercard (UK)",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.mastercard.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Mastercard"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "metro-bank",
+    "name": "Metro Bank",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.metrobankonline.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Metro Bank"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "monzo",
+    "name": "Monzo",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://monzo.com/",
+    "status": "https://monzo.statuspage.io/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://monzo.statuspage.io/",
+      "kind": "statuspage-json",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://monzo.statuspage.io/api/v2/summary.json",
+      "licence": "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Monzo"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "natwest",
+    "name": "NatWest",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.natwest.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NatWest"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "nationwide",
+    "name": "Nationwide Building Society",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.nationwide.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Nationwide Building Society"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "open-banking",
+    "name": "Open Banking",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.openbanking.org.uk/",
+    "status": "",
+    "newsroom": "https://www.openbanking.org.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.openbanking.org.uk/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Open Banking"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "pay-uk",
+    "name": "Pay.UK (Bacs and Faster Payments)",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.wearepay.uk/",
+    "status": "",
+    "newsroom": "https://www.wearepay.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.wearepay.uk/feed/",
+      "kind": "rss",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Pay.UK",
+      "Bacs",
+      "Faster Payments"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "paypal",
+    "name": "PayPal",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.paypal.com/uk/home",
+    "status": "https://www.paypal-status.com/product/production",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.paypal-status.com/product/production",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "PayPal"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "post-office",
+    "name": "Post Office (banking and cash)",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.postoffice.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Post Office"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "revolut",
+    "name": "Revolut",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.revolut.com/en-GB/",
+    "status": "https://status.revolut.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.revolut.com/",
+      "kind": "html",
+      "verified": false,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text.",
+      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Revolut"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "rbs",
+    "name": "Royal Bank of Scotland",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.rbs.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Royal Bank of Scotland"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "santander-uk",
+    "name": "Santander UK",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.santander.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Santander UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "starling",
+    "name": "Starling Bank",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.starlingbank.com/",
+    "status": "https://status.starlingbank.com/",
+    "newsroom": "https://www.starlingbank.com/rss-news.xml",
+    "status_page": {
+      "url": "https://status.starlingbank.com/",
+      "kind": "html",
+      "verified": false,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text.",
+      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+    },
+    "news_feed": {
+      "url": "https://www.starlingbank.com/rss-news.xml",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Starling Bank"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://stripe.com/gb",
+    "status": "https://status.stripe.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.stripe.com/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Stripe payments"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "tsb",
+    "name": "TSB",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.tsb.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "TSB Bank"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "tesco-bank",
+    "name": "Tesco Bank",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.tescobank.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Tesco Bank"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "uk-finance",
+    "name": "UK Finance",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.ukfinance.org.uk/",
+    "status": "",
+    "newsroom": "https://www.ukfinance.org.uk/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.ukfinance.org.uk/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "UK Finance"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "virgin-money",
+    "name": "Virgin Money",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://uk.virginmoney.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Virgin Money"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Banks"
+    ]
+  },
+  {
+    "id": "visa-uk",
+    "name": "Visa (UK)",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.visa.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Visa card payments"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "wise",
+    "name": "Wise",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://wise.com/gb/",
+    "status": "https://status.wise.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.wise.com/",
+      "kind": "statuspage-json",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://status.wise.com/api/v2/summary.json",
+      "licence": "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Wise money transfer"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "worldpay",
+    "name": "Worldpay",
+    "category": "Finance",
+    "sector": "finance",
+    "website": "https://www.worldpay.com/en-gb",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Worldpay"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Payments"
+    ]
+  },
+  {
+    "id": "action-fraud",
+    "name": "Action Fraud",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.actionfraud.police.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Action Fraud"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "council-birmingham",
+    "name": "Birmingham City Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.birmingham.gov.uk/",
+    "status": "",
+    "newsroom": "https://www.birmingham.gov.uk/rss/news",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.birmingham.gov.uk/rss/news",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Birmingham City Council"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "council-bristol",
+    "name": "Bristol City Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.bristol.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Bristol City Council"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "cabinet-office",
+    "name": "Cabinet Office",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/cabinet-office",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/cabinet-office.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/cabinet-office.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Cabinet Office"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "council-cardiff",
+    "name": "Cardiff Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.cardiff.gov.uk/ENG/Pages/default.aspx",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Cardiff Council"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "companies-house",
+    "name": "Companies House",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/companies-house",
+    "status": "https://status.company-information.service.gov.uk/",
+    "newsroom": "https://www.gov.uk/government/organisations/companies-house.atom",
+    "status_page": {
+      "url": "https://status.company-information.service.gov.uk/",
+      "kind": "html",
+      "verified": false,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text.",
+      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+    },
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/companies-house.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Companies House"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "dvla",
+    "name": "DVLA",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "DVLA"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "dvsa",
+    "name": "DVSA",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/driver-and-vehicle-standards-agency",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/driver-and-vehicle-standards-agency.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/driver-and-vehicle-standards-agency.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "DVSA"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "dwp",
+    "name": "DWP (Universal Credit and pensions)",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/department-for-work-pensions",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/department-for-work-pensions.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/department-for-work-pensions.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "DWP",
+      "Universal Credit"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "govuk",
+    "name": "GOV.UK",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/",
+    "status": "https://status.publishing.service.gov.uk/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.publishing.service.gov.uk/",
+      "kind": "statuspage-json",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://status.publishing.service.gov.uk/api/v2/summary.json",
+      "licence": "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "GOV.UK"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "gov-notify",
+    "name": "GOV.UK Notify",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.notifications.service.gov.uk/",
+    "status": "https://status.notifications.service.gov.uk/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.notifications.service.gov.uk/",
+      "kind": "statuspage-json",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://status.notifications.service.gov.uk/api/v2/summary.json",
+      "licence": "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "GOV.UK Notify"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "one-login",
+    "name": "GOV.UK One Login",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.sign-in.service.gov.uk/",
+    "status": "https://status.account.gov.uk/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.account.gov.uk/",
+      "kind": "statuspage-json",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://status.account.gov.uk/api/v2/summary.json",
+      "licence": "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "GOV.UK One Login"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "gov-pay",
+    "name": "GOV.UK Pay",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.payments.service.gov.uk/",
+    "status": "https://status.pay.service.gov.uk/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.pay.service.gov.uk/",
+      "kind": "html",
+      "verified": false,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text.",
+      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "GOV.UK Pay"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "council-glasgow",
+    "name": "Glasgow City Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.glasgow.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Glasgow City Council"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "hmcts",
+    "name": "HM Courts and Tribunals Service",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "HMCTS"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "land-registry",
+    "name": "HM Land Registry",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/land-registry",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/land-registry.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/land-registry.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "HM Land Registry"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "hmpo",
+    "name": "HM Passport Office",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/hm-passport-office",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/hm-passport-office.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/hm-passport-office.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "HM Passport Office"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "hmrc",
+    "name": "HMRC",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/hm-revenue-customs",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/hm-revenue-customs.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/hm-revenue-customs.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "HMRC",
+      "HM Revenue and Customs"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "home-office",
+    "name": "Home Office",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/home-office",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/home-office.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/home-office.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Home Office"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "ico",
+    "name": "ICO",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://ico.org.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "ICO",
+      "Information Commissioner"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "council-leeds",
+    "name": "Leeds City Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.leeds.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Leeds City Council"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "council-liverpool",
+    "name": "Liverpool City Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://liverpool.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Liverpool City Council"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "council-manchester",
+    "name": "Manchester City Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.manchester.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Manchester City Council"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "ncsc",
+    "name": "NCSC",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.ncsc.gov.uk/",
+    "status": "",
+    "newsroom": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "kind": "rss",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "NCSC site terms apply. Check before reuse; headline and link only."
+    },
+    "news_aliases": [
+      "NCSC",
+      "National Cyber Security Centre"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "nidirect",
+    "name": "NI Direct",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.nidirect.gov.uk/",
+    "status": "",
+    "newsroom": "https://www.nidirect.gov.uk/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.nidirect.gov.uk/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "nidirect"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "scot-gov",
+    "name": "Scottish Government",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.scot/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Scottish Government"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "council-sheffield",
+    "name": "Sheffield City Council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.sheffield.gov.uk/",
+    "status": "",
+    "newsroom": "https://www.sheffield.gov.uk/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.sheffield.gov.uk/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Sheffield City Council"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "slc",
+    "name": "Student Loans Company",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/student-loans-company",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/student-loans-company.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/student-loans-company.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Student Loans Company"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "ukvi",
+    "name": "UK Visas and Immigration",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "UK Visas and Immigration",
+      "UKVI"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Government sign-in and services"
+    ]
+  },
+  {
+    "id": "welsh-gov",
+    "name": "Welsh Government",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.wales/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Welsh Government"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "local-council",
+    "name": "Your local council",
+    "category": "Government",
+    "sector": "government",
+    "website": "https://www.gov.uk/find-local-council",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "council cyber incident"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": true,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "oneadvanced",
+    "name": "Advanced (NHS software)",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.oneadvanced.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Advanced software NHS"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "boots",
+    "name": "Boots",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.boots.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Boots"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "emis",
+    "name": "EMIS Health (GP systems)",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.emishealth.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "EMIS Health",
+      "EMIS Web"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "hscni",
+    "name": "Health and Social Care Northern Ireland",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://online.hscni.net/",
+    "status": "",
+    "newsroom": "https://online.hscni.net/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://online.hscni.net/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Health and Social Care Northern Ireland"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "mhra",
+    "name": "MHRA",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "MHRA"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "nhs-111",
+    "name": "NHS 111",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://111.nhs.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NHS 111"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Emergency numbers"
+    ]
+  },
+  {
+    "id": "nhs-wales-111",
+    "name": "NHS 111 Wales",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://111.wales.nhs.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NHS 111 Wales"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Emergency numbers"
+    ]
+  },
+  {
+    "id": "nhs-24",
+    "name": "NHS 24 (Scotland)",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.nhs24.scot/",
+    "status": "",
+    "newsroom": "https://www.nhs24.scot/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.nhs24.scot/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "NHS 24"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Emergency numbers"
+    ]
+  },
+  {
+    "id": "nhs-app",
+    "name": "NHS App",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.nhs.uk/nhs-app/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NHS App"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "nhsbt",
+    "name": "NHS Blood and Transplant",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.nhsbt.nhs.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NHS Blood and Transplant"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "nhs-england",
+    "name": "NHS England",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.england.nhs.uk/",
+    "status": "",
+    "newsroom": "https://www.england.nhs.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.england.nhs.uk/feed/",
+      "kind": "rss",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "NHS England"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "nhs-login",
+    "name": "NHS login",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://digital.nhs.uk/services/nhs-login",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NHS login"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "nhs-uk",
+    "name": "NHS website (nhs.uk)",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.nhs.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NHS website"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "patient-access",
+    "name": "Patient Access",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.patientaccess.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Patient Access"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "pharmacy2u",
+    "name": "Pharmacy2U",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.pharmacy2u.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Pharmacy2U"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "synnovis",
+    "name": "Synnovis (NHS pathology)",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.synnovis.co.uk/",
+    "status": "",
+    "newsroom": "https://synlab.co.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://synlab.co.uk/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Synnovis"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "tpp",
+    "name": "TPP SystmOne (GP systems)",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://tpp-uk.com/",
+    "status": "",
+    "newsroom": "https://tpp-uk.com/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://tpp-uk.com/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "TPP SystmOne"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Health services and IT"
+    ]
+  },
+  {
+    "id": "ukhsa",
+    "name": "UK Health Security Agency",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.gov.uk/government/organisations/uk-health-security-agency",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/uk-health-security-agency.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/uk-health-security-agency.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "UKHSA"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "nhs-trust",
+    "name": "Your local NHS trust or hospital",
+    "category": "Health",
+    "sector": "health",
+    "website": "https://www.nhs.uk/service-search/other-health-services/hospitals",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "NHS trust cyber incident"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": true,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "akamai",
+    "name": "Akamai",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.akamai.com/",
+    "status": "https://www.akamaistatus.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.akamaistatus.com/",
+      "kind": "statuspage-json",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://www.akamaistatus.com/api/v2/summary.json",
+      "licence": "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Akamai outage"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "aws",
+    "name": "Amazon Web Services",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://aws.amazon.com/",
+    "status": "https://health.aws.amazon.com/health/status",
+    "newsroom": "https://status.aws.amazon.com/rss/all.rss",
+    "status_page": {
+      "url": "https://health.aws.amazon.com/health/status",
+      "kind": "rss",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://status.aws.amazon.com/rss/all.rss",
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": {
+      "url": "https://status.aws.amazon.com/rss/all.rss",
+      "kind": "rss",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Provider terms apply. No stated reuse licence. Show status and link back."
+    },
+    "news_aliases": [
+      "AWS outage",
+      "Amazon Web Services"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "apple-services",
+    "name": "Apple services (iCloud, Apple Pay)",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.apple.com/uk/",
+    "status": "https://www.apple.com/uk/support/systemstatus/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.apple.com/uk/support/systemstatus/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Apple outage",
+      "iCloud outage"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "bbc",
+    "name": "BBC",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.bbc.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "BBC outage"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "bt",
+    "name": "BT",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.bt.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "BT Group"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "cityfibre",
+    "name": "CityFibre",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://cityfibre.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "CityFibre"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.cloudflare.com/",
+    "status": "https://www.cloudflarestatus.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.cloudflarestatus.com/",
+      "kind": "statuspage-json",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://www.cloudflarestatus.com/api/v2/summary.json",
+      "licence": "Public status data with no stated reuse licence. Poll gently (every few minutes) and link back."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Cloudflare outage"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "community-fibre",
+    "name": "Community Fibre",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://communityfibre.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Community Fibre"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "dhl-uk",
+    "name": "DHL Parcel UK",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.dhl.com/gb-en/home.html",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "DHL UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Post and couriers"
+    ]
+  },
+  {
+    "id": "dpd-uk",
+    "name": "DPD UK",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.dpd.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "DPD UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Post and couriers"
+    ]
+  },
+  {
+    "id": "ee",
+    "name": "EE",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://ee.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "EE mobile"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "emergency-alerts",
+    "name": "Emergency Alerts (phone alerts)",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.gov.uk/alerts",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "UK emergency alert"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Emergency numbers"
+    ]
+  },
+  {
+    "id": "evri",
+    "name": "Evri",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.evri.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Evri courier"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Post and couriers"
+    ]
+  },
+  {
+    "id": "fastly",
+    "name": "Fastly",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.fastly.com/",
+    "status": "https://www.fastlystatus.com/",
+    "newsroom": "https://www.fastly.com/blog_rss.xml",
+    "status_page": {
+      "url": "https://www.fastlystatus.com/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": {
+      "url": "https://www.fastly.com/blog_rss.xml",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Fastly outage"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "gcp",
+    "name": "Google Cloud",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://cloud.google.com/",
+    "status": "https://status.cloud.google.com/",
+    "newsroom": "https://status.cloud.google.com/en/feed.atom",
+    "status_page": {
+      "url": "https://status.cloud.google.com/",
+      "kind": "atom",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://status.cloud.google.com/en/feed.atom",
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": {
+      "url": "https://status.cloud.google.com/en/feed.atom",
+      "kind": "atom",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Provider terms apply. No stated reuse licence. Show status and link back."
+    },
+    "news_aliases": [
+      "Google Cloud outage"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "google-workspace",
+    "name": "Google Workspace and Gmail",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://workspace.google.com/",
+    "status": "https://www.google.com/appsstatus/dashboard/",
+    "newsroom": "https://www.google.com/appsstatus/dashboard/en-GB/feed.atom",
+    "status_page": {
+      "url": "https://www.google.com/appsstatus/dashboard/",
+      "kind": "atom",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://www.google.com/appsstatus/dashboard/en-GB/feed.atom",
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": {
+      "url": "https://www.google.com/appsstatus/dashboard/en-GB/feed.atom",
+      "kind": "atom",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Provider terms apply. No stated reuse licence. Show status and link back."
+    },
+    "news_aliases": [
+      "Gmail outage",
+      "Google Workspace outage"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "hyperoptic",
+    "name": "Hyperoptic",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.hyperoptic.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Hyperoptic"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "linx",
+    "name": "LINX (London Internet Exchange)",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.linx.net/",
+    "status": "",
+    "newsroom": "https://www.linx.net/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.linx.net/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "LINX internet exchange"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "m365",
+    "name": "Microsoft 365",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.microsoft.com/en-gb/microsoft-365",
+    "status": "https://status.cloud.microsoft/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.cloud.microsoft/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Microsoft 365 outage",
+      "Outlook outage"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "azure",
+    "name": "Microsoft Azure",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://azure.microsoft.com/en-gb/",
+    "status": "https://azure.status.microsoft/en-gb/status",
+    "newsroom": "https://rssfeed.azure.status.microsoft/en-gb/status/feed/",
+    "status_page": {
+      "url": "https://azure.status.microsoft/en-gb/status",
+      "kind": "rss",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://rssfeed.azure.status.microsoft/en-gb/status/feed/",
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": {
+      "url": "https://rssfeed.azure.status.microsoft/en-gb/status/feed/",
+      "kind": "rss",
+      "found_by": "listed",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Provider terms apply. No stated reuse licence. Show status and link back."
+    },
+    "news_aliases": [
+      "Azure outage"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "nominet",
+    "name": "Nominet (.uk domains)",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.nominet.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Nominet"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Cloud and web"
+    ]
+  },
+  {
+    "id": "o2",
+    "name": "O2 (Virgin Media O2)",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.o2.co.uk/",
+    "status": "https://status.o2.co.uk/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.o2.co.uk/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "O2",
+      "Virgin Media O2"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "ofcom",
+    "name": "Ofcom",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.ofcom.org.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Ofcom"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "openreach",
+    "name": "Openreach",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.openreach.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Openreach"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "parcelforce",
+    "name": "Parcelforce",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.parcelforce.com/",
+    "status": "",
+    "newsroom": "https://www.parcelforce.com/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.parcelforce.com/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Parcelforce"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Post and couriers"
+    ]
+  },
+  {
+    "id": "plusnet",
+    "name": "Plusnet",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.plus.net/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Plusnet"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "royal-mail",
+    "name": "Royal Mail",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.royalmail.com/",
+    "status": "",
+    "newsroom": "https://www.royalmail.com/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.royalmail.com/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Royal Mail"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Post and couriers"
+    ]
+  },
+  {
+    "id": "sky",
+    "name": "Sky (broadband and mobile)",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.sky.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Sky broadband"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "talktalk",
+    "name": "TalkTalk",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.talktalk.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "TalkTalk"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "tesco-mobile",
+    "name": "Tesco Mobile",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.tescomobile.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Tesco Mobile"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "three",
+    "name": "Three UK",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.three.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Three UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "ups-uk",
+    "name": "UPS UK",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.ups.com/gb/en/Home.page",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "UPS UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Post and couriers"
+    ]
+  },
+  {
+    "id": "virgin-media",
+    "name": "Virgin Media",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.virginmedia.com/",
+    "status": "https://www.virginmedia.com/help/service-status",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.virginmedia.com/help/service-status",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Virgin Media"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "vodafone",
+    "name": "Vodafone UK",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.vodafone.co.uk/",
+    "status": "https://www.vodafone.co.uk/network/status-checker",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.vodafone.co.uk/network/status-checker",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Vodafone UK"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "yodel",
+    "name": "Yodel",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.yodel.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Yodel couriers"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Post and couriers"
+    ]
+  },
+  {
+    "id": "giffgaff",
+    "name": "giffgaff",
+    "category": "Communications",
+    "sector": "communications",
+    "website": "https://www.giffgaff.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "giffgaff"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Mobile and broadband"
+    ]
+  },
+  {
+    "id": "avanti",
+    "name": "Avanti West Coast",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.avantiwestcoast.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Avanti West Coast"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "birmingham-airport",
+    "name": "Birmingham Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.birminghamairport.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Birmingham Airport"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "ba",
+    "name": "British Airways",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.britishairways.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "British Airways"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "caa",
+    "name": "Civil Aviation Authority",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.caa.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Civil Aviation Authority"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "crosscountry",
+    "name": "CrossCountry",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.crosscountrytrains.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "CrossCountry trains"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "dft",
+    "name": "Department for Transport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.gov.uk/government/organisations/department-for-transport",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/department-for-transport.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/department-for-transport.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Department for Transport"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "edinburgh-airport",
+    "name": "Edinburgh Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.edinburghairport.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Edinburgh Airport"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "eurostar",
+    "name": "Eurostar",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.eurostar.com/uk-en",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Eurostar"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "eurotunnel",
+    "name": "Eurotunnel Le Shuttle",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.eurotunnel.com/uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Eurotunnel"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "gatwick",
+    "name": "Gatwick Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.gatwickairport.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Gatwick"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "glasgow-airport",
+    "name": "Glasgow Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.glasgowairport.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Glasgow Airport"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "gwr",
+    "name": "Great Western Railway",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.gwr.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Great Western Railway"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "heathrow",
+    "name": "Heathrow Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.heathrow.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Heathrow"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "lner",
+    "name": "LNER",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.lner.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "LNER"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "luton",
+    "name": "London Luton Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.london-luton.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Luton Airport"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "manchester-airport",
+    "name": "Manchester Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.manchesterairport.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Manchester Airport"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "nats",
+    "name": "NATS (air traffic control)",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.nats.aero/",
+    "status": "",
+    "newsroom": "https://www.nats.aero/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.nats.aero/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "NATS",
+      "air traffic control"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "national-highways",
+    "name": "National Highways",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://nationalhighways.co.uk/",
+    "status": "https://www.trafficengland.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.trafficengland.com/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "National Highways"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "national-rail",
+    "name": "National Rail",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.nationalrail.co.uk/",
+    "status": "https://www.nationalrail.co.uk/status-and-disruptions/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://www.nationalrail.co.uk/status-and-disruptions/",
+      "kind": "html",
+      "verified": true,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "National Rail"
+    ],
+    "coverage": "Official page and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "network-rail",
+    "name": "Network Rail",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.networkrail.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Network Rail"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "northern",
+    "name": "Northern Trains",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.northernrailway.co.uk/",
+    "status": "",
+    "newsroom": "https://www.northernrailway.co.uk/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.northernrailway.co.uk/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Northern Trains"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "dover",
+    "name": "Port of Dover",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.doverport.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Port of Dover"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "felixstowe",
+    "name": "Port of Felixstowe",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.portoffelixstowe.co.uk/",
+    "status": "",
+    "newsroom": "https://www.portoffelixstowe.co.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.portoffelixstowe.co.uk/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Port of Felixstowe"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "scotrail",
+    "name": "ScotRail",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.scotrail.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "ScotRail"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "southeastern",
+    "name": "Southeastern",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.southeasternrailway.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Southeastern railway"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "gtr",
+    "name": "Southern and Thameslink (GTR)",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.thameslinkrailway.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Thameslink",
+      "Southern Railway"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "stansted",
+    "name": "Stansted Airport",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.stanstedairport.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Stansted"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Airports and air traffic"
+    ]
+  },
+  {
+    "id": "transpennine",
+    "name": "TransPennine Express",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.tpexpress.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "TransPennine Express"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "tfl",
+    "name": "Transport for London",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://tfl.gov.uk/",
+    "status": "https://tfl.gov.uk/tube-dlr-overground/status/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://tfl.gov.uk/tube-dlr-overground/status/",
+      "kind": "json-api",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://api.tfl.gov.uk/Line/Mode/tube,dlr,overground,elizabeth-line,tram/Status",
+      "licence": "TfL open data terms. Needs attribution (Powered by TfL Data). Check terms before commercial use."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "TfL",
+      "Transport for London"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Transport"
+    ]
+  },
+  {
+    "id": "easyjet",
+    "name": "easyJet",
+    "category": "Transport",
+    "sector": "transport",
+    "website": "https://www.easyjet.com/en",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "easyJet"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "aldi-uk",
+    "name": "Aldi UK",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.aldi.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Aldi UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "asda",
+    "name": "Asda",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.asda.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Asda"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "co-op",
+    "name": "Co-op",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.coop.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Co-op",
+      "Co-operative Group"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "defra",
+    "name": "Defra",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Defra"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "deliveroo",
+    "name": "Deliveroo",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://deliveroo.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Deliveroo"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Delivery apps"
+    ]
+  },
+  {
+    "id": "fsa",
+    "name": "Food Standards Agency",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.food.gov.uk/",
+    "status": "",
+    "newsroom": "https://data.food.gov.uk/food-alerts/id",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://data.food.gov.uk/food-alerts/id",
+      "kind": "json-api",
+      "found_by": "official open API (food alerts)",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Food Standards Agency"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "iceland",
+    "name": "Iceland Foods",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.iceland.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Iceland Foods"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "just-eat",
+    "name": "Just Eat",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.just-eat.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Just Eat"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Delivery apps"
+    ]
+  },
+  {
+    "id": "lidl-gb",
+    "name": "Lidl GB",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.lidl.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Lidl GB"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "marks-spencer",
+    "name": "M&S",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.marksandspencer.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "M&S",
+      "Marks and Spencer"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "morrisons",
+    "name": "Morrisons",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.morrisons.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Morrisons"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "ocado",
+    "name": "Ocado",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.ocado.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Ocado"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "sainsburys",
+    "name": "Sainsbury’s",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.sainsburys.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Sainsbury's"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "tesco",
+    "name": "Tesco",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.tesco.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Tesco"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "uber-eats",
+    "name": "Uber Eats",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.ubereats.com/gb",
+    "status": "https://status.uber.com/",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://status.uber.com/",
+      "kind": "html",
+      "verified": false,
+      "machine_readable": false,
+      "machine_url": null,
+      "licence": "Public web page. Link to it. Do not copy its text.",
+      "note": "Not confirmed from our server (connection refused or reset). Treat as a candidate and recheck in a browser."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "Uber Eats"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Delivery apps"
+    ]
+  },
+  {
+    "id": "waitrose",
+    "name": "Waitrose",
+    "category": "Food",
+    "sector": "food",
+    "website": "https://www.waitrose.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Waitrose"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Everyday supply"
+    ]
+  },
+  {
+    "id": "999",
+    "name": "999 emergency calls",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "999 outage",
+      "999 emergency calls"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Emergency numbers"
+    ]
+  },
+  {
+    "id": "airwave",
+    "name": "Airwave (emergency radio)",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.airwavesolutions.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Airwave emergency radio"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "ea-floods",
+    "name": "Flood warnings (Environment Agency)",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://check-for-flooding.service.gov.uk/",
+    "status": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+    "newsroom": "",
+    "status_page": {
+      "url": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+      "kind": "json-api",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://environment.data.gov.uk/flood-monitoring/id/floods",
+      "licence": "Open Government Licence v3. Free to reuse with attribution."
+    },
+    "news_feed": null,
+    "news_aliases": [
+      "flood warning"
+    ],
+    "coverage": "Service feed and news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "london-ambulance",
+    "name": "London Ambulance Service",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.londonambulance.nhs.uk/",
+    "status": "",
+    "newsroom": "https://www.londonambulance.nhs.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.londonambulance.nhs.uk/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "London Ambulance Service"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "lfb",
+    "name": "London Fire Brigade",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.london-fire.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "London Fire Brigade"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "mca",
+    "name": "Maritime and Coastguard Agency",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Maritime and Coastguard Agency"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "met-weather",
+    "name": "Met Office weather warnings",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Met Office warning"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": [
+      "Emergency numbers"
+    ]
+  },
+  {
+    "id": "met-police",
+    "name": "Metropolitan Police",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.met.police.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Metropolitan Police"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "nfcc",
+    "name": "National Fire Chiefs Council",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.nationalfirechiefs.org.uk/",
+    "status": "",
+    "newsroom": "https://www.nationalfirechiefs.org.uk/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.nationalfirechiefs.org.uk/feed/",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "National Fire Chiefs Council"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "rnli",
+    "name": "RNLI",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://rnli.org/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "RNLI"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "your-ambulance",
+    "name": "Your local ambulance service",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.nhs.uk/service-search/other-health-services/ambulance-services",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "ambulance service outage"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": true,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "your-police",
+    "name": "Your local police force",
+    "category": "Emergency services",
+    "sector": "emergency",
+    "website": "https://www.police.uk/pu/find-a-police-force/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "police force cyber incident"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": true,
+    "groups": [
+      "Local services"
+    ]
+  },
+  {
+    "id": "edf-nuclear",
+    "name": "EDF Nuclear Generation",
+    "category": "Civil nuclear",
+    "sector": "nuclear",
+    "website": "https://www.edfenergy.com/about/nuclear",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "EDF nuclear"
+    ],
+    "coverage": "News only",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "nda",
+    "name": "Nuclear Decommissioning Authority",
+    "category": "Civil nuclear",
+    "sector": "nuclear",
+    "website": "https://www.gov.uk/government/organisations/nuclear-decommissioning-authority",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/nuclear-decommissioning-authority.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/nuclear-decommissioning-authority.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Nuclear Decommissioning Authority"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "onr",
+    "name": "Office for Nuclear Regulation",
+    "category": "Civil nuclear",
+    "sector": "nuclear",
+    "website": "https://www.onr.org.uk/",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/office-for-nuclear-regulation.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/office-for-nuclear-regulation.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Office for Nuclear Regulation"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "sellafield",
+    "name": "Sellafield",
+    "category": "Civil nuclear",
+    "sector": "nuclear",
+    "website": "https://www.gov.uk/government/organisations/sellafield-ltd",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/sellafield-ltd.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/sellafield-ltd.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Sellafield"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "urenco",
+    "name": "Urenco UK",
+    "category": "Civil nuclear",
+    "sector": "nuclear",
+    "website": "https://www.urenco.com/",
+    "status": "",
+    "newsroom": "https://www.urenco.com/news/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.urenco.com/news/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Urenco"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "cf-fertilisers",
+    "name": "CF Fertilisers UK",
+    "category": "Chemicals",
+    "sector": "chemicals",
+    "website": "https://www.cffertilisers.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "CF Fertilisers"
+    ],
+    "coverage": "News only",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "cia",
+    "name": "Chemical Industries Association",
+    "category": "Chemicals",
+    "sector": "chemicals",
+    "website": "https://www.cia.org.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Chemical Industries Association"
+    ],
+    "coverage": "News only",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "hse",
+    "name": "Health and Safety Executive",
+    "category": "Chemicals",
+    "sector": "chemicals",
+    "website": "https://www.hse.gov.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Health and Safety Executive"
+    ],
+    "coverage": "News only",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "ineos",
+    "name": "INEOS",
+    "category": "Chemicals",
+    "sector": "chemicals",
+    "website": "https://www.ineos.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "INEOS"
+    ],
+    "coverage": "News only",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "awe",
+    "name": "Atomic Weapons Establishment",
+    "category": "Defence",
+    "sector": "defence",
+    "website": "https://www.gov.uk/government/organisations/atomic-weapons-establishment",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/atomic-weapons-establishment.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/atomic-weapons-establishment.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Atomic Weapons Establishment"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "bae",
+    "name": "BAE Systems",
+    "category": "Defence",
+    "sector": "defence",
+    "website": "https://www.baesystems.com/en",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "BAE Systems"
+    ],
+    "coverage": "News only",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "babcock",
+    "name": "Babcock International",
+    "category": "Defence",
+    "sector": "defence",
+    "website": "https://www.babcockinternational.com/",
+    "status": "",
+    "newsroom": "https://www.babcockinternational.com/feed/",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.babcockinternational.com/feed/",
+      "kind": "rss",
+      "found_by": "autodiscovered from website",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Babcock International"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "des",
+    "name": "Defence Equipment and Support",
+    "category": "Defence",
+    "sector": "defence",
+    "website": "https://www.gov.uk/government/organisations/defence-equipment-and-support",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/defence-equipment-and-support.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/defence-equipment-and-support.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Defence Equipment and Support"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "mod",
+    "name": "Ministry of Defence",
+    "category": "Defence",
+    "sector": "defence",
+    "website": "https://www.gov.uk/government/organisations/ministry-of-defence",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/ministry-of-defence.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/ministry-of-defence.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Ministry of Defence"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "rolls-royce",
+    "name": "Rolls-Royce",
+    "category": "Defence",
+    "sector": "defence",
+    "website": "https://www.rolls-royce.com/",
+    "status": "",
+    "newsroom": "https://www.rolls-royce.com/rss.xml",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.rolls-royce.com/rss.xml",
+      "kind": "rss",
+      "found_by": "guessed common path",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    },
+    "news_aliases": [
+      "Rolls-Royce"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "veterans-uk",
+    "name": "Veterans UK",
+    "category": "Defence",
+    "sector": "defence",
+    "website": "https://www.gov.uk/government/organisations/veterans-uk",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/veterans-uk.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/veterans-uk.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "Veterans UK"
+    ],
+    "coverage": "Company news",
+    "watch": true,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "oneweb",
+    "name": "Eutelsat OneWeb",
+    "category": "Space",
+    "sector": "space",
+    "website": "https://oneweb.net/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "OneWeb"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "inmarsat",
+    "name": "Inmarsat",
+    "category": "Space",
+    "sector": "space",
+    "website": "https://www.inmarsat.com/en/index.html",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Inmarsat"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "met-space-weather",
+    "name": "Met Office space weather",
+    "category": "Space",
+    "sector": "space",
+    "website": "https://www.metoffice.gov.uk/weather/specialist-forecasts/space-weather",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "space weather"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "npl",
+    "name": "National Physical Laboratory (UK time)",
+    "category": "Space",
+    "sector": "space",
+    "website": "https://www.npl.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "National Physical Laboratory"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "os",
+    "name": "Ordnance Survey",
+    "category": "Space",
+    "sector": "space",
+    "website": "https://www.ordnancesurvey.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Ordnance Survey"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "uk-space-agency",
+    "name": "UK Space Agency",
+    "category": "Space",
+    "sector": "space",
+    "website": "https://www.gov.uk/government/organisations/uk-space-agency",
+    "status": "",
+    "newsroom": "https://www.gov.uk/government/organisations/uk-space-agency.atom",
+    "status_page": null,
+    "news_feed": {
+      "url": "https://www.gov.uk/government/organisations/uk-space-agency.atom",
+      "kind": "atom",
+      "found_by": "gov.uk atom",
+      "verified": true,
+      "machine_readable": true,
+      "licence": "Open Government Licence v3 (GOV.UK content). Free to reuse with attribution."
+    },
+    "news_aliases": [
+      "UK Space Agency"
+    ],
+    "coverage": "Company news",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon UK",
+    "category": "Retail",
+    "sector": "retail",
+    "website": "https://www.amazon.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Amazon UK"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "cox-cox",
+    "name": "Cox & Cox",
+    "category": "Retail",
+    "sector": "retail",
+    "website": "https://www.coxandcox.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Cox and Cox"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "john-lewis",
+    "name": "John Lewis",
+    "category": "Retail",
+    "sector": "retail",
+    "website": "https://www.johnlewis.com/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "John Lewis"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  },
+  {
+    "id": "next",
+    "name": "Next",
+    "category": "Retail",
+    "sector": "retail",
+    "website": "https://www.next.co.uk/",
+    "status": "",
+    "newsroom": "",
+    "status_page": null,
+    "news_feed": null,
+    "news_aliases": [
+      "Next plc"
+    ],
+    "coverage": "News only",
+    "watch": false,
+    "local": false,
+    "groups": []
+  }
+]

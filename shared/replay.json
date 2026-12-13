@@ -1,0 +1,562 @@
+{
+  "places": [
+    {
+      "id": "example-0",
+      "name": "Willow Pay",
+      "sector": "finance",
+      "category": "Finance",
+      "coverage": "Service feed and news",
+      "groups": [
+        "Payments"
+      ],
+      "local": false,
+      "watch": false,
+      "status": "#replay-provider",
+      "website": "#replay-provider",
+      "newsroom": "",
+      "news_aliases": [
+        "Willow Pay"
+      ]
+    },
+    {
+      "id": "example-1",
+      "name": "Meadow Pay",
+      "sector": "finance",
+      "category": "Finance",
+      "coverage": "Service feed and news",
+      "groups": [
+        "Payments"
+      ],
+      "local": false,
+      "watch": false,
+      "status": "#replay-provider",
+      "website": "#replay-provider",
+      "newsroom": "",
+      "news_aliases": [
+        "Meadow Pay"
+      ]
+    },
+    {
+      "id": "example-2",
+      "name": "Harbour Pay",
+      "sector": "finance",
+      "category": "Finance",
+      "coverage": "Service feed and news",
+      "groups": [
+        "Payments"
+      ],
+      "local": false,
+      "watch": false,
+      "status": "#replay-provider",
+      "website": "#replay-provider",
+      "newsroom": "",
+      "news_aliases": [
+        "Harbour Pay"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "version": 2,
+      "at": "2026-12-11T09:00:00.000Z",
+      "day": "2026-12-11",
+      "rows": [
+        {
+          "id": "example-0",
+          "level": 0,
+          "summary": "Willow Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:00:00.000Z",
+          "source": "Willow Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Willow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:00:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-1",
+          "level": 0,
+          "summary": "Meadow Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:00:00.000Z",
+          "source": "Meadow Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Meadow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:00:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-2",
+          "level": 0,
+          "summary": "Harbour Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:00:00.000Z",
+          "source": "Harbour Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Harbour Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:00:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        }
+      ],
+      "daily": {
+        "clear": 3,
+        "quiet": 0,
+        "updates": 0,
+        "pending": 0,
+        "advisories": 0
+      },
+      "groups": [],
+      "sectorNews": {}
+    },
+    {
+      "version": 2,
+      "at": "2026-12-11T09:10:00.000Z",
+      "day": "2026-12-11",
+      "rows": [
+        {
+          "id": "example-0",
+          "level": 1,
+          "summary": "Example News reports some people may have trouble using the service.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "unknown",
+          "confidence": "Reported by news",
+          "checkedAt": "2026-12-11T09:10:00.000Z",
+          "source": "Example News",
+          "news": [
+            {
+              "title": "Possible payment delays",
+              "source": "Example News",
+              "date": "2026-12-11T09:10:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Willow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:10:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-1",
+          "level": 0,
+          "summary": "Meadow Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:10:00.000Z",
+          "source": "Meadow Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Meadow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:10:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-2",
+          "level": 0,
+          "summary": "Harbour Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:10:00.000Z",
+          "source": "Harbour Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Harbour Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:10:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        }
+      ],
+      "daily": {
+        "clear": 2,
+        "quiet": 0,
+        "updates": 1,
+        "pending": 0,
+        "advisories": 0
+      },
+      "groups": [],
+      "sectorNews": {}
+    },
+    {
+      "version": 2,
+      "at": "2026-12-11T09:20:00.000Z",
+      "day": "2026-12-11",
+      "rows": [
+        {
+          "id": "example-0",
+          "level": 2,
+          "summary": "Willow Pay reports part of the service may be unavailable.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:20:00.000Z",
+          "source": "Willow Pay",
+          "news": [
+            {
+              "title": "Some payments may be delayed",
+              "source": "Willow Pay",
+              "date": "2026-12-11T09:20:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Willow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:20:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-1",
+          "level": 2,
+          "summary": "Meadow Pay reports part of the service may be unavailable.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:20:00.000Z",
+          "source": "Meadow Pay",
+          "news": [
+            {
+              "title": "Some payments may be delayed",
+              "source": "Meadow Pay",
+              "date": "2026-12-11T09:20:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Meadow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:20:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-2",
+          "level": 2,
+          "summary": "Harbour Pay reports part of the service may be unavailable.",
+          "unknown": "It is unclear how widely this affects people.",
+          "action": "Check the latest service update before trying again.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:20:00.000Z",
+          "source": "Harbour Pay",
+          "news": [
+            {
+              "title": "Some payments may be delayed",
+              "source": "Harbour Pay",
+              "date": "2026-12-11T09:20:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Harbour Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:20:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        }
+      ],
+      "daily": {
+        "clear": 0,
+        "quiet": 0,
+        "updates": 3,
+        "pending": 0,
+        "advisories": 0
+      },
+      "groups": [
+        {
+          "group": "Payments",
+          "count": 3,
+          "providers": [
+            {
+              "name": "Willow Pay",
+              "url": "#replay-provider"
+            },
+            {
+              "name": "Meadow Pay",
+              "url": "#replay-provider"
+            },
+            {
+              "name": "Harbour Pay",
+              "url": "#replay-provider"
+            }
+          ],
+          "text": "Several services may be affected by a shared provider."
+        }
+      ],
+      "sectorNews": {}
+    },
+    {
+      "version": 2,
+      "at": "2026-12-11T09:30:00.000Z",
+      "day": "2026-12-11",
+      "rows": [
+        {
+          "id": "example-0",
+          "level": 3,
+          "summary": "Willow Pay reports there may be a security issue.",
+          "unknown": "The full picture is still unclear.",
+          "action": "Look for updates on the official page.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:30:00.000Z",
+          "source": "Willow Pay",
+          "news": [
+            {
+              "title": "Possible security issue reported",
+              "source": "Willow Pay",
+              "date": "2026-12-11T09:30:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Willow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:30:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-1",
+          "level": 0,
+          "summary": "Meadow Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:30:00.000Z",
+          "source": "Meadow Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Meadow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:30:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-2",
+          "level": 0,
+          "summary": "Harbour Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:30:00.000Z",
+          "source": "Harbour Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Harbour Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:30:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        }
+      ],
+      "daily": {
+        "clear": 2,
+        "quiet": 0,
+        "updates": 1,
+        "pending": 0,
+        "advisories": 0
+      },
+      "groups": [],
+      "sectorNews": {}
+    },
+    {
+      "version": 2,
+      "at": "2026-12-11T09:40:00.000Z",
+      "day": "2026-12-11",
+      "rows": [
+        {
+          "id": "example-0",
+          "level": 4,
+          "summary": "Willow Pay reports some customer details may have been affected.",
+          "unknown": "The full picture is still unclear.",
+          "action": "Read the company’s advice and check for unexpected messages.",
+          "use": "partly",
+          "confidence": "Stated by the service",
+          "checkedAt": "2026-12-11T09:40:00.000Z",
+          "source": "Willow Pay",
+          "news": [
+            {
+              "title": "Some customer details may be affected",
+              "source": "Willow Pay",
+              "date": "2026-12-11T09:40:00.000Z",
+              "url": "#replay-provider"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Willow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:40:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-1",
+          "level": 0,
+          "summary": "Meadow Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:40:00.000Z",
+          "source": "Meadow Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Meadow Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:40:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        },
+        {
+          "id": "example-2",
+          "level": 0,
+          "summary": "Harbour Pay status lists no current problems.",
+          "unknown": "This check covers the services listed by the source.",
+          "action": "Nothing to do from these reports.",
+          "use": "unknown",
+          "confidence": "Service source checked",
+          "checkedAt": "2026-12-11T09:40:00.000Z",
+          "source": "Harbour Pay status",
+          "news": [],
+          "sources": [
+            {
+              "name": "Harbour Pay status",
+              "url": "#replay-provider",
+              "kind": "status",
+              "ok": true,
+              "checkedAt": "2026-12-11T09:40:00.000Z",
+              "attribution": ""
+            }
+          ],
+          "partial": false,
+          "evidence": "#replay-provider"
+        }
+      ],
+      "daily": {
+        "clear": 2,
+        "quiet": 0,
+        "updates": 1,
+        "pending": 0,
+        "advisories": 0
+      },
+      "groups": [],
+      "sectorNews": {}
+    }
+  ]
+}

@@ -1,0 +1,1506 @@
+{
+  "https://news.google.com/rss/search?q=%22Cadent%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:57.676Z",
+    "items": 8,
+    "owners": [
+      "cadent"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22British%20Gas%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:57.652Z",
+    "items": 13,
+    "owners": [
+      "british-gas"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22E.ON%20Next%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:58.296Z",
+    "items": 3,
+    "owners": [
+      "eon-next"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Centrica%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:58.286Z",
+    "items": 13,
+    "owners": [
+      "centrica"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22EDF%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:58.837Z",
+    "items": 5,
+    "owners": [
+      "edf"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Electricity%20North%20West%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:58.890Z",
+    "items": 6,
+    "owners": [
+      "enwl"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Grid%20ESO%22%20OR%20%22NESO%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:59.438Z",
+    "items": 15,
+    "owners": [
+      "neso"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Esso%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:24:59.371Z",
+    "items": 22,
+    "owners": [
+      "esso"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NIE%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:00.018Z",
+    "items": 1,
+    "owners": [
+      "nie"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Grid%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:00.075Z",
+    "items": 52,
+    "owners": [
+      "national-grid-et"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Grid%20Electricity%20Distribution%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:00.715Z",
+    "items": 1,
+    "owners": [
+      "nged"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22OVO%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:00.738Z",
+    "items": 3,
+    "owners": [
+      "ovo"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Octopus%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:01.258Z",
+    "items": 27,
+    "owners": [
+      "octopus"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ofgem%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:01.271Z",
+    "items": 22,
+    "owners": [
+      "ofgem"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Petrol%20Retailers%20Association%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:01.854Z",
+    "items": 2,
+    "owners": [
+      "pra"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SGN%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:01.902Z",
+    "items": 14,
+    "owners": [
+      "sgn"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SP%20Energy%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:02.414Z",
+    "items": 9,
+    "owners": [
+      "spen"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SSE%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:02.499Z",
+    "items": 33,
+    "owners": [
+      "sse"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SSEN%22%20OR%20%22Scottish%20and%20Southern%20Electricity%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:02.978Z",
+    "items": 5,
+    "owners": [
+      "ssen"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ScottishPower%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:03.108Z",
+    "items": 2,
+    "owners": [
+      "scottishpower"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shell%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:03.515Z",
+    "items": 1,
+    "owners": [
+      "shell-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shell%20Energy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:03.640Z",
+    "items": 12,
+    "owners": [
+      "shell-energy"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22UK%20Power%20Networks%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:04.046Z",
+    "items": 3,
+    "owners": [
+      "ukpn"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Utilita%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:04.214Z",
+    "items": 16,
+    "owners": [
+      "utilita"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Wales%20and%20West%20Utilities%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:04.582Z",
+    "items": 1,
+    "owners": [
+      "wwu"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22bp%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:04.840Z",
+    "items": 2,
+    "owners": [
+      "bp-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Affinity%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:05.107Z",
+    "items": 2,
+    "owners": [
+      "affinity-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Anglian%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:05.378Z",
+    "items": 25,
+    "owners": [
+      "anglian-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cambridge%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:05.611Z",
+    "items": 3,
+    "owners": [
+      "cambridge-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Welsh%20Water%22%20OR%20%22Dwr%20Cymru%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:05.971Z",
+    "items": 5,
+    "owners": [
+      "welsh-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Hafren%20Dyfrdwy%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:06.262Z",
+    "items": 0,
+    "owners": [
+      "hafren-dyfrdwy"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NI%20Water%22%20OR%20%22Northern%20Ireland%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:06.522Z",
+    "items": 3,
+    "owners": [
+      "ni-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Northumbrian%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:06.781Z",
+    "items": 9,
+    "owners": [
+      "northumbrian-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SES%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:07.066Z",
+    "items": 1,
+    "owners": [
+      "ses-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Scottish%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:07.293Z",
+    "items": 37,
+    "owners": [
+      "scottish-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Severn%20Trent%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:07.593Z",
+    "items": 27,
+    "owners": [
+      "severn-trent"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20East%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:08.080Z",
+    "items": 6,
+    "owners": [
+      "south-east-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20Staffs%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:08.315Z",
+    "items": 0,
+    "owners": [
+      "south-staffs-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South%20West%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:08.612Z",
+    "items": 21,
+    "owners": [
+      "south-west-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Southern%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:08.812Z",
+    "items": 8,
+    "owners": [
+      "southern-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Thames%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:09.344Z",
+    "items": 45,
+    "owners": [
+      "thames-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22United%20Utilities%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:09.453Z",
+    "items": 23,
+    "owners": [
+      "united-utilities"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Wessex%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:09.976Z",
+    "items": 9,
+    "owners": [
+      "wessex-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Yorkshire%20Water%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:10.115Z",
+    "items": 9,
+    "owners": [
+      "yorkshire-water"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Adyen%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:10.601Z",
+    "items": 7,
+    "owners": [
+      "adyen"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:10.827Z",
+    "items": 8,
+    "owners": [
+      "bank-of-scotland"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Barclays%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:11.129Z",
+    "items": 100,
+    "owners": [
+      "barclays"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CHAPS%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:11.472Z",
+    "items": 1,
+    "owners": [
+      "chaps"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Chase%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:11.906Z",
+    "items": 2,
+    "owners": [
+      "chase-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Co-operative%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:12.021Z",
+    "items": 10,
+    "owners": [
+      "co-op-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22First%20Direct%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:12.405Z",
+    "items": 59,
+    "owners": [
+      "first-direct"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22HSBC%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:12.579Z",
+    "items": 13,
+    "owners": [
+      "hsbc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22LINK%20ATM%22%20OR%20%22LINK%20cash%20machines%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:13.211Z",
+    "items": 0,
+    "owners": [
+      "link"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Halifax%20bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:13.199Z",
+    "items": 12,
+    "owners": [
+      "halifax"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Lloyds%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:13.722Z",
+    "items": 18,
+    "owners": [
+      "lloyds"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22London%20Stock%20Exchange%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:13.776Z",
+    "items": 59,
+    "owners": [
+      "lse"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Metro%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:14.404Z",
+    "items": 12,
+    "owners": [
+      "metro-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mastercard%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:14.321Z",
+    "items": 67,
+    "owners": [
+      "mastercard-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Monzo%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:15.063Z",
+    "items": 9,
+    "owners": [
+      "monzo"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NatWest%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:15.276Z",
+    "items": 25,
+    "owners": [
+      "natwest"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Nationwide%20Building%20Society%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:15.612Z",
+    "items": 10,
+    "owners": [
+      "nationwide"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PayPal%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:15.863Z",
+    "items": 86,
+    "owners": [
+      "paypal"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Post%20Office%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:16.151Z",
+    "items": 100,
+    "owners": [
+      "post-office"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Revolut%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:16.589Z",
+    "items": 50,
+    "owners": [
+      "revolut"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Royal%20Bank%20of%20Scotland%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:17.013Z",
+    "items": 7,
+    "owners": [
+      "rbs"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Santander%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:17.230Z",
+    "items": 10,
+    "owners": [
+      "santander-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Stripe%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:17.569Z",
+    "items": 10,
+    "owners": [
+      "stripe"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TSB%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:17.791Z",
+    "items": 4,
+    "owners": [
+      "tsb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tesco%20Bank%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:18.128Z",
+    "items": 5,
+    "owners": [
+      "tesco-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Virgin%20Money%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:18.381Z",
+    "items": 9,
+    "owners": [
+      "virgin-money"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Visa%20card%20payments%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:18.690Z",
+    "items": 4,
+    "owners": [
+      "visa-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Wise%20money%20transfer%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:18.946Z",
+    "items": 1,
+    "owners": [
+      "wise"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Worldpay%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:19.219Z",
+    "items": 6,
+    "owners": [
+      "worldpay"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Action%20Fraud%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:19.480Z",
+    "items": 8,
+    "owners": [
+      "action-fraud"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bristol%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:19.788Z",
+    "items": 7,
+    "owners": [
+      "council-bristol"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cardiff%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:20.035Z",
+    "items": 25,
+    "owners": [
+      "council-cardiff"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GOV.UK%20Notify%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:20.616Z",
+    "items": 0,
+    "owners": [
+      "gov-notify"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GOV.UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:20.364Z",
+    "items": 100,
+    "owners": [
+      "govuk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GOV.UK%20Pay%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:21.164Z",
+    "items": 0,
+    "owners": [
+      "gov-pay"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GOV.UK%20One%20Login%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:21.121Z",
+    "items": 4,
+    "owners": [
+      "one-login"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Glasgow%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:21.683Z",
+    "items": 26,
+    "owners": [
+      "council-glasgow"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ICO%22%20OR%20%22Information%20Commissioner%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:21.724Z",
+    "items": 63,
+    "owners": [
+      "ico"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Leeds%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:22.383Z",
+    "items": 13,
+    "owners": [
+      "council-leeds"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Liverpool%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:22.398Z",
+    "items": 10,
+    "owners": [
+      "council-liverpool"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Manchester%20City%20Council%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:22.977Z",
+    "items": 20,
+    "owners": [
+      "council-manchester"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Scottish%20Government%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:22.982Z",
+    "items": 68,
+    "owners": [
+      "scot-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Advanced%20software%20NHS%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:23.768Z",
+    "items": 0,
+    "owners": [
+      "oneadvanced"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Welsh%20Government%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:23.608Z",
+    "items": 100,
+    "owners": [
+      "welsh-gov"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22EMIS%20Health%22%20OR%20%22EMIS%20Web%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:24.310Z",
+    "items": 0,
+    "owners": [
+      "emis"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Boots%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:24.266Z",
+    "items": 100,
+    "owners": [
+      "boots"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NHS%20111%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:24.825Z",
+    "items": 12,
+    "owners": [
+      "nhs-111"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NHS%20App%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:25.412Z",
+    "items": 8,
+    "owners": [
+      "nhs-app"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NHS%20Blood%20and%20Transplant%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:26.122Z",
+    "items": 8,
+    "owners": [
+      "nhsbt"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NHS%20login%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:26.664Z",
+    "items": 1,
+    "owners": [
+      "nhs-login"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NHS%20111%20Wales%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:25.064Z",
+    "items": 5,
+    "owners": [
+      "nhs-wales-111"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NHS%20website%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:27.189Z",
+    "items": 9,
+    "owners": [
+      "nhs-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Patient%20Access%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:27.649Z",
+    "items": 28,
+    "owners": [
+      "patient-access"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pharmacy2U%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:27.846Z",
+    "items": 1,
+    "owners": [
+      "pharmacy2u"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Akamai%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:28.290Z",
+    "items": 0,
+    "owners": [
+      "akamai"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Apple%20outage%22%20OR%20%22iCloud%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:28.370Z",
+    "items": 0,
+    "owners": [
+      "apple-services"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BBC%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:28.783Z",
+    "items": 0,
+    "owners": [
+      "bbc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BT%20Group%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:28.944Z",
+    "items": 39,
+    "owners": [
+      "bt"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CityFibre%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:29.273Z",
+    "items": 3,
+    "owners": [
+      "cityfibre"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cloudflare%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:29.543Z",
+    "items": 4,
+    "owners": [
+      "cloudflare"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Community%20Fibre%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:29.857Z",
+    "items": 3,
+    "owners": [
+      "community-fibre"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DHL%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:30.088Z",
+    "items": 0,
+    "owners": [
+      "dhl-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DPD%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:30.378Z",
+    "items": 1,
+    "owners": [
+      "dpd-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22EE%20mobile%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:30.603Z",
+    "items": 5,
+    "owners": [
+      "ee"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22UK%20emergency%20alert%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:30.916Z",
+    "items": 1,
+    "owners": [
+      "emergency-alerts"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Evri%20courier%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:31.225Z",
+    "items": 2,
+    "owners": [
+      "evri"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Hyperoptic%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:31.425Z",
+    "items": 0,
+    "owners": [
+      "hyperoptic"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Microsoft%20365%20outage%22%20OR%20%22Outlook%20outage%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:31.765Z",
+    "items": 19,
+    "owners": [
+      "m365"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Nominet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:31.928Z",
+    "items": 0,
+    "owners": [
+      "nominet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ofcom%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:32.423Z",
+    "items": 49,
+    "owners": [
+      "ofcom"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22O2%22%20OR%20%22Virgin%20Media%20O2%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:32.338Z",
+    "items": 55,
+    "owners": [
+      "o2"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Openreach%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:33.180Z",
+    "items": 9,
+    "owners": [
+      "openreach"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Plusnet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:33.247Z",
+    "items": 1,
+    "owners": [
+      "plusnet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sky%20broadband%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:33.734Z",
+    "items": 10,
+    "owners": [
+      "sky"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TalkTalk%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:33.749Z",
+    "items": 1,
+    "owners": [
+      "talktalk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tesco%20Mobile%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:34.275Z",
+    "items": 10,
+    "owners": [
+      "tesco-mobile"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Three%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:34.340Z",
+    "items": 40,
+    "owners": [
+      "three"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22UPS%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:34.815Z",
+    "items": 0,
+    "owners": [
+      "ups-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Virgin%20Media%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:35.051Z",
+    "items": 54,
+    "owners": [
+      "virgin-media"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vodafone%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:35.308Z",
+    "items": 12,
+    "owners": [
+      "vodafone"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Yodel%20couriers%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:35.759Z",
+    "items": 0,
+    "owners": [
+      "yodel"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22giffgaff%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:35.871Z",
+    "items": 1,
+    "owners": [
+      "giffgaff"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Avanti%20West%20Coast%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:36.285Z",
+    "items": 8,
+    "owners": [
+      "avanti"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Birmingham%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:36.375Z",
+    "items": 16,
+    "owners": [
+      "birmingham-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22British%20Airways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:36.856Z",
+    "items": 45,
+    "owners": [
+      "ba"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Civil%20Aviation%20Authority%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:37.021Z",
+    "items": 43,
+    "owners": [
+      "caa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CrossCountry%20trains%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:37.460Z",
+    "items": 6,
+    "owners": [
+      "crosscountry"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Edinburgh%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:37.693Z",
+    "items": 20,
+    "owners": [
+      "edinburgh-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Eurostar%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:37.977Z",
+    "items": 19,
+    "owners": [
+      "eurostar"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Eurotunnel%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:38.307Z",
+    "items": 2,
+    "owners": [
+      "eurotunnel"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Gatwick%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:38.542Z",
+    "items": 100,
+    "owners": [
+      "gatwick"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Great%20Western%20Railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:39.393Z",
+    "items": 42,
+    "owners": [
+      "gwr"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Glasgow%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:38.827Z",
+    "items": 33,
+    "owners": [
+      "glasgow-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22LNER%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:40.177Z",
+    "items": 7,
+    "owners": [
+      "lner"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Heathrow%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:40.060Z",
+    "items": 87,
+    "owners": [
+      "heathrow"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Luton%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:40.740Z",
+    "items": 8,
+    "owners": [
+      "luton"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Manchester%20Airport%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:40.815Z",
+    "items": 36,
+    "owners": [
+      "manchester-airport"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Highways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:41.318Z",
+    "items": 63,
+    "owners": [
+      "national-highways"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Rail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:41.448Z",
+    "items": 40,
+    "owners": [
+      "national-rail"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Port%20of%20Dover%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:42.166Z",
+    "items": 5,
+    "owners": [
+      "dover"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Network%20Rail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:42.047Z",
+    "items": 51,
+    "owners": [
+      "network-rail"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ScotRail%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:42.728Z",
+    "items": 21,
+    "owners": [
+      "scotrail"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Southeastern%20railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:42.825Z",
+    "items": 1,
+    "owners": [
+      "southeastern"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Stansted%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:43.373Z",
+    "items": 32,
+    "owners": [
+      "stansted"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Thameslink%22%20OR%20%22Southern%20Railway%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:43.351Z",
+    "items": 16,
+    "owners": [
+      "gtr"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TransPennine%20Express%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:44.230Z",
+    "items": 7,
+    "owners": [
+      "transpennine"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TfL%22%20OR%20%22Transport%20for%20London%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:44.236Z",
+    "items": 44,
+    "owners": [
+      "tfl"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22easyJet%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:44.790Z",
+    "items": 56,
+    "owners": [
+      "easyjet"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Aldi%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:44.959Z",
+    "items": 13,
+    "owners": [
+      "aldi-uk"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Asda%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:45.475Z",
+    "items": 61,
+    "owners": [
+      "asda"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Co-op%22%20OR%20%22Co-operative%20Group%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:45.530Z",
+    "items": 100,
+    "owners": [
+      "co-op"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Deliveroo%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:46.239Z",
+    "items": 15,
+    "owners": [
+      "deliveroo"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Iceland%20Foods%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:46.281Z",
+    "items": 10,
+    "owners": [
+      "iceland"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Just%20Eat%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:46.906Z",
+    "items": 18,
+    "owners": [
+      "just-eat"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Lidl%20GB%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:46.987Z",
+    "items": 8,
+    "owners": [
+      "lidl-gb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Morrisons%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:47.570Z",
+    "items": 37,
+    "owners": [
+      "morrisons"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22M%26S%22%20OR%20%22Marks%20and%20Spencer%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:47.545Z",
+    "items": 85,
+    "owners": [
+      "marks-spencer"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ocado%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:48.231Z",
+    "items": 15,
+    "owners": [
+      "ocado"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sainsbury%27s%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:48.311Z",
+    "items": 27,
+    "owners": [
+      "sainsburys"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tesco%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:48.841Z",
+    "items": 100,
+    "owners": [
+      "tesco"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Uber%20Eats%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:48.984Z",
+    "items": 42,
+    "owners": [
+      "uber-eats"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22999%20outage%22%20OR%20%22999%20emergency%20calls%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:49.718Z",
+    "items": 0,
+    "owners": [
+      "999"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Waitrose%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:49.583Z",
+    "items": 37,
+    "owners": [
+      "waitrose"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Airwave%20emergency%20radio%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:50.213Z",
+    "items": 0,
+    "owners": [
+      "airwave"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22flood%20warning%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:50.334Z",
+    "items": 41,
+    "owners": [
+      "ea-floods"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22London%20Fire%20Brigade%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:50.751Z",
+    "items": 10,
+    "owners": [
+      "lfb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Met%20Office%20warning%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:51.159Z",
+    "items": 4,
+    "owners": [
+      "met-weather"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Metropolitan%20Police%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:51.374Z",
+    "items": 95,
+    "owners": [
+      "met-police"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22RNLI%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:51.685Z",
+    "items": 54,
+    "owners": [
+      "rnli"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22EDF%20nuclear%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:52.177Z",
+    "items": 2,
+    "owners": [
+      "edf-nuclear"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CF%20Fertilisers%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:52.462Z",
+    "items": 0,
+    "owners": [
+      "cf-fertilisers"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Chemical%20Industries%20Association%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:52.713Z",
+    "items": 1,
+    "owners": [
+      "cia"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Health%20and%20Safety%20Executive%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:52.961Z",
+    "items": 14,
+    "owners": [
+      "hse"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22INEOS%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:53.233Z",
+    "items": 46,
+    "owners": [
+      "ineos"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BAE%20Systems%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:53.576Z",
+    "items": 100,
+    "owners": [
+      "bae"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22OneWeb%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:53.913Z",
+    "items": 13,
+    "owners": [
+      "oneweb"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Inmarsat%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:54.339Z",
+    "items": 0,
+    "owners": [
+      "inmarsat"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22space%20weather%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:54.448Z",
+    "items": 20,
+    "owners": [
+      "met-space-weather"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National%20Physical%20Laboratory%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:54.835Z",
+    "items": 1,
+    "owners": [
+      "npl"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ordnance%20Survey%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:55.010Z",
+    "items": 7,
+    "owners": [
+      "os"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Amazon%20UK%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:55.376Z",
+    "items": 13,
+    "owners": [
+      "amazon"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cox%20and%20Cox%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:55.613Z",
+    "items": 0,
+    "owners": [
+      "cox-cox"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Next%20plc%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:56.133Z",
+    "items": 3,
+    "owners": [
+      "next"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22John%20Lewis%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en": {
+    "ok": true,
+    "at": "2026-12-13T19:25:55.943Z",
+    "items": 47,
+    "owners": [
+      "john-lewis"
+    ]
+  }
+}
