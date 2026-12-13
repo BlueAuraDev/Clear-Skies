@@ -9,8 +9,13 @@
       "page": "https://www.enwl.co.uk/power-cuts/",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The operator publishes an outage dataset. Its live incident API returned HTTP 403 to the collector.",
-      "reference": "https://electricitynorthwest.opendatasoft.com/explore/dataset/live_incidents/"
+      "note": "The public fault list loads in a browser. The published live incident API still returned HTTP 403.",
+      "reference": "https://www.enwl.co.uk/power-cuts/power-cuts-power-cuts-live-power-cut-information-fault-list/fault-list/",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "referenceLabel": "Fault list"
     },
     {
       "uid": "GB:nie",
@@ -20,7 +25,13 @@
       "page": "https://www.nienetworks.co.uk/power-cuts",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The checker provides area-specific power-cut information."
+      "note": "Powercheck offers local updates. The initial page contains placeholder alerts without a verified current observation.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://powercheck.nienetworks.co.uk/",
+      "referenceLabel": "Powercheck"
     },
     {
       "uid": "GB:npg",
@@ -53,7 +64,13 @@
       "page": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
       "http": 403,
       "outcome": "Manual page",
-      "note": "The publisher declined the automated page request (HTTP 403)."
+      "note": "The official catalogue lists the dataset. Its public records request returned HTTP 403.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://spenergynetworks.opendatasoft.com/explore/dataset/distribution-network-live-outages/",
+      "referenceLabel": "Live outages dataset"
     },
     {
       "uid": "GB:ukpn",
@@ -74,8 +91,13 @@
       "listed": "https://status.adyen.com/",
       "page": "https://status.adyen.com/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The public dashboard renders in a browser. Adyen also offers customer-area and email updates."
+      "outcome": "Connected",
+      "note": "Current incident messages on the Adyen dashboard, including affected payment partners.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "endpoint": "https://status.adyen.com/api/incident-messages/active"
     },
     {
       "uid": "GB:bank-of-scotland",
@@ -173,17 +195,30 @@
       "page": "https://www.nationwide.co.uk/ways-to-bank/service-status",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The service-status panel loads in the browser. No public subscription feed was verified."
+      "note": "The bank publishes a performance PDF and a browser status panel. A stable structured current reading was not verified.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf",
+      "referenceLabel": "Open Banking performance report (PDF)"
     },
     {
       "uid": "GB:revolut",
       "name": "Revolut",
       "group": "Known",
       "listed": "https://status.revolut.com/",
-      "page": "https://www.revolut.com/en-GB/system-status/",
+      "page": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
       "http": 0,
-      "outcome": "Manual page",
-      "note": "The listed hostname could not be reached. Revolut publishes a UK dashboard at the replacement link."
+      "outcome": "Connected",
+      "note": "Latest day in the published Open Banking API uptime report. The report is retrospective.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.revolut.com/en-GB/system-status/",
+      "referenceLabel": "Original service checker",
+      "endpoint": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics"
     },
     {
       "uid": "GB:rbs",
@@ -270,7 +305,13 @@
       "page": "https://status.o2.co.uk/",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The service checker asks for a location."
+      "note": "O2 offers location-specific network checks and customer notifications.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.o2.co.uk/help/international-and-network/network-and-coverage/network-support",
+      "referenceLabel": "Network support and local alerts"
     },
     {
       "uid": "GB:talktalk",
@@ -291,7 +332,13 @@
       "page": "https://www.virginmedia.com/help/check/status",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The checker requests customer or address details."
+      "note": "The service checker requires customer or address details.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.virginmedia.com/help/check/status",
+      "referenceLabel": "Check your service"
     },
     {
       "uid": "GB:vodafone",
@@ -301,29 +348,47 @@
       "page": "https://www.vodafone.co.uk/network/status-checker",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The network checker is location-specific."
+      "note": "Vodafone offers mobile notifications for a selected location.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.vodafone.co.uk/help/mobile/signal-issues",
+      "referenceLabel": "Signal checker and local alerts"
     },
     {
       "uid": "GB:national-highways",
       "name": "National Highways",
       "group": "Known",
       "listed": "https://www.trafficengland.com/",
-      "page": "https://nationalhighways.co.uk/travel-updates/",
+      "page": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "Traffic England has closed. National Highways now publishes travel updates and offers data services separately.",
-      "reference": "https://nationalhighways.co.uk/about-us/our-responsibilities/keeping-you-informed-about-your-journey/"
+      "outcome": "Connected",
+      "note": "Current road notices published by National Highways in England, grouped by category.",
+      "reference": "https://nationalhighways.co.uk/travel-updates/",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "referenceLabel": "Original service checker",
+      "endpoint": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/"
     },
     {
       "uid": "GB:national-rail",
       "name": "National Rail",
       "group": "Known",
       "listed": "https://www.nationalrail.co.uk/status-and-disruptions/",
-      "page": "https://www.nationalrail.co.uk/disruptions/",
+      "page": "https://www.nationalrail.co.uk/train-operator-status/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The official National Rail Knowledgebase incident feed requires a Rail Data Marketplace account.",
-      "reference": "https://www.nationalrail.co.uk/developers/knowledgebase-data-feeds/"
+      "outcome": "Connected",
+      "note": "National Rail service notices by train operator in Great Britain.",
+      "reference": "https://www.nationalrail.co.uk/disruptions/",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "referenceLabel": "Original service checker",
+      "endpoint": "https://www.nationalrail.co.uk/train-operator-status/"
     },
     {
       "uid": "GB:uber-eats",
@@ -332,8 +397,13 @@
       "listed": "https://status.uber.com/",
       "page": null,
       "http": 0,
-      "outcome": "Unavailable",
-      "note": "The listed hostname could not be reached. A public Uber Eats operational feed was not verified."
+      "outcome": "Announcements",
+      "note": "Uber Eats-tagged announcements from the official UK newsroom. Live order and delivery availability is unknown.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Unavailable"
+      },
+      "publisherEndpoint": "https://www.uber.com/gb/en/newsroom/uber-eats/"
     },
     {
       "uid": "ZA:afrihost",
@@ -388,7 +458,13 @@
       "page": "https://vumatel.co.za/network-status",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The provider offers a location-based network status map."
+      "note": "Vumatel offers a local map. Cool Ideas publishes notices for its own customers on partner networks.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://help.coolideas.co.za/",
+      "referenceLabel": "Cool Ideas customer notices"
     },
     {
       "uid": "AU:ausgrid",
@@ -398,7 +474,13 @@
       "page": "https://www.ausgrid.com.au/Outages",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The utility publishes a local outage checker."
+      "note": "The outage page initially displays loading placeholders. The map gives local results.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.ausgrid.com.au/Outages",
+      "referenceLabel": "Power outage checker"
     },
     {
       "uid": "AU:endeavour",
@@ -408,7 +490,13 @@
       "page": "https://www.endeavourenergy.com.au/power-outages/outage-map",
       "http": 200,
       "outcome": "Manual page",
-      "note": "The official outage map is location-specific."
+      "note": "The map loads local records in the browser. Its initial counters cannot confirm a current outage state.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.endeavourenergy.com.au/outages",
+      "referenceLabel": "Outage map and alerts"
     },
     {
       "uid": "AU:energex",
@@ -418,7 +506,13 @@
       "page": "https://www.energex.com.au/outages",
       "http": 403,
       "outcome": "Manual page",
-      "note": "The automated request reached a browser challenge (HTTP 403)."
+      "note": "The official text alternative returned HTTP 403 to the collector.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.energex.com.au/outages/outage-finder/emergency-outages-text-view",
+      "referenceLabel": "Emergency outages text view"
     },
     {
       "uid": "AU:asx",
@@ -427,28 +521,49 @@
       "listed": "https://www.asx.com.au/content/asx/home/markets/market-resources/system-status.html",
       "page": "https://www.asx.com.au/markets/market-resources/system-status",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The system-status page loaded. Its newsletter subscription is for investor news."
+      "outcome": "Connected",
+      "note": "Latest dated ASX system notices by platform, including resolution notices.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.asxonline.com/public/notices/2025/june/0667.25.06.html",
+      "referenceLabel": "System status alert subscriptions",
+      "endpoint": "https://mcw59b7dl3hk0mnrsr49zd4b7jby.pub.sfmc-content.com/tezwp3l1olh?a=historyAll"
     },
     {
       "uid": "AU:rba",
       "name": "Reserve Bank of Australia",
       "group": "Known",
       "listed": "https://www.rba.gov.au/payments-and-infrastructure/",
-      "page": "https://www.rba.gov.au/payments-and-infrastructure/",
+      "page": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The page links to RITS and historical system availability statistics."
+      "outcome": "Connected",
+      "note": "Latest published quarter of availability for the RITS settlement systems listed in the report.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.rba.gov.au/payments-and-infrastructure/",
+      "referenceLabel": "Original service checker",
+      "endpoint": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/"
     },
     {
       "uid": "AU:up-bank",
       "name": "Up",
       "group": "Known",
       "listed": "https://status.up.com.au/",
-      "page": null,
+      "page": "https://up.com.au/up-time/",
       "http": 0,
-      "outcome": "Unavailable",
-      "note": "The listed hostname could not be reached. A public replacement status feed was not verified."
+      "outcome": "Connected",
+      "note": "Quarterly payment service availability published by Up. Each figure is labelled with its reporting period.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Unavailable"
+      },
+      "reference": "https://up.com.au/support/",
+      "referenceLabel": "Up customer support",
+      "endpoint": "https://up.com.au/up-time/"
     },
     {
       "uid": "AU:best-practice",
@@ -480,7 +595,13 @@
       "page": "https://www.aussiebroadband.com.au/network/outages/",
       "http": 0,
       "outcome": "Manual page",
-      "note": "The original hostname could not be reached. The replacement official outages page provides support and network updates."
+      "note": "The network page challenged the automated browser. The provider offers customer-specific notifications.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.aussiebroadband.com.au/help-centre/internet/will-i-be-notified-if-there-s-an-outage/",
+      "referenceLabel": "Customer outage notifications"
     },
     {
       "uid": "AU:auspost",
@@ -509,10 +630,17 @@
       "name": "NBN Co",
       "group": "Known",
       "listed": "https://www.nbnco.com.au/support/network-status",
-      "page": "https://www.nbnco.com.au/support/network-status",
+      "page": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The nbn checker requires a service address."
+      "outcome": "Connected",
+      "note": "Historical major and significant local outages in the nbn register, grouped by month of publication.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.nbnco.com.au/support/network-status",
+      "referenceLabel": "Original service checker",
+      "endpoint": "https://www.nbnco.com.au/utility/major-significant-local-outages-register"
     },
     {
       "uid": "AU:optus",
@@ -522,7 +650,13 @@
       "page": "https://www.optus.com.au/living-network/service-status",
       "http": 200,
       "outcome": "Manual page",
-      "note": "Optus provides a location-based network status checker."
+      "note": "The official register returned HTTP 403 to the collector. The main checker takes a location.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.optus.com.au/living-network/service-status/national-outage-register",
+      "referenceLabel": "National outage register"
     },
     {
       "uid": "AU:telstra",
@@ -532,7 +666,13 @@
       "page": "https://www.telstra.com.au/outages",
       "http": 200,
       "outcome": "Manual page",
-      "note": "Telstra provides a location-based outage checker."
+      "note": "The official register uses an interactive date search. A stable public data feed was not verified.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://www.telstra.com.au/outages/outage-register",
+      "referenceLabel": "Historical outage register"
     },
     {
       "uid": "AU:ptv",
@@ -542,8 +682,13 @@
       "page": "https://www.ptv.vic.gov.au/disruptions/",
       "http": 403,
       "outcome": "Manual page",
-      "note": "The original address redirects. Transport Victoria publishes GTFS service alerts that require an API key.",
-      "reference": "https://opendata.transport.vic.gov.au/dataset/gtfs-realtime"
+      "note": "Transport Victoria requires an API key for GTFS alerts. The public Big Build calendar returned HTTP 403.",
+      "reference": "https://opendata.transport.vic.gov.au/dataset/gtfs-realtime",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "referenceLabel": "GTFS Realtime service alerts"
     },
     {
       "uid": "AU:uber-eats-au",
@@ -552,8 +697,13 @@
       "listed": "https://status.uber.com/",
       "page": null,
       "http": 0,
-      "outcome": "Unavailable",
-      "note": "The listed hostname could not be reached. A public Uber Eats operational feed was not verified."
+      "outcome": "Announcements",
+      "note": "Uber Eats-tagged announcements from the official Australia newsroom. Live order and delivery availability is unknown.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Unavailable"
+      },
+      "publisherEndpoint": "https://www.uber.com/au/en/newsroom/"
     },
     {
       "uid": "WW:apple-inc",
@@ -574,7 +724,13 @@
       "page": "https://metastatus.com/",
       "http": 200,
       "outcome": "Manual page",
-      "note": "Meta publishes product-specific dashboards. A public subscription for the listed AI provider scope was not verified."
+      "note": "The public dashboards cover named business products. A status feed covering Meta AI or Llama was not verified.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://metastatus.com/",
+      "referenceLabel": "Business product status"
     },
     {
       "uid": "WW:oracle-corporation",
@@ -606,8 +762,13 @@
       "listed": "https://status.alibabacloud.com/",
       "page": "https://status.alibabacloud.com/",
       "http": 200,
-      "outcome": "Manual page",
-      "note": "The Alibaba Cloud dashboard loads in a browser. A public operational feed was not verified."
+      "outcome": "Connected",
+      "note": "Alibaba Cloud Platform for AI in China (Shanghai) only. RSS incident notices.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "endpoint": "https://status.alibabacloud.com/rss/en/cn-shanghai/learn.rss"
     },
     {
       "uid": "WW:xai",
@@ -616,8 +777,13 @@
       "listed": "https://status.x.ai/",
       "page": "https://status.x.ai/",
       "http": 403,
-      "outcome": "Manual page",
-      "note": "The public endpoint declined the collector request (HTTP 403)."
+      "outcome": "Connected",
+      "note": "xAI incident updates from its official provider status RSS feed.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "endpoint": "https://status.x.ai/feed.xml"
     },
     {
       "uid": "WW:mistral-ai",
@@ -626,8 +792,13 @@
       "listed": "https://status.mistral.ai/",
       "page": "https://status.mistral.ai/",
       "http": 403,
-      "outcome": "Manual page",
-      "note": "The public page challenged the collector and the RSS URL tested returned HTTP 404."
+      "outcome": "Connected",
+      "note": "Mistral AI provider status and active incidents.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "endpoint": "https://status.mistral.ai/api/v2/summary.json"
     },
     {
       "uid": "WW:elevenlabs",
@@ -648,7 +819,13 @@
       "page": "https://status.adobe.com/",
       "http": 200,
       "outcome": "Manual page",
-      "note": "Adobe publishes product dashboards. An unauthenticated collector feed was not verified."
+      "note": "Adobe documents organisation credentials for API access. Its public product dashboards remain available.",
+      "followUp": {
+        "checkedAt": "2026-12-13T20:58:44.283Z",
+        "previousOutcome": "Manual page"
+      },
+      "reference": "https://developer.adobe.com/adobe-status/support/",
+      "referenceLabel": "Adobe Status API access"
     },
     {
       "uid": "WW:openrouter",

@@ -1336,6 +1336,31 @@
     "interval": 30
   },
   {
+    "id": "adyen-service",
+    "url": "https://status.adyen.com/api/incident-messages/active",
+    "home": "https://status.adyen.com/",
+    "format": "adyen-incidents",
+    "role": "service",
+    "scope": "Current incident messages on the Adyen dashboard, including affected payment partners.",
+    "kind": "company",
+    "name": "Adyen service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:adyen"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "adyen-fallback",
     "url": "https://news.google.com/rss/search?q=%22Adyen%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22Adyen%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -2145,6 +2170,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "revolut-service",
+    "url": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
+    "home": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
+    "format": "availability-report",
+    "role": "service",
+    "scope": "Latest day in the published Open Banking API uptime report. The report is retrospective.",
+    "kind": "company",
+    "name": "Revolut service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:revolut"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 1440
   },
   {
     "id": "revolut-fallback",
@@ -5210,6 +5260,31 @@
     "interval": 30
   },
   {
+    "id": "national-highways-service",
+    "url": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
+    "home": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Current road notices published by National Highways in England, grouped by category.",
+    "kind": "company",
+    "name": "National Highways service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:national-highways"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "national-highways-fallback",
     "url": "https://news.google.com/rss/search?q=%22National%20Highways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22National%20Highways%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -5231,6 +5306,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "national-rail-service",
+    "url": "https://www.nationalrail.co.uk/train-operator-status/",
+    "home": "https://www.nationalrail.co.uk/train-operator-status/",
+    "format": "status-html",
+    "role": "service",
+    "scope": "National Rail service notices by train operator in Great Britain.",
+    "kind": "company",
+    "name": "National Rail service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:national-rail"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
   },
   {
     "id": "national-rail-fallback",
@@ -5836,6 +5936,32 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "uber-eats-publisher",
+    "url": "https://www.uber.com/gb/en/newsroom/uber-eats/",
+    "home": "https://www.uber.com/gb/en/newsroom/uber-eats/",
+    "format": "uber-newsroom",
+    "role": "publisher",
+    "scope": "Uber Eats-tagged announcements from the official UK newsroom. Live order and delivery availability is unknown.",
+    "kind": "company",
+    "name": "Uber Eats updates",
+    "verified": true,
+    "licence": "Uber newsroom. Headline, publication date and link only.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:uber-eats"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Uber newsroom. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "keepAnnouncements": true
   },
   {
     "id": "uber-eats-fallback",
@@ -11314,6 +11440,30 @@
     "interval": 30
   },
   {
+    "id": "AU:asx-service",
+    "url": "https://mcw59b7dl3hk0mnrsr49zd4b7jby.pub.sfmc-content.com/tezwp3l1olh?a=historyAll",
+    "home": "https://www.asx.com.au/markets/market-resources/system-status",
+    "format": "asx-notices",
+    "role": "service",
+    "scope": "Latest dated ASX system notices by platform, including resolution notices.",
+    "kind": "company",
+    "name": "ASX service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:asx"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:asx-fallback",
     "url": "https://news.google.com/rss/search?q=%22ASX%22%20OR%20%22Australian%20Securities%20Exchange%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22ASX%22%20OR%20%22Australian%20Securities%20Exchange%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -11671,6 +11821,32 @@
     "interval": 30
   },
   {
+    "id": "AU:rba-service",
+    "url": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
+    "home": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
+    "format": "availability-report",
+    "role": "service",
+    "scope": "Latest published quarter of availability for the RITS settlement systems listed in the report.",
+    "kind": "news",
+    "name": "Reserve Bank of Australia service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:rba"
+    ],
+    "sectors": [],
+    "licences": [
+      "Australian Government content is generally CC BY 4.0 (attribution). Check the licence line.",
+      "Australian Government content is generally CC BY 4.0 (attribution). Check the licence line on the source.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 1440
+  },
+  {
     "id": "AU:rba-publisher",
     "url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
     "home": "https://www.rba.gov.au/",
@@ -11810,6 +11986,31 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:up-bank-service",
+    "url": "https://up.com.au/up-time/",
+    "home": "https://up.com.au/up-time/",
+    "format": "availability-report",
+    "role": "service",
+    "scope": "Quarterly payment service availability published by Up. Each figure is labelled with its reporting period.",
+    "kind": "company",
+    "name": "Up service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:up-bank"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 1440
   },
   {
     "id": "AU:up-bank-fallback",
@@ -13461,6 +13662,31 @@
     "interval": 30
   },
   {
+    "id": "AU:nbn-service",
+    "url": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
+    "home": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
+    "format": "availability-report",
+    "role": "service",
+    "scope": "Historical major and significant local outages in the nbn register, grouped by month of publication.",
+    "kind": "company",
+    "name": "NBN Co service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:nbn"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 1440
+  },
+  {
     "id": "AU:nbn-fallback",
     "url": "https://news.google.com/rss/search?q=%22NBN%20Co%22%20OR%20%22nbn%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22NBN%20Co%22%20OR%20%22nbn%20outage%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
@@ -14518,6 +14744,32 @@
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
     "interval": 30
+  },
+  {
+    "id": "AU:uber-eats-au-publisher",
+    "url": "https://www.uber.com/au/en/newsroom/",
+    "home": "https://www.uber.com/au/en/newsroom/",
+    "format": "uber-newsroom",
+    "role": "publisher",
+    "scope": "Uber Eats-tagged announcements from the official Australia newsroom. Live order and delivery availability is unknown.",
+    "kind": "company",
+    "name": "Uber Eats Australia updates",
+    "verified": true,
+    "licence": "Uber newsroom. Headline, publication date and link only.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:uber-eats-au"
+    ],
+    "sectors": [],
+    "licences": [
+      "Public web page. Link to it. Do not copy its text.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Uber newsroom. Headline, publication date and link only."
+    ],
+    "interval": 360,
+    "keepAnnouncements": true
   },
   {
     "id": "AU:uber-eats-au-fallback",
@@ -17283,6 +17535,29 @@
     "sectors": [],
     "licences": [],
     "interval": 30
+  },
+  {
+    "id": "WW:alibaba-group-holding-limited-service",
+    "url": "https://status.alibabacloud.com/rss/en/cn-shanghai/learn.rss",
+    "home": "https://status.alibabacloud.com/",
+    "format": "alibaba-ai-rss",
+    "role": "service",
+    "scope": "Alibaba Cloud Platform for AI in China (Shanghai) only. RSS incident notices.",
+    "kind": "company",
+    "name": "Alibaba Group Holding Limited service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:alibaba-group-holding-limited"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
   },
   {
     "id": "WW:alibaba-group-holding-limited-fallback",
@@ -22496,6 +22771,29 @@
     "interval": 30
   },
   {
+    "id": "WW:xai-service",
+    "url": "https://status.x.ai/feed.xml",
+    "home": "https://status.x.ai/",
+    "format": "rss",
+    "role": "service",
+    "scope": "xAI incident updates from its official provider status RSS feed.",
+    "kind": "company",
+    "name": "xAI service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:xai"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
+  },
+  {
     "id": "WW:xai-fallback",
     "url": "https://news.google.com/rss/search?q=%22xAI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
     "home": "https://news.google.com/rss/search?q=%22xAI%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen",
@@ -22556,6 +22854,29 @@
     "sectors": [],
     "licences": [],
     "interval": 30
+  },
+  {
+    "id": "WW:mistral-ai-service",
+    "url": "https://status.mistral.ai/api/v2/summary.json",
+    "home": "https://status.mistral.ai/",
+    "format": "statuspage-json",
+    "role": "service",
+    "scope": "Mistral AI provider status and active incidents.",
+    "kind": "status",
+    "name": "Mistral AI service feed",
+    "verified": true,
+    "licence": "Official provider updates. Headline, attribution and link only.",
+    "countries": [
+      "WW"
+    ],
+    "owners": [
+      "WW:mistral-ai"
+    ],
+    "sectors": [],
+    "licences": [
+      "Official provider updates. Headline, attribution and link only."
+    ],
+    "interval": 10
   },
   {
     "id": "WW:mistral-ai-fallback",

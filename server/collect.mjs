@@ -178,6 +178,7 @@ export async function collect(db, env, options = {}) {
     );
     const items = new Map();
     for (const c of checks.filter((c) => c.ok)) {
+      if (c.source.format === "uber-newsroom") continue;
       for (const item of c.data.items) {
         const age = now - Date.parse(item.date);
         if (age < -5 * MIN || (c.source.kind !== "status" && age > 3 * DAY))

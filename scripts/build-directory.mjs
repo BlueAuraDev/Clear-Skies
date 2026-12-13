@@ -31,6 +31,7 @@ const organisations = coverage.organisations.map((o) => {
     status_page: {
       url: subscription.page,
       scope: subscription.scope,
+      ...(subscription.interval ? { interval: subscription.interval } : {}),
       kind: subscription.format,
       machine_readable: true,
       verified: true,
@@ -72,7 +73,16 @@ const places = organisations.map((o) => ({
   sector: o.sector,
   website: o.website,
   status: o.status_page?.url || "",
-  newsroom: o.news_feed?.url || "",
+  newsroom:
+    reviewedPages.get(o.uid)?.publisherEndpoint || o.news_feed?.url || "",
+  ...(reviewedPages.get(o.uid)?.referenceLabel
+    ? {
+        alternative: {
+          url: reviewedPages.get(o.uid).reference,
+          label: reviewedPages.get(o.uid).referenceLabel,
+        },
+      }
+    : {}),
   status_page: o.status_page,
   news_feed: o.news_feed,
   news_aliases: o.news_aliases,
@@ -117,7 +127,7 @@ function add(o, s, role, url, home, format) {
       owners: [],
       sectors: [],
       licences: [],
-      interval: service ? 10 : 30,
+      interval: s?.interval ?? (service ? 10 : 30),
     };
     resources.set(url, f);
   }
@@ -133,6 +143,23 @@ for (const o of organisations) {
   const s = o.status_page,
     n = o.news_feed;
   if (s?.machine_readable) add(o, s, "service", s.machine_url, s.url, s.kind);
+  const review = reviewedPages.get(o.uid);
+  if (review?.publisherEndpoint)
+    add(
+      o,
+      {
+        verified: true,
+        machine_readable: true,
+        keepAnnouncements: true,
+        interval: 360,
+        scope: review.note,
+        licence: "Uber newsroom. Headline, publication date and link only.",
+      },
+      "publisher",
+      review.publisherEndpoint,
+      review.publisherEndpoint,
+      "uber-newsroom",
+    );
   if (n?.machine_readable) add(o, n, "publisher", n.url, o.website, n.kind);
   if (!o.needs_picker && !o.news_feed?.verified)
     add(o, null, "fallback", o.news_search_feed, o.news_search_feed, "rss");

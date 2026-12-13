@@ -195,6 +195,10 @@
     "website": "https://www.enwl.co.uk/",
     "status": "https://www.enwl.co.uk/power-cuts/",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.enwl.co.uk/power-cuts/power-cuts-power-cuts-live-power-cut-information-fault-list/fault-list/",
+      "label": "Fault list"
+    },
     "status_page": {
       "url": "https://www.enwl.co.uk/power-cuts/",
       "kind": "html",
@@ -276,6 +280,10 @@
     "website": "https://www.nienetworks.co.uk/",
     "status": "https://www.nienetworks.co.uk/power-cuts",
     "newsroom": "",
+    "alternative": {
+      "url": "https://powercheck.nienetworks.co.uk/",
+      "label": "Powercheck"
+    },
     "status_page": {
       "url": "https://www.nienetworks.co.uk/power-cuts",
       "kind": "html",
@@ -591,6 +599,10 @@
     "website": "https://www.spenergynetworks.co.uk/",
     "status": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
     "newsroom": "",
+    "alternative": {
+      "url": "https://spenergynetworks.opendatasoft.com/explore/dataset/distribution-network-live-outages/",
+      "label": "Live outages dataset"
+    },
     "status_page": {
       "url": "https://www.spenergynetworks.co.uk/pages/power_cuts.aspx",
       "kind": "html",
@@ -1468,15 +1480,18 @@
     "newsroom": "",
     "status_page": {
       "url": "https://status.adyen.com/",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "scope": "Current incident messages on the Adyen dashboard, including affected payment partners.",
+      "kind": "adyen-incidents",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://status.adyen.com/api/incident-messages/active",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Adyen"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -2071,6 +2086,10 @@
     "website": "https://www.nationwide.co.uk/",
     "status": "https://www.nationwide.co.uk/ways-to-bank/service-status",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.nationwide.co.uk/-/assets/nationwidecouk/documents/ways-to-bank/service-status/availability-and-performance-metrics.pdf",
+      "label": "Open Banking performance report (PDF)"
+    },
     "status_page": {
       "url": "https://www.nationwide.co.uk/ways-to-bank/service-status",
       "kind": "html",
@@ -2222,19 +2241,27 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.revolut.com/en-GB/",
-    "status": "https://www.revolut.com/en-GB/system-status/",
+    "status": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
     "newsroom": "",
-    "status_page": {
+    "alternative": {
       "url": "https://www.revolut.com/en-GB/system-status/",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "label": "Original service checker"
+    },
+    "status_page": {
+      "url": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
+      "scope": "Latest day in the published Open Banking API uptime report. The report is retrospective.",
+      "interval": 1440,
+      "kind": "availability-report",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "Revolut"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -4656,6 +4683,10 @@
     "website": "https://www.o2.co.uk/",
     "status": "https://status.o2.co.uk/",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.o2.co.uk/help/international-and-network/network-and-coverage/network-support",
+      "label": "Network support and local alerts"
+    },
     "status_page": {
       "url": "https://status.o2.co.uk/",
       "kind": "html",
@@ -4957,6 +4988,10 @@
     "website": "https://www.virginmedia.com/",
     "status": "https://www.virginmedia.com/help/check/status",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.virginmedia.com/help/check/status",
+      "label": "Check your service"
+    },
     "status_page": {
       "url": "https://www.virginmedia.com/help/check/status",
       "kind": "html",
@@ -4987,6 +5022,10 @@
     "website": "https://www.vodafone.co.uk/",
     "status": "https://www.vodafone.co.uk/network/status-checker",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.vodafone.co.uk/help/mobile/signal-issues",
+      "label": "Signal checker and local alerts"
+    },
     "status_page": {
       "url": "https://www.vodafone.co.uk/network/status-checker",
       "kind": "html",
@@ -5497,19 +5536,26 @@
     "category": "Transport",
     "sector": "transport",
     "website": "https://nationalhighways.co.uk/",
-    "status": "https://nationalhighways.co.uk/travel-updates/",
+    "status": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
     "newsroom": "",
-    "status_page": {
+    "alternative": {
       "url": "https://nationalhighways.co.uk/travel-updates/",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "label": "Original service checker"
+    },
+    "status_page": {
+      "url": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
+      "scope": "Current road notices published by National Highways in England, grouped by category.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "National Highways"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -5527,19 +5573,26 @@
     "category": "Transport",
     "sector": "transport",
     "website": "https://www.nationalrail.co.uk/",
-    "status": "https://www.nationalrail.co.uk/disruptions/",
+    "status": "https://www.nationalrail.co.uk/train-operator-status/",
     "newsroom": "",
-    "status_page": {
+    "alternative": {
       "url": "https://www.nationalrail.co.uk/disruptions/",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "label": "Original service checker"
+    },
+    "status_page": {
+      "url": "https://www.nationalrail.co.uk/train-operator-status/",
+      "scope": "National Rail service notices by train operator in Great Britain.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.nationalrail.co.uk/train-operator-status/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "National Rail"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -6212,7 +6265,7 @@
     "sector": "food",
     "website": "https://www.ubereats.com/gb",
     "status": "",
-    "newsroom": "",
+    "newsroom": "https://www.uber.com/gb/en/newsroom/uber-eats/",
     "status_page": null,
     "news_feed": null,
     "news_aliases": [
@@ -10201,6 +10254,10 @@
     "website": "https://www.vumatel.co.za/",
     "status": "https://vumatel.co.za/network-status",
     "newsroom": "",
+    "alternative": {
+      "url": "https://help.coolideas.co.za/",
+      "label": "Cool Ideas customer notices"
+    },
     "status_page": {
       "url": "https://vumatel.co.za/network-status",
       "kind": "html",
@@ -11743,6 +11800,10 @@
     "website": "https://www.ausgrid.com.au/",
     "status": "https://www.ausgrid.com.au/Outages",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.ausgrid.com.au/Outages",
+      "label": "Power outage checker"
+    },
     "status_page": {
       "url": "https://www.ausgrid.com.au/Outages",
       "kind": "html",
@@ -11844,6 +11905,10 @@
     "website": "https://www.endeavourenergy.com.au/",
     "status": "https://www.endeavourenergy.com.au/power-outages/outage-map",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.endeavourenergy.com.au/outages",
+      "label": "Outage map and alerts"
+    },
     "status_page": {
       "url": "https://www.endeavourenergy.com.au/power-outages/outage-map",
       "kind": "html",
@@ -11874,6 +11939,10 @@
     "website": "https://www.energex.com.au/",
     "status": "https://www.energex.com.au/outages",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.energex.com.au/outages/outage-finder/emergency-outages-text-view",
+      "label": "Emergency outages text view"
+    },
     "status_page": {
       "url": "https://www.energex.com.au/outages",
       "kind": "html",
@@ -12783,18 +12852,25 @@
     "website": "https://www.asx.com.au/",
     "status": "https://www.asx.com.au/markets/market-resources/system-status",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.asxonline.com/public/notices/2025/june/0667.25.06.html",
+      "label": "System status alert subscriptions"
+    },
     "status_page": {
       "url": "https://www.asx.com.au/markets/market-resources/system-status",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "scope": "Latest dated ASX system notices by platform, including resolution notices.",
+      "kind": "asx-notices",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://mcw59b7dl3hk0mnrsr49zd4b7jby.pub.sfmc-content.com/tezwp3l1olh?a=historyAll",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "ASX",
       "Australian Securities Exchange"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -13185,13 +13261,21 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://www.rba.gov.au/",
-    "status": "https://www.rba.gov.au/payments-and-infrastructure/",
+    "status": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
     "newsroom": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
-    "status_page": {
+    "alternative": {
       "url": "https://www.rba.gov.au/payments-and-infrastructure/",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "label": "Original service checker"
+    },
+    "status_page": {
+      "url": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
+      "scope": "Latest published quarter of availability for the RITS settlement systems listed in the report.",
+      "interval": 1440,
+      "kind": "availability-report",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": {
       "url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
@@ -13205,7 +13289,7 @@
       "Reserve Bank of Australia",
       "RBA"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -13333,14 +13417,27 @@
     "category": "Finance",
     "sector": "finance",
     "website": "https://up.com.au/",
-    "status": "",
+    "status": "https://up.com.au/up-time/",
     "newsroom": "",
-    "status_page": null,
+    "alternative": {
+      "url": "https://up.com.au/support/",
+      "label": "Up customer support"
+    },
+    "status_page": {
+      "url": "https://up.com.au/up-time/",
+      "scope": "Quarterly payment service availability published by Up. Each figure is labelled with its reporting period.",
+      "interval": 1440,
+      "kind": "availability-report",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://up.com.au/up-time/",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": null,
     "news_aliases": [
       "Up Bank"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -15052,6 +15149,10 @@
     "website": "https://www.aussiebroadband.com.au/",
     "status": "https://www.aussiebroadband.com.au/network/outages/",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.aussiebroadband.com.au/help-centre/internet/will-i-be-notified-if-there-s-an-outage/",
+      "label": "Customer outage notifications"
+    },
     "status_page": {
       "url": "https://www.aussiebroadband.com.au/network/outages/",
       "kind": "html",
@@ -15361,20 +15462,28 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.nbnco.com.au/",
-    "status": "https://www.nbnco.com.au/support/network-status",
+    "status": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
     "newsroom": "",
-    "status_page": {
+    "alternative": {
       "url": "https://www.nbnco.com.au/support/network-status",
-      "kind": "html",
-      "machine_readable": false,
-      "verified": false
+      "label": "Original service checker"
+    },
+    "status_page": {
+      "url": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
+      "scope": "Historical major and significant local outages in the nbn register, grouped by month of publication.",
+      "interval": 1440,
+      "kind": "availability-report",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
     },
     "news_feed": null,
     "news_aliases": [
       "NBN Co",
       "nbn outage"
     ],
-    "coverage": "Official page and news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -15426,6 +15535,10 @@
     "website": "https://www.optus.com.au/",
     "status": "https://www.optus.com.au/living-network/service-status",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.optus.com.au/living-network/service-status/national-outage-register",
+      "label": "National outage register"
+    },
     "status_page": {
       "url": "https://www.optus.com.au/living-network/service-status",
       "kind": "html",
@@ -15556,6 +15669,10 @@
     "website": "https://www.telstra.com.au/",
     "status": "https://www.telstra.com.au/outages",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.telstra.com.au/outages/outage-register",
+      "label": "Historical outage register"
+    },
     "status_page": {
       "url": "https://www.telstra.com.au/outages",
       "kind": "html",
@@ -16090,6 +16207,10 @@
     "website": "https://www.ptv.vic.gov.au/",
     "status": "https://www.ptv.vic.gov.au/disruptions/",
     "newsroom": "",
+    "alternative": {
+      "url": "https://opendata.transport.vic.gov.au/dataset/gtfs-realtime",
+      "label": "GTFS Realtime service alerts"
+    },
     "status_page": {
       "url": "https://www.ptv.vic.gov.au/disruptions/",
       "kind": "html",
@@ -16598,7 +16719,7 @@
     "sector": "food",
     "website": "https://www.ubereats.com/au",
     "status": "",
-    "newsroom": "",
+    "newsroom": "https://www.uber.com/au/en/newsroom/",
     "status_page": null,
     "news_feed": null,
     "news_aliases": [
@@ -19373,7 +19494,7 @@
       "Alibaba Group Holding Limited",
       "Alibaba Cloud"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -25238,7 +25359,7 @@
     "news_aliases": [
       "xAI"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []
@@ -25284,7 +25405,7 @@
     "news_aliases": [
       "Mistral AI"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": []

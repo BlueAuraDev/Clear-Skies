@@ -60,7 +60,36 @@ export function publishedPage(source, html) {
     ? source.owners[0]
     : "GB:" + source.owners[0];
   let bulletins = [];
-  if (uid === "AU:auspost") {
+  if (uid === "GB:national-rail") {
+    for (const list of doc.querySelectorAll("main ul[aria-label]")) {
+      const label = list.getAttribute("aria-label");
+      if (
+        ![
+          "Disruptions on these operators",
+          "Good service for all other operators",
+        ].includes(label)
+      )
+        continue;
+      for (const group of list.querySelectorAll(
+        'li [role="group"][aria-label]',
+      )) {
+        bulletins.push({ label, detail: group.getAttribute("aria-label") });
+      }
+    }
+  } else if (uid === "GB:national-highways") {
+    const categories = new Map();
+    for (const card of doc.querySelectorAll("li.traffic-search-result")) {
+      const title = text(card.querySelector(".traffic-search-result__heading"));
+      const label = text(card.querySelector("span.bg-grey-5"));
+      if (!title || !label) continue;
+      if (!categories.has(label)) categories.set(label, new Set());
+      categories.get(label).add(title);
+    }
+    bulletins = [...categories].map(([label, titles]) => ({
+      label,
+      detail: titles.size + " distinct notice headings on the published list.",
+    }));
+  } else if (uid === "AU:auspost") {
     for (const h of doc.querySelectorAll(
       "main .cmp-text h2,main .cmp-text h3",
     )) {
@@ -159,11 +188,9 @@ export function publishedPage(source, html) {
     throw Error("Status fields unavailable");
   return {
     items: [],
-    bulletins: bulletins
-      .slice(0, 20)
-      .map(({ label, detail }) => ({
-        label: label.slice(0, 90),
-        detail: detail.length > 220 ? detail.slice(0, 217) + "…" : detail,
-      })),
+    bulletins: bulletins.slice(0, 20).map(({ label, detail }) => ({
+      label: label.slice(0, 90),
+      detail: detail.length > 220 ? detail.slice(0, 217) + "…" : detail,
+    })),
   };
 }

@@ -1,4 +1,12 @@
 {
+  "alibaba-group-holding-limited": {
+    "page": "https://status.alibabacloud.com/",
+    "url": "https://status.alibabacloud.com/rss/en/cn-shanghai/learn.rss",
+    "format": "alibaba-ai-rss",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Provider status",
+    "description": "Alibaba Cloud Platform for AI in China (Shanghai) only. RSS incident notices."
+  },
   "alphabet-inc": {
     "page": "https://status.cloud.google.com/",
     "url": "https://status.cloud.google.com/en/feed.atom",
@@ -128,6 +136,14 @@
     "scope": "Cloud platform",
     "checkedAt": "2026-12-13T20:12:51.773Z"
   },
+  "mistral-ai": {
+    "page": "https://status.mistral.ai/",
+    "url": "https://status.mistral.ai/api/v2/summary.json",
+    "format": "statuspage-json",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Provider status",
+    "description": "Mistral AI provider status and active incidents."
+  },
   "moonshot": {
     "page": "https://status.moonshot.cn/",
     "url": "https://status.moonshot.cn/api/v2/summary.json",
@@ -215,5 +231,13 @@
     "format": "rss",
     "scope": "Provider status",
     "checkedAt": "2026-12-13T20:12:53.151Z"
+  },
+  "xai": {
+    "page": "https://status.x.ai/",
+    "url": "https://status.x.ai/feed.xml",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Provider status",
+    "description": "xAI incident updates from its official provider status RSS feed."
   }
 }

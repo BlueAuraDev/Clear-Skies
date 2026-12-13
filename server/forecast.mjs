@@ -55,12 +55,33 @@ export function snapshot({
         url: c.source.home,
         kind: c.source.kind,
         ok: c.ok,
+        ...(c.source.format === "uber-newsroom"
+          ? {
+              scope: c.source.scope,
+              announcements: c.ok
+                ? c.data.items
+                    .filter((i) => Date.parse(i.date) <= now)
+                    .slice(0, 5)
+                    .map((i) => ({
+                      title: titleFor(i),
+                      date: i.date,
+                      url: i.url,
+                    }))
+                : [],
+            }
+          : {}),
         ...(c.source.role === "service" && c.source.url
           ? {
               feedUrl: c.source.url,
-              ...(c.source.format === "status-html"
+              ...([
+                "status-html",
+                "availability-report",
+                "adyen-incidents",
+                "asx-notices",
+              ].includes(c.source.format)
                 ? {
                     pageRead: true,
+                    report: c.source.format === "availability-report",
                     ...(c.ok
                       ? {
                           bulletins: (c.data.bulletins || []).map((b) => ({
@@ -271,9 +292,7 @@ export function snapshot({
         const { seen, ...details } = active[0];
         return { ...row, ...details, checkedAt: new Date(seen).toISOString() };
       }
-      const bulletin = successful.find(
-        (c) => c.source.format === "status-html" && c.data.bulletins?.length,
-      );
+      const bulletin = successful.find((c) => c.data.bulletins?.length);
       if (bulletin)
         return {
           ...row,
@@ -282,9 +301,14 @@ export function snapshot({
           source: bulletin.source.name,
           evidence: bulletin.source.home,
           summary:
-            "The provider has published updates for its listed services.",
+            bulletin.source.format === "availability-report"
+              ? "The provider has published a historical report. Current availability is unknown."
+              : "The provider has published updates for its listed services.",
           action: "Read the service details below.",
-          confidence: "Official service page",
+          confidence:
+            bulletin.source.format === "availability-report"
+              ? "Historical report"
+              : "Official service page",
         };
       if (!complete) {
         if (

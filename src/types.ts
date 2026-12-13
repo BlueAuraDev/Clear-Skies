@@ -5,6 +5,8 @@ export type Source = {
   attribution?: string;
   feedUrl?: string;
   pageRead?: boolean;
+  report?: boolean;
+  announcements?: Array<Omit<Story, "source">>;
   scope?: string;
   bulletins?: Array<{ label: string; detail: string }>;
   indicator?: string;
@@ -72,6 +74,7 @@ export type Place = {
   watch: boolean;
   news_aliases: string[];
   newsroom: string;
+  alternative?: { label: string; url: string };
 };
 export const levels = ["Clear", "Cloudy", "Rain", "Storm", "Worth checking"];
 export const explanations = [

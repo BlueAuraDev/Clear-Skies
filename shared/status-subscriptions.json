@@ -29,6 +29,16 @@
   },
   {
     "uids": [
+      "AU:asx"
+    ],
+    "page": "https://www.asx.com.au/markets/market-resources/system-status",
+    "url": "https://mcw59b7dl3hk0mnrsr49zd4b7jby.pub.sfmc-content.com/tezwp3l1olh?a=historyAll",
+    "format": "asx-notices",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Latest dated ASX system notices by platform, including resolution notices."
+  },
+  {
+    "uids": [
       "AU:auspost"
     ],
     "page": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates",
@@ -67,6 +77,28 @@
   },
   {
     "uids": [
+      "AU:nbn"
+    ],
+    "page": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
+    "url": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
+    "format": "availability-report",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Historical major and significant local outages in the nbn register, grouped by month of publication.",
+    "interval": 1440
+  },
+  {
+    "uids": [
+      "AU:rba"
+    ],
+    "page": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
+    "url": "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/",
+    "format": "availability-report",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Latest published quarter of availability for the RITS settlement systems listed in the report.",
+    "interval": 1440
+  },
+  {
+    "uids": [
       "AU:translink"
     ],
     "page": "https://translink.com.au/service-updates",
@@ -82,6 +114,27 @@
     "url": "https://status.tyro.com/api/v2/summary.json",
     "format": "statuspage-json",
     "checkedAt": "2026-12-13T20:01:56.290Z"
+  },
+  {
+    "uids": [
+      "AU:up-bank"
+    ],
+    "page": "https://up.com.au/up-time/",
+    "url": "https://up.com.au/up-time/",
+    "format": "availability-report",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Quarterly payment service availability published by Up. Each figure is labelled with its reporting period.",
+    "interval": 1440
+  },
+  {
+    "uids": [
+      "GB:adyen"
+    ],
+    "page": "https://status.adyen.com/",
+    "url": "https://status.adyen.com/api/incident-messages/active",
+    "format": "adyen-incidents",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Current incident messages on the Adyen dashboard, including affected payment partners."
   },
   {
     "uids": [
@@ -227,6 +280,26 @@
   },
   {
     "uids": [
+      "GB:national-highways"
+    ],
+    "page": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
+    "url": "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Current road notices published by National Highways in England, grouped by category."
+  },
+  {
+    "uids": [
+      "GB:national-rail"
+    ],
+    "page": "https://www.nationalrail.co.uk/train-operator-status/",
+    "url": "https://www.nationalrail.co.uk/train-operator-status/",
+    "format": "status-html",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "National Rail service notices by train operator in Great Britain."
+  },
+  {
+    "uids": [
       "GB:natwest"
     ],
     "page": "https://www.natwest.com/service-status.html",
@@ -274,6 +347,17 @@
     "format": "status-html",
     "checkedAt": "2026-12-13T20:44:05.372Z",
     "scope": "Published service notices."
+  },
+  {
+    "uids": [
+      "GB:revolut"
+    ],
+    "page": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
+    "url": "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics",
+    "format": "availability-report",
+    "checkedAt": "2026-12-13T20:58:44.283Z",
+    "scope": "Latest day in the published Open Banking API uptime report. The report is retrospective.",
+    "interval": 1440
   },
   {
     "uids": [

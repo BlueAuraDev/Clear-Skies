@@ -500,3 +500,73 @@ test("Replicate accepts only its own component and power network adapters fail o
   );
   assert.throws(() => parseFeed(power, "{}"));
 });
+
+test("Up reports retain the quarter, skip unavailable measures and leave live availability unknown", () => {
+  const place = places.find((p) => p.uid === "AU:up-bank");
+  const source = feeds.find(
+    (s) => s.owners.includes(place.id) && s.role === "service",
+  );
+  const row = (name, value) =>
+    `<div class="up-time__RowContainer"><p class="up-time__RowTitle">${name}</p><div class="up-time__StatsContainer"><div>${value}</div></div></div>`;
+  const html = `<div class="up-time__AvailabilityTable"><div class="DesktopTableHead">Service availability % (July, August &amp; September 2026)</div>${row("Card payments", "99.93%")}${row("ATM", "N/A")}</div>`;
+  const data = parseFeed(source, html);
+  assert.equal(data.bulletins.length, 1);
+  assert.match(data.bulletins[0].detail, /September 2026.*99.93%/);
+  assert.throws(() => parseFeed(source, html.replace("99.93%", "102%")));
+  assert.throws(() =>
+    parseFeed(source, html.replace("2026", "unknown period")),
+  );
+  const now = Date.now();
+  const forecast = snapshot({
+    places: [place],
+    checks: [{ source, ok: true, success: now, data }],
+    now,
+  }).rows[0];
+  assert.equal(forecast.level, -4);
+  assert.match(forecast.summary, /historical report/);
+});
+
+test("regional Uber newsrooms keep dated Eats headlines and never imply operational status", () => {
+  const place = places.find((p) => p.uid === "AU:uber-eats-au");
+  const source = feeds.find(
+    (s) => s.owners.includes(place.id) && s.format === "uber-newsroom",
+  );
+  const card = (tag, region) =>
+    `<div data-baseweb="block"><span data-baseweb="tag"><span title="${tag}"></span></span><div><a href="https://www.uber.com/${region}/en/newsroom/example/">Published headline</a></div><div>July 1, 2026</div></div>`;
+  const html =
+    card("Uber Eats", "au") +
+    card("Rides", "au") +
+    card("Uber Eats", "gb") +
+    card("Uber Eats", "au");
+  const data = parseFeed(source, html);
+  assert.equal(data.items.length, 1);
+  assert.equal(data.items[0].date, "2026-07-01");
+  assert.throws(() =>
+    parseFeed(source, card("Rides", "au") + card("Uber Eats", "gb")),
+  );
+  const now = Date.UTC(2026, 9, 1);
+  const forecast = snapshot({
+    places: [place],
+    checks: [{ source, ok: true, success: now, data }],
+    now,
+  }).rows[0];
+  assert.equal(forecast.sources[0].announcements.length, 1);
+  assert.equal(forecast.use, "unknown");
+  assert.ok(forecast.level < 0);
+});
+
+test("scoped incident feeds reject unrelated channels and malformed notices", () => {
+  const source = feeds.find((s) => s.format === "alibaba-ai-rss");
+  const channel = (label) =>
+    `<rss version="2.0"><channel><title>${label}</title><link>https://status.alibabacloud.com</link></channel></rss>`;
+  assert.deepEqual(
+    parseFeed(
+      source,
+      channel("Aliyun Platform for AI (cn-shanghai) Service Status"),
+    ),
+    { items: [] },
+  );
+  assert.throws(() => parseFeed(source, channel("Cloud regions")));
+  for (const format of ["asx-notices", "adyen-incidents"])
+    assert.throws(() => parseFeed({ format }, "{}"));
+});

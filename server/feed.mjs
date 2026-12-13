@@ -2,6 +2,8 @@ import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { z } from "zod";
 import { publishedPage } from "./status-pages.mjs";
 
+import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
+
 const statusSchema = z.object({
   status: z.object({
     indicator: z.enum(["none", "minor", "major", "critical", "maintenance"]),
@@ -45,12 +47,16 @@ export async function readFeed(source, fetcher = fetch) {
     headers: {
       "User-Agent":
         "ClearSkiesPrototype/0.3 (+https://github.com/BlueAuraDev/Clear-Skies)",
-      Accept:
-        source.format === "status-html"
-          ? "text/html"
-          : source.kind === "status" || source.format === "json-api"
-            ? "application/json"
-            : "application/rss+xml, application/atom+xml, application/xml, text/xml",
+      Accept: ["status-html", "availability-report", "uber-newsroom"].includes(
+        source.format,
+      )
+        ? "text/html"
+        : source.kind === "status" ||
+            ["json-api", "adyen-incidents", "asx-notices"].includes(
+              source.format,
+            )
+          ? "application/json"
+          : "application/rss+xml, application/atom+xml, application/xml, text/xml",
     },
   });
   if (!r.ok) {
@@ -88,6 +94,78 @@ export async function readFeed(source, fetcher = fetch) {
   return parseFeed(source, body);
 }
 export function parseFeed(s, body) {
+  if (s.format === "availability-report") return availabilityReport(s, body);
+  if (s.format === "uber-newsroom") return uberNewsroom(s, body);
+  if (s.format === "asx-notices") {
+    const payload = z
+      .object({
+        status: z.literal("success"),
+        data: z
+          .array(
+            z.object({
+              system: z.string().trim().min(1),
+              start: z.string(),
+              title: z.string(),
+            }),
+          )
+          .nonempty(),
+      })
+      .parse(JSON.parse(body));
+    const latest = new Map();
+    for (const item of payload.data) {
+      if (
+        !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(item.start) ||
+        !clean(item.title)
+      )
+        continue;
+      if (
+        !latest.has(item.system) ||
+        latest.get(item.system).start < item.start
+      )
+        latest.set(item.system, item);
+    }
+    if (!latest.size) throw Error("ASX notice fields unavailable");
+    return {
+      items: [],
+      bulletins: [...latest.values()]
+        .sort((a, b) => b.start.localeCompare(a.start))
+        .slice(0, 20)
+        .map((i) => ({
+          label: i.system,
+          detail: i.start.slice(0, 10) + " · " + clean(i.title).slice(0, 180),
+        })),
+    };
+  }
+  if (s.format === "adyen-incidents") {
+    const { items } = z
+      .object({
+        items: z.array(
+          z.object({
+            title: z.string().trim().min(1),
+            date: z.iso.datetime({ offset: true }),
+            resolved: z.boolean(),
+          }),
+        ),
+      })
+      .parse(JSON.parse(body).incidentMessageCollection);
+    const active = items.filter((i) => !i.resolved);
+    return {
+      items: [],
+      bulletins: active.length
+        ? active
+            .slice(0, 20)
+            .map((i) => ({
+              label: "Active incident",
+              detail: i.date.slice(0, 10) + " · " + i.title.slice(0, 190),
+            }))
+        : [
+            {
+              label: "Active incidents",
+              detail: "Adyen lists no active incident messages.",
+            },
+          ],
+    };
+  }
   if (s.format === "status-html") return publishedPage(s, body);
   if (s.format === "json-api") {
     const data = JSON.parse(body);
@@ -311,6 +389,13 @@ export function parseFeed(s, body) {
   const doc = xml.parse(body);
   if (!doc.rss?.channel && !doc.feed && !doc["rdf:RDF"])
     throw Error("Unexpected feed");
+  if (
+    s.format === "alibaba-ai-rss" &&
+    (doc.rss?.channel?.title !==
+      "Aliyun Platform for AI (cn-shanghai) Service Status" ||
+      doc.rss.channel.link !== "https://status.alibabacloud.com")
+  )
+    throw Error("Unexpected Alibaba Cloud product or region");
   if (s.format === "translink-rss") {
     // Translink dates the channel, not each notice. Do not assign that date to individual reports.
     const channel = doc.rss?.channel;

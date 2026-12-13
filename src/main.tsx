@@ -292,13 +292,33 @@ function Detail({
               {s.feedUrl && (
                 <div>
                   <Outside url={s.feedUrl}>
-                    {s.pageRead
-                      ? "Official service page"
-                      : "Official status feed"}
+                    {s.report
+                      ? "Official historical report"
+                      : s.pageRead
+                        ? "Official service page"
+                        : "Official status feed"}
                   </Outside>
                 </div>
               )}
               {s.scope && <small>{s.scope}</small>}
+              {!!s.announcements?.length && (
+                <>
+                  <strong>Official announcements</strong>
+                  <ul className="stories">
+                    {s.announcements.map((n) => (
+                      <li key={n.url}>
+                        <small>
+                          {new Intl.DateTimeFormat("en-GB", {
+                            dateStyle: "long",
+                            timeZone: "UTC",
+                          }).format(new Date(n.date))}
+                        </small>
+                        <Outside url={n.url}>{n.title}</Outside>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               {!!s.bulletins?.length && (
                 <ul>
                   {s.bulletins.map((b, i) => (
@@ -326,8 +346,17 @@ function Detail({
           ))}
         </ul>
         <Outside url={p.status || p.website}>
-          {p.status ? "Official service page" : "Official website"}
+          {p.status
+            ? r.sources.some((s) => s.report)
+              ? "Official historical report"
+              : "Official service page"
+            : "Official website"}
         </Outside>
+        {p.alternative && p.alternative.url !== p.status && !example && (
+          <div>
+            <Outside url={p.alternative.url}>{p.alternative.label}</Outside>
+          </div>
+        )}
         {p.newsroom && !example && (
           <div>
             <Outside url={p.newsroom}>Official newsroom</Outside>

@@ -18,18 +18,20 @@ For development, run the server on port 8787 and start `pnpm dev` in a second te
 
 ## Coverage at the 13 December 2026 check
 
-| Country | Directory entries | Visible places | Places with a working official status feed | Places with a working first-party feed of any kind | Places with a working first-party or local search feed |
+| Country | Directory entries | Visible places | Places with an official service feed or report | Places with a working first-party feed of any kind | Places with a working first-party or local search feed |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| United Kingdom | 261 | 257 | 21 | 83 | 257 |
-| South Africa | 159 | 157 | 13 | 46 | 157 |
-| Australia | 224 | 221 | 14 | 49 | 218 |
-| **Total** | **644** | **635** | **48** | **178** | **632** |
+| United Kingdom | 261 | 257 | 44 | 105 | 257 |
+| South Africa | 159 | 157 | 17 | 49 | 157 |
+| Australia | 224 | 221 | 22 | 56 | 218 |
+| **Total** | **644** | **635** | **83** | **210** | **632** |
 
-The three regional directories follow 56 distinct official service feeds and status pages covering 75 country entries. The collector reads shared endpoints once per cycle. Open a place and look under **Where this comes from** for its official status feed, last check and recent dated notices. Notices can describe planned work, resolved issues or events in a different region. Translink's feed omits individual notice dates, so its card links to the current route notices.
+The three regional directories follow 64 distinct official service feeds, reports and status pages covering 83 country entries. The collector reads shared endpoints once per cycle. Open a place and look under **Where this comes from** for its official status feed, last check and recent dated notices. Notices can describe planned work, resolved issues or events in a different region. Translink's feed omits individual notice dates, so its card links to the current route notices.
 
 The first-party audit also includes publisher feeds. Emergency Alert Australia returned HTTP 403. ASC and the Port of Melbourne did not return a usable feed in this check. The last column counts each place once across its first-party and local search feeds. A working search feed can return zero relevant reports. Nine local entries appear under Coming soon.
 
 The [status-page review](shared/status-page-review.json) records all 20 candidate entries and 44 previously listed entries, including replacement links, subscription endpoints, scope and unresolved checks. The collector reads selected publisher status tables as service bulletins and preserves their wording and service labels. A missing status field leaves the source unavailable.
+
+A follow-up on 27 manual pages and three unreachable listings added seven operational notice sources, four retrospective reports and two regional Uber Eats newsrooms. The four reports retain the publisher’s dates. The UK and Australian newsrooms publish Eats-tagged announcements and do not determine delivery availability. The 17 remaining manual entries have individual findings and reference links in the review.
 
 The original directory is `shared/coverage-all.json`. Verified status subscriptions discovered on official websites are in `shared/status-subscriptions.json`, with their country-specific place IDs, public page, endpoint and check date. Run `pnpm directory` to rebuild the directory and URL registry. The first 20 GB entries retain their existing IDs. The other entries use their country-prefixed UIDs. Old UK bookmarks, pinned-place IDs and event history are mapped to the new directory.
 
@@ -43,7 +45,7 @@ The 13 December 2026 snapshot uses Stock Analysis’s [worldwide](https://stocka
 
 Big Pharma covers 30 listed drugmakers drawn in order from the [pharmaceuticals ranking](https://companiesmarketcap.com/pharmaceuticals/largest-pharmaceutical-companies-by-market-cap/), excluding CVS Health, WuXi AppTec and Lonza for pharmacy retail or contract services. Its country-specific regulator links lead to supply guidance, recalls and shortage reports. An issuer announcement alone cannot establish a medicine shortage.
 
-At the 13 December check, all 376 distinct watchlist entries had a verified news search. Twenty-two also had an official company announcement feed, and 30 of the 48 selected major public model and API providers had a verified provider or cloud-platform status feed. Feed verification records a successful read and can include an empty result. Big tech highlights 20 computing, cloud, semiconductor and consumer-tech companies. The app labels provider-wide feeds, wider cloud-platform feeds, official announcements and prototype news searches separately. Feed rows show the last successful check. Companies without a verified machine-readable source remain directory entries. News headlines and company watchlist entries carry no weather rating. The rankings and provider selection are a dated editorial snapshot. Feed checks run independently on the collector schedule.
+At the 13 December check, all 376 distinct watchlist entries had a verified news search. Twenty-two also had an official company announcement feed, and 33 of the 48 selected major public model and API providers had a verified provider or cloud-platform status feed. Feed verification records a successful read and can include an empty result. Big tech highlights 20 computing, cloud, semiconductor and consumer-tech companies. The app labels provider-wide feeds, wider cloud-platform feeds, official announcements and prototype news searches separately. Feed rows show the last successful check. Companies without a verified machine-readable source remain directory entries. News headlines and company watchlist entries carry no weather rating. The rankings and provider selection are a dated editorial snapshot. Feed checks run independently on the collector schedule.
 
 Three operator watchlists cover payment clearing and settlement (4), telecoms and DNS (5), and pharmaceutical distribution and cold-chain logistics (4). Seven services publish operational notices. Six operators publish company announcements. Each operator links to the official source. The app dates company announcements and retains the latest published headlines between releases. It uses the ECB MID feed for TARGET settlement notices only.
 
@@ -60,7 +62,7 @@ Three operator watchlists cover payment clearing and settlement (4), telecoms an
 
 ## Collection and history
 
-The server reads verified RSS, Atom and API entries. Structured adapters cover Statuspage, TfL, Environment Agency notices, FSA, Eskom and the NSW and Victoria emergency feeds. Public emergency notices describe local conditions. They do not imply that the reporting service is unavailable. Polls share a cache and a lease. Each tick selects up to 60 service sources, 55 publisher or national news sources, 28 regional search fallbacks and 12 company watchlist search fallbacks, with four simultaneous reads. Service sources become eligible every 10 minutes and news sources, including search fallbacks, every 30 minutes. The oldest eligible sources run first. Capacity and publisher retry delays can lengthen these intervals. The app preserves the timestamp of the last successful source check.
+The server reads verified RSS, Atom and API entries. Structured adapters cover Statuspage, TfL, Environment Agency notices, FSA, Eskom and the NSW and Victoria emergency feeds. Public emergency notices describe local conditions. They do not imply that the reporting service is unavailable. Polls share a cache and a lease. Each tick selects up to 60 service sources, 55 publisher or national news sources, 28 regional search fallbacks and 12 company watchlist search fallbacks, with four simultaneous reads. Most service sources become eligible every 10 minutes and news sources every 30 minutes. The historical reports are checked daily and the Uber newsrooms every six hours. The oldest eligible sources run first. Capacity and publisher retry delays can lengthen these intervals. The app preserves the timestamp of the last successful source check.
 
 Reports about several places share a classification. Up to ten new items per run can be classified by the test adapter. In this step, the classifier runs only in tests against a mocked JSON response. The running app makes no model requests. Items needing classification remain pending. Structured service indicators can still produce a live level.
 

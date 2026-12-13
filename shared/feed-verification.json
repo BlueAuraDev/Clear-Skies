@@ -2003,5 +2003,109 @@
     "owners": [
       "AU:auspost"
     ]
+  },
+  "https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/current-incidents-disruptions-and-delays/": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.143Z",
+    "items": 0,
+    "owners": [
+      "GB:national-highways"
+    ]
+  },
+  "https://developer.revolut.com/docs/guides/build-banking-apps/api-metrics": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.128Z",
+    "items": 0,
+    "owners": [
+      "GB:revolut"
+    ]
+  },
+  "https://status.adyen.com/api/incident-messages/active": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.182Z",
+    "items": 0,
+    "owners": [
+      "GB:adyen"
+    ]
+  },
+  "https://www.uber.com/gb/en/newsroom/uber-eats/": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.266Z",
+    "items": 12,
+    "owners": [
+      "GB:uber-eats"
+    ]
+  },
+  "https://www.rba.gov.au/payments-and-infrastructure/rits/system-availability-statistics/": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.627Z",
+    "items": 0,
+    "owners": [
+      "AU:rba"
+    ]
+  },
+  "https://www.nationalrail.co.uk/train-operator-status/": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.248Z",
+    "items": 0,
+    "owners": [
+      "GB:national-rail"
+    ]
+  },
+  "https://www.uber.com/au/en/newsroom/": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.710Z",
+    "items": 6,
+    "owners": [
+      "AU:uber-eats-au"
+    ]
+  },
+  "https://up.com.au/up-time/": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.378Z",
+    "items": 0,
+    "owners": [
+      "AU:up-bank"
+    ]
+  },
+  "https://status.x.ai/feed.xml": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.907Z",
+    "items": 187,
+    "owners": [
+      "WW:xai"
+    ]
+  },
+  "https://status.mistral.ai/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T21:00:40.496Z",
+    "items": 0,
+    "owners": [
+      "WW:mistral-ai"
+    ]
+  },
+  "https://status.alibabacloud.com/rss/en/cn-shanghai/learn.rss": {
+    "ok": true,
+    "at": "2026-12-13T21:00:40.669Z",
+    "items": 0,
+    "owners": [
+      "WW:alibaba-group-holding-limited"
+    ]
+  },
+  "https://www.nbnco.com.au/utility/major-significant-local-outages-register": {
+    "ok": true,
+    "at": "2026-12-13T21:00:39.792Z",
+    "items": 0,
+    "owners": [
+      "AU:nbn"
+    ]
+  },
+  "https://mcw59b7dl3hk0mnrsr49zd4b7jby.pub.sfmc-content.com/tezwp3l1olh?a=historyAll": {
+    "ok": true,
+    "at": "2026-12-13T21:00:40.853Z",
+    "items": 0,
+    "owners": [
+      "AU:asx"
+    ]
   }
 }
