@@ -1,3 +1,4 @@
+import { matches } from "./match.mjs";
 import { blank, quiet, describe, commonNotes, banned } from "./public-copy.mjs";
 const DAY = 86400000;
 export const londonDay = (ms) =>
@@ -57,6 +58,9 @@ export function snapshot({
         ...(c.source.role === "service" && c.source.url
           ? {
               feedUrl: c.source.url,
+              ...(p.country === "WW" && c.ok && c.data.indicator
+                ? { indicator: c.data.indicator }
+                : {}),
               updates: c.data.items
                 .filter(
                   (i) =>
@@ -84,6 +88,44 @@ export function snapshot({
                 ? "Bureau of Meteorology · Personal and non-commercial use only."
                 : "",
       }));
+      if (p.country === "WW") {
+        const checked = relevant.filter((c) => c.ok);
+        const latest = Math.max(0, ...checked.map((c) => c.success));
+        const news = checked
+          .filter((c) => ["publisher", "fallback"].includes(c.source.role))
+          .flatMap((c) =>
+            c.data.items
+              .filter((item) => {
+                const age = now - Date.parse(item.date);
+                return (
+                  age >= -300000 &&
+                  age <= 3 * DAY &&
+                  (c.source.role === "publisher" || matches(p, item, c.source))
+                );
+              })
+              .map((item) => ({
+                title: titleFor(item),
+                date: item.date,
+                url: item.url,
+                source: c.source.name,
+              })),
+          )
+          .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+        return {
+          ...blank(p),
+          level: -4,
+          checkedAt: latest ? new Date(latest).toISOString() : null,
+          sources: summaries,
+          news: news
+            .filter(
+              (n, i) => news.findIndex((item) => item.url === n.url) === i,
+            )
+            .slice(0, 5),
+          partial: !checked.length || checked.length < relevant.length,
+          summary: "Company coverage and publisher updates.",
+          confidence: "Information only",
+        };
+      }
       const own = relevant.filter(
         (c) => c.source.role !== "fallback" && c.source.role !== "national",
       );

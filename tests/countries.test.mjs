@@ -58,7 +58,7 @@ test("shared service feed is fetched once and stored against each country", asyn
   const source = feeds.find(
     (f) => f.role === "service" && f.owners.includes("AU:cloudflare"),
   );
-  assert.equal(source.owners.length, 3);
+  assert.equal(source.owners.filter((id) => !id.startsWith("WW:")).length, 3);
   const ps = places.filter((p) => source.owners.includes(p.id));
   let reads = 0;
   const db = localDB(":memory:");
@@ -75,10 +75,19 @@ test("shared service feed is fetched once and stored against each country", asyn
     },
   );
   assert.equal(reads, 1);
-  assert.equal(v.rows.length, 3);
-  assert.ok(v.rows.every((r) => r.level === 2));
+  assert.equal(v.rows.length, ps.length);
+  assert.ok(
+    v.rows.filter((r) => r.country !== "WW").every((r) => r.level === 2),
+  );
   for (const table of ["organisations", "sources", "events"])
-    assert.equal(db.get("SELECT COUNT(DISTINCT country) n FROM " + table).n, 3);
+    assert.equal(
+      db.get(
+        "SELECT COUNT(DISTINCT country) n FROM " +
+          table +
+          " WHERE country != 'WW'",
+      ).n,
+      3,
+    );
   db.close();
 });
 test("replay reaches all levels within each country and groups never pool countries", () => {
@@ -278,4 +287,94 @@ test("Translink's undated route notices stay advisory and do not inherit the cha
   assert.throws(() =>
     parseFeed(f, channel("<item><title>Unrelated</title></item>")),
   );
+});
+
+test("the company lists rank distinct issuers once per market and keep provider status separate from regional forecasts", async () => {
+  const { default: directory } = await import(
+    "../shared/company-watchlists.json",
+    { with: { type: "json" } }
+  );
+  const { default: services } = await import("../shared/ai-status-feeds.json", {
+    with: { type: "json" },
+  });
+  const issuers = directory.companies;
+  assert.equal(new Set(issuers.map((c) => c.id)).size, issuers.length);
+  for (const market of Object.keys(directory.sources)) {
+    const size = market === "pharma" ? 30 : 100;
+    const ranks = issuers
+      .flatMap((c) =>
+        c.memberships[market] ? [c.memberships[market].rank] : [],
+      )
+      .sort((a, b) => a - b);
+    assert.deepEqual(
+      ranks,
+      Array.from({ length: size }, (_, i) => i + 1),
+    );
+  }
+  assert.ok(
+    issuers.find(
+      (c) =>
+        c.id === "alphabet-inc" &&
+        c.ai.products.includes("Gemini") &&
+        c.technology.includes("Google"),
+    ),
+  );
+  assert.equal(places.filter((p) => p.country === "WW").length, issuers.length);
+  for (const [id, service] of Object.entries(services)) {
+    const matching = feeds.filter((f) => f.url === service.url);
+    assert.equal(matching.length, 1);
+    assert.ok(matching[0].verified && matching[0].owners.includes("WW:" + id));
+  }
+  const p = places.find((p) => p.id === "WW:eli-lilly-and-company");
+  const source = feeds.find(
+    (s) => s.role === "publisher" && s.owners.includes(p.id),
+  );
+  const now = Date.now();
+  const view = snapshot({
+    places: [p],
+    now,
+    checks: [
+      {
+        source,
+        ok: true,
+        success: now,
+        data: {
+          items: [
+            {
+              title: "Company publishes a statement",
+              date: new Date(now).toISOString(),
+              url: source.home,
+            },
+          ],
+        },
+      },
+    ],
+  });
+  assert.equal(view.rows[0].news.length, 1);
+  assert.equal(view.rows[0].level, -4);
+});
+
+test("ambiguous watchlist names require company context in news", () => {
+  const search = { role: "fallback", countries: ["WW"] };
+  for (const [id, good, bad] of [
+    [
+      "WW:apple-inc",
+      "Apple Intelligence expands to more iPhones",
+      "Apple harvest begins",
+    ],
+    [
+      "WW:runway",
+      "Runway AI releases a new video model",
+      "Runway closes for repairs",
+    ],
+    [
+      "WW:perplexity",
+      "Perplexity AI updates its search engine",
+      "Local residents express perplexity",
+    ],
+  ]) {
+    const place = places.find((p) => p.id === id);
+    assert.equal(matches(place, { title: good }, search), true);
+    assert.equal(matches(place, { title: bad }, search), false);
+  }
 });

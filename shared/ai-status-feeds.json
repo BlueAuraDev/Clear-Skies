@@ -1,0 +1,156 @@
+{
+  "alphabet-inc": {
+    "page": "https://status.cloud.google.com/",
+    "url": "https://status.cloud.google.com/en/feed.atom",
+    "format": "atom",
+    "scope": "Cloud platform",
+    "checkedAt": "2026-12-13T20:12:51.564Z"
+  },
+  "amazon-com-inc": {
+    "page": "https://health.aws.amazon.com/health/status",
+    "url": "https://status.aws.amazon.com/rss/all.rss",
+    "format": "rss",
+    "scope": "Cloud platform",
+    "checkedAt": "2026-12-13T20:12:51.514Z"
+  },
+  "anthropic-pbc": {
+    "page": "https://status.claude.com/",
+    "url": "https://status.claude.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:51.699Z"
+  },
+  "assemblyai": {
+    "page": "https://status.assemblyai.com/",
+    "url": "https://status.assemblyai.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.933Z"
+  },
+  "cerebras": {
+    "page": "https://status.cerebras.ai/",
+    "url": "https://status.cerebras.ai/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.622Z"
+  },
+  "cloudflare": {
+    "page": "https://www.cloudflarestatus.com/",
+    "url": "https://www.cloudflarestatus.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Cloud platform",
+    "checkedAt": "2026-12-13T20:12:53.811Z"
+  },
+  "cohere": {
+    "page": "https://status.cohere.com/",
+    "url": "https://status.cohere.com/feed.rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:52.233Z"
+  },
+  "databricks": {
+    "page": "https://status.databricks.com/",
+    "url": "https://status.databricks.com/pages/5cf02dde58a00904bda41926/rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.841Z"
+  },
+  "deepgram": {
+    "page": "https://status.deepgram.com/",
+    "url": "https://status.deepgram.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.441Z"
+  },
+  "deepseek": {
+    "page": "https://status.deepseek.com/",
+    "url": "https://status.deepseek.com/feed.rss?lang=en",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:52.876Z"
+  },
+  "fal-ai": {
+    "page": "https://status.fal.ai/",
+    "url": "https://status.fal.ai/history.rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.584Z"
+  },
+  "fireworks-ai": {
+    "page": "https://status.fireworks.ai/",
+    "url": "https://status.fireworks.ai/feed.rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.593Z"
+  },
+  "groq": {
+    "page": "https://groqstatus.com/",
+    "url": "https://groqstatus.com/feed.rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.346Z"
+  },
+  "hugging-face": {
+    "page": "https://status.huggingface.co/",
+    "url": "https://status.huggingface.co/feed",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:52.907Z"
+  },
+  "microsoft-corporation": {
+    "page": "https://azure.status.microsoft/",
+    "url": "https://rssfeed.azure.status.microsoft/en-gb/status/feed/",
+    "format": "rss",
+    "scope": "Cloud platform",
+    "checkedAt": "2026-12-13T20:12:51.773Z"
+  },
+  "moonshot": {
+    "page": "https://status.moonshot.cn/",
+    "url": "https://status.moonshot.cn/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:52.737Z"
+  },
+  "nvidia-corporation": {
+    "page": "https://status.ngc.nvidia.com/",
+    "url": "https://status.ngc.nvidia.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:51.802Z"
+  },
+  "openai": {
+    "page": "https://status.openai.com/",
+    "url": "https://status.openai.com/feed.rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:52.547Z"
+  },
+  "perplexity": {
+    "page": "https://status.perplexity.com/",
+    "url": "https://status.perplexity.com/feed.rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:52.483Z"
+  },
+  "snowflake": {
+    "page": "https://status.snowflake.com/",
+    "url": "https://status.snowflake.com/api/v2/summary.json",
+    "format": "statuspage-json",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.781Z"
+  },
+  "stability-ai": {
+    "page": "https://status.stability.ai/",
+    "url": "https://status.stability.ai/feed.rss",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.202Z"
+  },
+  "together-ai": {
+    "page": "https://status.together.ai/",
+    "url": "https://status.together.ai/feed",
+    "format": "rss",
+    "scope": "Provider status",
+    "checkedAt": "2026-12-13T20:12:53.151Z"
+  }
+}

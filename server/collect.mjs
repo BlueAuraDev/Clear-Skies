@@ -79,15 +79,19 @@ export async function poll(db, registry, now, read, limit) {
     ...due
       .filter((s) => s.role === "service")
       .sort(oldest)
-      .slice(0, 40),
+      .slice(0, 60),
     ...due
       .filter((s) => !["service", "fallback"].includes(s.role))
       .sort(oldest)
       .slice(0, 55),
     ...due
-      .filter((s) => s.role === "fallback")
+      .filter((s) => s.role === "fallback" && !s.countries.includes("WW"))
       .sort(oldest)
       .slice(0, 28),
+    ...due
+      .filter((s) => s.role === "fallback" && s.countries.includes("WW"))
+      .sort(oldest)
+      .slice(0, 12),
   ].slice(0, limit);
   let cursor = 0;
   async function worker() {
@@ -168,7 +172,7 @@ export async function collect(db, env, options = {}) {
       registry,
       now,
       options.read ?? readFeed,
-      options.limit ?? 123,
+      options.limit ?? 155,
     );
     const items = new Map();
     for (const c of checks.filter((c) => c.ok)) {
@@ -179,6 +183,7 @@ export async function collect(db, env, options = {}) {
         const candidates = directory.filter(
           (p) =>
             !p.local &&
+            p.country !== "WW" &&
             c.source.countries.includes(p.country) &&
             ((c.source.owners.includes(p.id) && c.source.role !== "fallback") ||
               ((c.source.role === "national" ||

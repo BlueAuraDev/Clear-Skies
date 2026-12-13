@@ -24,12 +24,15 @@ const legacy =
     " ",
   );
 test("directory preserves legacy IDs, all sectors, labels, licence notes and local placeholders", () => {
-  assert.equal(places.length, 644);
-  assert.equal(new Set(places.map((p) => p.id)).size, 644);
+  assert.equal(places.filter((p) => p.country !== "WW").length, 644);
+  assert.equal(new Set(places.map((p) => p.id)).size, places.length);
   assert.ok(legacy.every((id) => places.some((p) => p.id === id)));
-  assert.equal(new Set(places.map((p) => p.sector)).size, 14);
+  assert.equal(
+    new Set(places.filter((p) => p.country !== "WW").map((p) => p.sector)).size,
+    14,
+  );
   assert.equal(places.filter((p) => p.local).length, 9);
-  assert.equal(initial.rows.length, 635);
+  assert.equal(initial.rows.length, places.filter((p) => !p.local).length);
   for (const p of places.filter((p) => p.coverage === "Service feed and news"))
     assert.ok(
       feeds.some(

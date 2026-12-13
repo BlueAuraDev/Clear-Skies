@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import coverage from "../shared/coverage-all.json" with { type: "json" };
 import subscriptions from "../shared/status-subscriptions.json" with { type: "json" };
+import watchlists from "../shared/company-watchlists.json" with { type: "json" };
+import issuerFeeds from "../shared/company-news-feeds.json" with { type: "json" };
+import providerFeeds from "../shared/ai-status-feeds.json" with { type: "json" };
 const byUid = new Map(
   subscriptions.flatMap((s) => s.uids.map((uid) => [uid, s])),
 );
@@ -113,6 +116,92 @@ for (const o of organisations) {
   if (n?.machine_readable) add(o, n, "publisher", n.url, o.website, n.kind);
   if (!o.needs_picker && !o.news_feed?.verified)
     add(o, null, "fallback", o.news_search_feed, o.news_search_feed, "rss");
+}
+// Ranked companies live in a separate worldwide directory. An exchange listing
+// does not establish that a local customer is affected by a provider incident.
+for (const entry of watchlists.companies) {
+  const uid = "WW:" + entry.id;
+  const company = {
+    id: entry.id,
+    uid,
+    name: entry.name,
+    country: "WW",
+    licence_notes: [],
+  };
+  const feed = providerFeeds[entry.id];
+  const edition =
+    ["GB", "ZA", "AU"].find(
+      (code) => entry.memberships[code] && !entry.memberships.global,
+    ) || "US";
+  const terms = entry.ai?.provider || entry.name;
+  const search = new URL("https://news.google.com/rss/search");
+  search.search = new URLSearchParams({
+    q: '"' + terms + '" when:3d',
+    hl: "en-" + edition,
+    gl: edition,
+    ceid: edition + ":en",
+  }).toString();
+  const sourcePage =
+    entry.ai?.home || Object.values(entry.memberships)[0].source;
+  places.push({
+    id: uid,
+    uid,
+    oldId: entry.id,
+    country: "WW",
+    timezone: "UTC",
+    info: false,
+    name: entry.name,
+    category: entry.ai
+      ? "AI providers"
+      : entry.memberships.pharma
+        ? "Big Pharma"
+        : "Listed companies",
+    sector: "companies",
+    website: sourcePage,
+    status: entry.ai?.status || "",
+    newsroom: "",
+    status_page: null,
+    news_feed: null,
+    news_aliases: [...new Set([entry.name, terms])],
+    coverage: feed
+      ? "Service feed and news"
+      : probes[search.href]?.ok
+        ? "News only"
+        : "Directory listing",
+    watch: false,
+    local: false,
+    groups: [],
+  });
+  if (feed) {
+    add(
+      company,
+      {
+        verified: true,
+        machine_readable: true,
+        licence:
+          "Official provider updates. Headline, attribution and link only.",
+      },
+      "service",
+      feed.url,
+      feed.page,
+      feed.format,
+    );
+  }
+  const press = issuerFeeds[entry.id];
+  if (press)
+    add(
+      company,
+      {
+        verified: true,
+        machine_readable: true,
+        licence: "Company announcements. Headline, attribution and link only.",
+      },
+      "publisher",
+      press.url,
+      press.page,
+      press.format,
+    );
+  add(company, null, "fallback", search.href, search.href, "rss");
 }
 const bbc = {
   id: "bbc",

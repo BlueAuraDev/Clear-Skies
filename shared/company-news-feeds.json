@@ -1,0 +1,98 @@
+{
+  "abbvie-inc": {
+    "page": "https://news.abbvie.com/",
+    "url": "https://news.abbvie.com/index.php?s=2429&pagetemplate=rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:35.966Z"
+  },
+  "alphabet-inc": {
+    "page": "https://blog.google/",
+    "url": "https://blog.google/rss/",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.510Z"
+  },
+  "amazon-com-inc": {
+    "page": "https://www.aboutamazon.com/news",
+    "url": "https://www.aboutamazon.com/news/rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:55.074Z"
+  },
+  "apple-inc": {
+    "page": "https://www.apple.com/newsroom/",
+    "url": "https://www.apple.com/newsroom/rss-feed.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.392Z"
+  },
+  "chugai-pharmaceutical-co-ltd": {
+    "page": "https://www.chugai-pharm.co.jp/english/news/",
+    "url": "https://www.chugai-pharm.co.jp/rss/news_releases_en.php",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:38.282Z"
+  },
+  "cisco-systems-inc": {
+    "page": "https://blogs.cisco.com/",
+    "url": "https://blogs.cisco.com/feed",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:55.211Z"
+  },
+  "eli-lilly-and-company": {
+    "page": "https://investor.lilly.com/rss-news-feeds",
+    "url": "https://investor.lilly.com/rss/news-releases.xml?items=10",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:14:55.159Z"
+  },
+  "international-business-machines-corporation": {
+    "page": "https://newsroom.ibm.com/",
+    "url": "https://newsroom.ibm.com/announcements?pagetemplate=rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.941Z"
+  },
+  "johnson-johnson": {
+    "page": "https://www.jnj.com/media-center/press-releases",
+    "url": "https://www.jnj.com/media-center/press-releases.rss",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:36.494Z"
+  },
+  "meta-platforms-inc": {
+    "page": "https://about.fb.com/news/",
+    "url": "https://about.fb.com/news/feed/",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.475Z"
+  },
+  "microsoft-corporation": {
+    "page": "https://blogs.microsoft.com/",
+    "url": "https://blogs.microsoft.com/feed/",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.404Z"
+  },
+  "nvidia-corporation": {
+    "page": "https://blogs.nvidia.com/",
+    "url": "https://blogs.nvidia.com/feed/",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.549Z"
+  },
+  "samsung-electronics-co-ltd": {
+    "page": "https://news.samsung.com/global",
+    "url": "https://news.samsung.com/global/feed",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.838Z"
+  },
+  "sap-se": {
+    "page": "https://news.sap.com/",
+    "url": "https://news.sap.com/feed/",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:54.735Z"
+  },
+  "sun-pharmaceutical": {
+    "page": "https://sunpharma.com/media/",
+    "url": "https://sunpharma.com/feed/",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:18:40.190Z"
+  },
+  "vertex-pharmaceuticals": {
+    "page": "https://investors.vrtx.com/rss-news-feeds",
+    "url": "https://investors.vrtx.com/rss/news-releases.xml?items=15",
+    "format": "rss",
+    "checkedAt": "2026-12-13T20:14:55.147Z"
+  }
+}

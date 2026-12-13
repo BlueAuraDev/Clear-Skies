@@ -3838,5 +3838,2294 @@
     "owners": [
       "AU:geoscience-gnss"
     ]
+  },
+  "https://news.google.com/rss/search?q=%22Apple%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:14.498Z",
+    "items": 100,
+    "owners": [
+      "WW:apple-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Google+DeepMind%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:15.786Z",
+    "items": 55,
+    "owners": [
+      "WW:alphabet-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Microsoft%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:16.761Z",
+    "items": 100,
+    "owners": [
+      "WW:microsoft-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NVIDIA%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:17.848Z",
+    "items": 100,
+    "owners": [
+      "WW:nvidia-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Amazon+Web+Services%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:18.940Z",
+    "items": 46,
+    "owners": [
+      "WW:amazon-com-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Space+Exploration+Technologies+Corp.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:19.955Z",
+    "items": 34,
+    "owners": [
+      "WW:space-exploration-technologies-corp"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Meta%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:20.956Z",
+    "items": 100,
+    "owners": [
+      "WW:meta-platforms-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Saudi+Arabian+Oil+Company%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:22.063Z",
+    "items": 8,
+    "owners": [
+      "WW:saudi-arabian-oil-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Broadcom+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:22.903Z",
+    "items": 98,
+    "owners": [
+      "WW:broadcom-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Anthropic%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:23.942Z",
+    "items": 100,
+    "owners": [
+      "WW:anthropic-pbc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Taiwan+Semiconductor+Manufacturing+Company+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:24.997Z",
+    "items": 3,
+    "owners": [
+      "WW:taiwan-semiconductor-manufacturing-company-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tesla%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:25.848Z",
+    "items": 47,
+    "owners": [
+      "WW:tesla-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Eli+Lilly+and+Company%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:26.772Z",
+    "items": 35,
+    "owners": [
+      "WW:eli-lilly-and-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Berkshire+Hathaway+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:27.820Z",
+    "items": 43,
+    "owners": [
+      "WW:berkshire-hathaway-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Walmart+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:28.747Z",
+    "items": 37,
+    "owners": [
+      "WW:walmart-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Micron+Technology%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:29.626Z",
+    "items": 40,
+    "owners": [
+      "WW:micron-technology-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Samsung+Electronics+Co.%2C+Ltd.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:30.526Z",
+    "items": 9,
+    "owners": [
+      "WW:samsung-electronics-co-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Visa+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:31.409Z",
+    "items": 25,
+    "owners": [
+      "WW:visa-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22JPMorgan+Chase+%26+Co.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:32.289Z",
+    "items": 64,
+    "owners": [
+      "WW:jpmorgan-chase-co"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Advanced+Micro+Devices%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:33.257Z",
+    "items": 21,
+    "owners": [
+      "WW:advanced-micro-devices-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SK+hynix+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:34.144Z",
+    "items": 33,
+    "owners": [
+      "WW:sk-hynix-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ExxonMobil+Holdings+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:35.069Z",
+    "items": 3,
+    "owners": [
+      "WW:exxonmobil-holdings-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Johnson+%26+Johnson%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:35.894Z",
+    "items": 80,
+    "owners": [
+      "WW:johnson-johnson"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mastercard+Incorporated%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:36.855Z",
+    "items": 8,
+    "owners": [
+      "WW:mastercard-incorporated"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AbbVie+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:37.721Z",
+    "items": 10,
+    "owners": [
+      "WW:abbvie-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ASML+Holding+N.V.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:38.558Z",
+    "items": 38,
+    "owners": [
+      "WW:asml-holding-n-v"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Costco+Wholesale+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:39.463Z",
+    "items": 29,
+    "owners": [
+      "WW:costco-wholesale-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cisco+Systems%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:40.370Z",
+    "items": 15,
+    "owners": [
+      "WW:cisco-systems-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Industrial+and+Commercial+Bank+of+China+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:41.231Z",
+    "items": 9,
+    "owners": [
+      "WW:industrial-and-commercial-bank-of-china-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Palantir+Technologies+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:42.079Z",
+    "items": 21,
+    "owners": [
+      "WW:palantir-technologies-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Coca-Cola+Company%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:42.942Z",
+    "items": 23,
+    "owners": [
+      "WW:the-coca-cola-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CXMT+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:43.819Z",
+    "items": 5,
+    "owners": [
+      "WW:cxmt-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Procter+%26+Gamble+Company%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:44.682Z",
+    "items": 7,
+    "owners": [
+      "WW:the-procter-gamble-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tencent%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:45.518Z",
+    "items": 31,
+    "owners": [
+      "WW:tencent-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Chevron+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:46.466Z",
+    "items": 12,
+    "owners": [
+      "WW:chevron-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Agricultural+Bank+of+China+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:47.334Z",
+    "items": 7,
+    "owners": [
+      "WW:agricultural-bank-of-china-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Roche+Holding+AG%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:48.174Z",
+    "items": 10,
+    "owners": [
+      "WW:roche-holding-ag"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Palo+Alto+Networks%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:49.038Z",
+    "items": 32,
+    "owners": [
+      "WW:palo-alto-networks-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GE+Aerospace%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:49.888Z",
+    "items": 46,
+    "owners": [
+      "WW:ge-aerospace"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Home+Depot%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:50.838Z",
+    "items": 7,
+    "owners": [
+      "WW:the-home-depot-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Merck+%26+Co.%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:51.688Z",
+    "items": 14,
+    "owners": [
+      "WW:merck-co-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22China+Construction+Bank+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:52.538Z",
+    "items": 6,
+    "owners": [
+      "WW:china-construction-bank-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PetroChina+Company+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:53.410Z",
+    "items": 7,
+    "owners": [
+      "WW:petrochina-company-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bank+of+America+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:54.256Z",
+    "items": 10,
+    "owners": [
+      "WW:bank-of-america-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bank+of+China+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:55.160Z",
+    "items": 13,
+    "owners": [
+      "WW:bank-of-china-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22UnitedHealth+Group+Incorporated%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:56.038Z",
+    "items": 7,
+    "owners": [
+      "WW:unitedhealth-group-incorporated"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Oracle%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:56.923Z",
+    "items": 100,
+    "owners": [
+      "WW:oracle-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Intel+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:57.977Z",
+    "items": 19,
+    "owners": [
+      "WW:intel-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AstraZeneca+PLC%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:58.851Z",
+    "items": 12,
+    "owners": [
+      "WW:astrazeneca-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Kweichow+Moutai+Co.%2C+Ltd.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:12:59.732Z",
+    "items": 1,
+    "owners": [
+      "WW:kweichow-moutai-co-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Novartis+AG%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:00.554Z",
+    "items": 7,
+    "owners": [
+      "WW:novartis-ag"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Philip+Morris+International+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:01.425Z",
+    "items": 9,
+    "owners": [
+      "WW:philip-morris-international-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22RTX+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:02.333Z",
+    "items": 11,
+    "owners": [
+      "WW:rtx-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22HSBC+Holdings+plc%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:03.212Z",
+    "items": 14,
+    "owners": [
+      "WW:hsbc-holdings-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22L%27Or%C3%A9al+S.A.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:04.199Z",
+    "items": 8,
+    "owners": [
+      "WW:l-oreal-s-a"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shell+plc%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:05.031Z",
+    "items": 36,
+    "owners": [
+      "WW:shell-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Nestl%C3%A9+S.A.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:05.946Z",
+    "items": 7,
+    "owners": [
+      "WW:nestle-s-a"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22IBM%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:06.772Z",
+    "items": 100,
+    "owners": [
+      "WW:international-business-machines-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Amgen+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:07.802Z",
+    "items": 9,
+    "owners": [
+      "WW:amgen-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Netflix%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:08.640Z",
+    "items": 33,
+    "owners": [
+      "WW:netflix-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Morgan+Stanley%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:09.580Z",
+    "items": 100,
+    "owners": [
+      "WW:morgan-stanley"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Texas+Instruments+Incorporated%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:10.600Z",
+    "items": 9,
+    "owners": [
+      "WW:texas-instruments-incorporated"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Royal+Bank+of+Canada%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:11.461Z",
+    "items": 46,
+    "owners": [
+      "WW:royal-bank-of-canada"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Thermo+Fisher+Scientific+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:12.408Z",
+    "items": 10,
+    "owners": [
+      "WW:thermo-fisher-scientific-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Toyota+Motor+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:13.266Z",
+    "items": 10,
+    "owners": [
+      "WW:toyota-motor-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Applied+Materials%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:14.116Z",
+    "items": 21,
+    "owners": [
+      "WW:applied-materials-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Caterpillar+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:14.968Z",
+    "items": 18,
+    "owners": [
+      "WW:caterpillar-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Arista+Networks%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:16.783Z",
+    "items": 12,
+    "owners": [
+      "WW:arista-networks-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CrowdStrike+Holdings%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:17.612Z",
+    "items": 13,
+    "owners": [
+      "WW:crowdstrike-holdings-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Goldman+Sachs+Group%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:18.476Z",
+    "items": 53,
+    "owners": [
+      "WW:the-goldman-sachs-group-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Linde+plc%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:19.391Z",
+    "items": 9,
+    "owners": [
+      "WW:linde-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SAP+SE%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:20.225Z",
+    "items": 10,
+    "owners": [
+      "WW:sap-se"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Lam+Research+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:21.057Z",
+    "items": 11,
+    "owners": [
+      "WW:lam-research-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Wells+Fargo+%26+Company%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:21.907Z",
+    "items": 32,
+    "owners": [
+      "WW:wells-fargo-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Walt+Disney+Company%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:22.805Z",
+    "items": 77,
+    "owners": [
+      "WW:the-walt-disney-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22China+Mobile+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:23.835Z",
+    "items": 7,
+    "owners": [
+      "WW:china-mobile-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Alibaba+Cloud%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:24.666Z",
+    "items": 10,
+    "owners": [
+      "WW:alibaba-group-holding-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Siemens+Aktiengesellschaft%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:25.519Z",
+    "items": 7,
+    "owners": [
+      "WW:siemens-aktiengesellschaft"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mitsubishi+UFJ+Financial+Group%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:26.380Z",
+    "items": 16,
+    "owners": [
+      "WW:mitsubishi-ufj-financial-group-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shopify+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:27.295Z",
+    "items": 38,
+    "owners": [
+      "WW:shopify-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22LVMH+Mo%C3%ABt+Hennessy+-+Louis+Vuitton%2C+Soci%C3%A9t%C3%A9+Europ%C3%A9enne%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:28.180Z",
+    "items": 8,
+    "owners": [
+      "WW:lvmh-moet-hennessy-louis-vuitton-societe-europeenne"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Gilead+Sciences%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:29.023Z",
+    "items": 16,
+    "owners": [
+      "WW:gilead-sciences-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22American+Express+Company%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:29.888Z",
+    "items": 19,
+    "owners": [
+      "WW:american-express-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22McDonald%27s+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:30.745Z",
+    "items": 8,
+    "owners": [
+      "WW:mcdonald-s-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Verizon+Communications+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:31.599Z",
+    "items": 5,
+    "owners": [
+      "WW:verizon-communications-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Industria+de+Dise%C3%B1o+Textil%2C+S.A.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:32.439Z",
+    "items": 8,
+    "owners": [
+      "WW:industria-de-diseno-textil-s-a"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Reliance+Industries+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:33.265Z",
+    "items": 40,
+    "owners": [
+      "WW:reliance-industries-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Dell+Technologies+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:34.188Z",
+    "items": 41,
+    "owners": [
+      "WW:dell-technologies-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BHP+Group+Limited%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:35.105Z",
+    "items": 7,
+    "owners": [
+      "WW:bhp-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22KLA+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:35.983Z",
+    "items": 8,
+    "owners": [
+      "WW:kla-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PepsiCo%2C+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:36.814Z",
+    "items": 16,
+    "owners": [
+      "WW:pepsico-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Welltower+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:37.656Z",
+    "items": 10,
+    "owners": [
+      "WW:welltower-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Amphenol+Corporation%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:38.517Z",
+    "items": 10,
+    "owners": [
+      "WW:amphenol-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22International+Holding+Company+PJSC%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:39.367Z",
+    "items": 4,
+    "owners": [
+      "WW:international-holding-company-pjsc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Commonwealth+Bank+of+Australia%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:40.219Z",
+    "items": 39,
+    "owners": [
+      "WW:commonwealth-bank-of-australia"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Allianz+SE%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:41.157Z",
+    "items": 8,
+    "owners": [
+      "WW:allianz-se"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Novo+Nordisk+A%2FS%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:41.987Z",
+    "items": 25,
+    "owners": [
+      "WW:novo-nordisk-a-s"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TotalEnergies+SE%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:42.873Z",
+    "items": 10,
+    "owners": [
+      "WW:totalenergies-se"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22GE+Vernova+Inc.%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:43.742Z",
+    "items": 9,
+    "owners": [
+      "WW:ge-vernova-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Abbott+Laboratories%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:44.603Z",
+    "items": 13,
+    "owners": [
+      "WW:abbott-laboratories"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Citigroup+Inc.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:45.492Z",
+    "items": 18,
+    "owners": [
+      "WW:citigroup-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Toronto-Dominion+Bank%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:46.366Z",
+    "items": 16,
+    "owners": [
+      "WW:the-toronto-dominion-bank"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Union+Pacific+Corporation%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:47.225Z",
+    "items": 10,
+    "owners": [
+      "WW:union-pacific-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Airbus+SE%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:48.188Z",
+    "items": 10,
+    "owners": [
+      "WW:airbus-se"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Deere+%26+Company%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:49.018Z",
+    "items": 13,
+    "owners": [
+      "WW:deere-company"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Arm+Holdings+plc%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:49.993Z",
+    "items": 9,
+    "owners": [
+      "WW:arm-holdings-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22T-Mobile+US%2C+Inc.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:50.816Z",
+    "items": 13,
+    "owners": [
+      "WW:t-mobile-us-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NextEra+Energy%2C+Inc.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:51.659Z",
+    "items": 18,
+    "owners": [
+      "WW:nextera-energy-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BlackRock%2C+Inc.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:52.522Z",
+    "items": 20,
+    "owners": [
+      "WW:blackrock-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22QUALCOMM+Incorporated%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:53.510Z",
+    "items": 6,
+    "owners": [
+      "WW:qualcomm-incorporated"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Iberdrola%2C+S.A.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:54.361Z",
+    "items": 9,
+    "owners": [
+      "WW:iberdrola-s-a"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Analog+Devices%2C+Inc.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:55.343Z",
+    "items": 15,
+    "owners": [
+      "WW:analog-devices-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Banco+Santander%2C+S.A.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:56.207Z",
+    "items": 8,
+    "owners": [
+      "WW:banco-santander-s-a"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pfizer+Inc.%22+when%3A3d&hl=en-GB&gl=GB&ceid=GB%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:57.085Z",
+    "items": 19,
+    "owners": [
+      "WW:pfizer-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Anheuser-Busch+InBev+SA%2FNV%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:57.956Z",
+    "items": 4,
+    "owners": [
+      "WW:anheuser-busch-inbev-sa-nv"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22British+American+Tobacco+p.l.c.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:58.792Z",
+    "items": 11,
+    "owners": [
+      "WW:british-american-tobacco-p-l-c"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Compagnie+Financi%C3%A8re+Richemont+SA%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:13:59.669Z",
+    "items": 7,
+    "owners": [
+      "WW:compagnie-financiere-richemont-sa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Glencore+plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:00.553Z",
+    "items": 20,
+    "owners": [
+      "WW:glencore-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Prosus+N.V.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:01.445Z",
+    "items": 7,
+    "owners": [
+      "WW:prosus-n-v"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Anglo+American+plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:02.340Z",
+    "items": 9,
+    "owners": [
+      "WW:anglo-american-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AngloGold+Ashanti+plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:03.232Z",
+    "items": 8,
+    "owners": [
+      "WW:anglogold-ashanti-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Gold+Fields+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:04.133Z",
+    "items": 10,
+    "owners": [
+      "WW:gold-fields-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Capitec+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:05.096Z",
+    "items": 2,
+    "owners": [
+      "WW:capitec-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Naspers+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:05.907Z",
+    "items": 2,
+    "owners": [
+      "WW:naspers-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22FirstRand+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:06.744Z",
+    "items": 0,
+    "owners": [
+      "WW:firstrand-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Standard+Bank+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:07.557Z",
+    "items": 1,
+    "owners": [
+      "WW:standard-bank-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22MTN+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:08.384Z",
+    "items": 2,
+    "owners": [
+      "WW:mtn-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Coca-Cola+HBC+AG%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:10.318Z",
+    "items": 7,
+    "owners": [
+      "WW:coca-cola-hbc-ag"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vodacom+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:11.158Z",
+    "items": 2,
+    "owners": [
+      "WW:vodacom-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Valterra+Platinum+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:11.975Z",
+    "items": 2,
+    "owners": [
+      "WW:valterra-platinum-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22South32+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:12.798Z",
+    "items": 10,
+    "owners": [
+      "WW:south32-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Discovery+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:13.664Z",
+    "items": 5,
+    "owners": [
+      "WW:discovery-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shoprite+Holdings+Ltd%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:14.519Z",
+    "items": 1,
+    "owners": [
+      "WW:shoprite-holdings-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Absa+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:15.396Z",
+    "items": 5,
+    "owners": [
+      "WW:absa-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sanlam+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:16.239Z",
+    "items": 3,
+    "owners": [
+      "WW:sanlam-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Impala+Platinum+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:17.133Z",
+    "items": 5,
+    "owners": [
+      "WW:impala-platinum-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bid+Corporation+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:17.953Z",
+    "items": 0,
+    "owners": [
+      "WW:bid-corporation-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Harmony+Gold+Mining+Company+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:18.757Z",
+    "items": 3,
+    "owners": [
+      "WW:harmony-gold-mining-company-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22OUTsurance+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:19.612Z",
+    "items": 0,
+    "owners": [
+      "WW:outsurance-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Nedbank+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:20.409Z",
+    "items": 1,
+    "owners": [
+      "WW:nedbank-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sasol+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:21.231Z",
+    "items": 2,
+    "owners": [
+      "WW:sasol-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Remgro+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:22.075Z",
+    "items": 0,
+    "owners": [
+      "WW:remgro-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NEPI+Rockcastle+N.V.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:22.872Z",
+    "items": 2,
+    "owners": [
+      "WW:nepi-rockcastle-n-v"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Investec+Group%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:23.707Z",
+    "items": 3,
+    "owners": [
+      "WW:investec-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Northam+Platinum+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:24.521Z",
+    "items": 1,
+    "owners": [
+      "WW:northam-platinum-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sibanye+Stillwater+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:25.347Z",
+    "items": 8,
+    "owners": [
+      "WW:sibanye-stillwater-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Bidvest+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:26.353Z",
+    "items": 0,
+    "owners": [
+      "WW:the-bidvest-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Aspen+Pharmacare+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:27.161Z",
+    "items": 1,
+    "owners": [
+      "WW:aspen-pharmacare-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Reinet+Investments+S.C.A.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:28.001Z",
+    "items": 1,
+    "owners": [
+      "WW:reinet-investments-s-c-a"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mondi+plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:28.814Z",
+    "items": 2,
+    "owners": [
+      "WW:mondi-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Kumba+Iron+Ore+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:29.676Z",
+    "items": 0,
+    "owners": [
+      "WW:kumba-iron-ore-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pepkor+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:30.474Z",
+    "items": 0,
+    "owners": [
+      "WW:pepkor-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Shaftesbury+Capital+PLC%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:31.301Z",
+    "items": 1,
+    "owners": [
+      "WW:shaftesbury-capital-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Old+Mutual+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:32.148Z",
+    "items": 4,
+    "owners": [
+      "WW:old-mutual-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Primary+Health+Properties+Plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:32.988Z",
+    "items": 3,
+    "owners": [
+      "WW:primary-health-properties-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Quilter+plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:33.857Z",
+    "items": 4,
+    "owners": [
+      "WW:quilter-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Canal%2B+SA%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:34.719Z",
+    "items": 0,
+    "owners": [
+      "WW:canal-sa"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Santam+Ltd%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:35.512Z",
+    "items": 1,
+    "owners": [
+      "WW:santam-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Growthpoint+Properties+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:36.324Z",
+    "items": 0,
+    "owners": [
+      "WW:growthpoint-properties-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Clicks+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:37.165Z",
+    "items": 0,
+    "owners": [
+      "WW:clicks-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Momentum+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:38.003Z",
+    "items": 0,
+    "owners": [
+      "WW:momentum-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pan+African+Resources+PLC%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:38.850Z",
+    "items": 9,
+    "owners": [
+      "WW:pan-african-resources-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Exxaro+Resources+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:39.733Z",
+    "items": 0,
+    "owners": [
+      "WW:exxaro-resources-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Hammerson+Plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:40.532Z",
+    "items": 1,
+    "owners": [
+      "WW:hammerson-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Tiger+Brands+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:41.377Z",
+    "items": 0,
+    "owners": [
+      "WW:tiger-brands-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mr+Price+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:42.177Z",
+    "items": 0,
+    "owners": [
+      "WW:mr-price-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Redefine+Properties+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:42.988Z",
+    "items": 0,
+    "owners": [
+      "WW:redefine-properties-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PSG+Financial+Services+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:43.780Z",
+    "items": 0,
+    "owners": [
+      "WW:psg-financial-services-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Boxer+Retail+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:44.584Z",
+    "items": 0,
+    "owners": [
+      "WW:boxer-retail-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vukile+Property+Fund+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:45.380Z",
+    "items": 0,
+    "owners": [
+      "WW:vukile-property-fund-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Telkom+SA+SOC+Ltd%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:46.177Z",
+    "items": 1,
+    "owners": [
+      "WW:telkom-sa-soc-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DRDGOLD+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:47.038Z",
+    "items": 1,
+    "owners": [
+      "WW:drdgold-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sirius+Real+Estate+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:47.873Z",
+    "items": 1,
+    "owners": [
+      "WW:sirius-real-estate-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Premier+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.692Z",
+    "items": 0,
+    "owners": [
+      "WW:premier-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ninety+One+Group%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.498Z",
+    "items": 4,
+    "owners": [
+      "WW:ninety-one-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Karooooo+Ltd.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:50.362Z",
+    "items": 5,
+    "owners": [
+      "WW:karooooo-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ADvTECH+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:51.183Z",
+    "items": 0,
+    "owners": [
+      "WW:advtech-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Woolworths+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:51.993Z",
+    "items": 1,
+    "owners": [
+      "WW:woolworths-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Fortress+Real+Estate+Investments+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:52.862Z",
+    "items": 0,
+    "owners": [
+      "WW:fortress-real-estate-investments-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22AVI+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:53.700Z",
+    "items": 0,
+    "owners": [
+      "WW:avi-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22African+Rainbow+Minerals+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:54.505Z",
+    "items": 0,
+    "owners": [
+      "WW:african-rainbow-minerals-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Supermarket+Income+REIT+plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:55.355Z",
+    "items": 1,
+    "owners": [
+      "WW:supermarket-income-reit-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Resilient+REIT+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:56.160Z",
+    "items": 0,
+    "owners": [
+      "WW:resilient-reit-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Bytes+Technology+Group+plc%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:56.960Z",
+    "items": 3,
+    "owners": [
+      "WW:bytes-technology-group-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Hyprop+Investments+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:57.812Z",
+    "items": 0,
+    "owners": [
+      "WW:hyprop-investments-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Datatec+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:58.632Z",
+    "items": 0,
+    "owners": [
+      "WW:datatec-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Netcare+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:14:59.464Z",
+    "items": 0,
+    "owners": [
+      "WW:netcare-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Dis-Chem+Pharmacies+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:00.273Z",
+    "items": 0,
+    "owners": [
+      "WW:dis-chem-pharmacies-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Omnia+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:01.070Z",
+    "items": 0,
+    "owners": [
+      "WW:omnia-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pick+n+Pay+Stores+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:01.900Z",
+    "items": 1,
+    "owners": [
+      "WW:pick-n-pay-stores-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Grindrod+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:02.736Z",
+    "items": 1,
+    "owners": [
+      "WW:grindrod-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Life+Healthcare+Group+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:03.605Z",
+    "items": 1,
+    "owners": [
+      "WW:life-healthcare-group-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Lighthouse+Properties+p.l.c.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:04.414Z",
+    "items": 1,
+    "owners": [
+      "WW:lighthouse-properties-p-l-c"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Optasia+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:05.246Z",
+    "items": 0,
+    "owners": [
+      "WW:optasia-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Alphamin+Resources+Corp.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:06.067Z",
+    "items": 1,
+    "owners": [
+      "WW:alphamin-resources-corp"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Motus+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:06.886Z",
+    "items": 0,
+    "owners": [
+      "WW:motus-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Thungela+Resources+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:07.686Z",
+    "items": 8,
+    "owners": [
+      "WW:thungela-resources-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Fairvest+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:08.523Z",
+    "items": 0,
+    "owners": [
+      "WW:fairvest-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Greencoat+Renewables+PLC%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:09.322Z",
+    "items": 2,
+    "owners": [
+      "WW:greencoat-renewables-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Truworths+International+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:10.128Z",
+    "items": 0,
+    "owners": [
+      "WW:truworths-international-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Equites+Property+Fund+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:10.981Z",
+    "items": 0,
+    "owners": [
+      "WW:equites-property-fund-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Foschini+Group+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:11.814Z",
+    "items": 0,
+    "owners": [
+      "WW:the-foschini-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Southern+Sun+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:12.621Z",
+    "items": 0,
+    "owners": [
+      "WW:southern-sun-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Stadio+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:13.434Z",
+    "items": 0,
+    "owners": [
+      "WW:stadio-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22MAS+P.L.C.%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:14.282Z",
+    "items": 0,
+    "owners": [
+      "WW:mas-p-l-c"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Coronation+Fund+Managers+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:15.092Z",
+    "items": 1,
+    "owners": [
+      "WW:coronation-fund-managers-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Attacq+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:15.968Z",
+    "items": 0,
+    "owners": [
+      "WW:attacq-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+SPAR+Group+Ltd%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:16.814Z",
+    "items": 0,
+    "owners": [
+      "WW:the-spar-group-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22PPC+Ltd%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:17.622Z",
+    "items": 0,
+    "owners": [
+      "WW:ppc-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22JSE+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:18.497Z",
+    "items": 2,
+    "owners": [
+      "WW:jse-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Hosken+Consolidated+Investments+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:19.326Z",
+    "items": 0,
+    "owners": [
+      "WW:hosken-consolidated-investments-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22We+Buy+Cars+Holdings+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:20.151Z",
+    "items": 0,
+    "owners": [
+      "WW:we-buy-cars-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sun+International+Limited%22+when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:20.980Z",
+    "items": 0,
+    "owners": [
+      "WW:sun-international-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Rio+Tinto+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:21.801Z",
+    "items": 10,
+    "owners": [
+      "WW:rio-tinto-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Newmont+Corporation%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:22.673Z",
+    "items": 17,
+    "owners": [
+      "WW:newmont-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Westpac+Banking+Corporation%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:23.567Z",
+    "items": 24,
+    "owners": [
+      "WW:westpac-banking-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ANZ+Group+Holdings+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:24.465Z",
+    "items": 10,
+    "owners": [
+      "WW:anz-group-holdings-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22National+Australia+Bank+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:25.387Z",
+    "items": 33,
+    "owners": [
+      "WW:national-australia-bank-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CSL+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:26.273Z",
+    "items": 7,
+    "owners": [
+      "WW:csl-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Macquarie+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:27.147Z",
+    "items": 10,
+    "owners": [
+      "WW:macquarie-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Wesfarmers+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:28.021Z",
+    "items": 8,
+    "owners": [
+      "WW:wesfarmers-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Block%2C+Inc.%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:28.893Z",
+    "items": 17,
+    "owners": [
+      "WW:block-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Woodside+Energy+Group+Ltd%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:29.780Z",
+    "items": 20,
+    "owners": [
+      "WW:woodside-energy-group-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Telstra+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:30.653Z",
+    "items": 7,
+    "owners": [
+      "WW:telstra-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Goodman+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:31.521Z",
+    "items": 26,
+    "owners": [
+      "WW:goodman-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ResMed+Inc.%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:32.397Z",
+    "items": 14,
+    "owners": [
+      "WW:resmed-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Woolworths+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:33.273Z",
+    "items": 22,
+    "owners": [
+      "WW:woolworths-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Transurban+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:34.173Z",
+    "items": 16,
+    "owners": [
+      "WW:transurban-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22QBE+Insurance+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:35.062Z",
+    "items": 6,
+    "owners": [
+      "WW:qbe-insurance-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Fortescue+Ltd%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:35.985Z",
+    "items": 11,
+    "owners": [
+      "WW:fortescue-ltd"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Aristocrat+Leisure+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:36.822Z",
+    "items": 7,
+    "owners": [
+      "WW:aristocrat-leisure-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Northern+Star+Resources+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:37.742Z",
+    "items": 5,
+    "owners": [
+      "WW:northern-star-resources-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Santos+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:38.595Z",
+    "items": 8,
+    "owners": [
+      "WW:santos-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Brambles+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:39.490Z",
+    "items": 5,
+    "owners": [
+      "WW:brambles-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sigma+Healthcare+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:40.340Z",
+    "items": 1,
+    "owners": [
+      "WW:sigma-healthcare-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Amcor+plc%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:41.192Z",
+    "items": 9,
+    "owners": [
+      "WW:amcor-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Coles+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:42.039Z",
+    "items": 3,
+    "owners": [
+      "WW:coles-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Computershare+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:42.882Z",
+    "items": 5,
+    "owners": [
+      "WW:computershare-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Evolution+Mining+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:43.736Z",
+    "items": 8,
+    "owners": [
+      "WW:evolution-mining-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Fisher+%26+Paykel+Healthcare+Corporation+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:44.576Z",
+    "items": 3,
+    "owners": [
+      "WW:fisher-paykel-healthcare-corporation-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Suncorp+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:45.401Z",
+    "items": 3,
+    "owners": [
+      "WW:suncorp-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22James+Hardie+Industries+plc%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:46.241Z",
+    "items": 6,
+    "owners": [
+      "WW:james-hardie-industries-plc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Pro+Medicus+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:47.071Z",
+    "items": 5,
+    "owners": [
+      "WW:pro-medicus-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22News+Corporation%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:47.941Z",
+    "items": 55,
+    "owners": [
+      "WW:news-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Origin+Energy+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:48.882Z",
+    "items": 10,
+    "owners": [
+      "WW:origin-energy-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Insurance+Australia+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:49.710Z",
+    "items": 0,
+    "owners": [
+      "WW:insurance-australia-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22REA+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:50.513Z",
+    "items": 3,
+    "owners": [
+      "WW:rea-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Scentre+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:51.345Z",
+    "items": 6,
+    "owners": [
+      "WW:scentre-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Washington+H.+Soul+Pattinson+and+Company+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:52.172Z",
+    "items": 3,
+    "owners": [
+      "WW:washington-h-soul-pattinson-and-company-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22WiseTech+Global+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:53.049Z",
+    "items": 10,
+    "owners": [
+      "WW:wisetech-global-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22SGH+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:53.880Z",
+    "items": 0,
+    "owners": [
+      "WW:sgh-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22APA+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:54.703Z",
+    "items": 9,
+    "owners": [
+      "WW:apa-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Medibank+Private+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:55.538Z",
+    "items": 1,
+    "owners": [
+      "WW:medibank-private-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Lynas+Rare+Earths+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:56.339Z",
+    "items": 8,
+    "owners": [
+      "WW:lynas-rare-earths-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Alcoa+Corporation%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:57.183Z",
+    "items": 6,
+    "owners": [
+      "WW:alcoa-corporation"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22BlueScope+Steel+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:58.077Z",
+    "items": 2,
+    "owners": [
+      "WW:bluescope-steel-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Qantas+Airways+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:58.906Z",
+    "items": 5,
+    "owners": [
+      "WW:qantas-airways-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ASX+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:15:59.741Z",
+    "items": 18,
+    "owners": [
+      "WW:asx-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Auckland+International+Airport+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:00.585Z",
+    "items": 0,
+    "owners": [
+      "WW:auckland-international-airport-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Xero+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:01.407Z",
+    "items": 6,
+    "owners": [
+      "WW:xero-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Meridian+Energy+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:02.236Z",
+    "items": 1,
+    "owners": [
+      "WW:meridian-energy-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+Lottery+Corporation+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:03.033Z",
+    "items": 2,
+    "owners": [
+      "WW:the-lottery-corporation-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ramsay+Health+Care+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:03.862Z",
+    "items": 5,
+    "owners": [
+      "WW:ramsay-health-care-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Vicinity+Centres%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:04.696Z",
+    "items": 5,
+    "owners": [
+      "WW:vicinity-centres"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Codan+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:06.219Z",
+    "items": 10,
+    "owners": [
+      "WW:codan-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Reece+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:07.135Z",
+    "items": 1,
+    "owners": [
+      "WW:reece-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Infratil+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:07.973Z",
+    "items": 2,
+    "owners": [
+      "WW:infratil-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sonic+Healthcare+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:08.787Z",
+    "items": 10,
+    "owners": [
+      "WW:sonic-healthcare-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22DPM+Metals+Inc.%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:09.642Z",
+    "items": 5,
+    "owners": [
+      "WW:dpm-metals-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Orica+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:10.455Z",
+    "items": 4,
+    "owners": [
+      "WW:orica-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Stockland%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:11.292Z",
+    "items": 6,
+    "owners": [
+      "WW:stockland"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22CAR+Group+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:12.175Z",
+    "items": 1,
+    "owners": [
+      "WW:car-group-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Cochlear+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:13.657Z",
+    "items": 10,
+    "owners": [
+      "WW:cochlear-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Technology+One+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:14.478Z",
+    "items": 3,
+    "owners": [
+      "WW:technology-one-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Charter+Hall+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:15.300Z",
+    "items": 10,
+    "owners": [
+      "WW:charter-hall-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Light+%26+Wonder%2C+Inc.%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:16.142Z",
+    "items": 7,
+    "owners": [
+      "WW:light-wonder-inc"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22The+GPT+Group%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:17.076Z",
+    "items": 1,
+    "owners": [
+      "WW:the-gpt-group"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Genesis+Minerals+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:17.910Z",
+    "items": 8,
+    "owners": [
+      "WW:genesis-minerals-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22NEXTDC+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:18.746Z",
+    "items": 13,
+    "owners": [
+      "WW:nextdc-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Perseus+Mining+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:19.587Z",
+    "items": 10,
+    "owners": [
+      "WW:perseus-mining-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Australian+Foundation+Investment+Company+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:20.448Z",
+    "items": 4,
+    "owners": [
+      "WW:australian-foundation-investment-company-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22ALS+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:21.259Z",
+    "items": 7,
+    "owners": [
+      "WW:als-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Ampol+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:22.095Z",
+    "items": 1,
+    "owners": [
+      "WW:ampol-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Sandfire+Resources+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:22.919Z",
+    "items": 8,
+    "owners": [
+      "WW:sandfire-resources-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22Mercury+NZ+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": true,
+    "at": "2026-12-13T20:16:23.747Z",
+    "items": 3,
+    "owners": [
+      "WW:mercury-nz-limited"
+    ]
+  },
+  "https://news.google.com/rss/search?q=%22TPG+Telecom+Limited%22+when%3A3d&hl=en-AU&gl=AU&ceid=AU%3Aen": {
+    "ok": false,
+    "at": "2026-12-13T20:16:24.606Z",
+    "reason": "Source returned 429",
+    "retryAt": 1797193585011,
+    "owners": [
+      "WW:tpg-telecom-limited"
+    ]
   }
 }

@@ -4,6 +4,7 @@ export type Source = {
   kind: string;
   attribution?: string;
   feedUrl?: string;
+  indicator?: string;
   updates?: Array<Omit<Story, "source">>;
   ok: boolean;
   checkedAt: string | null;

@@ -36,7 +36,7 @@ if (fallback) {
       !results[f.url]?.ok ||
       Date.now() - Date.parse(results[f.url].at) > 7 * 86400000,
   );
-  const queues = ["ZA", "AU", "GB"].map((code) =>
+  const queues = [...new Set(include.map((f) => f.countries[0]))].map((code) =>
     pending.filter((f) => f.countries[0] === code),
   );
   include.length = 0;

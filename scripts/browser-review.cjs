@@ -5,7 +5,8 @@ const path = require("node:path");
 const { createHash } = require("node:crypto");
 const base = process.env.REVIEW_URL || "http://127.0.0.1:8787";
 const frames = ["clear", "cloudy", "rain", "storm", "worth-checking"];
-const dest = path.resolve(__dirname, "../screenshots");
+const dest =
+  process.env.REVIEW_SCREENSHOTS || path.resolve(__dirname, "../screenshots");
 (async () => {
   const browser = await chromium.launch({
     headless: true,
@@ -24,6 +25,62 @@ const dest = path.resolve(__dirname, "../screenshots");
     await page.goto(base);
     await page.waitForSelector(".card");
     assert.equal(await page.locator(".country-card").count(), 3);
+    await page
+      .getByRole("link", { name: "Companies & AI", exact: true })
+      .click();
+    const list = page.getByRole("combobox", { name: "Watchlist", exact: true });
+    for (const [group, count] of [
+      ["global", 100],
+      ["GB", 100],
+      ["ZA", 100],
+      ["AU", 100],
+      ["pharma", 30],
+      ["ai", 48],
+      ["tech", 20],
+    ]) {
+      await list.selectOption(group);
+      await page.waitForFunction(
+        (n) => document.querySelectorAll(".company-entry").length === n,
+        count,
+      );
+    }
+    await list.selectOption("ai");
+    const search = page.getByRole("searchbox");
+    await search.fill("ChatGPT");
+    await page
+      .locator(".company-entry summary")
+      .filter({ hasText: "OpenAI" })
+      .click();
+    await page
+      .getByRole("link", { name: "Official status feed", exact: true })
+      .waitFor();
+    await page.getByRole("link", { name: "Forecast", exact: true }).click();
+    const regionSearch = page.getByRole("searchbox", {
+      name: "Find a place",
+      exact: true,
+    });
+    await regionSearch.fill("ChatGPT");
+    await page
+      .getByRole("link", { name: /See company watchlist results/ })
+      .click();
+    await page
+      .locator(".company-entry summary")
+      .filter({ hasText: "OpenAI" })
+      .click();
+    await page
+      .getByRole("button", { name: "Pin to My places", exact: true })
+      .click();
+    await page.getByRole("link", { name: "Forecast", exact: true }).click();
+    await page.getByRole("link", { name: "OpenAI", exact: true }).click();
+    await page
+      .locator(".company-entry summary")
+      .filter({ hasText: "OpenAI" })
+      .click();
+    await page
+      .getByRole("button", { name: "Remove from My places", exact: true })
+      .click();
+    await page.getByRole("link", { name: "Forecast", exact: true }).click();
+    await regionSearch.fill("");
     const minContrast = await page.evaluate(() => {
       const lum = (rgb) => {
         const v = rgb
@@ -252,7 +309,11 @@ const dest = path.resolve(__dirname, "../screenshots");
       { fixture, stamp },
     );
     await page.reload();
-    for (const zone of [...new Set(directory.map((p) => p.timezone))]) {
+    for (const zone of [
+      ...new Set(
+        directory.filter((p) => p.country !== "WW").map((p) => p.timezone),
+      ),
+    ]) {
       const p = directory.find((p) => !p.local && p.timezone === zone);
       await page.goto(base + "/#place/" + p.id);
       const line = page.locator("dialog[open] .checked").first();

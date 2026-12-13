@@ -23,12 +23,33 @@ const strict = {
   monzo:
     /\b(?:monzo (?:bank|app|cards?|customers|payments|accounts?)|(?:bank|banking app) monzo|monzo\.com)\b/i,
 };
+// Common words used as issuer or AI-provider names need company context in search headlines.
+const watchlistNames = {
+  "WW:apple-inc":
+    /\b(?:Apple Inc|Apple Intelligence|iPhone|macOS|App Store|Apple Pay|iCloud|Tim Cook|Apple (?:devices|services|shares))\b/i,
+  "WW:meta-platforms-inc":
+    /\b(?:Meta Platforms|Meta AI|Facebook|Instagram|WhatsApp|Zuckerberg)\b/i,
+  "WW:oracle-corporation":
+    /\b(?:Oracle (?:Corp(?:oration)?|Cloud|Database|Fusion|shares)|OCI|Ellison)\b/i,
+  "WW:runway":
+    /\b(?:Runway (?:AI|Gen|API|ML|Studios)|RunwayML|generative (?:AI|video)|AI video)\b/i,
+  "WW:perplexity":
+    /\b(?:Perplexity (?:AI|Sonar|API|Pro|Computer)|AI search|answer engine)\b/i,
+  "WW:cohere":
+    /\b(?:Cohere (?:Inc|AI|Command|Embed|Rerank)|large language model|AI startup)\b/i,
+};
 const norm = (s) =>
   s.normalize("NFKC").replace(/[’‘]/g, "'").replace(/[‐‑–]/g, "-");
 const cache = new Map();
 export function matches(p, item, source) {
   const text = norm(item.title + " " + (item.excerpt || ""));
   if (source && !source.countries.includes(p.country)) return false;
+  if (
+    source?.role === "fallback" &&
+    watchlistNames[p.id] &&
+    !watchlistNames[p.id].test(text)
+  )
+    return false;
   const regions = {
     GB: /\b(?:UK|Britain|British|United Kingdom)\b/i,
     ZA: /\b(?:South Africa[n]?|Johannesburg|Cape Town|Pretoria)\b/i,
@@ -37,7 +58,7 @@ export function matches(p, item, source) {
   if (
     source?.role === "fallback" &&
     strict[p.oldId ?? p.id] &&
-    !regions[p.country].test(text)
+    !regions[p.country]?.test(text)
   )
     return false;
   if (
@@ -45,7 +66,7 @@ export function matches(p, item, source) {
     Object.entries(regions).some(
       ([country, re]) => country !== p.country && re.test(text),
     ) &&
-    !regions[p.country].test(text)
+    !regions[p.country]?.test(text)
   )
     return false;
   if (

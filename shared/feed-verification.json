@@ -1,7 +1,7 @@
 {
   "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:21.478Z",
+    "at": "2026-12-13T20:14:14.086Z",
     "items": 20,
     "owners": [
       "GB:desnz"
@@ -9,13 +9,13 @@
   },
   "https://feeds.bbci.co.uk/news/business/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:21.454Z",
+    "at": "2026-12-13T20:14:14.059Z",
     "items": 55,
     "owners": []
   },
   "https://www.drax.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:21.479Z",
+    "at": "2026-12-13T20:14:14.087Z",
     "items": 10,
     "owners": [
       "GB:drax"
@@ -23,7 +23,7 @@
   },
   "https://www.northernpowergrid.com/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:21.701Z",
+    "at": "2026-12-13T20:14:14.392Z",
     "items": 10,
     "owners": [
       "GB:npg"
@@ -31,7 +31,7 @@
   },
   "https://www.bristolwater.co.uk/news/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:21.848Z",
+    "at": "2026-12-13T20:14:14.523Z",
     "items": 10,
     "owners": [
       "GB:bristol-water"
@@ -39,7 +39,7 @@
   },
   "https://www.dwi.gov.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.020Z",
+    "at": "2026-12-13T20:14:14.918Z",
     "items": 12,
     "owners": [
       "GB:dwi"
@@ -47,7 +47,7 @@
   },
   "https://environment.data.gov.uk/flood-monitoring/id/floods": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.079Z",
+    "at": "2026-12-13T20:14:14.966Z",
     "items": 0,
     "owners": [
       "GB:environment-agency",
@@ -56,63 +56,63 @@
   },
   "https://www.gov.uk/government/organisations/environment-agency.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.232Z",
+    "at": "2026-12-13T20:14:15.271Z",
     "items": 20,
     "owners": [
       "GB:environment-agency"
     ]
   },
-  "https://www.nationalgas.com/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:21.479Z",
-    "items": 10,
-    "owners": [
-      "GB:national-gas"
-    ]
-  },
   "https://www.northerngasnetworks.co.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:21.673Z",
+    "at": "2026-12-13T20:14:14.307Z",
     "items": 10,
     "owners": [
       "GB:ngn"
     ]
   },
-  "https://chaseuk.statuspage.io/api/v2/summary.json": {
+  "https://www.nationalgas.com/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.540Z",
-    "items": 0,
+    "at": "2026-12-13T20:14:14.088Z",
+    "items": 10,
     "owners": [
-      "GB:chase-uk"
+      "GB:national-gas"
     ]
   },
   "https://www.bankofengland.co.uk/rss/news": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.539Z",
+    "at": "2026-12-13T20:14:15.448Z",
     "items": 50,
     "owners": [
       "GB:boe"
     ]
   },
-  "https://www.portsmouthwater.co.uk/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:22.407Z",
-    "items": 10,
-    "owners": [
-      "GB:portsmouth-water"
-    ]
-  },
   "https://www.ofwat.gov.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.309Z",
+    "at": "2026-12-13T20:14:15.287Z",
     "items": 10,
     "owners": [
       "GB:ofwat"
     ]
   },
+  "https://chaseuk.statuspage.io/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:15.512Z",
+    "items": 0,
+    "owners": [
+      "GB:chase-uk"
+    ]
+  },
+  "https://www.portsmouthwater.co.uk/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:15.446Z",
+    "items": 10,
+    "owners": [
+      "GB:portsmouth-water"
+    ]
+  },
   "https://www.fca.org.uk/news/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.738Z",
+    "at": "2026-12-13T20:14:15.839Z",
     "items": 0,
     "owners": [
       "GB:fca"
@@ -120,7 +120,7 @@
   },
   "https://www.gov.uk/government/organisations/hm-treasury.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.831Z",
+    "at": "2026-12-13T20:14:15.981Z",
     "items": 20,
     "owners": [
       "GB:hmt"
@@ -128,7 +128,7 @@
   },
   "https://www.wearepay.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.720Z",
+    "at": "2026-12-13T20:14:15.736Z",
     "items": 10,
     "owners": [
       "GB:fps",
@@ -137,7 +137,7 @@
   },
   "https://monzo.statuspage.io/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.869Z",
+    "at": "2026-12-13T20:14:16.034Z",
     "items": 0,
     "owners": [
       "monzo"
@@ -145,7 +145,7 @@
   },
   "https://www.openbanking.org.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:22.956Z",
+    "at": "2026-12-13T20:14:16.137Z",
     "items": 30,
     "owners": [
       "GB:open-banking"
@@ -153,7 +153,7 @@
   },
   "https://starlingbank.statuspage.io/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.035Z",
+    "at": "2026-12-13T20:14:16.206Z",
     "items": 0,
     "owners": [
       "GB:starling"
@@ -161,7 +161,7 @@
   },
   "https://www.starlingbank.com/rss-news.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.167Z",
+    "at": "2026-12-13T20:14:16.430Z",
     "items": 3,
     "owners": [
       "GB:starling"
@@ -169,40 +169,40 @@
   },
   "https://www.ukfinance.org.uk/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.390Z",
+    "at": "2026-12-13T20:14:16.649Z",
     "items": 10,
     "owners": [
       "GB:uk-finance"
     ]
   },
-  "https://status.stripe.com/current/atom.xml": {
+  "https://status.wise.com/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.386Z",
-    "items": 25,
+    "at": "2026-12-13T20:14:16.766Z",
+    "items": 1,
     "owners": [
-      "GB:stripe"
+      "GB:wise"
     ]
   },
   "https://www.paypal-status.com/feed/rss": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.021Z",
+    "at": "2026-12-13T20:14:16.166Z",
     "items": 7,
     "owners": [
       "GB:paypal",
       "AU:paypal-au"
     ]
   },
-  "https://status.wise.com/api/v2/summary.json": {
+  "https://status.stripe.com/current/atom.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.559Z",
-    "items": 1,
+    "at": "2026-12-13T20:14:16.580Z",
+    "items": 25,
     "owners": [
-      "GB:wise"
+      "GB:stripe"
     ]
   },
   "https://www.gov.uk/government/organisations/cabinet-office.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.861Z",
+    "at": "2026-12-13T20:14:16.979Z",
     "items": 20,
     "owners": [
       "GB:cabinet-office"
@@ -210,31 +210,31 @@
   },
   "https://status.worldpay.com/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.795Z",
+    "at": "2026-12-13T20:14:16.918Z",
     "items": 0,
     "owners": [
       "GB:worldpay"
     ]
   },
-  "https://www.gov.uk/government/organisations/companies-house.atom": {
-    "ok": true,
-    "at": "2026-12-13T20:02:23.953Z",
-    "items": 20,
-    "owners": [
-      "GB:companies-house"
-    ]
-  },
   "https://www.birmingham.gov.uk/rss/news": {
     "ok": true,
-    "at": "2026-12-13T20:02:23.813Z",
+    "at": "2026-12-13T20:14:16.954Z",
     "items": 20,
     "owners": [
       "GB:council-birmingham"
     ]
   },
+  "https://www.gov.uk/government/organisations/companies-house.atom": {
+    "ok": true,
+    "at": "2026-12-13T20:14:16.989Z",
+    "items": 20,
+    "owners": [
+      "GB:companies-house"
+    ]
+  },
   "https://www.gov.uk/government/organisations/driver-and-vehicle-licensing-agency.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.047Z",
+    "at": "2026-12-13T20:14:17.140Z",
     "items": 20,
     "owners": [
       "GB:dvla"
@@ -242,7 +242,7 @@
   },
   "https://www.gov.uk/government/organisations/driver-and-vehicle-standards-agency.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.070Z",
+    "at": "2026-12-13T20:14:17.203Z",
     "items": 20,
     "owners": [
       "GB:dvsa"
@@ -250,23 +250,15 @@
   },
   "https://www.gov.uk/government/organisations/department-for-work-pensions.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.122Z",
+    "at": "2026-12-13T20:14:17.215Z",
     "items": 20,
     "owners": [
       "GB:dwp"
     ]
   },
-  "https://status.notifications.service.gov.uk/api/v2/summary.json": {
-    "ok": true,
-    "at": "2026-12-13T20:02:24.201Z",
-    "items": 0,
-    "owners": [
-      "GB:gov-notify"
-    ]
-  },
   "https://status.publishing.service.gov.uk/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.140Z",
+    "at": "2026-12-13T20:14:17.228Z",
     "items": 0,
     "owners": [
       "govuk"
@@ -274,7 +266,7 @@
   },
   "https://status.account.gov.uk/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.222Z",
+    "at": "2026-12-13T20:14:17.353Z",
     "items": 0,
     "owners": [
       "GB:one-login"
@@ -282,31 +274,47 @@
   },
   "https://www.gov.uk/government/organisations/hm-courts-and-tribunals-service.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.509Z",
+    "at": "2026-12-13T20:14:17.414Z",
     "items": 20,
     "owners": [
       "GB:hmcts"
     ]
   },
-  "https://payments.statuspage.io/api/v2/summary.json": {
+  "https://status.notifications.service.gov.uk/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.275Z",
+    "at": "2026-12-13T20:14:17.333Z",
     "items": 0,
     "owners": [
-      "GB:gov-pay"
+      "GB:gov-notify"
     ]
   },
   "https://www.gov.uk/government/organisations/land-registry.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.591Z",
+    "at": "2026-12-13T20:14:17.533Z",
     "items": 20,
     "owners": [
       "GB:land-registry"
     ]
   },
+  "https://www.gov.uk/government/organisations/hm-passport-office.atom": {
+    "ok": true,
+    "at": "2026-12-13T20:14:17.560Z",
+    "items": 20,
+    "owners": [
+      "GB:hmpo"
+    ]
+  },
+  "https://payments.statuspage.io/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:17.364Z",
+    "items": 0,
+    "owners": [
+      "GB:gov-pay"
+    ]
+  },
   "https://www.gov.uk/government/organisations/hm-revenue-customs.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.699Z",
+    "at": "2026-12-13T20:14:17.591Z",
     "items": 20,
     "owners": [
       "GB:hmrc"
@@ -314,55 +322,47 @@
   },
   "https://www.gov.uk/government/organisations/home-office.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.701Z",
+    "at": "2026-12-13T20:14:17.683Z",
     "items": 20,
     "owners": [
       "GB:home-office"
     ]
   },
-  "https://www.gov.uk/government/organisations/hm-passport-office.atom": {
-    "ok": true,
-    "at": "2026-12-13T20:02:24.673Z",
-    "items": 20,
-    "owners": [
-      "GB:hmpo"
-    ]
-  },
-  "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:24.840Z",
-    "items": 20,
-    "owners": [
-      "GB:ncsc"
-    ]
-  },
   "https://www.nidirect.gov.uk/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.892Z",
+    "at": "2026-12-13T20:14:17.709Z",
     "items": 1,
     "owners": [
       "GB:nidirect"
     ]
   },
-  "https://www.gov.uk/government/organisations/student-loans-company.atom": {
+  "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.916Z",
+    "at": "2026-12-13T20:14:17.707Z",
     "items": 20,
     "owners": [
-      "GB:slc"
+      "GB:ncsc"
     ]
   },
   "https://www.sheffield.gov.uk/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:24.911Z",
+    "at": "2026-12-13T20:14:17.747Z",
     "items": 10,
     "owners": [
       "GB:council-sheffield"
     ]
   },
+  "https://www.gov.uk/government/organisations/student-loans-company.atom": {
+    "ok": true,
+    "at": "2026-12-13T20:14:17.837Z",
+    "items": 20,
+    "owners": [
+      "GB:slc"
+    ]
+  },
   "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.087Z",
+    "at": "2026-12-13T20:14:17.914Z",
     "items": 20,
     "owners": [
       "GB:ukvi"
@@ -370,7 +370,7 @@
   },
   "https://www.gov.uk/government/organisations/medicines-and-healthcare-products-regulatory-agency.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.139Z",
+    "at": "2026-12-13T20:14:17.937Z",
     "items": 20,
     "owners": [
       "GB:mhra"
@@ -378,7 +378,7 @@
   },
   "https://online.hscni.net/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.096Z",
+    "at": "2026-12-13T20:14:17.916Z",
     "items": 10,
     "owners": [
       "GB:hscni"
@@ -386,7 +386,7 @@
   },
   "https://www.nhs24.scot/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.144Z",
+    "at": "2026-12-13T20:14:17.989Z",
     "items": 5,
     "owners": [
       "GB:nhs-24"
@@ -394,7 +394,7 @@
   },
   "https://www.england.nhs.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.239Z",
+    "at": "2026-12-13T20:14:18.063Z",
     "items": 10,
     "owners": [
       "GB:nhs-england"
@@ -402,7 +402,7 @@
   },
   "https://synlab.co.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.291Z",
+    "at": "2026-12-13T20:14:18.084Z",
     "items": 10,
     "owners": [
       "GB:synnovis"
@@ -410,7 +410,7 @@
   },
   "https://www.gov.uk/government/organisations/uk-health-security-agency.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.408Z",
+    "at": "2026-12-13T20:14:18.230Z",
     "items": 20,
     "owners": [
       "GB:ukhsa"
@@ -418,7 +418,7 @@
   },
   "https://tpp-uk.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.376Z",
+    "at": "2026-12-13T20:14:18.181Z",
     "items": 10,
     "owners": [
       "GB:tpp"
@@ -426,7 +426,7 @@
   },
   "https://www.akamaistatus.com/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.455Z",
+    "at": "2026-12-13T20:14:18.248Z",
     "items": 3,
     "owners": [
       "GB:akamai",
@@ -436,27 +436,18 @@
   },
   "https://status.aws.amazon.com/rss/all.rss": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.522Z",
+    "at": "2026-12-13T20:14:18.317Z",
     "items": 38,
     "owners": [
       "GB:aws",
       "ZA:aws",
-      "AU:aws"
-    ]
-  },
-  "https://www.cloudflarestatus.com/api/v2/summary.json": {
-    "ok": true,
-    "at": "2026-12-13T20:02:25.558Z",
-    "items": 1,
-    "owners": [
-      "GB:cloudflare",
-      "ZA:cloudflare",
-      "AU:cloudflare"
+      "AU:aws",
+      "WW:amazon-com-inc"
     ]
   },
   "https://www.fastly.com/blog_rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.756Z",
+    "at": "2026-12-13T20:14:18.447Z",
     "items": 25,
     "owners": [
       "GB:fastly",
@@ -464,27 +455,31 @@
       "AU:fastly"
     ]
   },
+  "https://www.cloudflarestatus.com/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:18.392Z",
+    "items": 1,
+    "owners": [
+      "GB:cloudflare",
+      "ZA:cloudflare",
+      "AU:cloudflare",
+      "WW:cloudflare"
+    ]
+  },
   "https://status.cloud.google.com/en/feed.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.850Z",
+    "at": "2026-12-13T20:14:18.594Z",
     "items": 1,
     "owners": [
       "GB:gcp",
       "ZA:gcp",
-      "AU:gcp"
-    ]
-  },
-  "https://www.linx.net/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:25.960Z",
-    "items": 10,
-    "owners": [
-      "GB:linx"
+      "AU:gcp",
+      "WW:alphabet-inc"
     ]
   },
   "https://www.google.com/appsstatus/dashboard/en-GB/feed.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.852Z",
+    "at": "2026-12-13T20:14:18.631Z",
     "items": 1,
     "owners": [
       "GB:google-workspace",
@@ -492,19 +487,28 @@
       "AU:google-workspace"
     ]
   },
+  "https://www.linx.net/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:18.640Z",
+    "items": 10,
+    "owners": [
+      "GB:linx"
+    ]
+  },
   "https://rssfeed.azure.status.microsoft/en-gb/status/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.088Z",
+    "at": "2026-12-13T20:14:18.806Z",
     "items": 1,
     "owners": [
       "GB:azure",
       "ZA:azure",
-      "AU:azure"
+      "AU:azure",
+      "WW:microsoft-corporation"
     ]
   },
   "https://www.fastlystatus.com/rss/": {
     "ok": true,
-    "at": "2026-12-13T20:02:25.593Z",
+    "at": "2026-12-13T20:14:18.408Z",
     "items": 50,
     "owners": [
       "GB:fastly",
@@ -514,7 +518,7 @@
   },
   "https://www.gov.uk/government/organisations/department-for-transport.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.310Z",
+    "at": "2026-12-13T20:14:19.008Z",
     "items": 20,
     "owners": [
       "GB:dft"
@@ -522,7 +526,7 @@
   },
   "https://www.royalmail.com/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.219Z",
+    "at": "2026-12-13T20:14:18.867Z",
     "items": 10,
     "owners": [
       "GB:royal-mail"
@@ -530,63 +534,79 @@
   },
   "https://www.nats.aero/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.325Z",
+    "at": "2026-12-13T20:14:19.157Z",
     "items": 10,
     "owners": [
       "GB:nats"
     ]
   },
+  "https://www.parcelforce.com/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:18.834Z",
+    "items": 10,
+    "owners": [
+      "GB:parcelforce"
+    ]
+  },
   "https://api.tfl.gov.uk/Line/Mode/tube,dlr,overground,elizabeth-line,tram/Status": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.605Z",
+    "at": "2026-12-13T20:14:19.485Z",
     "items": 0,
     "owners": [
       "GB:tfl"
     ]
   },
+  "https://www.northernrailway.co.uk/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:19.228Z",
+    "items": 10,
+    "owners": [
+      "GB:northern"
+    ]
+  },
   "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.847Z",
+    "at": "2026-12-13T20:14:19.614Z",
     "items": 20,
     "owners": [
       "GB:defra"
     ]
   },
-  "https://data.food.gov.uk/food-alerts/id": {
-    "ok": true,
-    "at": "2026-12-13T20:02:27.001Z",
-    "items": 50,
-    "owners": [
-      "GB:fsa"
-    ]
-  },
   "https://www.portoffelixstowe.co.uk/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.603Z",
+    "at": "2026-12-13T20:14:19.359Z",
     "items": 9,
     "owners": [
       "GB:felixstowe"
     ]
   },
-  "https://www.londonambulance.nhs.uk/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:27.391Z",
-    "items": 10,
-    "owners": [
-      "GB:london-ambulance"
-    ]
-  },
   "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:27.462Z",
+    "at": "2026-12-13T20:14:20.017Z",
     "items": 20,
     "owners": [
       "GB:mca"
     ]
   },
+  "https://data.food.gov.uk/food-alerts/id": {
+    "ok": true,
+    "at": "2026-12-13T20:14:19.884Z",
+    "items": 50,
+    "owners": [
+      "GB:fsa"
+    ]
+  },
+  "https://www.londonambulance.nhs.uk/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:20.015Z",
+    "items": 10,
+    "owners": [
+      "GB:london-ambulance"
+    ]
+  },
   "https://www.gov.uk/government/organisations/nuclear-decommissioning-authority.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:27.616Z",
+    "at": "2026-12-13T20:14:20.176Z",
     "items": 20,
     "owners": [
       "GB:nda"
@@ -594,7 +614,7 @@
   },
   "https://www.gov.uk/government/organisations/office-for-nuclear-regulation.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:27.812Z",
+    "at": "2026-12-13T20:14:20.244Z",
     "items": 20,
     "owners": [
       "GB:onr"
@@ -602,23 +622,15 @@
   },
   "https://www.gov.uk/government/organisations/sellafield-ltd.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:28.081Z",
+    "at": "2026-12-13T20:14:20.268Z",
     "items": 20,
     "owners": [
       "GB:sellafield"
     ]
   },
-  "https://www.nationalfirechiefs.org.uk/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:27.607Z",
-    "items": 10,
-    "owners": [
-      "GB:nfcc"
-    ]
-  },
   "https://www.gov.uk/government/organisations/atomic-weapons-establishment.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:28.580Z",
+    "at": "2026-12-13T20:14:20.431Z",
     "items": 7,
     "owners": [
       "GB:awe"
@@ -626,39 +638,39 @@
   },
   "https://www.babcockinternational.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:28.792Z",
+    "at": "2026-12-13T20:14:20.454Z",
     "items": 15,
     "owners": [
       "GB:babcock"
     ]
   },
-  "https://www.gov.uk/government/organisations/defence-equipment-and-support.atom": {
-    "ok": true,
-    "at": "2026-12-13T20:02:29.145Z",
-    "items": 20,
-    "owners": [
-      "GB:des"
-    ]
-  },
-  "https://www.parcelforce.com/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:26.209Z",
-    "items": 10,
-    "owners": [
-      "GB:parcelforce"
-    ]
-  },
   "https://www.gov.uk/government/organisations/ministry-of-defence.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:29.329Z",
+    "at": "2026-12-13T20:14:20.703Z",
     "items": 20,
     "owners": [
       "GB:mod"
     ]
   },
+  "https://www.gov.uk/government/organisations/defence-equipment-and-support.atom": {
+    "ok": true,
+    "at": "2026-12-13T20:14:20.652Z",
+    "items": 20,
+    "owners": [
+      "GB:des"
+    ]
+  },
+  "https://www.nationalfirechiefs.org.uk/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:20.023Z",
+    "items": 10,
+    "owners": [
+      "GB:nfcc"
+    ]
+  },
   "https://www.gov.uk/government/organisations/veterans-uk.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:29.477Z",
+    "at": "2026-12-13T20:14:20.863Z",
     "items": 20,
     "owners": [
       "GB:veterans-uk"
@@ -666,81 +678,81 @@
   },
   "https://www.gov.uk/government/organisations/uk-space-agency.atom": {
     "ok": true,
-    "at": "2026-12-13T20:02:29.663Z",
+    "at": "2026-12-13T20:14:21.009Z",
     "items": 20,
     "owners": [
       "GB:uk-space-agency"
     ]
   },
-  "https://www.urenco.com/news/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:28.274Z",
-    "items": 100,
-    "owners": [
-      "GB:urenco"
-    ]
-  },
   "https://www.rolls-royce.com/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:29.436Z",
+    "at": "2026-12-13T20:14:20.856Z",
     "items": 20,
     "owners": [
       "GB:rolls-royce"
     ]
   },
-  "https://www.eskom.co.za/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:29.853Z",
-    "items": 10,
-    "owners": [
-      "ZA:eskom"
-    ]
-  },
   "https://loadshedding.eskom.co.za/LoadShedding/GetStatus": {
     "ok": true,
-    "at": "2026-12-13T20:02:29.851Z",
+    "at": "2026-12-13T20:14:21.224Z",
     "items": 0,
     "owners": [
       "ZA:eskom"
     ]
   },
-  "https://www.eskom.co.za/distribution/feed/": {
+  "https://www.urenco.com/news/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:31.744Z",
-    "items": 2,
+    "at": "2026-12-13T20:14:20.372Z",
+    "items": 100,
     "owners": [
-      "ZA:eskom-distribution"
-    ]
-  },
-  "https://totalenergies.co.za/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:33.018Z",
-    "items": 3,
-    "owners": [
-      "ZA:totalenergies-za"
-    ]
-  },
-  "https://www.tshwane.gov.za/?feed=rss2": {
-    "ok": true,
-    "at": "2026-12-13T20:02:29.823Z",
-    "items": 10,
-    "owners": [
-      "ZA:tshwane-electricity",
-      "ZA:za-council-tshwane"
+      "GB:urenco"
     ]
   },
   "https://www.sasol.com/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:32.863Z",
+    "at": "2026-12-13T20:14:22.169Z",
     "items": 10,
     "owners": [
       "ZA:sasol-fuel",
       "ZA:sasol"
     ]
   },
+  "https://totalenergies.co.za/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:23.113Z",
+    "items": 3,
+    "owners": [
+      "ZA:totalenergies-za"
+    ]
+  },
+  "https://www.eskom.co.za/distribution/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:21.634Z",
+    "items": 2,
+    "owners": [
+      "ZA:eskom-distribution"
+    ]
+  },
+  "https://www.tshwane.gov.za/?feed=rss2": {
+    "ok": true,
+    "at": "2026-12-13T20:14:21.093Z",
+    "items": 10,
+    "owners": [
+      "ZA:tshwane-electricity",
+      "ZA:za-council-tshwane"
+    ]
+  },
+  "https://www.eskom.co.za/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:21.268Z",
+    "items": 10,
+    "owners": [
+      "ZA:eskom"
+    ]
+  },
   "https://magalieswater.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:33.807Z",
+    "at": "2026-12-13T20:14:25.601Z",
     "items": 10,
     "owners": [
       "ZA:magalies-water"
@@ -748,31 +760,31 @@
   },
   "https://status.absa.co.za/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:34.324Z",
+    "at": "2026-12-13T20:14:25.836Z",
     "items": 0,
     "owners": [
       "ZA:absa"
     ]
   },
-  "https://www.northernrailway.co.uk/rss.xml": {
+  "https://www.bloemwater.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:26.471Z",
-    "items": 10,
+    "at": "2026-12-13T20:14:23.480Z",
+    "items": 1,
     "owners": [
-      "GB:northern"
+      "ZA:bloem-water"
     ]
   },
-  "https://www.johannesburgwater.co.za/feed/": {
+  "https://status.payfast.io/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:33.501Z",
-    "items": 10,
+    "at": "2026-12-13T20:14:26.246Z",
+    "items": 6,
     "owners": [
-      "ZA:johannesburg-water"
+      "ZA:payfast"
     ]
   },
   "https://www.jse.co.za/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:34.732Z",
+    "at": "2026-12-13T20:14:26.151Z",
     "items": 10,
     "owners": [
       "ZA:jse"
@@ -780,7 +792,7 @@
   },
   "https://payfast.io/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:35.718Z",
+    "at": "2026-12-13T20:14:26.371Z",
     "items": 10,
     "owners": [
       "ZA:payfast"
@@ -788,31 +800,15 @@
   },
   "https://www.sabric.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:35.725Z",
+    "at": "2026-12-13T20:14:26.442Z",
     "items": 10,
     "owners": [
       "ZA:sabric"
     ]
   },
-  "https://status.payfast.io/api/v2/summary.json": {
-    "ok": true,
-    "at": "2026-12-13T20:02:35.712Z",
-    "items": 6,
-    "owners": [
-      "ZA:payfast"
-    ]
-  },
-  "https://www.bloemwater.co.za/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:33.350Z",
-    "items": 1,
-    "owners": [
-      "ZA:bloem-water"
-    ]
-  },
   "https://status.yoco.com/feed.rss": {
     "ok": true,
-    "at": "2026-12-13T20:02:36.130Z",
+    "at": "2026-12-13T20:14:26.610Z",
     "items": 23,
     "owners": [
       "ZA:yoco"
@@ -820,23 +816,23 @@
   },
   "https://statuspage.standardbank.co.za/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:35.986Z",
+    "at": "2026-12-13T20:14:26.567Z",
     "items": 0,
     "owners": [
       "ZA:standard-bank"
     ]
   },
-  "https://inforegulator.org.za/feed/": {
+  "https://www.johannesburgwater.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:36.375Z",
-    "items": 3,
+    "at": "2026-12-13T20:14:25.056Z",
+    "items": 10,
     "owners": [
-      "ZA:inforeg"
+      "ZA:johannesburg-water"
     ]
   },
   "https://www.zapper.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:36.219Z",
+    "at": "2026-12-13T20:14:26.649Z",
     "items": 10,
     "owners": [
       "ZA:zapper"
@@ -844,15 +840,23 @@
   },
   "https://www.sars.gov.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:37.030Z",
+    "at": "2026-12-13T20:14:27.430Z",
     "items": 9,
     "owners": [
       "ZA:sars"
     ]
   },
+  "https://inforegulator.org.za/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:27.254Z",
+    "items": 3,
+    "owners": [
+      "ZA:inforeg"
+    ]
+  },
   "https://www.gov.za/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:37.034Z",
+    "at": "2026-12-13T20:14:27.699Z",
     "items": 10,
     "owners": [
       "ZA:gov-za"
@@ -860,119 +864,111 @@
   },
   "https://www.cipc.co.za/?feed=rss2": {
     "ok": true,
-    "at": "2026-12-13T20:02:36.220Z",
+    "at": "2026-12-13T20:14:26.867Z",
     "items": 10,
     "owners": [
       "ZA:cipc"
     ]
   },
-  "https://www.nicd.ac.za/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:37.697Z",
-    "items": 10,
-    "owners": [
-      "ZA:nicd"
-    ]
-  },
-  "https://www.joburg.org.za/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:36.352Z",
-    "items": 10,
-    "owners": [
-      "ZA:za-council-johannesburg"
-    ]
-  },
   "https://www.nhls.ac.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:37.251Z",
+    "at": "2026-12-13T20:14:28.060Z",
     "items": 10,
     "owners": [
       "ZA:nhls"
     ]
   },
-  "https://pargo.co.za/feed/": {
+  "https://www.joburg.org.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:39.629Z",
+    "at": "2026-12-13T20:14:26.904Z",
     "items": 10,
     "owners": [
-      "ZA:pargo"
+      "ZA:za-council-johannesburg"
     ]
   },
-  "https://www.health.gov.za/feed/": {
+  "https://www.nicd.ac.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:37.775Z",
-    "items": 9,
+    "at": "2026-12-13T20:14:28.526Z",
+    "items": 10,
     "owners": [
-      "ZA:health-dept-za"
+      "ZA:nicd"
     ]
   },
   "https://www.sahpra.org.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:39.552Z",
+    "at": "2026-12-13T20:14:28.775Z",
     "items": 10,
     "owners": [
       "ZA:sahpra"
     ]
   },
+  "https://pargo.co.za/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:29.842Z",
+    "items": 10,
+    "owners": [
+      "ZA:pargo"
+    ]
+  },
   "https://www.teraco.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:40.508Z",
+    "at": "2026-12-13T20:14:30.713Z",
     "items": 10,
     "owners": [
       "ZA:teraco"
     ]
   },
-  "https://status.zarc.net.za/rss-feed": {
-    "ok": true,
-    "at": "2026-12-13T20:02:40.529Z",
-    "items": 26,
-    "owners": [
-      "ZA:zacr"
-    ]
-  },
-  "https://www.sabc.co.za/sabc/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:40.461Z",
-    "items": 10,
-    "owners": [
-      "ZA:sabc"
-    ]
-  },
-  "https://www.transport.gov.za/?feed=rss2": {
-    "ok": true,
-    "at": "2026-12-13T20:02:40.737Z",
-    "items": 10,
-    "owners": [
-      "ZA:dot-za"
-    ]
-  },
   "https://shop.rsaweb.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:40.418Z",
+    "at": "2026-12-13T20:14:30.334Z",
     "items": 10,
     "owners": [
       "ZA:rsaweb"
     ]
   },
+  "https://www.sabc.co.za/sabc/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:30.381Z",
+    "items": 10,
+    "owners": [
+      "ZA:sabc"
+    ]
+  },
+  "https://status.zarc.net.za/rss-feed": {
+    "ok": true,
+    "at": "2026-12-13T20:14:31.038Z",
+    "items": 26,
+    "owners": [
+      "ZA:zacr"
+    ]
+  },
+  "https://www.transport.gov.za/?feed=rss2": {
+    "ok": true,
+    "at": "2026-12-13T20:14:31.312Z",
+    "items": 10,
+    "owners": [
+      "ZA:dot-za"
+    ]
+  },
   "https://www.caa.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:41.289Z",
+    "at": "2026-12-13T20:14:31.638Z",
     "items": 5,
     "owners": [
       "ZA:sacaa"
     ]
   },
-  "https://www.necsa.co.za/feed/": {
+  "https://www.health.gov.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:41.795Z",
-    "items": 10,
+    "at": "2026-12-13T20:14:28.567Z",
+    "items": 9,
     "owners": [
-      "ZA:necsa"
+      "ZA:health-dept-za"
     ]
   },
   "https://foodloversmarket.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:41.473Z",
+    "at": "2026-12-13T20:14:31.986Z",
     "items": 12,
     "owners": [
       "ZA:food-lovers"
@@ -980,7 +976,7 @@
   },
   "https://www.sansa.org.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:43.394Z",
+    "at": "2026-12-13T20:14:33.925Z",
     "items": 10,
     "owners": [
       "ZA:sansa"
@@ -988,15 +984,39 @@
   },
   "https://nnr.co.za/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:41.723Z",
+    "at": "2026-12-13T20:14:32.247Z",
     "items": 10,
     "owners": [
       "ZA:nnr"
     ]
   },
+  "https://www.necsa.co.za/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:33.750Z",
+    "items": 10,
+    "owners": [
+      "ZA:necsa"
+    ]
+  },
+  "https://www.caia.co.za/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:33.891Z",
+    "items": 10,
+    "owners": [
+      "ZA:caia"
+    ]
+  },
+  "https://www.iconwater.com.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:36.532Z",
+    "items": 10,
+    "owners": [
+      "AU:icon-water"
+    ]
+  },
   "https://www.citywestwater.com.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:44.153Z",
+    "at": "2026-12-13T20:14:35.508Z",
     "items": 10,
     "owners": [
       "AU:city-west-water"
@@ -1004,159 +1024,135 @@
   },
   "https://www.sarao.ac.za/news/rss": {
     "ok": true,
-    "at": "2026-12-13T20:02:43.465Z",
+    "at": "2026-12-13T20:14:34.487Z",
     "items": 10,
     "owners": [
       "ZA:sarao"
     ]
   },
-  "https://www.caia.co.za/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:43.156Z",
-    "items": 10,
-    "owners": [
-      "ZA:caia"
-    ]
-  },
-  "https://www.apra.gov.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:46.826Z",
-    "items": 10,
-    "owners": [
-      "AU:apra"
-    ]
-  },
   "https://www.unitedenergy.com.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:43.978Z",
+    "at": "2026-12-13T20:14:34.582Z",
     "items": 96,
     "owners": [
       "AU:united-energy"
     ]
   },
+  "https://www.apra.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:37.432Z",
+    "items": 10,
+    "owners": [
+      "AU:apra"
+    ]
+  },
   "https://status.afterpay.com/australia/feed.rss": {
     "ok": true,
-    "at": "2026-12-13T20:02:47.096Z",
+    "at": "2026-12-13T20:14:37.489Z",
     "items": 2,
     "owners": [
       "AU:afterpay"
     ]
   },
-  "https://www.iconwater.com.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:46.358Z",
-    "items": 10,
-    "owners": [
-      "AU:icon-water"
-    ]
-  },
-  "https://www.auspaynet.com.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:47.174Z",
-    "items": 10,
-    "owners": [
-      "AU:auspaynet"
-    ]
-  },
   "https://status.tyro.com/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:47.728Z",
+    "at": "2026-12-13T20:14:37.749Z",
     "items": 0,
     "owners": [
       "AU:tyro"
     ]
   },
-  "https://www.melbournewater.com.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:46.377Z",
-    "items": 10,
-    "owners": [
-      "AU:melbourne-water"
-    ]
-  },
   "https://www.rba.gov.au/rss/rss-cb-media-releases.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:47.407Z",
+    "at": "2026-12-13T20:14:37.702Z",
     "items": 1,
     "owners": [
       "AU:rba"
     ]
   },
-  "https://www.tyro.com/feed/": {
+  "https://www.auspaynet.com.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:47.997Z",
+    "at": "2026-12-13T20:14:37.674Z",
     "items": 10,
     "owners": [
-      "AU:tyro"
-    ]
-  },
-  "https://www.service.nsw.gov.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:48.489Z",
-    "items": 1,
-    "owners": [
-      "AU:service-nsw"
+      "AU:auspaynet"
     ]
   },
   "https://www.cyber.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:48.078Z",
+    "at": "2026-12-13T20:14:38.280Z",
     "items": 6,
     "owners": [
       "AU:acsc"
     ]
   },
+  "https://www.service.nsw.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:38.366Z",
+    "items": 1,
+    "owners": [
+      "AU:service-nsw"
+    ]
+  },
   "https://www.lifeblood.com.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:48.600Z",
+    "at": "2026-12-13T20:14:38.665Z",
     "items": 10,
     "owners": [
       "AU:lifeblood"
     ]
   },
-  "https://status.hotdoc.com.au/api/v2/summary.json": {
+  "https://www.melbournewater.com.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:48.735Z",
-    "items": 0,
+    "at": "2026-12-13T20:14:37.424Z",
+    "items": 10,
     "owners": [
-      "AU:hotdoc"
+      "AU:melbourne-water"
     ]
   },
   "https://www.health.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:48.714Z",
+    "at": "2026-12-13T20:14:39.036Z",
     "items": 10,
     "owners": [
       "AU:health-dept-au"
     ]
   },
-  "https://medicaldirector.statuspage.io/api/v2/summary.json": {
+  "https://www.tyro.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:48.861Z",
-    "items": 0,
+    "at": "2026-12-13T20:14:38.260Z",
+    "items": 10,
     "owners": [
-      "AU:medicaldirector"
+      "AU:tyro"
     ]
   },
   "https://bpsoftware.net/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:48.615Z",
+    "at": "2026-12-13T20:14:38.682Z",
     "items": 10,
     "owners": [
       "AU:best-practice"
     ]
   },
-  "https://www.acma.gov.au/rss.xml": {
+  "https://status.hotdoc.com.au/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:49.230Z",
-    "items": 10,
+    "at": "2026-12-13T20:14:39.660Z",
+    "items": 0,
     "owners": [
-      "AU:acma"
+      "AU:hotdoc"
+    ]
+  },
+  "https://medicaldirector.statuspage.io/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:39.675Z",
+    "items": 0,
+    "owners": [
+      "AU:medicaldirector"
     ]
   },
   "https://status.aarnet.edu.au/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:49.210Z",
+    "at": "2026-12-13T20:14:39.737Z",
     "items": 0,
     "owners": [
       "AU:aarnet"
@@ -1164,7 +1160,7 @@
   },
   "https://airtrunk.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:49.651Z",
+    "at": "2026-12-13T20:14:40.044Z",
     "items": 10,
     "owners": [
       "AU:airtrunk"
@@ -1172,63 +1168,63 @@
   },
   "https://www.nextdc.com/news/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:49.696Z",
+    "at": "2026-12-13T20:14:40.105Z",
     "items": 10,
     "owners": [
       "AU:nextdc"
     ]
   },
+  "https://www.acma.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:40.033Z",
+    "items": 10,
+    "owners": [
+      "AU:acma"
+    ]
+  },
   "https://www.casa.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:49.992Z",
+    "at": "2026-12-13T20:14:41.069Z",
     "items": 10,
     "owners": [
       "AU:casa"
     ]
   },
-  "https://www.infrastructure.gov.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:50.442Z",
-    "items": 10,
-    "owners": [
-      "AU:infrastructure-au"
-    ]
-  },
-  "https://www.artc.com.au/feed/": {
-    "ok": true,
-    "at": "2026-12-13T20:02:49.713Z",
-    "items": 10,
-    "owners": [
-      "AU:artc"
-    ]
-  },
   "https://www.medicaldirector.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:49.137Z",
+    "at": "2026-12-13T20:14:39.682Z",
     "items": 0,
     "owners": [
       "AU:medicaldirector"
     ]
   },
+  "https://www.artc.com.au/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:14:40.262Z",
+    "items": 10,
+    "owners": [
+      "AU:artc"
+    ]
+  },
+  "https://www.infrastructure.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:41.347Z",
+    "items": 10,
+    "owners": [
+      "AU:infrastructure-au"
+    ]
+  },
   "https://www.nswports.com.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:50.934Z",
+    "at": "2026-12-13T20:14:41.666Z",
     "items": 10,
     "owners": [
       "AU:nsw-ports"
     ]
   },
-  "https://translink.com.au/service-updates/rss": {
-    "ok": true,
-    "at": "2026-12-13T20:02:51.189Z",
-    "items": 0,
-    "owners": [
-      "AU:translink"
-    ]
-  },
   "https://www.portofmelbourne.com/feed/": {
     "ok": false,
-    "at": "2026-12-13T20:02:51.160Z",
+    "at": "2026-12-13T20:14:41.841Z",
     "reason": "Unexpected feed",
     "retryAt": null,
     "owners": [
@@ -1237,23 +1233,31 @@
   },
   "https://www.airservicesaustralia.com/feed/": {
     "ok": true,
-    "at": "2026-12-13T20:02:49.849Z",
+    "at": "2026-12-13T20:14:40.399Z",
     "items": 10,
     "owners": [
       "AU:airservices"
     ]
   },
-  "https://transportnsw.info/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:52.580Z",
-    "items": 0,
-    "owners": [
-      "AU:transport-nsw"
-    ]
-  },
   "https://translink.com.au/service-updates/rss/train": {
     "ok": true,
-    "at": "2026-12-13T20:02:51.685Z",
+    "at": "2026-12-13T20:14:42.417Z",
+    "items": 0,
+    "owners": [
+      "AU:translink"
+    ]
+  },
+  "https://www.agriculture.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:43.384Z",
+    "items": 10,
+    "owners": [
+      "AU:daff"
+    ]
+  },
+  "https://translink.com.au/service-updates/rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:42.154Z",
     "items": 0,
     "owners": [
       "AU:translink"
@@ -1261,23 +1265,15 @@
   },
   "https://www.foodstandards.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:52.872Z",
+    "at": "2026-12-13T20:14:43.708Z",
     "items": 10,
     "owners": [
       "AU:fsanz"
     ]
   },
-  "https://www.agriculture.gov.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:52.581Z",
-    "items": 10,
-    "owners": [
-      "AU:daff"
-    ]
-  },
   "https://www.bom.gov.au/fwo/IDZ00054.warnings_nsw.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:52.912Z",
+    "at": "2026-12-13T20:14:43.825Z",
     "items": 0,
     "owners": [
       "AU:bom"
@@ -1285,7 +1281,7 @@
   },
   "https://www.rfs.nsw.gov.au/feeds/majorIncidents.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:53.148Z",
+    "at": "2026-12-13T20:14:44.427Z",
     "items": 0,
     "owners": [
       "AU:nsw-rfs"
@@ -1293,7 +1289,7 @@
   },
   "https://www.emergencyalert.gov.au/rss.xml": {
     "ok": false,
-    "at": "2026-12-13T20:02:52.980Z",
+    "at": "2026-12-13T20:14:44.201Z",
     "reason": "Source returned 403",
     "retryAt": null,
     "owners": [
@@ -1302,47 +1298,55 @@
   },
   "https://www.qfes.qld.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:53.744Z",
+    "at": "2026-12-13T20:14:45.504Z",
     "items": 10,
     "owners": [
       "AU:qfes"
     ]
   },
-  "https://www.police.qld.gov.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:54.267Z",
-    "items": 10,
-    "owners": [
-      "AU:qld-police"
-    ]
-  },
-  "https://www.ses.nsw.gov.au/rss.xml": {
-    "ok": true,
-    "at": "2026-12-13T20:02:53.325Z",
-    "items": 10,
-    "owners": [
-      "AU:nsw-ses"
-    ]
-  },
-  "https://emergency.vic.gov.au/public/events-geojson.json": {
-    "ok": true,
-    "at": "2026-12-13T20:02:54.353Z",
-    "items": 0,
-    "owners": [
-      "AU:vic-emergency"
-    ]
-  },
   "https://nema.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:53.111Z",
+    "at": "2026-12-13T20:14:44.221Z",
     "items": 10,
     "owners": [
       "AU:nema"
     ]
   },
+  "https://www.police.qld.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:46.130Z",
+    "items": 10,
+    "owners": [
+      "AU:qld-police"
+    ]
+  },
+  "https://transportnsw.info/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:43.281Z",
+    "items": 0,
+    "owners": [
+      "AU:transport-nsw"
+    ]
+  },
+  "https://www.ses.nsw.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:44.991Z",
+    "items": 10,
+    "owners": [
+      "AU:nsw-ses"
+    ]
+  },
+  "https://www.ansto.gov.au/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:46.774Z",
+    "items": 10,
+    "owners": [
+      "AU:ansto"
+    ]
+  },
   "https://www.arpansa.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:55.259Z",
+    "at": "2026-12-13T20:14:46.905Z",
     "items": 10,
     "owners": [
       "AU:arpansa"
@@ -1350,43 +1354,315 @@
   },
   "https://www.asc.com.au/feed/": {
     "ok": false,
-    "at": "2026-12-13T20:02:55.745Z",
+    "at": "2026-12-13T20:14:47.207Z",
     "reason": "Unexpected feed",
     "retryAt": null,
     "owners": [
       "AU:asc"
     ]
   },
-  "https://www.austal.com/news/rss.xml": {
+  "https://emergency.vic.gov.au/public/events-geojson.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:55.869Z",
+    "at": "2026-12-13T20:14:46.569Z",
     "items": 0,
     "owners": [
-      "AU:austal"
+      "AU:vic-emergency"
     ]
   },
   "https://www.industrialchemicals.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:55.407Z",
+    "at": "2026-12-13T20:14:47.082Z",
     "items": 0,
     "owners": [
       "AU:aicis"
     ]
   },
-  "https://www.ansto.gov.au/rss.xml": {
+  "https://status.ngc.nvidia.com/api/v2/summary.json": {
     "ok": true,
-    "at": "2026-12-13T20:02:54.807Z",
-    "items": 10,
+    "at": "2026-12-13T20:14:48.008Z",
+    "items": 0,
     "owners": [
-      "AU:ansto"
+      "WW:nvidia-corporation"
+    ]
+  },
+  "https://status.claude.com/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.149Z",
+    "items": 0,
+    "owners": [
+      "WW:anthropic-pbc"
+    ]
+  },
+  "https://www.austal.com/news/rss.xml": {
+    "ok": true,
+    "at": "2026-12-13T20:14:47.567Z",
+    "items": 0,
+    "owners": [
+      "AU:austal"
+    ]
+  },
+  "https://status.openai.com/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.368Z",
+    "items": 101,
+    "owners": [
+      "WW:openai"
+    ]
+  },
+  "https://status.cohere.com/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.390Z",
+    "items": 0,
+    "owners": [
+      "WW:cohere"
     ]
   },
   "https://www.space.gov.au/rss.xml": {
     "ok": true,
-    "at": "2026-12-13T20:02:56.365Z",
+    "at": "2026-12-13T20:14:47.864Z",
     "items": 10,
     "owners": [
       "AU:space-agency-au"
+    ]
+  },
+  "https://status.perplexity.com/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.634Z",
+    "items": 4,
+    "owners": [
+      "WW:perplexity"
+    ]
+  },
+  "https://status.moonshot.cn/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.678Z",
+    "items": 0,
+    "owners": [
+      "WW:moonshot"
+    ]
+  },
+  "https://status.stability.ai/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.754Z",
+    "items": 2,
+    "owners": [
+      "WW:stability-ai"
+    ]
+  },
+  "https://status.huggingface.co/feed": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.886Z",
+    "items": 25,
+    "owners": [
+      "WW:hugging-face"
+    ]
+  },
+  "https://groqstatus.com/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.986Z",
+    "items": 5,
+    "owners": [
+      "WW:groq"
+    ]
+  },
+  "https://status.cerebras.ai/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.999Z",
+    "items": 0,
+    "owners": [
+      "WW:cerebras"
+    ]
+  },
+  "https://status.deepseek.com/feed.rss?lang=en": {
+    "ok": true,
+    "at": "2026-12-13T20:14:48.369Z",
+    "items": 22,
+    "owners": [
+      "WW:deepseek"
+    ]
+  },
+  "https://status.together.ai/feed": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.174Z",
+    "items": 4,
+    "owners": [
+      "WW:together-ai"
+    ]
+  },
+  "https://status.fireworks.ai/feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.245Z",
+    "items": 169,
+    "owners": [
+      "WW:fireworks-ai"
+    ]
+  },
+  "https://status.deepgram.com/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.294Z",
+    "items": 1,
+    "owners": [
+      "WW:deepgram"
+    ]
+  },
+  "https://status.fal.ai/history.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.429Z",
+    "items": 25,
+    "owners": [
+      "WW:fal-ai"
+    ]
+  },
+  "https://status.assemblyai.com/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.374Z",
+    "items": 0,
+    "owners": [
+      "WW:assemblyai"
+    ]
+  },
+  "https://status.snowflake.com/api/v2/summary.json": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.591Z",
+    "items": 0,
+    "owners": [
+      "WW:snowflake"
+    ]
+  },
+  "https://status.databricks.com/pages/5cf02dde58a00904bda41926/rss": {
+    "ok": true,
+    "at": "2026-12-13T20:14:49.505Z",
+    "items": 10,
+    "owners": [
+      "WW:databricks"
+    ]
+  },
+  "https://investor.lilly.com/rss/news-releases.xml?items=10": {
+    "ok": true,
+    "at": "2026-12-13T20:16:15.228Z",
+    "items": 10,
+    "owners": [
+      "WW:eli-lilly-and-company"
+    ]
+  },
+  "https://investors.vrtx.com/rss/news-releases.xml?items=15": {
+    "ok": true,
+    "at": "2026-12-13T20:16:15.497Z",
+    "items": 10,
+    "owners": [
+      "WW:vertex-pharmaceuticals"
+    ]
+  },
+  "https://www.apple.com/newsroom/rss-feed.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.526Z",
+    "items": 20,
+    "owners": [
+      "WW:apple-inc"
+    ]
+  },
+  "https://blogs.microsoft.com/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.566Z",
+    "items": 10,
+    "owners": [
+      "WW:microsoft-corporation"
+    ]
+  },
+  "https://blog.google/rss/": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.565Z",
+    "items": 20,
+    "owners": [
+      "WW:alphabet-inc"
+    ]
+  },
+  "https://about.fb.com/news/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.764Z",
+    "items": 10,
+    "owners": [
+      "WW:meta-platforms-inc"
+    ]
+  },
+  "https://blogs.nvidia.com/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.642Z",
+    "items": 18,
+    "owners": [
+      "WW:nvidia-corporation"
+    ]
+  },
+  "https://www.aboutamazon.com/news/rss": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.664Z",
+    "items": 10,
+    "owners": [
+      "WW:amazon-com-inc"
+    ]
+  },
+  "https://www.jnj.com/media-center/press-releases.rss": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.836Z",
+    "items": 10,
+    "owners": [
+      "WW:johnson-johnson"
+    ]
+  },
+  "https://news.samsung.com/global/feed": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.828Z",
+    "items": 50,
+    "owners": [
+      "WW:samsung-electronics-co-ltd"
+    ]
+  },
+  "https://news.abbvie.com/index.php?s=2429&pagetemplate=rss": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.913Z",
+    "items": 10,
+    "owners": [
+      "WW:abbvie-inc"
+    ]
+  },
+  "https://newsroom.ibm.com/announcements?pagetemplate=rss": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.970Z",
+    "items": 5,
+    "owners": [
+      "WW:international-business-machines-corporation"
+    ]
+  },
+  "https://news.sap.com/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:19:49.024Z",
+    "items": 30,
+    "owners": [
+      "WW:sap-se"
+    ]
+  },
+  "https://www.chugai-pharm.co.jp/rss/news_releases_en.php": {
+    "ok": true,
+    "at": "2026-12-13T20:19:49.069Z",
+    "items": 8,
+    "owners": [
+      "WW:chugai-pharmaceutical-co-ltd"
+    ]
+  },
+  "https://blogs.cisco.com/feed": {
+    "ok": true,
+    "at": "2026-12-13T20:19:48.925Z",
+    "items": 9,
+    "owners": [
+      "WW:cisco-systems-inc"
+    ]
+  },
+  "https://sunpharma.com/feed/": {
+    "ok": true,
+    "at": "2026-12-13T20:19:49.202Z",
+    "items": 10,
+    "owners": [
+      "WW:sun-pharmaceutical"
     ]
   }
 }

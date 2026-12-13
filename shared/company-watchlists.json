@@ -1,0 +1,4679 @@
+{
+  "asOf": "2026-12-13",
+  "sources": {
+    "global": "https://stockanalysis.com/list/biggest-companies/",
+    "GB": "https://stockanalysis.com/list/london-stock-exchange/",
+    "ZA": "https://stockanalysis.com/list/johannesburg-stock-exchange/",
+    "AU": "https://stockanalysis.com/list/australian-securities-exchange/",
+    "pharma": "https://companiesmarketcap.com/pharmaceuticals/largest-pharmaceutical-companies-by-market-cap/"
+  },
+  "companies": [
+    {
+      "id": "apple-inc",
+      "name": "Apple Inc.",
+      "memberships": {
+        "global": {
+          "rank": 1,
+          "ticker": "AAPL",
+          "source": "https://stockanalysis.com/stocks/aapl/"
+        },
+        "GB": {
+          "rank": 1,
+          "ticker": "0R2V",
+          "source": "https://stockanalysis.com/quote/lon/0R2V/"
+        }
+      },
+      "ai": {
+        "provider": "Apple",
+        "products": "Apple Intelligence, Foundation Models",
+        "home": "https://developer.apple.com/apple-intelligence/",
+        "status": "https://www.apple.com/support/systemstatus/"
+      },
+      "technology": [
+        "Apple",
+        "iPhone",
+        "iCloud",
+        "Apple Pay"
+      ]
+    },
+    {
+      "id": "alphabet-inc",
+      "name": "Alphabet Inc.",
+      "memberships": {
+        "global": {
+          "rank": 2,
+          "ticker": "GOOGL",
+          "source": "https://stockanalysis.com/stocks/googl/"
+        },
+        "GB": {
+          "rank": 2,
+          "ticker": "0RIH",
+          "source": "https://stockanalysis.com/quote/lon/0RIH/"
+        }
+      },
+      "ai": {
+        "provider": "Google DeepMind",
+        "products": "Gemini, Google AI Studio, Vertex AI",
+        "home": "https://ai.google.dev/",
+        "status": "https://status.cloud.google.com/"
+      },
+      "technology": [
+        "Alphabet",
+        "Google",
+        "Gmail",
+        "YouTube",
+        "Google Cloud"
+      ]
+    },
+    {
+      "id": "microsoft-corporation",
+      "name": "Microsoft Corporation",
+      "memberships": {
+        "global": {
+          "rank": 3,
+          "ticker": "MSFT",
+          "source": "https://stockanalysis.com/stocks/msft/"
+        },
+        "GB": {
+          "rank": 3,
+          "ticker": "0QYP",
+          "source": "https://stockanalysis.com/quote/lon/0QYP/"
+        }
+      },
+      "ai": {
+        "provider": "Microsoft",
+        "products": "Azure AI Foundry, Azure OpenAI, Copilot",
+        "home": "https://ai.azure.com/",
+        "status": "https://azure.status.microsoft/"
+      },
+      "technology": [
+        "Microsoft",
+        "Azure",
+        "Microsoft 365",
+        "GitHub",
+        "Copilot"
+      ]
+    },
+    {
+      "id": "nvidia-corporation",
+      "name": "NVIDIA Corporation",
+      "memberships": {
+        "global": {
+          "rank": 4,
+          "ticker": "NVDA",
+          "source": "https://stockanalysis.com/stocks/nvda/"
+        },
+        "GB": {
+          "rank": 4,
+          "ticker": "0R1I",
+          "source": "https://stockanalysis.com/quote/lon/0R1I/"
+        }
+      },
+      "ai": {
+        "provider": "NVIDIA",
+        "products": "NIM, NVIDIA API Catalog",
+        "home": "https://build.nvidia.com/",
+        "status": "https://status.ngc.nvidia.com/"
+      },
+      "technology": [
+        "NVIDIA"
+      ]
+    },
+    {
+      "id": "amazon-com-inc",
+      "name": "Amazon.com, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 5,
+          "ticker": "AMZN",
+          "source": "https://stockanalysis.com/stocks/amzn/"
+        },
+        "GB": {
+          "rank": 5,
+          "ticker": "0R1O",
+          "source": "https://stockanalysis.com/quote/lon/0R1O/"
+        }
+      },
+      "ai": {
+        "provider": "Amazon Web Services",
+        "products": "Amazon Bedrock, Amazon Nova",
+        "home": "https://aws.amazon.com/bedrock/",
+        "status": "https://health.aws.amazon.com/health/status"
+      },
+      "technology": [
+        "Amazon",
+        "AWS",
+        "Amazon Web Services"
+      ]
+    },
+    {
+      "id": "space-exploration-technologies-corp",
+      "name": "Space Exploration Technologies Corp.",
+      "memberships": {
+        "global": {
+          "rank": 6,
+          "ticker": "SPCX",
+          "source": "https://stockanalysis.com/stocks/spcx/"
+        },
+        "GB": {
+          "rank": 6,
+          "ticker": "0SPC",
+          "source": "https://stockanalysis.com/quote/lon/0SPC/"
+        }
+      }
+    },
+    {
+      "id": "meta-platforms-inc",
+      "name": "Meta Platforms, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 7,
+          "ticker": "META",
+          "source": "https://stockanalysis.com/stocks/meta/"
+        },
+        "GB": {
+          "rank": 7,
+          "ticker": "0QZI",
+          "source": "https://stockanalysis.com/quote/lon/0QZI/"
+        }
+      },
+      "ai": {
+        "provider": "Meta",
+        "products": "Meta AI, Llama",
+        "home": "https://www.llama.com/",
+        "status": "https://metastatus.com/"
+      },
+      "technology": [
+        "Meta",
+        "Facebook",
+        "Instagram",
+        "WhatsApp"
+      ]
+    },
+    {
+      "id": "saudi-arabian-oil-company",
+      "name": "Saudi Arabian Oil Company",
+      "memberships": {
+        "global": {
+          "rank": 8,
+          "ticker": "TADAWUL:2222",
+          "source": "https://stockanalysis.com/quote/tadawul/2222/"
+        }
+      }
+    },
+    {
+      "id": "broadcom-inc",
+      "name": "Broadcom Inc.",
+      "memberships": {
+        "global": {
+          "rank": 9,
+          "ticker": "AVGO",
+          "source": "https://stockanalysis.com/stocks/avgo/"
+        },
+        "GB": {
+          "rank": 9,
+          "ticker": "0YXG",
+          "source": "https://stockanalysis.com/quote/lon/0YXG/"
+        }
+      },
+      "technology": [
+        "Broadcom",
+        "VMware"
+      ]
+    },
+    {
+      "id": "anthropic-pbc",
+      "name": "Anthropic, PBC",
+      "memberships": {
+        "global": {
+          "rank": 10,
+          "ticker": "ANT",
+          "source": "https://stockanalysis.com/stocks/ant/"
+        },
+        "GB": {
+          "rank": 8,
+          "ticker": "0ANT",
+          "source": "https://stockanalysis.com/quote/lon/0ANT/"
+        }
+      },
+      "ai": {
+        "provider": "Anthropic",
+        "products": "Claude, Claude API",
+        "home": "https://www.anthropic.com/",
+        "status": "https://status.claude.com/"
+      }
+    },
+    {
+      "id": "taiwan-semiconductor-manufacturing-company-limited",
+      "name": "Taiwan Semiconductor Manufacturing Company Limited",
+      "memberships": {
+        "global": {
+          "rank": 11,
+          "ticker": "TPE:2330",
+          "source": "https://stockanalysis.com/quote/tpe/2330/"
+        },
+        "GB": {
+          "rank": 10,
+          "ticker": "0LCV",
+          "source": "https://stockanalysis.com/quote/lon/0LCV/"
+        }
+      },
+      "technology": [
+        "TSMC"
+      ]
+    },
+    {
+      "id": "tesla-inc",
+      "name": "Tesla, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 12,
+          "ticker": "TSLA",
+          "source": "https://stockanalysis.com/stocks/tsla/"
+        },
+        "GB": {
+          "rank": 11,
+          "ticker": "0R0X",
+          "source": "https://stockanalysis.com/quote/lon/0R0X/"
+        }
+      }
+    },
+    {
+      "id": "eli-lilly-and-company",
+      "name": "Eli Lilly and Company",
+      "memberships": {
+        "global": {
+          "rank": 13,
+          "ticker": "LLY",
+          "source": "https://stockanalysis.com/stocks/lly/"
+        },
+        "GB": {
+          "rank": 12,
+          "ticker": "0Q1G",
+          "source": "https://stockanalysis.com/quote/lon/0Q1G/"
+        },
+        "pharma": {
+          "rank": 1,
+          "ticker": "LLY",
+          "source": "https://companiesmarketcap.com/eli-lilly/overview/"
+        }
+      }
+    },
+    {
+      "id": "berkshire-hathaway-inc",
+      "name": "Berkshire Hathaway Inc.",
+      "memberships": {
+        "global": {
+          "rank": 14,
+          "ticker": "BRK.B",
+          "source": "https://stockanalysis.com/stocks/brk.b/"
+        },
+        "GB": {
+          "rank": 13,
+          "ticker": "0R37",
+          "source": "https://stockanalysis.com/quote/lon/0R37/"
+        }
+      }
+    },
+    {
+      "id": "walmart-inc",
+      "name": "Walmart Inc.",
+      "memberships": {
+        "global": {
+          "rank": 15,
+          "ticker": "WMT",
+          "source": "https://stockanalysis.com/stocks/wmt/"
+        },
+        "GB": {
+          "rank": 14,
+          "ticker": "0R1W",
+          "source": "https://stockanalysis.com/quote/lon/0R1W/"
+        }
+      }
+    },
+    {
+      "id": "micron-technology-inc",
+      "name": "Micron Technology, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 16,
+          "ticker": "MU",
+          "source": "https://stockanalysis.com/stocks/mu/"
+        },
+        "GB": {
+          "rank": 15,
+          "ticker": "0R2T",
+          "source": "https://stockanalysis.com/quote/lon/0R2T/"
+        }
+      },
+      "technology": [
+        "Micron Technology"
+      ]
+    },
+    {
+      "id": "samsung-electronics-co-ltd",
+      "name": "Samsung Electronics Co., Ltd.",
+      "memberships": {
+        "global": {
+          "rank": 17,
+          "ticker": "KRX:005930",
+          "source": "https://stockanalysis.com/quote/krx/005930/"
+        },
+        "GB": {
+          "rank": 16,
+          "ticker": "SMSN",
+          "source": "https://stockanalysis.com/quote/lon/SMSN/"
+        }
+      },
+      "technology": [
+        "Samsung"
+      ]
+    },
+    {
+      "id": "visa-inc",
+      "name": "Visa Inc.",
+      "memberships": {
+        "global": {
+          "rank": 18,
+          "ticker": "V",
+          "source": "https://stockanalysis.com/stocks/v/"
+        },
+        "GB": {
+          "rank": 18,
+          "ticker": "0QZ0",
+          "source": "https://stockanalysis.com/quote/lon/0QZ0/"
+        }
+      }
+    },
+    {
+      "id": "jpmorgan-chase-co",
+      "name": "JPMorgan Chase & Co.",
+      "memberships": {
+        "global": {
+          "rank": 19,
+          "ticker": "JPM",
+          "source": "https://stockanalysis.com/stocks/jpm/"
+        },
+        "GB": {
+          "rank": 17,
+          "ticker": "0Q1F",
+          "source": "https://stockanalysis.com/quote/lon/0Q1F/"
+        }
+      }
+    },
+    {
+      "id": "advanced-micro-devices-inc",
+      "name": "Advanced Micro Devices, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 20,
+          "ticker": "AMD",
+          "source": "https://stockanalysis.com/stocks/amd/"
+        },
+        "GB": {
+          "rank": 19,
+          "ticker": "0QZD",
+          "source": "https://stockanalysis.com/quote/lon/0QZD/"
+        }
+      },
+      "technology": [
+        "AMD"
+      ]
+    },
+    {
+      "id": "sk-hynix-inc",
+      "name": "SK hynix Inc.",
+      "memberships": {
+        "global": {
+          "rank": 21,
+          "ticker": "KRX:000660",
+          "source": "https://stockanalysis.com/quote/krx/000660/"
+        }
+      },
+      "technology": [
+        "SK hynix"
+      ]
+    },
+    {
+      "id": "exxonmobil-holdings-corporation",
+      "name": "ExxonMobil Holdings Corporation",
+      "memberships": {
+        "global": {
+          "rank": 22,
+          "ticker": "XOM",
+          "source": "https://stockanalysis.com/stocks/xom/"
+        },
+        "GB": {
+          "rank": 20,
+          "ticker": "0R1M",
+          "source": "https://stockanalysis.com/quote/lon/0R1M/"
+        }
+      }
+    },
+    {
+      "id": "johnson-johnson",
+      "name": "Johnson & Johnson",
+      "memberships": {
+        "global": {
+          "rank": 23,
+          "ticker": "JNJ",
+          "source": "https://stockanalysis.com/stocks/jnj/"
+        },
+        "GB": {
+          "rank": 21,
+          "ticker": "0R34",
+          "source": "https://stockanalysis.com/quote/lon/0R34/"
+        },
+        "pharma": {
+          "rank": 2,
+          "ticker": "JNJ",
+          "source": "https://companiesmarketcap.com/johnson-and-johnson/overview/"
+        }
+      },
+      "newsroom": "https://www.jnj.com/media-center/press-releases"
+    },
+    {
+      "id": "mastercard-incorporated",
+      "name": "Mastercard Incorporated",
+      "memberships": {
+        "global": {
+          "rank": 24,
+          "ticker": "MA",
+          "source": "https://stockanalysis.com/stocks/ma/"
+        },
+        "GB": {
+          "rank": 22,
+          "ticker": "0R2Z",
+          "source": "https://stockanalysis.com/quote/lon/0R2Z/"
+        }
+      }
+    },
+    {
+      "id": "abbvie-inc",
+      "name": "AbbVie Inc.",
+      "memberships": {
+        "global": {
+          "rank": 25,
+          "ticker": "ABBV",
+          "source": "https://stockanalysis.com/stocks/abbv/"
+        },
+        "GB": {
+          "rank": 23,
+          "ticker": "0QCV",
+          "source": "https://stockanalysis.com/quote/lon/0QCV/"
+        },
+        "pharma": {
+          "rank": 3,
+          "ticker": "ABBV",
+          "source": "https://companiesmarketcap.com/abbvie/overview/"
+        }
+      },
+      "newsroom": "https://news.abbvie.com/"
+    },
+    {
+      "id": "asml-holding-n-v",
+      "name": "ASML Holding N.V.",
+      "memberships": {
+        "global": {
+          "rank": 26,
+          "ticker": "AMS:ASML",
+          "source": "https://stockanalysis.com/quote/ams/ASML/"
+        },
+        "GB": {
+          "rank": 24,
+          "ticker": "0M42",
+          "source": "https://stockanalysis.com/quote/lon/0M42/"
+        }
+      },
+      "technology": [
+        "ASML"
+      ]
+    },
+    {
+      "id": "costco-wholesale-corporation",
+      "name": "Costco Wholesale Corporation",
+      "memberships": {
+        "global": {
+          "rank": 27,
+          "ticker": "COST",
+          "source": "https://stockanalysis.com/stocks/cost/"
+        },
+        "GB": {
+          "rank": 25,
+          "ticker": "0I47",
+          "source": "https://stockanalysis.com/quote/lon/0I47/"
+        }
+      }
+    },
+    {
+      "id": "cisco-systems-inc",
+      "name": "Cisco Systems, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 28,
+          "ticker": "CSCO",
+          "source": "https://stockanalysis.com/stocks/csco/"
+        },
+        "GB": {
+          "rank": 26,
+          "ticker": "0R0K",
+          "source": "https://stockanalysis.com/quote/lon/0R0K/"
+        }
+      },
+      "technology": [
+        "Cisco"
+      ]
+    },
+    {
+      "id": "industrial-and-commercial-bank-of-china-limited",
+      "name": "Industrial and Commercial Bank of China Limited",
+      "memberships": {
+        "global": {
+          "rank": 29,
+          "ticker": "HKG:1398",
+          "source": "https://stockanalysis.com/quote/hkg/1398/"
+        }
+      }
+    },
+    {
+      "id": "palantir-technologies-inc",
+      "name": "Palantir Technologies Inc.",
+      "memberships": {
+        "global": {
+          "rank": 30,
+          "ticker": "PLTR",
+          "source": "https://stockanalysis.com/stocks/pltr/"
+        },
+        "GB": {
+          "rank": 27,
+          "ticker": "0A7R",
+          "source": "https://stockanalysis.com/quote/lon/0A7R/"
+        }
+      }
+    },
+    {
+      "id": "the-coca-cola-company",
+      "name": "The Coca-Cola Company",
+      "memberships": {
+        "global": {
+          "rank": 31,
+          "ticker": "KO",
+          "source": "https://stockanalysis.com/stocks/ko/"
+        },
+        "GB": {
+          "rank": 28,
+          "ticker": "0QZK",
+          "source": "https://stockanalysis.com/quote/lon/0QZK/"
+        }
+      }
+    },
+    {
+      "id": "cxmt-corporation",
+      "name": "CXMT Corporation",
+      "memberships": {
+        "global": {
+          "rank": 32,
+          "ticker": "SHA:688825",
+          "source": "https://stockanalysis.com/quote/sha/688825/"
+        }
+      }
+    },
+    {
+      "id": "the-procter-gamble-company",
+      "name": "The Procter & Gamble Company",
+      "memberships": {
+        "global": {
+          "rank": 33,
+          "ticker": "PG",
+          "source": "https://stockanalysis.com/stocks/pg/"
+        },
+        "GB": {
+          "rank": 29,
+          "ticker": "0NOF",
+          "source": "https://stockanalysis.com/quote/lon/0NOF/"
+        }
+      }
+    },
+    {
+      "id": "tencent-holdings-limited",
+      "name": "Tencent Holdings Limited",
+      "memberships": {
+        "global": {
+          "rank": 34,
+          "ticker": "HKG:0700",
+          "source": "https://stockanalysis.com/quote/hkg/0700/"
+        },
+        "GB": {
+          "rank": 30,
+          "ticker": "0LEA",
+          "source": "https://stockanalysis.com/quote/lon/0LEA/"
+        }
+      },
+      "ai": {
+        "provider": "Tencent",
+        "products": "Hunyuan",
+        "home": "https://hunyuan.tencent.com/"
+      },
+      "technology": [
+        "Tencent",
+        "WeChat"
+      ]
+    },
+    {
+      "id": "chevron-corporation",
+      "name": "Chevron Corporation",
+      "memberships": {
+        "global": {
+          "rank": 35,
+          "ticker": "CVX",
+          "source": "https://stockanalysis.com/stocks/cvx/"
+        },
+        "GB": {
+          "rank": 31,
+          "ticker": "0R2Q",
+          "source": "https://stockanalysis.com/quote/lon/0R2Q/"
+        }
+      }
+    },
+    {
+      "id": "agricultural-bank-of-china-limited",
+      "name": "Agricultural Bank of China Limited",
+      "memberships": {
+        "global": {
+          "rank": 36,
+          "ticker": "HKG:1288",
+          "source": "https://stockanalysis.com/quote/hkg/1288/"
+        }
+      }
+    },
+    {
+      "id": "roche-holding-ag",
+      "name": "Roche Holding AG",
+      "memberships": {
+        "global": {
+          "rank": 37,
+          "ticker": "SWX:ROP",
+          "source": "https://stockanalysis.com/quote/swx/ROP/"
+        },
+        "GB": {
+          "rank": 33,
+          "ticker": "0TDF",
+          "source": "https://stockanalysis.com/quote/lon/0TDF/"
+        },
+        "pharma": {
+          "rank": 4,
+          "ticker": "RO.SW",
+          "source": "https://companiesmarketcap.com/roche/overview/"
+        }
+      },
+      "newsroom": "https://www.roche.com/media/releases"
+    },
+    {
+      "id": "palo-alto-networks-inc",
+      "name": "Palo Alto Networks, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 38,
+          "ticker": "PANW",
+          "source": "https://stockanalysis.com/stocks/panw/"
+        },
+        "GB": {
+          "rank": 32,
+          "ticker": "0KF5",
+          "source": "https://stockanalysis.com/quote/lon/0KF5/"
+        }
+      }
+    },
+    {
+      "id": "ge-aerospace",
+      "name": "GE Aerospace",
+      "memberships": {
+        "global": {
+          "rank": 39,
+          "ticker": "GE",
+          "source": "https://stockanalysis.com/stocks/ge/"
+        }
+      }
+    },
+    {
+      "id": "the-home-depot-inc",
+      "name": "The Home Depot, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 40,
+          "ticker": "HD",
+          "source": "https://stockanalysis.com/stocks/hd/"
+        },
+        "GB": {
+          "rank": 35,
+          "ticker": "0R1G",
+          "source": "https://stockanalysis.com/quote/lon/0R1G/"
+        }
+      }
+    },
+    {
+      "id": "merck-co-inc",
+      "name": "Merck & Co., Inc.",
+      "memberships": {
+        "global": {
+          "rank": 41,
+          "ticker": "MRK",
+          "source": "https://stockanalysis.com/stocks/mrk/"
+        },
+        "GB": {
+          "rank": 34,
+          "ticker": "0QAH",
+          "source": "https://stockanalysis.com/quote/lon/0QAH/"
+        },
+        "pharma": {
+          "rank": 5,
+          "ticker": "MRK",
+          "source": "https://companiesmarketcap.com/merck/overview/"
+        }
+      }
+    },
+    {
+      "id": "china-construction-bank-corporation",
+      "name": "China Construction Bank Corporation",
+      "memberships": {
+        "global": {
+          "rank": 42,
+          "ticker": "HKG:0939",
+          "source": "https://stockanalysis.com/quote/hkg/0939/"
+        }
+      }
+    },
+    {
+      "id": "petrochina-company-limited",
+      "name": "PetroChina Company Limited",
+      "memberships": {
+        "global": {
+          "rank": 43,
+          "ticker": "HKG:0857",
+          "source": "https://stockanalysis.com/quote/hkg/0857/"
+        }
+      }
+    },
+    {
+      "id": "bank-of-america-corporation",
+      "name": "Bank of America Corporation",
+      "memberships": {
+        "global": {
+          "rank": 44,
+          "ticker": "BAC",
+          "source": "https://stockanalysis.com/stocks/bac/"
+        },
+        "GB": {
+          "rank": 36,
+          "ticker": "0Q16",
+          "source": "https://stockanalysis.com/quote/lon/0Q16/"
+        }
+      }
+    },
+    {
+      "id": "bank-of-china-limited",
+      "name": "Bank of China Limited",
+      "memberships": {
+        "global": {
+          "rank": 45,
+          "ticker": "HKG:3988",
+          "source": "https://stockanalysis.com/quote/hkg/3988/"
+        }
+      }
+    },
+    {
+      "id": "unitedhealth-group-incorporated",
+      "name": "UnitedHealth Group Incorporated",
+      "memberships": {
+        "global": {
+          "rank": 46,
+          "ticker": "UNH",
+          "source": "https://stockanalysis.com/stocks/unh/"
+        },
+        "GB": {
+          "rank": 37,
+          "ticker": "0R0O",
+          "source": "https://stockanalysis.com/quote/lon/0R0O/"
+        }
+      }
+    },
+    {
+      "id": "oracle-corporation",
+      "name": "Oracle Corporation",
+      "memberships": {
+        "global": {
+          "rank": 47,
+          "ticker": "ORCL",
+          "source": "https://stockanalysis.com/stocks/orcl/"
+        },
+        "GB": {
+          "rank": 38,
+          "ticker": "0R1Z",
+          "source": "https://stockanalysis.com/quote/lon/0R1Z/"
+        }
+      },
+      "ai": {
+        "provider": "Oracle",
+        "products": "OCI Generative AI",
+        "home": "https://www.oracle.com/artificial-intelligence/generative-ai/",
+        "status": "https://ocistatus.oraclecloud.com/"
+      },
+      "technology": [
+        "Oracle",
+        "OCI"
+      ]
+    },
+    {
+      "id": "intel-corporation",
+      "name": "Intel Corporation",
+      "memberships": {
+        "global": {
+          "rank": 48,
+          "ticker": "INTC",
+          "source": "https://stockanalysis.com/stocks/intc/"
+        },
+        "GB": {
+          "rank": 39,
+          "ticker": "0R24",
+          "source": "https://stockanalysis.com/quote/lon/0R24/"
+        }
+      },
+      "technology": [
+        "Intel"
+      ]
+    },
+    {
+      "id": "astrazeneca-plc",
+      "name": "AstraZeneca PLC",
+      "memberships": {
+        "global": {
+          "rank": 49,
+          "ticker": "LON:AZN",
+          "source": "https://stockanalysis.com/quote/lon/AZN/"
+        },
+        "GB": {
+          "rank": 41,
+          "ticker": "AZN",
+          "source": "https://stockanalysis.com/quote/lon/AZN/"
+        },
+        "pharma": {
+          "rank": 7,
+          "ticker": "AZN",
+          "source": "https://companiesmarketcap.com/astrazeneca/overview/"
+        }
+      }
+    },
+    {
+      "id": "kweichow-moutai-co-ltd",
+      "name": "Kweichow Moutai Co., Ltd.",
+      "memberships": {
+        "global": {
+          "rank": 50,
+          "ticker": "SHA:600519",
+          "source": "https://stockanalysis.com/quote/sha/600519/"
+        }
+      }
+    },
+    {
+      "id": "novartis-ag",
+      "name": "Novartis AG",
+      "memberships": {
+        "global": {
+          "rank": 51,
+          "ticker": "SWX:NOVN",
+          "source": "https://stockanalysis.com/quote/swx/NOVN/"
+        },
+        "GB": {
+          "rank": 40,
+          "ticker": "0K9E",
+          "source": "https://stockanalysis.com/quote/lon/0K9E/"
+        },
+        "pharma": {
+          "rank": 6,
+          "ticker": "NVS",
+          "source": "https://companiesmarketcap.com/novartis/overview/"
+        }
+      }
+    },
+    {
+      "id": "philip-morris-international-inc",
+      "name": "Philip Morris International Inc.",
+      "memberships": {
+        "global": {
+          "rank": 52,
+          "ticker": "PM",
+          "source": "https://stockanalysis.com/stocks/pm/"
+        },
+        "GB": {
+          "rank": 42,
+          "ticker": "0M8V",
+          "source": "https://stockanalysis.com/quote/lon/0M8V/"
+        }
+      }
+    },
+    {
+      "id": "rtx-corporation",
+      "name": "RTX Corporation",
+      "memberships": {
+        "global": {
+          "rank": 53,
+          "ticker": "RTX",
+          "source": "https://stockanalysis.com/stocks/rtx/"
+        },
+        "GB": {
+          "rank": 43,
+          "ticker": "0R2N",
+          "source": "https://stockanalysis.com/quote/lon/0R2N/"
+        }
+      }
+    },
+    {
+      "id": "hsbc-holdings-plc",
+      "name": "HSBC Holdings plc",
+      "memberships": {
+        "global": {
+          "rank": 54,
+          "ticker": "LON:HSBA",
+          "source": "https://stockanalysis.com/quote/lon/HSBA/"
+        },
+        "GB": {
+          "rank": 44,
+          "ticker": "HSBA",
+          "source": "https://stockanalysis.com/quote/lon/HSBA/"
+        }
+      }
+    },
+    {
+      "id": "l-oreal-s-a",
+      "name": "L'Oréal S.A.",
+      "memberships": {
+        "global": {
+          "rank": 55,
+          "ticker": "EPA:OR",
+          "source": "https://stockanalysis.com/quote/epa/OR/"
+        },
+        "GB": {
+          "rank": 45,
+          "ticker": "0NZM",
+          "source": "https://stockanalysis.com/quote/lon/0NZM/"
+        }
+      }
+    },
+    {
+      "id": "shell-plc",
+      "name": "Shell plc",
+      "memberships": {
+        "global": {
+          "rank": 56,
+          "ticker": "LON:SHEL",
+          "source": "https://stockanalysis.com/quote/lon/SHEL/"
+        },
+        "GB": {
+          "rank": 46,
+          "ticker": "SHEL",
+          "source": "https://stockanalysis.com/quote/lon/SHEL/"
+        }
+      }
+    },
+    {
+      "id": "nestle-s-a",
+      "name": "Nestlé S.A.",
+      "memberships": {
+        "global": {
+          "rank": 57,
+          "ticker": "SWX:NESN",
+          "source": "https://stockanalysis.com/quote/swx/NESN/"
+        },
+        "GB": {
+          "rank": 47,
+          "ticker": "0QR4",
+          "source": "https://stockanalysis.com/quote/lon/0QR4/"
+        }
+      }
+    },
+    {
+      "id": "international-business-machines-corporation",
+      "name": "International Business Machines Corporation",
+      "memberships": {
+        "global": {
+          "rank": 58,
+          "ticker": "IBM",
+          "source": "https://stockanalysis.com/stocks/ibm/"
+        }
+      },
+      "ai": {
+        "provider": "IBM",
+        "products": "Granite, watsonx.ai",
+        "home": "https://www.ibm.com/products/watsonx-ai",
+        "status": "https://cloud.ibm.com/status"
+      },
+      "technology": [
+        "IBM"
+      ]
+    },
+    {
+      "id": "amgen-inc",
+      "name": "Amgen Inc.",
+      "memberships": {
+        "global": {
+          "rank": 59,
+          "ticker": "AMGN",
+          "source": "https://stockanalysis.com/stocks/amgn/"
+        },
+        "GB": {
+          "rank": 48,
+          "ticker": "0R0T",
+          "source": "https://stockanalysis.com/quote/lon/0R0T/"
+        },
+        "pharma": {
+          "rank": 8,
+          "ticker": "AMGN",
+          "source": "https://companiesmarketcap.com/amgen/overview/"
+        }
+      },
+      "newsroom": "https://www.amgen.com/newsroom/press-releases"
+    },
+    {
+      "id": "netflix-inc",
+      "name": "Netflix, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 60,
+          "ticker": "NFLX",
+          "source": "https://stockanalysis.com/stocks/nflx/"
+        },
+        "GB": {
+          "rank": 53,
+          "ticker": "0QYI",
+          "source": "https://stockanalysis.com/quote/lon/0QYI/"
+        }
+      }
+    },
+    {
+      "id": "morgan-stanley",
+      "name": "Morgan Stanley",
+      "memberships": {
+        "global": {
+          "rank": 61,
+          "ticker": "MS",
+          "source": "https://stockanalysis.com/stocks/ms/"
+        },
+        "GB": {
+          "rank": 49,
+          "ticker": "0QYU",
+          "source": "https://stockanalysis.com/quote/lon/0QYU/"
+        }
+      }
+    },
+    {
+      "id": "texas-instruments-incorporated",
+      "name": "Texas Instruments Incorporated",
+      "memberships": {
+        "global": {
+          "rank": 62,
+          "ticker": "TXN",
+          "source": "https://stockanalysis.com/stocks/txn/"
+        },
+        "GB": {
+          "rank": 50,
+          "ticker": "0R2H",
+          "source": "https://stockanalysis.com/quote/lon/0R2H/"
+        }
+      }
+    },
+    {
+      "id": "royal-bank-of-canada",
+      "name": "Royal Bank of Canada",
+      "memberships": {
+        "global": {
+          "rank": 63,
+          "ticker": "TSX:RY",
+          "source": "https://stockanalysis.com/quote/tsx/RY/"
+        },
+        "GB": {
+          "rank": 51,
+          "ticker": "0QKU",
+          "source": "https://stockanalysis.com/quote/lon/0QKU/"
+        }
+      }
+    },
+    {
+      "id": "thermo-fisher-scientific-inc",
+      "name": "Thermo Fisher Scientific Inc.",
+      "memberships": {
+        "global": {
+          "rank": 64,
+          "ticker": "TMO",
+          "source": "https://stockanalysis.com/stocks/tmo/"
+        },
+        "GB": {
+          "rank": 52,
+          "ticker": "0R0H",
+          "source": "https://stockanalysis.com/quote/lon/0R0H/"
+        }
+      }
+    },
+    {
+      "id": "toyota-motor-corporation",
+      "name": "Toyota Motor Corporation",
+      "memberships": {
+        "global": {
+          "rank": 65,
+          "ticker": "TYO:7203",
+          "source": "https://stockanalysis.com/quote/tyo/7203/"
+        },
+        "GB": {
+          "rank": 54,
+          "ticker": "0LG5",
+          "source": "https://stockanalysis.com/quote/lon/0LG5/"
+        }
+      }
+    },
+    {
+      "id": "applied-materials-inc",
+      "name": "Applied Materials, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 66,
+          "ticker": "AMAT",
+          "source": "https://stockanalysis.com/stocks/amat/"
+        },
+        "GB": {
+          "rank": 55,
+          "ticker": "0R1A",
+          "source": "https://stockanalysis.com/quote/lon/0R1A/"
+        }
+      }
+    },
+    {
+      "id": "caterpillar-inc",
+      "name": "Caterpillar Inc.",
+      "memberships": {
+        "global": {
+          "rank": 67,
+          "ticker": "CAT",
+          "source": "https://stockanalysis.com/stocks/cat/"
+        },
+        "GB": {
+          "rank": 56,
+          "ticker": "0Q18",
+          "source": "https://stockanalysis.com/quote/lon/0Q18/"
+        }
+      }
+    },
+    {
+      "id": "arista-networks-inc",
+      "name": "Arista Networks, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 68,
+          "ticker": "ANET",
+          "source": "https://stockanalysis.com/stocks/anet/"
+        },
+        "GB": {
+          "rank": 57,
+          "ticker": "0HHR",
+          "source": "https://stockanalysis.com/quote/lon/0HHR/"
+        }
+      }
+    },
+    {
+      "id": "crowdstrike-holdings-inc",
+      "name": "CrowdStrike Holdings, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 69,
+          "ticker": "CRWD",
+          "source": "https://stockanalysis.com/stocks/crwd/"
+        },
+        "GB": {
+          "rank": 58,
+          "ticker": "0A3N",
+          "source": "https://stockanalysis.com/quote/lon/0A3N/"
+        }
+      }
+    },
+    {
+      "id": "the-goldman-sachs-group-inc",
+      "name": "The Goldman Sachs Group, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 70,
+          "ticker": "GS",
+          "source": "https://stockanalysis.com/stocks/gs/"
+        },
+        "GB": {
+          "rank": 59,
+          "ticker": "0R3G",
+          "source": "https://stockanalysis.com/quote/lon/0R3G/"
+        }
+      }
+    },
+    {
+      "id": "linde-plc",
+      "name": "Linde plc",
+      "memberships": {
+        "global": {
+          "rank": 71,
+          "ticker": "LIN",
+          "source": "https://stockanalysis.com/stocks/lin/"
+        },
+        "GB": {
+          "rank": 60,
+          "ticker": "0M2B",
+          "source": "https://stockanalysis.com/quote/lon/0M2B/"
+        }
+      }
+    },
+    {
+      "id": "sap-se",
+      "name": "SAP SE",
+      "memberships": {
+        "global": {
+          "rank": 72,
+          "ticker": "ETR:SAP",
+          "source": "https://stockanalysis.com/quote/etr/SAP/"
+        },
+        "GB": {
+          "rank": 61,
+          "ticker": "0A2W",
+          "source": "https://stockanalysis.com/quote/lon/0A2W/"
+        }
+      },
+      "technology": [
+        "SAP"
+      ]
+    },
+    {
+      "id": "lam-research-corporation",
+      "name": "Lam Research Corporation",
+      "memberships": {
+        "global": {
+          "rank": 73,
+          "ticker": "LRCX",
+          "source": "https://stockanalysis.com/stocks/lrcx/"
+        },
+        "GB": {
+          "rank": 62,
+          "ticker": "0JT5",
+          "source": "https://stockanalysis.com/quote/lon/0JT5/"
+        }
+      }
+    },
+    {
+      "id": "wells-fargo-company",
+      "name": "Wells Fargo & Company",
+      "memberships": {
+        "global": {
+          "rank": 74,
+          "ticker": "WFC",
+          "source": "https://stockanalysis.com/stocks/wfc/"
+        },
+        "GB": {
+          "rank": 63,
+          "ticker": "0R2F",
+          "source": "https://stockanalysis.com/quote/lon/0R2F/"
+        }
+      }
+    },
+    {
+      "id": "the-walt-disney-company",
+      "name": "The Walt Disney Company",
+      "memberships": {
+        "global": {
+          "rank": 75,
+          "ticker": "DIS",
+          "source": "https://stockanalysis.com/stocks/dis/"
+        },
+        "GB": {
+          "rank": 64,
+          "ticker": "0QZO",
+          "source": "https://stockanalysis.com/quote/lon/0QZO/"
+        }
+      }
+    },
+    {
+      "id": "china-mobile-limited",
+      "name": "China Mobile Limited",
+      "memberships": {
+        "global": {
+          "rank": 76,
+          "ticker": "HKG:0941",
+          "source": "https://stockanalysis.com/quote/hkg/0941/"
+        }
+      }
+    },
+    {
+      "id": "alibaba-group-holding-limited",
+      "name": "Alibaba Group Holding Limited",
+      "memberships": {
+        "global": {
+          "rank": 77,
+          "ticker": "HKG:9988",
+          "source": "https://stockanalysis.com/quote/hkg/9988/"
+        },
+        "GB": {
+          "rank": 65,
+          "ticker": "0HCI",
+          "source": "https://stockanalysis.com/quote/lon/0HCI/"
+        }
+      },
+      "ai": {
+        "provider": "Alibaba Cloud",
+        "products": "Qwen, Model Studio",
+        "home": "https://www.alibabacloud.com/en/product/modelstudio",
+        "status": "https://status.alibabacloud.com/"
+      },
+      "technology": [
+        "Alibaba"
+      ]
+    },
+    {
+      "id": "siemens-aktiengesellschaft",
+      "name": "Siemens Aktiengesellschaft",
+      "memberships": {
+        "global": {
+          "rank": 78,
+          "ticker": "ETR:SIE",
+          "source": "https://stockanalysis.com/quote/etr/SIE/"
+        },
+        "GB": {
+          "rank": 66,
+          "ticker": "0P6M",
+          "source": "https://stockanalysis.com/quote/lon/0P6M/"
+        }
+      }
+    },
+    {
+      "id": "mitsubishi-ufj-financial-group-inc",
+      "name": "Mitsubishi UFJ Financial Group, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 79,
+          "ticker": "TYO:8306",
+          "source": "https://stockanalysis.com/quote/tyo/8306/"
+        },
+        "GB": {
+          "rank": 67,
+          "ticker": "0K1Y",
+          "source": "https://stockanalysis.com/quote/lon/0K1Y/"
+        }
+      }
+    },
+    {
+      "id": "shopify-inc",
+      "name": "Shopify Inc.",
+      "memberships": {
+        "global": {
+          "rank": 80,
+          "ticker": "SHOP",
+          "source": "https://stockanalysis.com/stocks/shop/"
+        },
+        "GB": {
+          "rank": 68,
+          "ticker": "0VHA",
+          "source": "https://stockanalysis.com/quote/lon/0VHA/"
+        }
+      }
+    },
+    {
+      "id": "lvmh-moet-hennessy-louis-vuitton-societe-europeenne",
+      "name": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
+      "memberships": {
+        "global": {
+          "rank": 81,
+          "ticker": "EPA:MC",
+          "source": "https://stockanalysis.com/quote/epa/MC/"
+        },
+        "GB": {
+          "rank": 70,
+          "ticker": "0HAU",
+          "source": "https://stockanalysis.com/quote/lon/0HAU/"
+        }
+      }
+    },
+    {
+      "id": "gilead-sciences-inc",
+      "name": "Gilead Sciences, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 82,
+          "ticker": "GILD",
+          "source": "https://stockanalysis.com/stocks/gild/"
+        },
+        "GB": {
+          "rank": 69,
+          "ticker": "0QYQ",
+          "source": "https://stockanalysis.com/quote/lon/0QYQ/"
+        },
+        "pharma": {
+          "rank": 9,
+          "ticker": "GILD",
+          "source": "https://companiesmarketcap.com/gilead-sciences/overview/"
+        }
+      },
+      "newsroom": "https://www.gilead.com/news/news-details"
+    },
+    {
+      "id": "american-express-company",
+      "name": "American Express Company",
+      "memberships": {
+        "global": {
+          "rank": 83,
+          "ticker": "AXP",
+          "source": "https://stockanalysis.com/stocks/axp/"
+        },
+        "GB": {
+          "rank": 72,
+          "ticker": "0R3C",
+          "source": "https://stockanalysis.com/quote/lon/0R3C/"
+        }
+      }
+    },
+    {
+      "id": "mcdonald-s-corporation",
+      "name": "McDonald's Corporation",
+      "memberships": {
+        "global": {
+          "rank": 84,
+          "ticker": "MCD",
+          "source": "https://stockanalysis.com/stocks/mcd/"
+        },
+        "GB": {
+          "rank": 73,
+          "ticker": "0R16",
+          "source": "https://stockanalysis.com/quote/lon/0R16/"
+        }
+      }
+    },
+    {
+      "id": "verizon-communications-inc",
+      "name": "Verizon Communications Inc.",
+      "memberships": {
+        "global": {
+          "rank": 85,
+          "ticker": "VZ",
+          "source": "https://stockanalysis.com/stocks/vz/"
+        },
+        "GB": {
+          "rank": 74,
+          "ticker": "0Q1S",
+          "source": "https://stockanalysis.com/quote/lon/0Q1S/"
+        }
+      }
+    },
+    {
+      "id": "industria-de-diseno-textil-s-a",
+      "name": "Industria de Diseño Textil, S.A.",
+      "memberships": {
+        "global": {
+          "rank": 86,
+          "ticker": "BME:ITX",
+          "source": "https://stockanalysis.com/quote/bme/ITX/"
+        },
+        "GB": {
+          "rank": 75,
+          "ticker": "0QWI",
+          "source": "https://stockanalysis.com/quote/lon/0QWI/"
+        }
+      }
+    },
+    {
+      "id": "reliance-industries-limited",
+      "name": "Reliance Industries Limited",
+      "memberships": {
+        "global": {
+          "rank": 87,
+          "ticker": "NSE:RELIANCE",
+          "source": "https://stockanalysis.com/quote/nse/RELIANCE/"
+        },
+        "GB": {
+          "rank": 76,
+          "ticker": "RIGD",
+          "source": "https://stockanalysis.com/quote/lon/RIGD/"
+        }
+      }
+    },
+    {
+      "id": "dell-technologies-inc",
+      "name": "Dell Technologies Inc.",
+      "memberships": {
+        "global": {
+          "rank": 88,
+          "ticker": "DELL",
+          "source": "https://stockanalysis.com/stocks/dell/"
+        },
+        "GB": {
+          "rank": 71,
+          "ticker": "0A7D",
+          "source": "https://stockanalysis.com/quote/lon/0A7D/"
+        }
+      }
+    },
+    {
+      "id": "bhp-group-limited",
+      "name": "BHP Group Limited",
+      "memberships": {
+        "global": {
+          "rank": 89,
+          "ticker": "ASX:BHP",
+          "source": "https://stockanalysis.com/quote/asx/BHP/"
+        },
+        "GB": {
+          "rank": 77,
+          "ticker": "BHP",
+          "source": "https://stockanalysis.com/quote/lon/BHP/"
+        },
+        "ZA": {
+          "rank": 1,
+          "ticker": "BHG",
+          "source": "https://stockanalysis.com/quote/jse/BHG/"
+        },
+        "AU": {
+          "rank": 1,
+          "ticker": "BHP",
+          "source": "https://stockanalysis.com/quote/asx/BHP/"
+        }
+      }
+    },
+    {
+      "id": "kla-corporation",
+      "name": "KLA Corporation",
+      "memberships": {
+        "global": {
+          "rank": 90,
+          "ticker": "KLAC",
+          "source": "https://stockanalysis.com/stocks/klac/"
+        },
+        "GB": {
+          "rank": 78,
+          "ticker": "0JPO",
+          "source": "https://stockanalysis.com/quote/lon/0JPO/"
+        }
+      }
+    },
+    {
+      "id": "pepsico-inc",
+      "name": "PepsiCo, Inc.",
+      "memberships": {
+        "global": {
+          "rank": 91,
+          "ticker": "PEP",
+          "source": "https://stockanalysis.com/stocks/pep/"
+        },
+        "GB": {
+          "rank": 80,
+          "ticker": "0QOS",
+          "source": "https://stockanalysis.com/quote/lon/0QOS/"
+        }
+      }
+    },
+    {
+      "id": "welltower-inc",
+      "name": "Welltower Inc.",
+      "memberships": {
+        "global": {
+          "rank": 92,
+          "ticker": "WELL",
+          "source": "https://stockanalysis.com/stocks/well/"
+        },
+        "GB": {
+          "rank": 79,
+          "ticker": "0LUS",
+          "source": "https://stockanalysis.com/quote/lon/0LUS/"
+        }
+      }
+    },
+    {
+      "id": "amphenol-corporation",
+      "name": "Amphenol Corporation",
+      "memberships": {
+        "global": {
+          "rank": 93,
+          "ticker": "APH",
+          "source": "https://stockanalysis.com/stocks/aph/"
+        },
+        "GB": {
+          "rank": 81,
+          "ticker": "0HFB",
+          "source": "https://stockanalysis.com/quote/lon/0HFB/"
+        }
+      }
+    },
+    {
+      "id": "international-holding-company-pjsc",
+      "name": "International Holding Company PJSC",
+      "memberships": {
+        "global": {
+          "rank": 94,
+          "ticker": "ADX:IHC",
+          "source": "https://stockanalysis.com/quote/adx/IHC/"
+        }
+      }
+    },
+    {
+      "id": "commonwealth-bank-of-australia",
+      "name": "Commonwealth Bank of Australia",
+      "memberships": {
+        "global": {
+          "rank": 95,
+          "ticker": "ASX:CBA",
+          "source": "https://stockanalysis.com/quote/asx/CBA/"
+        },
+        "AU": {
+          "rank": 2,
+          "ticker": "CBA",
+          "source": "https://stockanalysis.com/quote/asx/CBA/"
+        }
+      }
+    },
+    {
+      "id": "allianz-se",
+      "name": "Allianz SE",
+      "memberships": {
+        "global": {
+          "rank": 96,
+          "ticker": "ETR:ALV",
+          "source": "https://stockanalysis.com/quote/etr/ALV/"
+        },
+        "GB": {
+          "rank": 83,
+          "ticker": "0M6S",
+          "source": "https://stockanalysis.com/quote/lon/0M6S/"
+        }
+      }
+    },
+    {
+      "id": "novo-nordisk-a-s",
+      "name": "Novo Nordisk A/S",
+      "memberships": {
+        "global": {
+          "rank": 97,
+          "ticker": "CPH:NOVO.B",
+          "source": "https://stockanalysis.com/quote/cph/NOVO.B/"
+        },
+        "GB": {
+          "rank": 82,
+          "ticker": "0TDD",
+          "source": "https://stockanalysis.com/quote/lon/0TDD/"
+        },
+        "pharma": {
+          "rank": 10,
+          "ticker": "NVO",
+          "source": "https://companiesmarketcap.com/novo-nordisk/overview/"
+        }
+      },
+      "newsroom": "https://www.novonordisk.com/news-and-media/news-and-ir-materials.html"
+    },
+    {
+      "id": "totalenergies-se",
+      "name": "TotalEnergies SE",
+      "memberships": {
+        "global": {
+          "rank": 98,
+          "ticker": "EPA:TTE",
+          "source": "https://stockanalysis.com/quote/epa/TTE/"
+        },
+        "GB": {
+          "rank": 85,
+          "ticker": "TTE",
+          "source": "https://stockanalysis.com/quote/lon/TTE/"
+        }
+      }
+    },
+    {
+      "id": "ge-vernova-inc",
+      "name": "GE Vernova Inc.",
+      "memberships": {
+        "global": {
+          "rank": 99,
+          "ticker": "GEV",
+          "source": "https://stockanalysis.com/stocks/gev/"
+        },
+        "GB": {
+          "rank": 86,
+          "ticker": "0ADM",
+          "source": "https://stockanalysis.com/quote/lon/0ADM/"
+        }
+      }
+    },
+    {
+      "id": "abbott-laboratories",
+      "name": "Abbott Laboratories",
+      "memberships": {
+        "global": {
+          "rank": 100,
+          "ticker": "ABT",
+          "source": "https://stockanalysis.com/stocks/abt/"
+        },
+        "GB": {
+          "rank": 84,
+          "ticker": "0Q15",
+          "source": "https://stockanalysis.com/quote/lon/0Q15/"
+        }
+      }
+    },
+    {
+      "id": "citigroup-inc",
+      "name": "Citigroup Inc.",
+      "memberships": {
+        "GB": {
+          "rank": 87,
+          "ticker": "0R01",
+          "source": "https://stockanalysis.com/quote/lon/0R01/"
+        }
+      }
+    },
+    {
+      "id": "the-toronto-dominion-bank",
+      "name": "The Toronto-Dominion Bank",
+      "memberships": {
+        "GB": {
+          "rank": 88,
+          "ticker": "0VL8",
+          "source": "https://stockanalysis.com/quote/lon/0VL8/"
+        }
+      }
+    },
+    {
+      "id": "union-pacific-corporation",
+      "name": "Union Pacific Corporation",
+      "memberships": {
+        "GB": {
+          "rank": 89,
+          "ticker": "0R2E",
+          "source": "https://stockanalysis.com/quote/lon/0R2E/"
+        }
+      }
+    },
+    {
+      "id": "airbus-se",
+      "name": "Airbus SE",
+      "memberships": {
+        "GB": {
+          "rank": 90,
+          "ticker": "0KVV",
+          "source": "https://stockanalysis.com/quote/lon/0KVV/"
+        }
+      }
+    },
+    {
+      "id": "deere-company",
+      "name": "Deere & Company",
+      "memberships": {
+        "GB": {
+          "rank": 91,
+          "ticker": "0R2P",
+          "source": "https://stockanalysis.com/quote/lon/0R2P/"
+        }
+      }
+    },
+    {
+      "id": "arm-holdings-plc",
+      "name": "Arm Holdings plc",
+      "memberships": {
+        "GB": {
+          "rank": 92,
+          "ticker": "0ADF",
+          "source": "https://stockanalysis.com/quote/lon/0ADF/"
+        }
+      }
+    },
+    {
+      "id": "t-mobile-us-inc",
+      "name": "T-Mobile US, Inc.",
+      "memberships": {
+        "GB": {
+          "rank": 93,
+          "ticker": "0R2L",
+          "source": "https://stockanalysis.com/quote/lon/0R2L/"
+        }
+      }
+    },
+    {
+      "id": "nextera-energy-inc",
+      "name": "NextEra Energy, Inc.",
+      "memberships": {
+        "GB": {
+          "rank": 94,
+          "ticker": "0K80",
+          "source": "https://stockanalysis.com/quote/lon/0K80/"
+        }
+      }
+    },
+    {
+      "id": "blackrock-inc",
+      "name": "BlackRock, Inc.",
+      "memberships": {
+        "GB": {
+          "rank": 95,
+          "ticker": "0QZZ",
+          "source": "https://stockanalysis.com/quote/lon/0QZZ/"
+        }
+      }
+    },
+    {
+      "id": "qualcomm-incorporated",
+      "name": "QUALCOMM Incorporated",
+      "memberships": {
+        "GB": {
+          "rank": 96,
+          "ticker": "0QZ3",
+          "source": "https://stockanalysis.com/quote/lon/0QZ3/"
+        }
+      }
+    },
+    {
+      "id": "iberdrola-s-a",
+      "name": "Iberdrola, S.A.",
+      "memberships": {
+        "GB": {
+          "rank": 97,
+          "ticker": "0HIT",
+          "source": "https://stockanalysis.com/quote/lon/0HIT/"
+        }
+      }
+    },
+    {
+      "id": "analog-devices-inc",
+      "name": "Analog Devices, Inc.",
+      "memberships": {
+        "GB": {
+          "rank": 98,
+          "ticker": "0HFN",
+          "source": "https://stockanalysis.com/quote/lon/0HFN/"
+        }
+      }
+    },
+    {
+      "id": "banco-santander-s-a",
+      "name": "Banco Santander, S.A.",
+      "memberships": {
+        "GB": {
+          "rank": 99,
+          "ticker": "BNC",
+          "source": "https://stockanalysis.com/quote/lon/BNC/"
+        }
+      }
+    },
+    {
+      "id": "pfizer-inc",
+      "name": "Pfizer Inc.",
+      "memberships": {
+        "GB": {
+          "rank": 100,
+          "ticker": "0Q1N",
+          "source": "https://stockanalysis.com/quote/lon/0Q1N/"
+        },
+        "pharma": {
+          "rank": 11,
+          "ticker": "PFE",
+          "source": "https://companiesmarketcap.com/pfizer/overview/"
+        }
+      }
+    },
+    {
+      "id": "anheuser-busch-inbev-sa-nv",
+      "name": "Anheuser-Busch InBev SA/NV",
+      "memberships": {
+        "ZA": {
+          "rank": 2,
+          "ticker": "ANH",
+          "source": "https://stockanalysis.com/quote/jse/ANH/"
+        }
+      }
+    },
+    {
+      "id": "british-american-tobacco-p-l-c",
+      "name": "British American Tobacco p.l.c.",
+      "memberships": {
+        "ZA": {
+          "rank": 3,
+          "ticker": "BTI",
+          "source": "https://stockanalysis.com/quote/jse/BTI/"
+        }
+      }
+    },
+    {
+      "id": "compagnie-financiere-richemont-sa",
+      "name": "Compagnie Financière Richemont SA",
+      "memberships": {
+        "ZA": {
+          "rank": 4,
+          "ticker": "CFR",
+          "source": "https://stockanalysis.com/quote/jse/CFR/"
+        }
+      }
+    },
+    {
+      "id": "glencore-plc",
+      "name": "Glencore plc",
+      "memberships": {
+        "ZA": {
+          "rank": 5,
+          "ticker": "GLN",
+          "source": "https://stockanalysis.com/quote/jse/GLN/"
+        },
+        "AU": {
+          "rank": 8,
+          "ticker": "GLC",
+          "source": "https://stockanalysis.com/quote/asx/GLC/"
+        }
+      }
+    },
+    {
+      "id": "prosus-n-v",
+      "name": "Prosus N.V.",
+      "memberships": {
+        "ZA": {
+          "rank": 6,
+          "ticker": "PRX",
+          "source": "https://stockanalysis.com/quote/jse/PRX/"
+        }
+      }
+    },
+    {
+      "id": "anglo-american-plc",
+      "name": "Anglo American plc",
+      "memberships": {
+        "ZA": {
+          "rank": 7,
+          "ticker": "AGL",
+          "source": "https://stockanalysis.com/quote/jse/AGL/"
+        }
+      }
+    },
+    {
+      "id": "anglogold-ashanti-plc",
+      "name": "AngloGold Ashanti plc",
+      "memberships": {
+        "ZA": {
+          "rank": 8,
+          "ticker": "ANG",
+          "source": "https://stockanalysis.com/quote/jse/ANG/"
+        }
+      }
+    },
+    {
+      "id": "gold-fields-limited",
+      "name": "Gold Fields Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 9,
+          "ticker": "GFI",
+          "source": "https://stockanalysis.com/quote/jse/GFI/"
+        }
+      }
+    },
+    {
+      "id": "capitec-limited",
+      "name": "Capitec Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 10,
+          "ticker": "CPI",
+          "source": "https://stockanalysis.com/quote/jse/CPI/"
+        }
+      }
+    },
+    {
+      "id": "naspers-limited",
+      "name": "Naspers Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 11,
+          "ticker": "NPN",
+          "source": "https://stockanalysis.com/quote/jse/NPN/"
+        }
+      }
+    },
+    {
+      "id": "firstrand-limited",
+      "name": "FirstRand Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 12,
+          "ticker": "FSR",
+          "source": "https://stockanalysis.com/quote/jse/FSR/"
+        }
+      }
+    },
+    {
+      "id": "standard-bank-group-limited",
+      "name": "Standard Bank Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 13,
+          "ticker": "SBK",
+          "source": "https://stockanalysis.com/quote/jse/SBK/"
+        }
+      }
+    },
+    {
+      "id": "mtn-group-limited",
+      "name": "MTN Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 14,
+          "ticker": "MTN",
+          "source": "https://stockanalysis.com/quote/jse/MTN/"
+        }
+      }
+    },
+    {
+      "id": "coca-cola-hbc-ag",
+      "name": "Coca-Cola HBC AG",
+      "memberships": {
+        "ZA": {
+          "rank": 15,
+          "ticker": "CHB",
+          "source": "https://stockanalysis.com/quote/jse/CHB/"
+        }
+      }
+    },
+    {
+      "id": "vodacom-group-limited",
+      "name": "Vodacom Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 16,
+          "ticker": "VOD",
+          "source": "https://stockanalysis.com/quote/jse/VOD/"
+        }
+      }
+    },
+    {
+      "id": "valterra-platinum-limited",
+      "name": "Valterra Platinum Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 17,
+          "ticker": "VAL",
+          "source": "https://stockanalysis.com/quote/jse/VAL/"
+        }
+      }
+    },
+    {
+      "id": "south32-limited",
+      "name": "South32 Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 18,
+          "ticker": "S32",
+          "source": "https://stockanalysis.com/quote/jse/S32/"
+        },
+        "AU": {
+          "rank": 38,
+          "ticker": "S32",
+          "source": "https://stockanalysis.com/quote/asx/S32/"
+        }
+      }
+    },
+    {
+      "id": "discovery-limited",
+      "name": "Discovery Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 19,
+          "ticker": "DSY",
+          "source": "https://stockanalysis.com/quote/jse/DSY/"
+        }
+      }
+    },
+    {
+      "id": "shoprite-holdings-ltd",
+      "name": "Shoprite Holdings Ltd",
+      "memberships": {
+        "ZA": {
+          "rank": 20,
+          "ticker": "SHP",
+          "source": "https://stockanalysis.com/quote/jse/SHP/"
+        }
+      }
+    },
+    {
+      "id": "absa-group-limited",
+      "name": "Absa Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 21,
+          "ticker": "ABG",
+          "source": "https://stockanalysis.com/quote/jse/ABG/"
+        }
+      }
+    },
+    {
+      "id": "sanlam-limited",
+      "name": "Sanlam Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 22,
+          "ticker": "SLM",
+          "source": "https://stockanalysis.com/quote/jse/SLM/"
+        }
+      }
+    },
+    {
+      "id": "impala-platinum-holdings-limited",
+      "name": "Impala Platinum Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 23,
+          "ticker": "IMP",
+          "source": "https://stockanalysis.com/quote/jse/IMP/"
+        }
+      }
+    },
+    {
+      "id": "bid-corporation-limited",
+      "name": "Bid Corporation Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 24,
+          "ticker": "BID",
+          "source": "https://stockanalysis.com/quote/jse/BID/"
+        }
+      }
+    },
+    {
+      "id": "harmony-gold-mining-company-limited",
+      "name": "Harmony Gold Mining Company Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 25,
+          "ticker": "HAR",
+          "source": "https://stockanalysis.com/quote/jse/HAR/"
+        }
+      }
+    },
+    {
+      "id": "outsurance-group-limited",
+      "name": "OUTsurance Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 26,
+          "ticker": "OUT",
+          "source": "https://stockanalysis.com/quote/jse/OUT/"
+        }
+      }
+    },
+    {
+      "id": "nedbank-group-limited",
+      "name": "Nedbank Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 27,
+          "ticker": "NED",
+          "source": "https://stockanalysis.com/quote/jse/NED/"
+        }
+      }
+    },
+    {
+      "id": "sasol-limited",
+      "name": "Sasol Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 28,
+          "ticker": "SOL",
+          "source": "https://stockanalysis.com/quote/jse/SOL/"
+        }
+      }
+    },
+    {
+      "id": "remgro-limited",
+      "name": "Remgro Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 29,
+          "ticker": "REM",
+          "source": "https://stockanalysis.com/quote/jse/REM/"
+        }
+      }
+    },
+    {
+      "id": "nepi-rockcastle-n-v",
+      "name": "NEPI Rockcastle N.V.",
+      "memberships": {
+        "ZA": {
+          "rank": 30,
+          "ticker": "NRP",
+          "source": "https://stockanalysis.com/quote/jse/NRP/"
+        }
+      }
+    },
+    {
+      "id": "investec-group",
+      "name": "Investec Group",
+      "memberships": {
+        "ZA": {
+          "rank": 31,
+          "ticker": "INL",
+          "source": "https://stockanalysis.com/quote/jse/INL/"
+        }
+      }
+    },
+    {
+      "id": "northam-platinum-holdings-limited",
+      "name": "Northam Platinum Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 32,
+          "ticker": "NPH",
+          "source": "https://stockanalysis.com/quote/jse/NPH/"
+        }
+      }
+    },
+    {
+      "id": "sibanye-stillwater-limited",
+      "name": "Sibanye Stillwater Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 33,
+          "ticker": "SSW",
+          "source": "https://stockanalysis.com/quote/jse/SSW/"
+        }
+      }
+    },
+    {
+      "id": "the-bidvest-group-limited",
+      "name": "The Bidvest Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 34,
+          "ticker": "BVT",
+          "source": "https://stockanalysis.com/quote/jse/BVT/"
+        }
+      }
+    },
+    {
+      "id": "aspen-pharmacare-holdings-limited",
+      "name": "Aspen Pharmacare Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 35,
+          "ticker": "APN",
+          "source": "https://stockanalysis.com/quote/jse/APN/"
+        }
+      }
+    },
+    {
+      "id": "reinet-investments-s-c-a",
+      "name": "Reinet Investments S.C.A.",
+      "memberships": {
+        "ZA": {
+          "rank": 36,
+          "ticker": "RNI",
+          "source": "https://stockanalysis.com/quote/jse/RNI/"
+        }
+      }
+    },
+    {
+      "id": "mondi-plc",
+      "name": "Mondi plc",
+      "memberships": {
+        "ZA": {
+          "rank": 37,
+          "ticker": "MNP",
+          "source": "https://stockanalysis.com/quote/jse/MNP/"
+        }
+      }
+    },
+    {
+      "id": "kumba-iron-ore-limited",
+      "name": "Kumba Iron Ore Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 38,
+          "ticker": "KIO",
+          "source": "https://stockanalysis.com/quote/jse/KIO/"
+        }
+      }
+    },
+    {
+      "id": "pepkor-holdings-limited",
+      "name": "Pepkor Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 39,
+          "ticker": "PPH",
+          "source": "https://stockanalysis.com/quote/jse/PPH/"
+        }
+      }
+    },
+    {
+      "id": "shaftesbury-capital-plc",
+      "name": "Shaftesbury Capital PLC",
+      "memberships": {
+        "ZA": {
+          "rank": 40,
+          "ticker": "SHC",
+          "source": "https://stockanalysis.com/quote/jse/SHC/"
+        }
+      }
+    },
+    {
+      "id": "old-mutual-limited",
+      "name": "Old Mutual Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 41,
+          "ticker": "OMU",
+          "source": "https://stockanalysis.com/quote/jse/OMU/"
+        }
+      }
+    },
+    {
+      "id": "primary-health-properties-plc",
+      "name": "Primary Health Properties Plc",
+      "memberships": {
+        "ZA": {
+          "rank": 42,
+          "ticker": "PHP",
+          "source": "https://stockanalysis.com/quote/jse/PHP/"
+        }
+      }
+    },
+    {
+      "id": "quilter-plc",
+      "name": "Quilter plc",
+      "memberships": {
+        "ZA": {
+          "rank": 43,
+          "ticker": "QLT",
+          "source": "https://stockanalysis.com/quote/jse/QLT/"
+        }
+      }
+    },
+    {
+      "id": "canal-sa",
+      "name": "Canal+ SA",
+      "memberships": {
+        "ZA": {
+          "rank": 44,
+          "ticker": "CNP",
+          "source": "https://stockanalysis.com/quote/jse/CNP/"
+        }
+      }
+    },
+    {
+      "id": "santam-ltd",
+      "name": "Santam Ltd",
+      "memberships": {
+        "ZA": {
+          "rank": 45,
+          "ticker": "SNT",
+          "source": "https://stockanalysis.com/quote/jse/SNT/"
+        }
+      }
+    },
+    {
+      "id": "growthpoint-properties-limited",
+      "name": "Growthpoint Properties Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 46,
+          "ticker": "GRT",
+          "source": "https://stockanalysis.com/quote/jse/GRT/"
+        }
+      }
+    },
+    {
+      "id": "clicks-group-limited",
+      "name": "Clicks Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 47,
+          "ticker": "CLS",
+          "source": "https://stockanalysis.com/quote/jse/CLS/"
+        }
+      }
+    },
+    {
+      "id": "momentum-group-limited",
+      "name": "Momentum Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 48,
+          "ticker": "MTM",
+          "source": "https://stockanalysis.com/quote/jse/MTM/"
+        }
+      }
+    },
+    {
+      "id": "pan-african-resources-plc",
+      "name": "Pan African Resources PLC",
+      "memberships": {
+        "ZA": {
+          "rank": 49,
+          "ticker": "PAN",
+          "source": "https://stockanalysis.com/quote/jse/PAN/"
+        }
+      }
+    },
+    {
+      "id": "exxaro-resources-limited",
+      "name": "Exxaro Resources Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 50,
+          "ticker": "EXX",
+          "source": "https://stockanalysis.com/quote/jse/EXX/"
+        }
+      }
+    },
+    {
+      "id": "hammerson-plc",
+      "name": "Hammerson Plc",
+      "memberships": {
+        "ZA": {
+          "rank": 51,
+          "ticker": "HMN",
+          "source": "https://stockanalysis.com/quote/jse/HMN/"
+        }
+      }
+    },
+    {
+      "id": "tiger-brands-limited",
+      "name": "Tiger Brands Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 52,
+          "ticker": "TBS",
+          "source": "https://stockanalysis.com/quote/jse/TBS/"
+        }
+      }
+    },
+    {
+      "id": "mr-price-group-limited",
+      "name": "Mr Price Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 53,
+          "ticker": "MRP",
+          "source": "https://stockanalysis.com/quote/jse/MRP/"
+        }
+      }
+    },
+    {
+      "id": "redefine-properties-limited",
+      "name": "Redefine Properties Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 54,
+          "ticker": "RDF",
+          "source": "https://stockanalysis.com/quote/jse/RDF/"
+        }
+      }
+    },
+    {
+      "id": "psg-financial-services-limited",
+      "name": "PSG Financial Services Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 55,
+          "ticker": "KST",
+          "source": "https://stockanalysis.com/quote/jse/KST/"
+        }
+      }
+    },
+    {
+      "id": "boxer-retail-limited",
+      "name": "Boxer Retail Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 56,
+          "ticker": "BOX",
+          "source": "https://stockanalysis.com/quote/jse/BOX/"
+        }
+      }
+    },
+    {
+      "id": "vukile-property-fund-limited",
+      "name": "Vukile Property Fund Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 57,
+          "ticker": "VKE",
+          "source": "https://stockanalysis.com/quote/jse/VKE/"
+        }
+      }
+    },
+    {
+      "id": "telkom-sa-soc-ltd",
+      "name": "Telkom SA SOC Ltd",
+      "memberships": {
+        "ZA": {
+          "rank": 58,
+          "ticker": "TKG",
+          "source": "https://stockanalysis.com/quote/jse/TKG/"
+        }
+      }
+    },
+    {
+      "id": "drdgold-limited",
+      "name": "DRDGOLD Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 59,
+          "ticker": "DRD",
+          "source": "https://stockanalysis.com/quote/jse/DRD/"
+        }
+      }
+    },
+    {
+      "id": "sirius-real-estate-limited",
+      "name": "Sirius Real Estate Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 60,
+          "ticker": "SRE",
+          "source": "https://stockanalysis.com/quote/jse/SRE/"
+        }
+      }
+    },
+    {
+      "id": "premier-group-limited",
+      "name": "Premier Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 61,
+          "ticker": "PMR",
+          "source": "https://stockanalysis.com/quote/jse/PMR/"
+        }
+      }
+    },
+    {
+      "id": "ninety-one-group",
+      "name": "Ninety One Group",
+      "memberships": {
+        "ZA": {
+          "rank": 62,
+          "ticker": "N91",
+          "source": "https://stockanalysis.com/quote/jse/N91/"
+        }
+      }
+    },
+    {
+      "id": "karooooo-ltd",
+      "name": "Karooooo Ltd.",
+      "memberships": {
+        "ZA": {
+          "rank": 63,
+          "ticker": "KRO",
+          "source": "https://stockanalysis.com/quote/jse/KRO/"
+        }
+      }
+    },
+    {
+      "id": "advtech-limited",
+      "name": "ADvTECH Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 64,
+          "ticker": "ADH",
+          "source": "https://stockanalysis.com/quote/jse/ADH/"
+        }
+      }
+    },
+    {
+      "id": "woolworths-holdings-limited",
+      "name": "Woolworths Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 65,
+          "ticker": "WHL",
+          "source": "https://stockanalysis.com/quote/jse/WHL/"
+        }
+      }
+    },
+    {
+      "id": "fortress-real-estate-investments-limited",
+      "name": "Fortress Real Estate Investments Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 66,
+          "ticker": "FFB",
+          "source": "https://stockanalysis.com/quote/jse/FFB/"
+        }
+      }
+    },
+    {
+      "id": "avi-limited",
+      "name": "AVI Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 67,
+          "ticker": "AVI",
+          "source": "https://stockanalysis.com/quote/jse/AVI/"
+        }
+      }
+    },
+    {
+      "id": "african-rainbow-minerals-limited",
+      "name": "African Rainbow Minerals Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 68,
+          "ticker": "ARI",
+          "source": "https://stockanalysis.com/quote/jse/ARI/"
+        }
+      }
+    },
+    {
+      "id": "supermarket-income-reit-plc",
+      "name": "Supermarket Income REIT plc",
+      "memberships": {
+        "ZA": {
+          "rank": 69,
+          "ticker": "SRI",
+          "source": "https://stockanalysis.com/quote/jse/SRI/"
+        }
+      }
+    },
+    {
+      "id": "resilient-reit-limited",
+      "name": "Resilient REIT Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 70,
+          "ticker": "RES",
+          "source": "https://stockanalysis.com/quote/jse/RES/"
+        }
+      }
+    },
+    {
+      "id": "bytes-technology-group-plc",
+      "name": "Bytes Technology Group plc",
+      "memberships": {
+        "ZA": {
+          "rank": 71,
+          "ticker": "BYI",
+          "source": "https://stockanalysis.com/quote/jse/BYI/"
+        }
+      }
+    },
+    {
+      "id": "hyprop-investments-limited",
+      "name": "Hyprop Investments Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 72,
+          "ticker": "HYP",
+          "source": "https://stockanalysis.com/quote/jse/HYP/"
+        }
+      }
+    },
+    {
+      "id": "datatec-limited",
+      "name": "Datatec Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 73,
+          "ticker": "DTC",
+          "source": "https://stockanalysis.com/quote/jse/DTC/"
+        }
+      }
+    },
+    {
+      "id": "netcare-limited",
+      "name": "Netcare Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 74,
+          "ticker": "NTC",
+          "source": "https://stockanalysis.com/quote/jse/NTC/"
+        }
+      }
+    },
+    {
+      "id": "dis-chem-pharmacies-limited",
+      "name": "Dis-Chem Pharmacies Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 75,
+          "ticker": "DCP",
+          "source": "https://stockanalysis.com/quote/jse/DCP/"
+        }
+      }
+    },
+    {
+      "id": "omnia-holdings-limited",
+      "name": "Omnia Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 76,
+          "ticker": "OMN",
+          "source": "https://stockanalysis.com/quote/jse/OMN/"
+        }
+      }
+    },
+    {
+      "id": "pick-n-pay-stores-limited",
+      "name": "Pick n Pay Stores Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 77,
+          "ticker": "PIK",
+          "source": "https://stockanalysis.com/quote/jse/PIK/"
+        }
+      }
+    },
+    {
+      "id": "grindrod-limited",
+      "name": "Grindrod Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 78,
+          "ticker": "GND",
+          "source": "https://stockanalysis.com/quote/jse/GND/"
+        }
+      }
+    },
+    {
+      "id": "life-healthcare-group-holdings-limited",
+      "name": "Life Healthcare Group Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 79,
+          "ticker": "LHC",
+          "source": "https://stockanalysis.com/quote/jse/LHC/"
+        }
+      }
+    },
+    {
+      "id": "lighthouse-properties-p-l-c",
+      "name": "Lighthouse Properties p.l.c.",
+      "memberships": {
+        "ZA": {
+          "rank": 80,
+          "ticker": "LTE",
+          "source": "https://stockanalysis.com/quote/jse/LTE/"
+        }
+      }
+    },
+    {
+      "id": "optasia-limited",
+      "name": "Optasia Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 81,
+          "ticker": "OPA",
+          "source": "https://stockanalysis.com/quote/jse/OPA/"
+        }
+      }
+    },
+    {
+      "id": "alphamin-resources-corp",
+      "name": "Alphamin Resources Corp.",
+      "memberships": {
+        "ZA": {
+          "rank": 82,
+          "ticker": "APH",
+          "source": "https://stockanalysis.com/quote/jse/APH/"
+        }
+      }
+    },
+    {
+      "id": "motus-holdings-limited",
+      "name": "Motus Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 83,
+          "ticker": "MTH",
+          "source": "https://stockanalysis.com/quote/jse/MTH/"
+        }
+      }
+    },
+    {
+      "id": "thungela-resources-limited",
+      "name": "Thungela Resources Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 84,
+          "ticker": "TGA",
+          "source": "https://stockanalysis.com/quote/jse/TGA/"
+        }
+      }
+    },
+    {
+      "id": "fairvest-limited",
+      "name": "Fairvest Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 85,
+          "ticker": "FTA",
+          "source": "https://stockanalysis.com/quote/jse/FTA/"
+        }
+      }
+    },
+    {
+      "id": "greencoat-renewables-plc",
+      "name": "Greencoat Renewables PLC",
+      "memberships": {
+        "ZA": {
+          "rank": 86,
+          "ticker": "GCT",
+          "source": "https://stockanalysis.com/quote/jse/GCT/"
+        }
+      }
+    },
+    {
+      "id": "truworths-international-limited",
+      "name": "Truworths International Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 87,
+          "ticker": "TRU",
+          "source": "https://stockanalysis.com/quote/jse/TRU/"
+        }
+      }
+    },
+    {
+      "id": "equites-property-fund-limited",
+      "name": "Equites Property Fund Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 88,
+          "ticker": "EQU",
+          "source": "https://stockanalysis.com/quote/jse/EQU/"
+        }
+      }
+    },
+    {
+      "id": "the-foschini-group-limited",
+      "name": "The Foschini Group Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 89,
+          "ticker": "TFG",
+          "source": "https://stockanalysis.com/quote/jse/TFG/"
+        }
+      }
+    },
+    {
+      "id": "southern-sun-limited",
+      "name": "Southern Sun Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 90,
+          "ticker": "SSU",
+          "source": "https://stockanalysis.com/quote/jse/SSU/"
+        }
+      }
+    },
+    {
+      "id": "stadio-holdings-limited",
+      "name": "Stadio Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 91,
+          "ticker": "SDO",
+          "source": "https://stockanalysis.com/quote/jse/SDO/"
+        }
+      }
+    },
+    {
+      "id": "mas-p-l-c",
+      "name": "MAS P.L.C.",
+      "memberships": {
+        "ZA": {
+          "rank": 92,
+          "ticker": "MSP",
+          "source": "https://stockanalysis.com/quote/jse/MSP/"
+        }
+      }
+    },
+    {
+      "id": "coronation-fund-managers-limited",
+      "name": "Coronation Fund Managers Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 93,
+          "ticker": "CML",
+          "source": "https://stockanalysis.com/quote/jse/CML/"
+        }
+      }
+    },
+    {
+      "id": "attacq-limited",
+      "name": "Attacq Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 94,
+          "ticker": "ATT",
+          "source": "https://stockanalysis.com/quote/jse/ATT/"
+        }
+      }
+    },
+    {
+      "id": "the-spar-group-ltd",
+      "name": "The SPAR Group Ltd",
+      "memberships": {
+        "ZA": {
+          "rank": 95,
+          "ticker": "SPP",
+          "source": "https://stockanalysis.com/quote/jse/SPP/"
+        }
+      }
+    },
+    {
+      "id": "ppc-ltd",
+      "name": "PPC Ltd",
+      "memberships": {
+        "ZA": {
+          "rank": 96,
+          "ticker": "PPC",
+          "source": "https://stockanalysis.com/quote/jse/PPC/"
+        }
+      }
+    },
+    {
+      "id": "jse-limited",
+      "name": "JSE Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 97,
+          "ticker": "JSE",
+          "source": "https://stockanalysis.com/quote/jse/JSE/"
+        }
+      }
+    },
+    {
+      "id": "hosken-consolidated-investments-limited",
+      "name": "Hosken Consolidated Investments Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 98,
+          "ticker": "HCI",
+          "source": "https://stockanalysis.com/quote/jse/HCI/"
+        }
+      }
+    },
+    {
+      "id": "we-buy-cars-holdings-limited",
+      "name": "We Buy Cars Holdings Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 99,
+          "ticker": "WBC",
+          "source": "https://stockanalysis.com/quote/jse/WBC/"
+        }
+      }
+    },
+    {
+      "id": "sun-international-limited",
+      "name": "Sun International Limited",
+      "memberships": {
+        "ZA": {
+          "rank": 100,
+          "ticker": "SUI",
+          "source": "https://stockanalysis.com/quote/jse/SUI/"
+        }
+      }
+    },
+    {
+      "id": "rio-tinto-group",
+      "name": "Rio Tinto Group",
+      "memberships": {
+        "AU": {
+          "rank": 3,
+          "ticker": "RIO",
+          "source": "https://stockanalysis.com/quote/asx/RIO/"
+        }
+      }
+    },
+    {
+      "id": "newmont-corporation",
+      "name": "Newmont Corporation",
+      "memberships": {
+        "AU": {
+          "rank": 4,
+          "ticker": "NEM",
+          "source": "https://stockanalysis.com/quote/asx/NEM/"
+        }
+      }
+    },
+    {
+      "id": "westpac-banking-corporation",
+      "name": "Westpac Banking Corporation",
+      "memberships": {
+        "AU": {
+          "rank": 5,
+          "ticker": "WBC",
+          "source": "https://stockanalysis.com/quote/asx/WBC/"
+        }
+      }
+    },
+    {
+      "id": "anz-group-holdings-limited",
+      "name": "ANZ Group Holdings Limited",
+      "memberships": {
+        "AU": {
+          "rank": 6,
+          "ticker": "ANZ",
+          "source": "https://stockanalysis.com/quote/asx/ANZ/"
+        }
+      }
+    },
+    {
+      "id": "national-australia-bank-limited",
+      "name": "National Australia Bank Limited",
+      "memberships": {
+        "AU": {
+          "rank": 7,
+          "ticker": "NAB",
+          "source": "https://stockanalysis.com/quote/asx/NAB/"
+        }
+      }
+    },
+    {
+      "id": "csl-limited",
+      "name": "CSL Limited",
+      "memberships": {
+        "AU": {
+          "rank": 9,
+          "ticker": "CSL",
+          "source": "https://stockanalysis.com/quote/asx/CSL/"
+        },
+        "pharma": {
+          "rank": 23,
+          "ticker": "CSL.AX",
+          "source": "https://companiesmarketcap.com/csl/overview/"
+        }
+      }
+    },
+    {
+      "id": "macquarie-group-limited",
+      "name": "Macquarie Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 10,
+          "ticker": "MQG",
+          "source": "https://stockanalysis.com/quote/asx/MQG/"
+        }
+      }
+    },
+    {
+      "id": "wesfarmers-limited",
+      "name": "Wesfarmers Limited",
+      "memberships": {
+        "AU": {
+          "rank": 11,
+          "ticker": "WES",
+          "source": "https://stockanalysis.com/quote/asx/WES/"
+        }
+      }
+    },
+    {
+      "id": "block-inc",
+      "name": "Block, Inc.",
+      "memberships": {
+        "AU": {
+          "rank": 12,
+          "ticker": "XYZ",
+          "source": "https://stockanalysis.com/quote/asx/XYZ/"
+        }
+      }
+    },
+    {
+      "id": "woodside-energy-group-ltd",
+      "name": "Woodside Energy Group Ltd",
+      "memberships": {
+        "AU": {
+          "rank": 13,
+          "ticker": "WDS",
+          "source": "https://stockanalysis.com/quote/asx/WDS/"
+        }
+      }
+    },
+    {
+      "id": "telstra-group-limited",
+      "name": "Telstra Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 14,
+          "ticker": "TLS",
+          "source": "https://stockanalysis.com/quote/asx/TLS/"
+        }
+      }
+    },
+    {
+      "id": "goodman-group",
+      "name": "Goodman Group",
+      "memberships": {
+        "AU": {
+          "rank": 15,
+          "ticker": "GMG",
+          "source": "https://stockanalysis.com/quote/asx/GMG/"
+        }
+      }
+    },
+    {
+      "id": "resmed-inc",
+      "name": "ResMed Inc.",
+      "memberships": {
+        "AU": {
+          "rank": 16,
+          "ticker": "RMD",
+          "source": "https://stockanalysis.com/quote/asx/RMD/"
+        }
+      }
+    },
+    {
+      "id": "woolworths-group-limited",
+      "name": "Woolworths Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 17,
+          "ticker": "WOW",
+          "source": "https://stockanalysis.com/quote/asx/WOW/"
+        }
+      }
+    },
+    {
+      "id": "transurban-group",
+      "name": "Transurban Group",
+      "memberships": {
+        "AU": {
+          "rank": 18,
+          "ticker": "TCL",
+          "source": "https://stockanalysis.com/quote/asx/TCL/"
+        }
+      }
+    },
+    {
+      "id": "qbe-insurance-group-limited",
+      "name": "QBE Insurance Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 19,
+          "ticker": "QBE",
+          "source": "https://stockanalysis.com/quote/asx/QBE/"
+        }
+      }
+    },
+    {
+      "id": "fortescue-ltd",
+      "name": "Fortescue Ltd",
+      "memberships": {
+        "AU": {
+          "rank": 20,
+          "ticker": "FMG",
+          "source": "https://stockanalysis.com/quote/asx/FMG/"
+        }
+      }
+    },
+    {
+      "id": "aristocrat-leisure-limited",
+      "name": "Aristocrat Leisure Limited",
+      "memberships": {
+        "AU": {
+          "rank": 21,
+          "ticker": "ALL",
+          "source": "https://stockanalysis.com/quote/asx/ALL/"
+        }
+      }
+    },
+    {
+      "id": "northern-star-resources-limited",
+      "name": "Northern Star Resources Limited",
+      "memberships": {
+        "AU": {
+          "rank": 22,
+          "ticker": "NST",
+          "source": "https://stockanalysis.com/quote/asx/NST/"
+        }
+      }
+    },
+    {
+      "id": "santos-limited",
+      "name": "Santos Limited",
+      "memberships": {
+        "AU": {
+          "rank": 23,
+          "ticker": "STO",
+          "source": "https://stockanalysis.com/quote/asx/STO/"
+        }
+      }
+    },
+    {
+      "id": "brambles-limited",
+      "name": "Brambles Limited",
+      "memberships": {
+        "AU": {
+          "rank": 24,
+          "ticker": "BXB",
+          "source": "https://stockanalysis.com/quote/asx/BXB/"
+        }
+      }
+    },
+    {
+      "id": "sigma-healthcare-limited",
+      "name": "Sigma Healthcare Limited",
+      "memberships": {
+        "AU": {
+          "rank": 25,
+          "ticker": "SIG",
+          "source": "https://stockanalysis.com/quote/asx/SIG/"
+        }
+      }
+    },
+    {
+      "id": "amcor-plc",
+      "name": "Amcor plc",
+      "memberships": {
+        "AU": {
+          "rank": 26,
+          "ticker": "AMC",
+          "source": "https://stockanalysis.com/quote/asx/AMC/"
+        }
+      }
+    },
+    {
+      "id": "coles-group-limited",
+      "name": "Coles Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 27,
+          "ticker": "COL",
+          "source": "https://stockanalysis.com/quote/asx/COL/"
+        }
+      }
+    },
+    {
+      "id": "computershare-limited",
+      "name": "Computershare Limited",
+      "memberships": {
+        "AU": {
+          "rank": 28,
+          "ticker": "CPU",
+          "source": "https://stockanalysis.com/quote/asx/CPU/"
+        }
+      }
+    },
+    {
+      "id": "evolution-mining-limited",
+      "name": "Evolution Mining Limited",
+      "memberships": {
+        "AU": {
+          "rank": 29,
+          "ticker": "EVN",
+          "source": "https://stockanalysis.com/quote/asx/EVN/"
+        }
+      }
+    },
+    {
+      "id": "fisher-paykel-healthcare-corporation-limited",
+      "name": "Fisher & Paykel Healthcare Corporation Limited",
+      "memberships": {
+        "AU": {
+          "rank": 30,
+          "ticker": "FPH",
+          "source": "https://stockanalysis.com/quote/asx/FPH/"
+        }
+      }
+    },
+    {
+      "id": "suncorp-group-limited",
+      "name": "Suncorp Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 31,
+          "ticker": "SUN",
+          "source": "https://stockanalysis.com/quote/asx/SUN/"
+        }
+      }
+    },
+    {
+      "id": "james-hardie-industries-plc",
+      "name": "James Hardie Industries plc",
+      "memberships": {
+        "AU": {
+          "rank": 32,
+          "ticker": "JHX",
+          "source": "https://stockanalysis.com/quote/asx/JHX/"
+        }
+      }
+    },
+    {
+      "id": "pro-medicus-limited",
+      "name": "Pro Medicus Limited",
+      "memberships": {
+        "AU": {
+          "rank": 33,
+          "ticker": "PME",
+          "source": "https://stockanalysis.com/quote/asx/PME/"
+        }
+      }
+    },
+    {
+      "id": "news-corporation",
+      "name": "News Corporation",
+      "memberships": {
+        "AU": {
+          "rank": 34,
+          "ticker": "NWS",
+          "source": "https://stockanalysis.com/quote/asx/NWS/"
+        }
+      }
+    },
+    {
+      "id": "origin-energy-limited",
+      "name": "Origin Energy Limited",
+      "memberships": {
+        "AU": {
+          "rank": 35,
+          "ticker": "ORG",
+          "source": "https://stockanalysis.com/quote/asx/ORG/"
+        }
+      }
+    },
+    {
+      "id": "insurance-australia-group-limited",
+      "name": "Insurance Australia Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 36,
+          "ticker": "IAG",
+          "source": "https://stockanalysis.com/quote/asx/IAG/"
+        }
+      }
+    },
+    {
+      "id": "rea-group-limited",
+      "name": "REA Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 37,
+          "ticker": "REA",
+          "source": "https://stockanalysis.com/quote/asx/REA/"
+        }
+      }
+    },
+    {
+      "id": "scentre-group",
+      "name": "Scentre Group",
+      "memberships": {
+        "AU": {
+          "rank": 39,
+          "ticker": "SCG",
+          "source": "https://stockanalysis.com/quote/asx/SCG/"
+        }
+      }
+    },
+    {
+      "id": "washington-h-soul-pattinson-and-company-limited",
+      "name": "Washington H. Soul Pattinson and Company Limited",
+      "memberships": {
+        "AU": {
+          "rank": 40,
+          "ticker": "SOL",
+          "source": "https://stockanalysis.com/quote/asx/SOL/"
+        }
+      }
+    },
+    {
+      "id": "wisetech-global-limited",
+      "name": "WiseTech Global Limited",
+      "memberships": {
+        "AU": {
+          "rank": 41,
+          "ticker": "WTC",
+          "source": "https://stockanalysis.com/quote/asx/WTC/"
+        }
+      }
+    },
+    {
+      "id": "sgh-limited",
+      "name": "SGH Limited",
+      "memberships": {
+        "AU": {
+          "rank": 42,
+          "ticker": "SGH",
+          "source": "https://stockanalysis.com/quote/asx/SGH/"
+        }
+      }
+    },
+    {
+      "id": "apa-group",
+      "name": "APA Group",
+      "memberships": {
+        "AU": {
+          "rank": 43,
+          "ticker": "APA",
+          "source": "https://stockanalysis.com/quote/asx/APA/"
+        }
+      }
+    },
+    {
+      "id": "medibank-private-limited",
+      "name": "Medibank Private Limited",
+      "memberships": {
+        "AU": {
+          "rank": 44,
+          "ticker": "MPL",
+          "source": "https://stockanalysis.com/quote/asx/MPL/"
+        }
+      }
+    },
+    {
+      "id": "lynas-rare-earths-limited",
+      "name": "Lynas Rare Earths Limited",
+      "memberships": {
+        "AU": {
+          "rank": 45,
+          "ticker": "LYC",
+          "source": "https://stockanalysis.com/quote/asx/LYC/"
+        }
+      }
+    },
+    {
+      "id": "alcoa-corporation",
+      "name": "Alcoa Corporation",
+      "memberships": {
+        "AU": {
+          "rank": 46,
+          "ticker": "AAI",
+          "source": "https://stockanalysis.com/quote/asx/AAI/"
+        }
+      }
+    },
+    {
+      "id": "bluescope-steel-limited",
+      "name": "BlueScope Steel Limited",
+      "memberships": {
+        "AU": {
+          "rank": 47,
+          "ticker": "BSL",
+          "source": "https://stockanalysis.com/quote/asx/BSL/"
+        }
+      }
+    },
+    {
+      "id": "qantas-airways-limited",
+      "name": "Qantas Airways Limited",
+      "memberships": {
+        "AU": {
+          "rank": 48,
+          "ticker": "QAN",
+          "source": "https://stockanalysis.com/quote/asx/QAN/"
+        }
+      }
+    },
+    {
+      "id": "asx-limited",
+      "name": "ASX Limited",
+      "memberships": {
+        "AU": {
+          "rank": 49,
+          "ticker": "ASX",
+          "source": "https://stockanalysis.com/quote/asx/ASX/"
+        }
+      }
+    },
+    {
+      "id": "auckland-international-airport-limited",
+      "name": "Auckland International Airport Limited",
+      "memberships": {
+        "AU": {
+          "rank": 50,
+          "ticker": "AIA",
+          "source": "https://stockanalysis.com/quote/asx/AIA/"
+        }
+      }
+    },
+    {
+      "id": "xero-limited",
+      "name": "Xero Limited",
+      "memberships": {
+        "AU": {
+          "rank": 51,
+          "ticker": "XRO",
+          "source": "https://stockanalysis.com/quote/asx/XRO/"
+        }
+      }
+    },
+    {
+      "id": "meridian-energy-limited",
+      "name": "Meridian Energy Limited",
+      "memberships": {
+        "AU": {
+          "rank": 52,
+          "ticker": "MEZ",
+          "source": "https://stockanalysis.com/quote/asx/MEZ/"
+        }
+      }
+    },
+    {
+      "id": "the-lottery-corporation-limited",
+      "name": "The Lottery Corporation Limited",
+      "memberships": {
+        "AU": {
+          "rank": 53,
+          "ticker": "TLC",
+          "source": "https://stockanalysis.com/quote/asx/TLC/"
+        }
+      }
+    },
+    {
+      "id": "ramsay-health-care-limited",
+      "name": "Ramsay Health Care Limited",
+      "memberships": {
+        "AU": {
+          "rank": 54,
+          "ticker": "RHC",
+          "source": "https://stockanalysis.com/quote/asx/RHC/"
+        }
+      }
+    },
+    {
+      "id": "vicinity-centres",
+      "name": "Vicinity Centres",
+      "memberships": {
+        "AU": {
+          "rank": 55,
+          "ticker": "VCX",
+          "source": "https://stockanalysis.com/quote/asx/VCX/"
+        }
+      }
+    },
+    {
+      "id": "codan-limited",
+      "name": "Codan Limited",
+      "memberships": {
+        "AU": {
+          "rank": 56,
+          "ticker": "CDA",
+          "source": "https://stockanalysis.com/quote/asx/CDA/"
+        }
+      }
+    },
+    {
+      "id": "reece-limited",
+      "name": "Reece Limited",
+      "memberships": {
+        "AU": {
+          "rank": 57,
+          "ticker": "REH",
+          "source": "https://stockanalysis.com/quote/asx/REH/"
+        }
+      }
+    },
+    {
+      "id": "infratil-limited",
+      "name": "Infratil Limited",
+      "memberships": {
+        "AU": {
+          "rank": 58,
+          "ticker": "IFT",
+          "source": "https://stockanalysis.com/quote/asx/IFT/"
+        }
+      }
+    },
+    {
+      "id": "sonic-healthcare-limited",
+      "name": "Sonic Healthcare Limited",
+      "memberships": {
+        "AU": {
+          "rank": 59,
+          "ticker": "SHL",
+          "source": "https://stockanalysis.com/quote/asx/SHL/"
+        }
+      }
+    },
+    {
+      "id": "dpm-metals-inc",
+      "name": "DPM Metals Inc.",
+      "memberships": {
+        "AU": {
+          "rank": 60,
+          "ticker": "DPM",
+          "source": "https://stockanalysis.com/quote/asx/DPM/"
+        }
+      }
+    },
+    {
+      "id": "orica-limited",
+      "name": "Orica Limited",
+      "memberships": {
+        "AU": {
+          "rank": 61,
+          "ticker": "ORI",
+          "source": "https://stockanalysis.com/quote/asx/ORI/"
+        }
+      }
+    },
+    {
+      "id": "stockland",
+      "name": "Stockland",
+      "memberships": {
+        "AU": {
+          "rank": 62,
+          "ticker": "SGP",
+          "source": "https://stockanalysis.com/quote/asx/SGP/"
+        }
+      }
+    },
+    {
+      "id": "car-group-limited",
+      "name": "CAR Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 63,
+          "ticker": "CAR",
+          "source": "https://stockanalysis.com/quote/asx/CAR/"
+        }
+      }
+    },
+    {
+      "id": "cochlear-limited",
+      "name": "Cochlear Limited",
+      "memberships": {
+        "AU": {
+          "rank": 64,
+          "ticker": "COH",
+          "source": "https://stockanalysis.com/quote/asx/COH/"
+        }
+      }
+    },
+    {
+      "id": "technology-one-limited",
+      "name": "Technology One Limited",
+      "memberships": {
+        "AU": {
+          "rank": 65,
+          "ticker": "TNE",
+          "source": "https://stockanalysis.com/quote/asx/TNE/"
+        }
+      }
+    },
+    {
+      "id": "charter-hall-group",
+      "name": "Charter Hall Group",
+      "memberships": {
+        "AU": {
+          "rank": 66,
+          "ticker": "CHC",
+          "source": "https://stockanalysis.com/quote/asx/CHC/"
+        }
+      }
+    },
+    {
+      "id": "light-wonder-inc",
+      "name": "Light & Wonder, Inc.",
+      "memberships": {
+        "AU": {
+          "rank": 67,
+          "ticker": "LNW",
+          "source": "https://stockanalysis.com/quote/asx/LNW/"
+        }
+      }
+    },
+    {
+      "id": "the-gpt-group",
+      "name": "The GPT Group",
+      "memberships": {
+        "AU": {
+          "rank": 68,
+          "ticker": "GPT",
+          "source": "https://stockanalysis.com/quote/asx/GPT/"
+        }
+      }
+    },
+    {
+      "id": "genesis-minerals-limited",
+      "name": "Genesis Minerals Limited",
+      "memberships": {
+        "AU": {
+          "rank": 69,
+          "ticker": "GMD",
+          "source": "https://stockanalysis.com/quote/asx/GMD/"
+        }
+      }
+    },
+    {
+      "id": "nextdc-limited",
+      "name": "NEXTDC Limited",
+      "memberships": {
+        "AU": {
+          "rank": 70,
+          "ticker": "NXT",
+          "source": "https://stockanalysis.com/quote/asx/NXT/"
+        }
+      }
+    },
+    {
+      "id": "perseus-mining-limited",
+      "name": "Perseus Mining Limited",
+      "memberships": {
+        "AU": {
+          "rank": 71,
+          "ticker": "PRU",
+          "source": "https://stockanalysis.com/quote/asx/PRU/"
+        }
+      }
+    },
+    {
+      "id": "australian-foundation-investment-company-limited",
+      "name": "Australian Foundation Investment Company Limited",
+      "memberships": {
+        "AU": {
+          "rank": 72,
+          "ticker": "AFI",
+          "source": "https://stockanalysis.com/quote/asx/AFI/"
+        }
+      }
+    },
+    {
+      "id": "als-limited",
+      "name": "ALS Limited",
+      "memberships": {
+        "AU": {
+          "rank": 73,
+          "ticker": "ALQ",
+          "source": "https://stockanalysis.com/quote/asx/ALQ/"
+        }
+      }
+    },
+    {
+      "id": "ampol-limited",
+      "name": "Ampol Limited",
+      "memberships": {
+        "AU": {
+          "rank": 74,
+          "ticker": "ALD",
+          "source": "https://stockanalysis.com/quote/asx/ALD/"
+        }
+      }
+    },
+    {
+      "id": "sandfire-resources-limited",
+      "name": "Sandfire Resources Limited",
+      "memberships": {
+        "AU": {
+          "rank": 75,
+          "ticker": "SFR",
+          "source": "https://stockanalysis.com/quote/asx/SFR/"
+        }
+      }
+    },
+    {
+      "id": "mercury-nz-limited",
+      "name": "Mercury NZ Limited",
+      "memberships": {
+        "AU": {
+          "rank": 76,
+          "ticker": "MCY",
+          "source": "https://stockanalysis.com/quote/asx/MCY/"
+        }
+      }
+    },
+    {
+      "id": "tpg-telecom-limited",
+      "name": "TPG Telecom Limited",
+      "memberships": {
+        "AU": {
+          "rank": 77,
+          "ticker": "TPG",
+          "source": "https://stockanalysis.com/quote/asx/TPG/"
+        }
+      }
+    },
+    {
+      "id": "yancoal-australia-ltd",
+      "name": "Yancoal Australia Ltd",
+      "memberships": {
+        "AU": {
+          "rank": 78,
+          "ticker": "YAL",
+          "source": "https://stockanalysis.com/quote/asx/YAL/"
+        }
+      }
+    },
+    {
+      "id": "contact-energy-limited",
+      "name": "Contact Energy Limited",
+      "memberships": {
+        "AU": {
+          "rank": 79,
+          "ticker": "CEN",
+          "source": "https://stockanalysis.com/quote/asx/CEN/"
+        }
+      }
+    },
+    {
+      "id": "challenger-limited",
+      "name": "Challenger Limited",
+      "memberships": {
+        "AU": {
+          "rank": 80,
+          "ticker": "CGF",
+          "source": "https://stockanalysis.com/quote/asx/CGF/"
+        }
+      }
+    },
+    {
+      "id": "mineral-resources-limited",
+      "name": "Mineral Resources Limited",
+      "memberships": {
+        "AU": {
+          "rank": 81,
+          "ticker": "MIN",
+          "source": "https://stockanalysis.com/quote/asx/MIN/"
+        }
+      }
+    },
+    {
+      "id": "pls-group-limited",
+      "name": "PLS Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 82,
+          "ticker": "PLS",
+          "source": "https://stockanalysis.com/quote/asx/PLS/"
+        }
+      }
+    },
+    {
+      "id": "jb-hi-fi-limited",
+      "name": "JB Hi-Fi Limited",
+      "memberships": {
+        "AU": {
+          "rank": 83,
+          "ticker": "JBH",
+          "source": "https://stockanalysis.com/quote/asx/JBH/"
+        }
+      }
+    },
+    {
+      "id": "nexgen-energy-ltd",
+      "name": "NexGen Energy Ltd.",
+      "memberships": {
+        "AU": {
+          "rank": 84,
+          "ticker": "NXG",
+          "source": "https://stockanalysis.com/quote/asx/NXG/"
+        }
+      }
+    },
+    {
+      "id": "mirvac-group",
+      "name": "Mirvac Group",
+      "memberships": {
+        "AU": {
+          "rank": 85,
+          "ticker": "MGR",
+          "source": "https://stockanalysis.com/quote/asx/MGR/"
+        }
+      }
+    },
+    {
+      "id": "greatland-resources-limited",
+      "name": "Greatland Resources Limited",
+      "memberships": {
+        "AU": {
+          "rank": 86,
+          "ticker": "GGP",
+          "source": "https://stockanalysis.com/quote/asx/GGP/"
+        }
+      }
+    },
+    {
+      "id": "capstone-copper-corp",
+      "name": "Capstone Copper Corp.",
+      "memberships": {
+        "AU": {
+          "rank": 87,
+          "ticker": "CSC",
+          "source": "https://stockanalysis.com/quote/asx/CSC/"
+        }
+      }
+    },
+    {
+      "id": "argo-investments-limited",
+      "name": "Argo Investments Limited",
+      "memberships": {
+        "AU": {
+          "rank": 88,
+          "ticker": "ARG",
+          "source": "https://stockanalysis.com/quote/asx/ARG/"
+        }
+      }
+    },
+    {
+      "id": "ramelius-resources-limited",
+      "name": "Ramelius Resources Limited",
+      "memberships": {
+        "AU": {
+          "rank": 89,
+          "ticker": "RMS",
+          "source": "https://stockanalysis.com/quote/asx/RMS/"
+        }
+      }
+    },
+    {
+      "id": "capricorn-metals-ltd",
+      "name": "Capricorn Metals Ltd",
+      "memberships": {
+        "AU": {
+          "rank": 90,
+          "ticker": "CMM",
+          "source": "https://stockanalysis.com/quote/asx/CMM/"
+        }
+      }
+    },
+    {
+      "id": "cleanaway-waste-management-limited",
+      "name": "Cleanaway Waste Management Limited",
+      "memberships": {
+        "AU": {
+          "rank": 91,
+          "ticker": "CWY",
+          "source": "https://stockanalysis.com/quote/asx/CWY/"
+        }
+      }
+    },
+    {
+      "id": "dexus",
+      "name": "DEXUS",
+      "memberships": {
+        "AU": {
+          "rank": 92,
+          "ticker": "DXS",
+          "source": "https://stockanalysis.com/quote/asx/DXS/"
+        }
+      }
+    },
+    {
+      "id": "ansell-limited",
+      "name": "Ansell Limited",
+      "memberships": {
+        "AU": {
+          "rank": 93,
+          "ticker": "ANN",
+          "source": "https://stockanalysis.com/quote/asx/ANN/"
+        }
+      }
+    },
+    {
+      "id": "whitehaven-coal-limited",
+      "name": "Whitehaven Coal Limited",
+      "memberships": {
+        "AU": {
+          "rank": 94,
+          "ticker": "WHC",
+          "source": "https://stockanalysis.com/quote/asx/WHC/"
+        }
+      }
+    },
+    {
+      "id": "aurizon-holdings-limited",
+      "name": "Aurizon Holdings Limited",
+      "memberships": {
+        "AU": {
+          "rank": 95,
+          "ticker": "AZJ",
+          "source": "https://stockanalysis.com/quote/asx/AZJ/"
+        }
+      }
+    },
+    {
+      "id": "steadfast-group-limited",
+      "name": "Steadfast Group Limited",
+      "memberships": {
+        "AU": {
+          "rank": 96,
+          "ticker": "SDF",
+          "source": "https://stockanalysis.com/quote/asx/SDF/"
+        }
+      }
+    },
+    {
+      "id": "agl-energy-limited",
+      "name": "AGL Energy Limited",
+      "memberships": {
+        "AU": {
+          "rank": 97,
+          "ticker": "AGL",
+          "source": "https://stockanalysis.com/quote/asx/AGL/"
+        }
+      }
+    },
+    {
+      "id": "bendigo-and-adelaide-bank-limited",
+      "name": "Bendigo and Adelaide Bank Limited",
+      "memberships": {
+        "AU": {
+          "rank": 98,
+          "ticker": "BEN",
+          "source": "https://stockanalysis.com/quote/asx/BEN/"
+        }
+      }
+    },
+    {
+      "id": "dyno-nobel-limited",
+      "name": "Dyno Nobel Limited",
+      "memberships": {
+        "AU": {
+          "rank": 99,
+          "ticker": "DNL",
+          "source": "https://stockanalysis.com/quote/asx/DNL/"
+        }
+      }
+    },
+    {
+      "id": "atlas-arteria-limited",
+      "name": "Atlas Arteria Limited",
+      "memberships": {
+        "AU": {
+          "rank": 100,
+          "ticker": "ALX",
+          "source": "https://stockanalysis.com/quote/asx/ALX/"
+        }
+      }
+    },
+    {
+      "id": "vertex-pharmaceuticals",
+      "name": "Vertex Pharmaceuticals",
+      "memberships": {
+        "pharma": {
+          "rank": 12,
+          "ticker": "VRTX",
+          "source": "https://companiesmarketcap.com/vertex-pharmaceuticals/overview/"
+        }
+      }
+    },
+    {
+      "id": "sanofi",
+      "name": "Sanofi",
+      "memberships": {
+        "pharma": {
+          "rank": 13,
+          "ticker": "SNY",
+          "source": "https://companiesmarketcap.com/sanofi/overview/"
+        }
+      },
+      "newsroom": "https://www.sanofi.com/en/media-room/press-releases"
+    },
+    {
+      "id": "bristol-myers-squibb-company",
+      "name": "Bristol-Myers Squibb",
+      "memberships": {
+        "pharma": {
+          "rank": 14,
+          "ticker": "BMY",
+          "source": "https://companiesmarketcap.com/bristol-myers-squibb/overview/"
+        }
+      }
+    },
+    {
+      "id": "regeneron-pharmaceuticals",
+      "name": "Regeneron Pharmaceuticals",
+      "memberships": {
+        "pharma": {
+          "rank": 15,
+          "ticker": "REGN",
+          "source": "https://companiesmarketcap.com/regeneron-pharmaceuticals/overview/"
+        }
+      },
+      "newsroom": "https://investor.regeneron.com/news/press-releases"
+    },
+    {
+      "id": "gsk-plc",
+      "name": "GSK plc",
+      "memberships": {
+        "pharma": {
+          "rank": 16,
+          "ticker": "GSK",
+          "source": "https://companiesmarketcap.com/glaxo-smith-kline/overview/"
+        }
+      },
+      "newsroom": "https://www.gsk.com/en-gb/media/press-releases/"
+    },
+    {
+      "id": "moderna",
+      "name": "Moderna",
+      "memberships": {
+        "pharma": {
+          "rank": 17,
+          "ticker": "MRNA",
+          "source": "https://companiesmarketcap.com/moderna/overview/"
+        }
+      }
+    },
+    {
+      "id": "chugai-pharmaceutical-co-ltd",
+      "name": "Chugai Pharmaceutical",
+      "memberships": {
+        "pharma": {
+          "rank": 18,
+          "ticker": "4519.T",
+          "source": "https://companiesmarketcap.com/chugai-pharmaceutical/overview/"
+        }
+      },
+      "newsroom": "https://www.chugai-pharm.co.jp/english/news/"
+    },
+    {
+      "id": "merck-kgaa",
+      "name": "Merck KGaA",
+      "memberships": {
+        "pharma": {
+          "rank": 19,
+          "ticker": "MRK.DE",
+          "source": "https://companiesmarketcap.com/merck-kgaa/overview/"
+        }
+      }
+    },
+    {
+      "id": "argenx",
+      "name": "Argenx",
+      "memberships": {
+        "pharma": {
+          "rank": 20,
+          "ticker": "ARGX",
+          "source": "https://companiesmarketcap.com/argenx/overview/"
+        }
+      },
+      "newsroom": "https://argenx.com/news"
+    },
+    {
+      "id": "takeda-pharmaceutical-company-limited",
+      "name": "Takeda Pharmaceutical",
+      "memberships": {
+        "pharma": {
+          "rank": 21,
+          "ticker": "TAK",
+          "source": "https://companiesmarketcap.com/takeda-pharmaceutical/overview/"
+        }
+      },
+      "newsroom": "https://www.takeda.com/newsroom/press-releases/"
+    },
+    {
+      "id": "ucb",
+      "name": "UCB",
+      "memberships": {
+        "pharma": {
+          "rank": 22,
+          "ticker": "UCB.VI",
+          "source": "https://companiesmarketcap.com/ucb/overview/"
+        }
+      },
+      "newsroom": "https://www.ucb.com/newsroom/press-releases"
+    },
+    {
+      "id": "bayer",
+      "name": "Bayer",
+      "memberships": {
+        "pharma": {
+          "rank": 24,
+          "ticker": "BAYN.DE",
+          "source": "https://companiesmarketcap.com/bayer/overview/"
+        }
+      },
+      "newsroom": "https://www.bayer.com/en/about-us/explore-bayer/our-contributions/stories"
+    },
+    {
+      "id": "galderma-group",
+      "name": "Galderma Group",
+      "memberships": {
+        "pharma": {
+          "rank": 25,
+          "ticker": "GALD.SW",
+          "source": "https://companiesmarketcap.com/galderma-group/marketcap/"
+        }
+      },
+      "newsroom": "https://www.galderma.com/newsroom"
+    },
+    {
+      "id": "beone-medicines",
+      "name": "BeOne Medicines",
+      "memberships": {
+        "pharma": {
+          "rank": 26,
+          "ticker": "ONC",
+          "source": "https://companiesmarketcap.com/beigene/overview/"
+        }
+      }
+    },
+    {
+      "id": "sun-pharmaceutical",
+      "name": "Sun Pharmaceutical",
+      "memberships": {
+        "pharma": {
+          "rank": 27,
+          "ticker": "SUNPHARMA.NS",
+          "source": "https://companiesmarketcap.com/sun-pharmaceutical/marketcap/"
+        }
+      },
+      "newsroom": "https://sunpharma.com/media/"
+    },
+    {
+      "id": "jiangsu-hengrui-medicine",
+      "name": "Jiangsu Hengrui Medicine",
+      "memberships": {
+        "pharma": {
+          "rank": 28,
+          "ticker": "600276.SS",
+          "source": "https://companiesmarketcap.com/jiangsu-hengrui-medicine/overview/"
+        }
+      }
+    },
+    {
+      "id": "biogen",
+      "name": "Biogen",
+      "memberships": {
+        "pharma": {
+          "rank": 29,
+          "ticker": "BIIB",
+          "source": "https://companiesmarketcap.com/biogen/overview/"
+        }
+      }
+    },
+    {
+      "id": "teva-pharmaceutical-industries",
+      "name": "Teva Pharmaceutical Industries",
+      "memberships": {
+        "pharma": {
+          "rank": 30,
+          "ticker": "TEVA",
+          "source": "https://companiesmarketcap.com/teva-pharmaceutical-industries/overview/"
+        }
+      },
+      "newsroom": "https://www.tevapharm.com/news-and-media/latest-news/"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "memberships": {},
+      "ai": {
+        "provider": "OpenAI",
+        "products": "ChatGPT, OpenAI API",
+        "home": "https://openai.com/",
+        "status": "https://status.openai.com/"
+      }
+    },
+    {
+      "id": "baidu",
+      "name": "Baidu",
+      "memberships": {},
+      "ai": {
+        "provider": "Baidu",
+        "products": "ERNIE, Qianfan",
+        "home": "https://cloud.baidu.com/"
+      }
+    },
+    {
+      "id": "bytedance",
+      "name": "ByteDance",
+      "memberships": {},
+      "ai": {
+        "provider": "ByteDance",
+        "products": "Doubao, Seed, ModelArk",
+        "home": "https://seed.bytedance.com/"
+      }
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei",
+      "memberships": {},
+      "ai": {
+        "provider": "Huawei",
+        "products": "Pangu, ModelArts",
+        "home": "https://www.huaweicloud.com/"
+      }
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "memberships": {},
+      "ai": {
+        "provider": "xAI",
+        "products": "Grok, xAI API",
+        "home": "https://x.ai/",
+        "status": "https://status.x.ai/"
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "memberships": {},
+      "ai": {
+        "provider": "DeepSeek",
+        "products": "DeepSeek API",
+        "home": "https://api-docs.deepseek.com/",
+        "status": "https://status.deepseek.com/"
+      }
+    },
+    {
+      "id": "mistral-ai",
+      "name": "Mistral AI",
+      "memberships": {},
+      "ai": {
+        "provider": "Mistral AI",
+        "products": "Le Chat, La Plateforme, Codestral",
+        "home": "https://mistral.ai/",
+        "status": "https://status.mistral.ai/"
+      }
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "memberships": {},
+      "ai": {
+        "provider": "Cohere",
+        "products": "Command, Embed, Rerank",
+        "home": "https://cohere.com/",
+        "status": "https://status.cohere.com/"
+      }
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "memberships": {},
+      "ai": {
+        "provider": "Perplexity",
+        "products": "Sonar API, Perplexity AI",
+        "home": "https://www.perplexity.ai/",
+        "status": "https://status.perplexity.com/"
+      }
+    },
+    {
+      "id": "ai21",
+      "name": "AI21 Labs",
+      "memberships": {},
+      "ai": {
+        "provider": "AI21 Labs",
+        "products": "Jamba, AI21 Studio",
+        "home": "https://www.ai21.com/"
+      }
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot AI",
+      "memberships": {},
+      "ai": {
+        "provider": "Moonshot AI",
+        "products": "Kimi API",
+        "home": "https://platform.moonshot.ai/",
+        "status": "https://status.moonshot.cn/"
+      }
+    },
+    {
+      "id": "z-ai",
+      "name": "Z.ai",
+      "memberships": {},
+      "ai": {
+        "provider": "Z.ai",
+        "products": "GLM, Zhipu AI",
+        "home": "https://z.ai/"
+      }
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "memberships": {},
+      "ai": {
+        "provider": "MiniMax",
+        "products": "MiniMax API, Hailuo",
+        "home": "https://www.minimax.io/"
+      }
+    },
+    {
+      "id": "stability-ai",
+      "name": "Stability AI",
+      "memberships": {},
+      "ai": {
+        "provider": "Stability AI",
+        "products": "Stable Diffusion, Stable Audio",
+        "home": "https://platform.stability.ai/",
+        "status": "https://status.stability.ai/"
+      }
+    },
+    {
+      "id": "black-forest-labs",
+      "name": "Black Forest Labs",
+      "memberships": {},
+      "ai": {
+        "provider": "Black Forest Labs",
+        "products": "FLUX API",
+        "home": "https://bfl.ai/"
+      }
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "memberships": {},
+      "ai": {
+        "provider": "Runway",
+        "products": "Runway API, Gen-4",
+        "home": "https://dev.runwayml.com/"
+      }
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "memberships": {},
+      "ai": {
+        "provider": "ElevenLabs",
+        "products": "Speech, voice and audio API",
+        "home": "https://elevenlabs.io/",
+        "status": "https://status.elevenlabs.io/"
+      }
+    },
+    {
+      "id": "luma-ai",
+      "name": "Luma AI",
+      "memberships": {},
+      "ai": {
+        "provider": "Luma AI",
+        "products": "Dream Machine, Ray",
+        "home": "https://lumalabs.ai/"
+      }
+    },
+    {
+      "id": "adobe",
+      "name": "Adobe",
+      "memberships": {},
+      "ai": {
+        "provider": "Adobe",
+        "products": "Firefly Services",
+        "home": "https://developer.adobe.com/firefly-services/",
+        "status": "https://status.adobe.com/"
+      }
+    },
+    {
+      "id": "hugging-face",
+      "name": "Hugging Face",
+      "memberships": {},
+      "ai": {
+        "provider": "Hugging Face",
+        "products": "Inference Providers, Inference Endpoints",
+        "home": "https://huggingface.co/",
+        "status": "https://status.huggingface.co/"
+      }
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "memberships": {},
+      "ai": {
+        "provider": "Groq",
+        "products": "GroqCloud inference API",
+        "home": "https://groq.com/",
+        "status": "https://groqstatus.com/"
+      }
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "memberships": {},
+      "ai": {
+        "provider": "Cerebras",
+        "products": "Cerebras Inference",
+        "home": "https://inference.cerebras.ai/",
+        "status": "https://status.cerebras.ai/"
+      }
+    },
+    {
+      "id": "together-ai",
+      "name": "Together AI",
+      "memberships": {},
+      "ai": {
+        "provider": "Together AI",
+        "products": "Together Inference",
+        "home": "https://www.together.ai/",
+        "status": "https://status.together.ai/"
+      }
+    },
+    {
+      "id": "fireworks-ai",
+      "name": "Fireworks AI",
+      "memberships": {},
+      "ai": {
+        "provider": "Fireworks AI",
+        "products": "Fireworks Inference",
+        "home": "https://fireworks.ai/",
+        "status": "https://status.fireworks.ai/"
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "memberships": {},
+      "ai": {
+        "provider": "OpenRouter",
+        "products": "OpenRouter API",
+        "home": "https://openrouter.ai/",
+        "status": "https://status.openrouter.ai/"
+      }
+    },
+    {
+      "id": "deepgram",
+      "name": "Deepgram",
+      "memberships": {},
+      "ai": {
+        "provider": "Deepgram",
+        "products": "Speech-to-text, Aura",
+        "home": "https://deepgram.com/",
+        "status": "https://status.deepgram.com/"
+      }
+    },
+    {
+      "id": "assemblyai",
+      "name": "AssemblyAI",
+      "memberships": {},
+      "ai": {
+        "provider": "AssemblyAI",
+        "products": "Speech AI API",
+        "home": "https://www.assemblyai.com/",
+        "status": "https://status.assemblyai.com/"
+      }
+    },
+    {
+      "id": "fal-ai",
+      "name": "fal",
+      "memberships": {},
+      "ai": {
+        "provider": "fal",
+        "products": "fal.ai generative media API",
+        "home": "https://fal.ai/",
+        "status": "https://status.fal.ai/"
+      }
+    },
+    {
+      "id": "replicate",
+      "name": "Replicate",
+      "memberships": {},
+      "ai": {
+        "provider": "Replicate",
+        "products": "Prediction API",
+        "home": "https://replicate.com/",
+        "status": "https://replicatestatus.com/"
+      }
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "memberships": {},
+      "ai": {
+        "provider": "Databricks",
+        "products": "Mosaic AI, Foundation Model APIs",
+        "home": "https://www.databricks.com/product/machine-learning/foundation-model-apis",
+        "status": "https://status.databricks.com/"
+      }
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "memberships": {},
+      "ai": {
+        "provider": "Snowflake",
+        "products": "Cortex AI",
+        "home": "https://www.snowflake.com/en/product/features/cortex/",
+        "status": "https://status.snowflake.com/"
+      }
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "memberships": {},
+      "ai": {
+        "provider": "Midjourney",
+        "products": "Midjourney image and video models",
+        "home": "https://www.midjourney.com/"
+      }
+    },
+    {
+      "id": "kuaishou",
+      "name": "Kuaishou",
+      "memberships": {},
+      "ai": {
+        "provider": "Kuaishou",
+        "products": "Kling AI, Kling API",
+        "home": "https://klingai.com/"
+      }
+    },
+    {
+      "id": "ideogram",
+      "name": "Ideogram",
+      "memberships": {},
+      "ai": {
+        "provider": "Ideogram",
+        "products": "Ideogram API",
+        "home": "https://ideogram.ai/"
+      }
+    },
+    {
+      "id": "recraft",
+      "name": "Recraft",
+      "memberships": {},
+      "ai": {
+        "provider": "Recraft",
+        "products": "Recraft image API",
+        "home": "https://www.recraft.ai/"
+      }
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "memberships": {},
+      "ai": {
+        "provider": "Cloudflare",
+        "products": "Workers AI, AI Gateway",
+        "home": "https://developers.cloudflare.com/workers-ai/",
+        "status": "https://www.cloudflarestatus.com/"
+      }
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "memberships": {},
+      "ai": {
+        "provider": "Salesforce",
+        "products": "Agentforce, Models API",
+        "home": "https://developer.salesforce.com/docs/einstein/genai/overview",
+        "status": "https://status.salesforce.com/"
+      }
+    }
+  ]
+}
