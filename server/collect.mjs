@@ -1,7 +1,7 @@
 import { historyMs } from "./community-reports.mjs";
 import places from "../shared/places.json" with { type: "json" };
 import feeds from "../shared/feeds.json" with { type: "json" };
-import { readFeed } from "./feed.mjs";
+import { readFeed, RequestBudgetReached } from "./feed.mjs";
 
 import { matches } from "./match.mjs";
 import { snapshot, londonDay, sectorSource } from "./forecast.mjs";
@@ -76,27 +76,34 @@ export async function poll(db, registry, now, read, limit) {
   // Oldest due first within each pool. Separate slots keep search fallbacks from delaying status checks.
   const oldest = (a, b) =>
     (saved.get(a.id)?.due ?? 0) - (saved.get(b.id)?.due ?? 0);
-  const selection = [
-    ...due
-      .filter((s) => s.role === "service")
-      .sort(oldest)
-      .slice(0, 60),
-    ...due
-      .filter((s) => !["service", "fallback"].includes(s.role))
-      .sort(oldest)
-      .slice(0, 55),
-    ...due
-      .filter((s) => s.role === "fallback" && !s.countries.includes("WW"))
-      .sort(oldest)
-      .slice(0, 28),
-    ...due
-      .filter((s) => s.role === "fallback" && s.countries.includes("WW"))
-      .sort(oldest)
-      .slice(0, 12),
-  ].slice(0, limit);
-  let cursor = 0;
+  const pools = [
+    [60, due.filter((s) => s.role === "service")],
+    [55, due.filter((s) => !["service", "fallback"].includes(s.role))],
+    [
+      28,
+      due.filter((s) => s.role === "fallback" && !s.countries.includes("WW")),
+    ],
+    [
+      12,
+      due.filter((s) => s.role === "fallback" && s.countries.includes("WW")),
+    ],
+  ];
+  // Interleave each pool's oldest entries in proportion to its allocation.
+  // A small hosted batch still reaches both news and service sources.
+  const selection = pools
+    .flatMap(([capacity, sources]) =>
+      sources
+        .sort(oldest)
+        .slice(0, capacity)
+        .map((source, i) => ({ source, slot: i / capacity })),
+    )
+    .sort((a, b) => a.slot - b.slot)
+    .slice(0, limit)
+    .map((entry) => entry.source);
+  let cursor = 0,
+    exhausted = false;
   async function worker() {
-    while (cursor < selection.length) {
+    while (!exhausted && cursor < selection.length) {
       const source = selection[cursor++];
       if (pauses.has(host(source))) continue;
       let dueAt = now + source.interval * MIN,
@@ -119,6 +126,13 @@ export async function poll(db, registry, now, read, limit) {
         success = now;
         ok = 1;
       } catch (e) {
+        if (
+          e instanceof RequestBudgetReached ||
+          /too many subrequests/i.test(e?.message)
+        ) {
+          exhausted = true;
+          return; // Leave this source due, with its last known result intact.
+        }
         dueAt = Math.max(dueAt, e.retryAt || 0);
         if (e.retryAt && source.role === "fallback") {
           pauses.set(host(source), e.retryAt);

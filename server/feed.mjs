@@ -55,6 +55,27 @@ const secure = (url) => {
   }
 };
 
+export class RequestBudgetReached extends Error {}
+
+// Workers count each redirect as another outbound request. All four pollers
+// share this counter so concurrent requests cannot spend the same last slot.
+export function budgetedFeedFetch(maxRequests, fetcher = fetch) {
+  let remaining = maxRequests;
+  return async (url, options) => {
+    for (let redirects = 0; ; redirects++) {
+      if (remaining === 0) throw new RequestBudgetReached();
+      remaining--;
+      const response = await fetcher(url, { ...options, redirect: "manual" });
+      const location = response.headers.get("Location");
+      if (!location || ![301, 302, 303, 307, 308].includes(response.status))
+        return response;
+      await response.body?.cancel();
+      if (redirects >= 20) throw Error("Too many feed redirects");
+      url = new URL(location, url).href;
+    }
+  };
+}
+
 export async function readFeed(source, fetcher = fetch) {
   const r = await fetcher(source.url, {
     signal: AbortSignal.timeout(15000),

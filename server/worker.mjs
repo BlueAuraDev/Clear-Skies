@@ -1,4 +1,5 @@
 import { api } from "./api.mjs";
+import { budgetedFeedFetch, readFeed } from "./feed.mjs";
 import { collect } from "./collect.mjs";
 function database(d1) {
   return {
@@ -30,6 +31,12 @@ export default {
       : env.ASSETS.fetch(req);
   },
   scheduled(event, env, ctx) {
-    ctx.waitUntil(collect(database(env.DB), env));
+    const fetchFeed = budgetedFeedFetch(50);
+    ctx.waitUntil(
+      collect(database(env.DB), env, {
+        limit: 40,
+        read: (source) => readFeed(source, fetchFeed),
+      }),
+    );
   },
 };
