@@ -1,3 +1,4 @@
+import { suggestSource, reviewSources } from "./source-suggestions.mjs";
 import { localNotices } from "./local-notices.mjs";
 import { submitFeedback, reviewFeedback } from "./feedback.mjs";
 import {
@@ -17,6 +18,9 @@ export async function api(req, db, env = {}) {
     const data = await localNotices(path.slice("/api/local/".length), db);
     return data ? reply(data) : reply({}, 404);
   }
+  if (path === "/api/source-suggestions") return suggestSource(req, db);
+  if (path === "/api/admin/source-suggestions")
+    return reviewSources(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);
   if (path === "/api/feedback") return submitFeedback(req, db);
   if (path === "/api/admin/feedback")
     return reviewFeedback(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);

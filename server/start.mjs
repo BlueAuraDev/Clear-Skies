@@ -34,7 +34,14 @@ const server = http.createServer(async (req, res) => {
       for await (const chunk of req) {
         size += chunk.length;
         if (
-          size > (url.pathname === "/api/feedback" ? maxFeedbackBody : 2400)
+          size >
+          (url.pathname === "/api/feedback"
+            ? maxFeedbackBody
+            : url.pathname === "/api/source-suggestions"
+              ? 10000
+              : url.pathname === "/api/provider-requests"
+                ? 3600
+                : 2400)
         ) {
           res.writeHead(413).end();
           return;

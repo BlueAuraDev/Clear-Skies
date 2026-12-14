@@ -1,3 +1,4 @@
+import { SourceReview } from "./SourceReview";
 import { FeedbackInbox } from "./FeedbackInbox";
 import { useEffect, useState } from "react";
 import countries from "../shared/countries.json";
@@ -10,6 +11,7 @@ type Entry = {
   website: string;
   created: number;
   reviewed: number | null;
+  suggestedLinks?: string[];
   publishedWebsite: string | null;
   sector: string | null;
   provider_id: string | null;
@@ -62,6 +64,25 @@ function Review({
             {item.website}
           </a>
         </p>
+      )}
+      {!!item.suggestedLinks?.length && (
+        <div>
+          <strong>Suggested update links</strong>
+          <ul>
+            {item.suggestedLinks.map((url) => (
+              <li key={url}>
+                <a
+                  className="source-address"
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {url}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {status === "pending" ? (
         <form
@@ -138,6 +159,7 @@ export function ProviderAdmin({
   onPublish: () => void;
   coveragePanel: React.ReactNode;
 }) {
+  const [showSources, setShowSources] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
   const [draft, setDraft] = useState(""),
     [token, setToken] = useState(""),
@@ -309,6 +331,7 @@ export function ProviderAdmin({
                 setNotice("");
                 setError("");
                 setShowFeedback(false);
+                setShowSources(false);
                 setStatus("pending");
                 setPage(0);
               }}
@@ -319,6 +342,16 @@ export function ProviderAdmin({
           {data && coveragePanel}
           {data && (
             <div className="admin-feedback">
+              <button
+                className="pin"
+                aria-expanded={showSources}
+                onClick={() => setShowSources(!showSources)}
+              >
+                {showSources
+                  ? "Close update link suggestions"
+                  : "Review update link suggestions"}
+              </button>
+              {showSources && <SourceReview token={token} />}
               <button
                 className="pin"
                 aria-expanded={showFeedback}

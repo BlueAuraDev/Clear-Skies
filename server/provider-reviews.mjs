@@ -85,13 +85,19 @@ export async function providerReviews(req, db, token) {
     )
       return reply({}, 400);
     const records = await db.all(
-      `SELECT r.name,r.country,r.website,r.created,v.reviewed,v.sector,v.website AS publishedWebsite,v.provider_id
+      `SELECT r.name,r.country,r.website,r.created,v.reviewed,v.sector,v.website AS publishedWebsite,v.provider_id,
+      (SELECT json_group_array(DISTINCT s.proposed_url) FROM source_suggestions s WHERE s.kind='new' AND s.name=r.name COLLATE NOCASE AND s.country=r.country) AS suggestedLinks
       FROM provider_requests r LEFT JOIN provider_reviews v USING(name,country)
       WHERE coalesce(v.decision,'pending')=? ORDER BY coalesce(v.reviewed,r.created) DESC,r.name,r.country LIMIT 26 OFFSET ?`,
       status,
       page * 25,
     );
-    return reply({ requests: records.slice(0, 25), more: records.length > 25 });
+    return reply({
+      requests: records
+        .slice(0, 25)
+        .map((r) => ({ ...r, suggestedLinks: JSON.parse(r.suggestedLinks) })),
+      more: records.length > 25,
+    });
   }
   if (req.method !== "POST") return reply({}, 405, { Allow: "GET, POST" });
   const input = await readSubmission(req, 2200);

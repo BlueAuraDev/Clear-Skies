@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ListingStatus } from "./ListingStatus";
 import type { SharedIncident } from "./forecast-view";
 import type { Place, Row } from "./types";
@@ -23,6 +23,7 @@ export function saveHidden(ids: string[]) {
 }
 
 export function FeedSettings({
+  requestFocus,
   places,
   rows,
   incidents,
@@ -31,6 +32,7 @@ export function FeedSettings({
   pins,
   togglePin,
 }: {
+  requestFocus: boolean;
   places: Place[];
   rows: Map<string, Row>;
   incidents: SharedIncident[];
@@ -43,9 +45,13 @@ export function FeedSettings({
     [name, setName] = useState(""),
     [country, setCountry] = useState(""),
     [website, setWebsite] = useState(""),
+    [updateUrl, setUpdateUrl] = useState(""),
     [result, setResult] = useState(""),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
+  useEffect(() => {
+    if (requestFocus) document.getElementById("new-provider-name")?.focus();
+  }, [requestFocus]);
   const search = query.trim().toLowerCase();
   const saved = places.filter(
     (p) => pins.includes(p.id) && !hidden.includes(p.id),
@@ -82,7 +88,7 @@ export function FeedSettings({
       const res = await fetch("/api/provider-requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, country, website }),
+        body: JSON.stringify({ name, country, website, updateUrl }),
       });
       if (res.status === 429) {
         setResult("Several requests arrived at once. Try again in a minute.");
@@ -92,6 +98,7 @@ export function FeedSettings({
       setResult("Request received for " + name.trim() + ".");
       setName("");
       setWebsite("");
+      setUpdateUrl("");
       setCountry("");
     } catch {
       setResult(
@@ -243,6 +250,7 @@ export function FeedSettings({
                 Provider name
                 <input
                   required
+                  id="new-provider-name"
                   maxLength={120}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -274,9 +282,20 @@ export function FeedSettings({
                   onChange={(e) => setWebsite(e.target.value)}
                 />
               </label>
+              <label>
+                Suggested update link (optional)
+                <input
+                  type="url"
+                  pattern="https?://.+"
+                  maxLength={2000}
+                  placeholder="Status page, feed or official notices"
+                  value={updateUrl}
+                  onChange={(e) => setUpdateUrl(e.target.value)}
+                />
+              </label>
               <small>
-                This sends the provider name, coverage area and any website you
-                enter to the review team.
+                The review team checks the service and any proposed update
+                source.
               </small>
               <button
                 className="primary"

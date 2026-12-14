@@ -10,6 +10,7 @@ import {
   type SharedIncident,
 } from "./forecast-view";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
+import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { SourceTimeline } from "./SourceTimeline";
 import { LocalReports, areas as reportAreas } from "./LocalReports";
 import { AdminCoverage } from "./AdminCoverage";
@@ -330,6 +331,14 @@ function Detail({
         timezone={p.timezone}
         example={example}
       />
+      {!example && !standalone && (
+        <SourceSuggestion
+          key={p.id}
+          target={p.id}
+          name={p.name}
+          links={providerLinks(p, r)}
+        />
+      )}
       {!example && <CommunityReports id={p.id} timezone={p.timezone} />}
       <section>
         <h3>What’s being reported</h3>
@@ -602,7 +611,7 @@ function App() {
   const browse = /^#places(?:\?|$)/.test(pageHash),
     personal = /^#personal(?:\/|$)/.test(pageHash),
     about = pageHash === "#about",
-    manage = pageHash === "#providers",
+    manage = ["#providers", "#providers/request"].includes(pageHash),
     open = !!p || isGuide;
   const times = example ? Date.parse(view.at) : now;
   function toggleHidden(id: string) {
@@ -641,6 +650,7 @@ function App() {
           from === "#admin" ||
           reportAreas.some((a) => from === "#local/" + a.id) ||
           from === "#providers" ||
+          from === "#providers/request" ||
           from === "#about" ||
           /^#places(?:\?|$)/.test(from) ||
           /^#(?:companies|personal)(?:\/|$)/.test(from)
@@ -989,6 +999,7 @@ function App() {
         ) : manage ? (
           <>
             <FeedSettings
+              requestFocus={pageHash === "#providers/request"}
               places={allPlaces}
               rows={byId}
               incidents={incidents}

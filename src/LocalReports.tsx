@@ -1,3 +1,4 @@
+import { SourceSuggestion } from "./SourceSuggestion";
 import { useEffect, useState } from "react";
 import areas from "../shared/local-areas.json";
 export { areas };
@@ -139,6 +140,16 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
           ))}
         </ul>
       </details>
+      <SourceSuggestion
+        target={"local:" + area.id}
+        name={area.name + " local reports"}
+        links={area.sources
+          .flatMap((s) => [
+            { name: s.name, url: s.page || s.url },
+            { name: s.name + " · Update feed", url: s.url },
+          ])
+          .concat(items.map((i) => ({ name: i.title, url: i.url })))}
+      />
     </section>
   );
 }

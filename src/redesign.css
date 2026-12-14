@@ -1665,3 +1665,23 @@ dialog:has(.provider-sheet) {
   font-weight: 700;
   font-size: 1.4rem;
 }
+.source-suggestion {
+  padding: 1rem 0;
+}
+.source-suggestion summary {
+  cursor: pointer;
+  padding: 0.65rem 0;
+  font-weight: 650;
+}
+.source-suggestion form {
+  margin: 0.75rem 0;
+}
+.source-suggestion select,
+.source-suggestion textarea {
+  width: 100%;
+  max-width: 100%;
+}
+.source-address,
+.review-entry p {
+  overflow-wrap: anywhere;
+}

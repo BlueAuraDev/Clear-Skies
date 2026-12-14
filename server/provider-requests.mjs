@@ -1,8 +1,9 @@
+import { saveSuggestion } from "./source-suggestions.mjs";
 import { readSubmission, reply, validWebsite } from "./submissions.mjs";
 
 export async function providerRequest(req, db) {
   if (req.method !== "POST") return reply({}, 405, { Allow: "POST" });
-  const input = await readSubmission(req, 1800);
+  const input = await readSubmission(req, 3600);
   if (input instanceof Response) return input;
   const { body } = input;
   if (
@@ -15,6 +16,16 @@ export async function providerRequest(req, db) {
     website = body.website.trim();
   if (!name || name.length > 120 || website.length > 500) return reply({}, 400);
   if (website && !validWebsite(website)) return reply({}, 400);
+  if (body.updateUrl !== undefined && body.updateUrl !== "")
+    return saveSuggestion(db, {
+      target: "new:" + body.country + ":" + name.toLowerCase(),
+      name,
+      country: body.country,
+      website,
+      kind: "new",
+      proposed: body.updateUrl,
+      reason: "",
+    });
   const now = Date.now();
   const result = await db.run(
     "INSERT INTO provider_requests(name,country,website,created) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM provider_requests WHERE created>?) < 10 ON CONFLICT(name,country) DO NOTHING",
