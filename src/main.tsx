@@ -4,6 +4,13 @@ import {
   readHidden,
   saveHidden,
 } from "./FeedSettings";
+import {
+  currentRow,
+  sharedIncidents,
+  type SharedIncident,
+} from "./forecast-view";
+import { PersonalForecast, IncidentNote } from "./ForecastHome";
+import { SourceTimeline } from "./SourceTimeline";
 import { ProviderAdmin } from "./ProviderAdmin";
 import { CommunityReports } from "./CommunityReports";
 import { useEffect, useRef, useState } from "react";
@@ -28,6 +35,7 @@ import { CountryOverview, About } from "./CountryOverview";
 import { Disclosure } from "./Disclosure";
 import countries from "../shared/countries.json";
 import "./style.css";
+import "./redesign.css";
 
 const standalone = location.protocol === "file:";
 const key = "clear-skies.forecast.v3";
@@ -197,7 +205,12 @@ function Correction({ id }: { id: string }) {
             value={msg}
             onChange={(e) => setMsg(e.target.value)}
           />
-          <small>Leave out any personal details.</small>
+          <small>
+            {standalone
+              ? "This saves the provider ID and your note on this device."
+              : "This sends the provider ID and your note to Clear Skies."}{" "}
+            Leave out personal or account details.
+          </small>
           <button
             className="primary"
             disabled={!msg.trim() || state === "Saving…"}
@@ -218,6 +231,8 @@ function Detail({
   pinned,
   toggle,
   sectorNews,
+  incidents,
+  members,
 }: {
   p: Place;
   r: Row;
@@ -226,22 +241,36 @@ function Detail({
   pinned: boolean;
   toggle: () => void;
   sectorNews: Row["news"];
+  incidents: SharedIncident[];
+  members: Place[];
 }) {
   return (
     <>
-      <div className="detail-intro">
-        <Weather level={r.level} size={54} />
-        <div>
-          <div className="type">
-            {p.country} · {p.category}
+      <div className={"provider-hero tone" + r.level}>
+        <div className="detail-intro">
+          <Weather level={r.level} size={54} />
+          <div>
+            <div className="type">
+              {p.country} · {p.category}
+            </div>
+            <h2 id="dialog-title">{p.name}</h2>
           </div>
-          <h2 id="dialog-title">{p.name}</h2>
         </div>
-      </div>
-      <div className="inline-meta">
-        <span className={"pill p" + r.level}>{statusName(r.level)}</span>
-        <span className="coverage-label">{p.coverage}</span>
-        <span>{r.confidence}</span>
+        <div className="inline-meta">
+          <span className={"pill p" + r.level}>{statusName(r.level)}</span>
+          <span className="coverage-label">{p.coverage}</span>
+          <span>{r.confidence}</span>
+        </div>
+        {p.watch && (
+          <p className="notice">
+            Sector watch. There is no public service page for this sector.
+          </p>
+        )}
+        <p className="detail-lead">{r.summary}</p>
+        <p className="checked">
+          <Icon name="clock" />
+          {checked(r.checkedAt, now, p.timezone)}
+        </p>
       </div>
       {example ? (
         <p className="notice">Fictional replay · example sources</p>
@@ -250,17 +279,18 @@ function Detail({
           {pinned ? "Remove from My places" : "Pin to My places"}
         </button>
       )}
-      {!example && <CommunityReports id={p.id} timezone={p.timezone} />}
-      {p.watch && (
-        <p className="notice">
-          Sector watch. There is no public service page for this sector.
-        </p>
-      )}
-      <p className="detail-lead">{r.summary}</p>
-      <p className="checked">
-        <Icon name="clock" />
-        {checked(r.checkedAt, now, p.timezone)}
-      </p>
+
+      {incidents.map((i) => (
+        <IncidentNote
+          key={i.key}
+          incident={i}
+          places={members}
+          timezone={p.timezone}
+          replayFrame={
+            example ? Number(location.hash.split("/")[1]) : undefined
+          }
+        />
+      ))}
       {r.partial && (
         <p className="notice">
           The latest check is incomplete. See the sources below for their last
@@ -268,7 +298,7 @@ function Detail({
         </p>
       )}
       <section className="advice">
-        <h3>Can I use it today?</h3>
+        <h3>What this may mean for you</h3>
         <p>
           {r.use === "yes"
             ? "The source says you can use it."
@@ -284,12 +314,19 @@ function Detail({
         <p>{r.action}</p>
       </section>
       <section>
-        <h3>What has been reported</h3>
-        <p>{r.summary}</p>
+        <h3>Evidence and uncertainty</h3>
         {r.evidence && <Outside url={r.evidence}>{r.source}</Outside>}
         <h3>What isn’t known yet</h3>
         <p>{r.unknown}</p>
       </section>
+      <SourceTimeline
+        key={p.id}
+        row={r}
+        incidents={incidents}
+        timezone={p.timezone}
+        example={example}
+      />
+      {!example && <CommunityReports id={p.id} timezone={p.timezone} />}
       <section>
         <h3>What’s being reported</h3>
         {r.news.length ? (
@@ -413,7 +450,6 @@ function Detail({
       )}
       {!example && (
         <>
-          <History id={p.id} timezone={p.timezone} />
           <p>
             <a className="out" href="#personal">
               Am I affected? Free checks
@@ -461,35 +497,6 @@ function Guide() {
       </div>
     </>
   );
-}
-function History({ id, timezone }: { id: string; timezone: string }) {
-  const [entries, setEntries] = useState<
-    { observed: string; summary: string }[]
-  >([]);
-  useEffect(() => {
-    const c = new AbortController();
-    if (!standalone)
-      fetch("/api/history/" + encodeURIComponent(id), { signal: c.signal })
-        .then((r) => (r.ok ? r.json() : []))
-        .then((v) => {
-          if (Array.isArray(v)) setEntries(v);
-        })
-        .catch(() => {});
-    return () => c.abort();
-  }, [id]);
-  return entries.length ? (
-    <section>
-      <h3>Recent changes</h3>
-      <ul className="stories">
-        {entries.map((e) => (
-          <li key={e.observed}>
-            <small>{clockText(e.observed, timezone, true)}</small>
-            {e.summary}
-          </li>
-        ))}
-      </ul>
-    </section>
-  ) : null;
 }
 const livePlaces = places.filter((p) => !p.local),
   pinKey = "clear-skies.pinned";
@@ -562,13 +569,15 @@ function App() {
         (!example && p.country === "WW" && p.id.startsWith("WW:submitted-"))) &&
       (example || !hidden.includes(p.id)),
   );
-  const p = directory.find((p) =>
-    example
-      ? p.id === replayRoute?.[2]
-      : [p.id, p.uid, p.country === "GB" ? p.oldId : null].some(
-          (id) => id && hash === "#place/" + id,
-        ),
-  );
+  const p = allPlaces
+    .filter((p) => example || !hidden.includes(p.id))
+    .find((p) =>
+      example
+        ? p.id === replayRoute?.[2]
+        : [p.id, p.uid, p.country === "GB" ? p.oldId : null].some(
+            (id) => id && hash === "#place/" + id,
+          ),
+    );
   const admin = !standalone && hash === "#admin";
   const companiesView = /^#companies(?:\/|$)/.test(hash);
   const isGuide = hash === "#guide",
@@ -701,7 +710,15 @@ function App() {
     setLevel("all");
     setQuery("");
   }
-  const byId = new Map(view.rows.map((r) => [r.id, r]));
+  const byId = new Map(view.rows.map((r) => [r.id, currentRow(r, times)]));
+  const visible = allPlaces.filter((p) => example || !hidden.includes(p.id));
+  const incidents = sharedIncidents(visible, byId);
+  const shownIncidents = incidents.filter(
+    (i) =>
+      directory.some((p) => i.ids.includes(p.id)) ||
+      visible.some((p) => pins.includes(p.id) && i.ids.includes(p.id)),
+  );
+
   const filtered = directory.filter(
     (p) =>
       (area === "all" || p.country === area) &&
@@ -718,7 +735,7 @@ function App() {
         (p) =>
           p.country === "WW" && pins.includes(p.id) && !hidden.includes(p.id),
       );
-  const countryRows = view.rows.filter((r) =>
+  const countryRows = [...byId.values()].filter((r) =>
     directory.some((p) => p.id === r.id),
   );
   function changeCountry(code: string) {
@@ -791,7 +808,7 @@ function App() {
             <Mark />
             Clear Skies
           </a>
-          <nav aria-label="Main navigation">
+          <nav className="top-nav" aria-label="Main navigation">
             <a
               href="#"
               className={
@@ -817,7 +834,7 @@ function App() {
             <a href="#providers" className={manage ? "current" : ""}>
               Manage providers
             </a>
-            <a href="#guide">Weather guide</a>
+            <a href="#places">Browse</a>
             <a href="#about">About</a>
           </nav>
         </div>
@@ -879,27 +896,22 @@ function App() {
                   ))}
                 </div>
               </section>
-              {(pinned.length > 0 || pinnedCompanies.length > 0) && (
-                <section className="pinned">
-                  <h2>My places</h2>
-                  {pinned.length > 0 && cards(pinned)}
-                  {pinnedCompanies.length > 0 && (
-                    <ul>
-                      {pinnedCompanies.map((p) => (
-                        <li key={p.id}>
-                          <a
-                            href={
-                              "#companies/all?q=" + encodeURIComponent(p.name)
-                            }
-                          >
-                            {p.name}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
+              {!example && (
+                <PersonalForecast
+                  places={[...pinned, ...pinnedCompanies]}
+                  rows={byId}
+                  incidents={incidents}
+                />
               )}
+              {shownIncidents.map((i) => (
+                <IncidentNote
+                  key={i.key}
+                  incident={i}
+                  places={visible}
+                  pins={pins}
+                  replayFrame={example ? frame : undefined}
+                />
+              ))}
               <div className="country-summaries">
                 {countries
                   .filter((c) => selected.includes(c.code))
@@ -909,6 +921,7 @@ function App() {
                       code={c.code}
                       members={directory.filter((p) => p.country === c.code)}
                       rows={byId}
+                      incidents={incidents}
                       now={times}
                       drill={area + ":" + sector}
                       select={(id) => drill(c.code, id)}
@@ -952,36 +965,11 @@ function App() {
                 </>
               )}
             </div>
-            {view.groups
-              .filter((g) => selected.includes(g.country))
-              .map((g) => {
-                if (example || !hidden.length) return g;
-                const providers = g.providers.filter((v) =>
-                  directory.some(
-                    (p) => p.country === g.country && p.name === v.name,
-                  ),
-                );
-                return { ...g, providers, count: providers.length };
-              })
-              .filter((g) => g.count >= 3)
-              .map((g) => (
-                <div className="common" key={g.country + g.group}>
-                  <strong>
-                    {g.country} · {g.group} · {g.count} reports
-                  </strong>
-                  <p>{g.text}</p>
-                  <details>
-                    <summary>Provider updates</summary>
-                    {g.providers.map((v) => (
-                      <Outside key={v.name} url={v.url}>
-                        {v.name}
-                      </Outside>
-                    ))}
-                  </details>
-                </div>
-              ))}
             <section id="places">
               <div className="section-heading">
+                <a className="browse-companies" href="#companies">
+                  Browse companies &amp; AI <Icon name="arrow" />
+                </a>
                 <div className="title-line">
                   <h2 id="list-heading" tabIndex={-1}>
                     {example ? "Example places" : "All places"}
@@ -1050,7 +1038,9 @@ function App() {
                   if (!ps.length) return null;
                   const reveal = !!query || sector !== "all" || level !== "all";
                   const changing = (p: Place) =>
-                    ![0, -2].includes(byId.get(p.id)!.level);
+                    byId.get(p.id)!.level > 0 ||
+                    byId.get(p.id)!.level === -3 ||
+                    incidents.some((i) => i.ids.includes(p.id));
                   return (
                     <Disclosure
                       key={[
@@ -1088,9 +1078,7 @@ function App() {
                                 cards(quiet)
                               ) : (
                                 <Disclosure
-                                  title={
-                                    quiet.length + " without reported changes"
-                                  }
+                                  title={quiet.length + " other listings"}
                                   initial={false}
                                 >
                                   {cards(quiet)}
@@ -1158,6 +1146,23 @@ function App() {
           </>
         )}
       </main>
+      <nav className="mobile-tabs" aria-label="Mobile shortcuts">
+        {[
+          ["#", "layers", "Home"],
+          ["#providers", "pin", "My places"],
+          ["#places", "book", "Browse"],
+          ["#personal", "info", "Am I affected?"],
+        ].map(([url, icon, label]) => (
+          <a
+            key={url}
+            href={url}
+            aria-current={(hash || "#") === url ? "page" : undefined}
+          >
+            <Icon name={icon} size={21} />
+            {label}
+          </a>
+        ))}
+      </nav>
       <footer>
         <div className="wrap footer-row">
           <span>
@@ -1179,7 +1184,10 @@ function App() {
           if (e.target === dialog.current) close();
         }}
       >
-        <article className="dialog-card" key={hash}>
+        <article
+          className={"dialog-card" + (p ? " provider-sheet" : "")}
+          key={hash}
+        >
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
@@ -1194,6 +1202,8 @@ function App() {
               <FeedSettings
                 places={allPlaces}
                 hidden={hidden}
+                pins={pins}
+                togglePin={toggle}
                 toggle={toggleHidden}
               />
               {preferenceError && <p role="alert">{preferenceError}</p>}
@@ -1212,6 +1222,8 @@ function App() {
               example={example}
               pinned={pins.includes(p.id)}
               toggle={() => toggle(p.id)}
+              members={visible}
+              incidents={incidents.filter((i) => i.ids.includes(p.id))}
               sectorNews={view.sectorNews[p.country + ":" + p.sector] || []}
             />
           ) : null}

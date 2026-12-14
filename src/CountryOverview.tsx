@@ -3,22 +3,8 @@ import sectors from "../shared/sectors.json";
 import { Weather } from "./icons";
 import { clockText, statusName } from "./types";
 import type { Place, Row } from "./types";
-const symbols: Record<string, string> = {
-  energy: "ϟ",
-  water: "≈",
-  finance: "£",
-  government: "⚖",
-  health: "✚",
-  communications: "◉",
-  transport: "⇄",
-  food: "♧",
-  emergency: "✦",
-  nuclear: "⚛",
-  chemicals: "⬡",
-  defence: "⛨",
-  space: "✧",
-  retail: "▤",
-};
+import { useState } from "react";
+import type { SharedIncident } from "./forecast-view";
 export function CountryOverview({
   code,
   members,
@@ -26,6 +12,7 @@ export function CountryOverview({
   now,
   drill,
   select,
+  incidents,
 }: {
   code: string;
   members: Place[];
@@ -33,81 +20,111 @@ export function CountryOverview({
   now: number;
   drill: string;
   select: (sector: string) => void;
+  incidents: SharedIncident[];
 }) {
+  const [expanded, setExpanded] = useState(false);
   const country = countries.find((c) => c.code === code)!;
-  const values = members.map((p) => rows.get(p.id)!.level);
-  const overall = values.some((v) => v >= 0)
-    ? Math.max(...values)
-    : values.includes(-1)
-      ? -1
-      : values.includes(-3)
-        ? -3
-        : values.includes(-2)
-          ? -2
-          : -4;
-  const direct = members.filter((p) =>
-    ["Service feed and news", "Official page and news"].includes(p.coverage),
-  ).length;
+  const tiles = sectors
+    .map((s) => {
+      const places = members.filter((p) => p.sector === s.id);
+      const levels = places.map((p) => rows.get(p.id)!.level);
+      const shared = incidents.filter((i) =>
+        places.some((p) => i.ids.includes(p.id)),
+      );
+      const own = places.filter(
+        (p) =>
+          rows.get(p.id)!.level > 0 &&
+          !shared.some(
+            (i) => i.ids.includes(p.id) && i.url === rows.get(p.id)!.evidence,
+          ),
+      );
+      const reports = own.length + shared.length;
+      const level = Math.max(-4, ...levels, ...shared.map((i) => i.level));
+      const pending = levels.filter((n) => n === -1).length;
+      return {
+        id: s.id,
+        name: s.name,
+        count: places.length,
+        level,
+        active: reports > 0 || levels.includes(-3),
+        detail: reports
+          ? reports + (reports === 1 ? " report" : " reports")
+          : levels.includes(-3)
+            ? "Local notices"
+            : pending
+              ? pending + " awaiting checks"
+              : levels.includes(0)
+                ? "Checked clear"
+                : levels.includes(-2)
+                  ? "Quiet news coverage"
+                  : "Information only",
+      };
+    })
+    .filter((s) => s.count);
+  const maximum = Math.max(-4, ...tiles.map((t) => t.level));
+  const highest =
+    maximum <= 0 && members.some((p) => rows.get(p.id)?.level === -3)
+      ? -3
+      : maximum;
+  const active = tiles.filter((t) => t.active);
+  const counts = [
+    ["checked clear", 0],
+    ["quiet news coverage", -2],
+    ["awaiting checks", -1],
+    ["local notices", -3],
+    ["information only", -4],
+  ] as const;
+  const breakdown = counts
+    .map(([label, level]) => ({
+      label,
+      count: members.filter((p) => rows.get(p.id)?.level === level).length,
+    }))
+    .filter((x) => x.count)
+    .map((x) => x.count + " " + x.label)
+    .join(" · ");
   return (
-    <article className="country-card" data-country={code}>
+    <article
+      className={"country-card" + (expanded ? " sectors-expanded" : "")}
+      data-country={code}
+    >
       <div className="country-header">
         <div>
           <h2>{country.name}</h2>
           <time>Local time · {clockText(now, country.timezone)}</time>
         </div>
-        <Weather level={overall} size={32} />
+        <Weather level={highest} size={32} />
       </div>
-      <div className={"pill p" + overall}>
-        {overall === 0 ? "Clear in checked services" : statusName(overall)}
+      <div className={"pill p" + highest}>
+        {highest === 0 ? "Clear in checked services" : statusName(highest)}
       </div>
       <p className="scope-count">
-        {direct} with a service feed or official page ·{" "}
-        {members.filter((p) => p.coverage === "News only").length} news only
+        {breakdown || members.length + " listed places"}
       </p>
       <div className="sector-grid">
-        {sectors
-          .filter(
-            (s) => s.id !== "retail" || members.some((p) => p.sector === s.id),
-          )
-          .map((s) => {
-            const ps = members.filter((p) => p.sector === s.id),
-              vs = ps.map((p) => rows.get(p.id)!.level),
-              counts = [4, 3, 2, 1].flatMap((l) =>
-                vs.includes(l)
-                  ? [vs.filter((v) => v === l).length + " " + statusName(l)]
-                  : [],
-              );
-            const pending = vs.filter((x) => x === -1).length,
-              notes = vs.filter((x) => x === -3).length;
-            const detail = counts.length
-              ? counts.join(" · ")
-              : !ps.length
-                ? "0 places"
-                : ps.length +
-                  (ps.length === 1 ? " place · " : " places · ") +
-                  (notes
-                    ? notes + " with notices"
-                    : pending
-                      ? pending + " awaiting checks"
-                      : vs.every((v) => v === -4)
-                        ? "information only"
-                        : "no recent reports");
-            return (
-              <button
-                key={s.id}
-                className={counts.length ? "has-reports" : ""}
-                aria-controls="places"
-                aria-expanded={drill === code + ":" + s.id}
-                aria-pressed={drill === code + ":" + s.id}
-                onClick={() => select(s.id)}
-              >
-                <span aria-hidden="true">{symbols[s.id]}</span>
-                <strong>{s.name}</strong>
-                <small>{detail}</small>
-              </button>
-            );
-          })}
+        {tiles.map((s) => (
+          <button
+            key={s.id}
+            className={s.active ? "has-reports" : "other-sector"}
+            aria-controls="places"
+            aria-pressed={drill === code + ":" + s.id}
+            onClick={() => select(s.id)}
+          >
+            <strong>{s.name}</strong>
+            <small>{s.detail}</small>
+          </button>
+        ))}
       </div>
+      {tiles.length > active.length && (
+        <button
+          className="sector-toggle"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded
+            ? "Show reported sectors"
+            : "View all " + tiles.length + " sectors"}
+        </button>
+      )}
     </article>
   );
 }

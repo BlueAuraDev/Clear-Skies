@@ -127,6 +127,11 @@ function ReportFormAndHistory({
             </option>
           ))}
         </select>
+        <small>
+          Submitting sends the provider, issue category and a random submission
+          ID to Clear Skies. The category and report time appear in community
+          history.
+        </small>
         <button className="primary" disabled={!category || busy}>
           {busy ? "Submitting…" : "Submit self-report"}
         </button>

@@ -1,0 +1,17 @@
+import type { Place, Row } from "../src/types";
+export type SharedIncident = {
+  key: string;
+  title: string;
+  summary: string;
+  source: string;
+  url: string;
+  checkedAt: string;
+  level: number;
+  ids: string[];
+  relationship?: string;
+  aggregate?: boolean;
+};
+export function sharedIncidents(
+  places: Place[],
+  rows: Map<string, Row>,
+): SharedIncident[];

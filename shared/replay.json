@@ -419,27 +419,35 @@
           "id": "example-0",
           "country": "GB",
           "level": 2,
-          "summary": "Willow Pay reports part of the service may be unavailable.",
+          "summary": "Example Payments Network reports part of the service may be unavailable.",
           "unknown": "It is unclear how widely this affects people.",
           "action": "Check the latest service update before trying again.",
           "use": "partly",
           "confidence": "Stated by the service",
           "checkedAt": "2026-12-11T09:20:00.000Z",
-          "source": "Willow Pay",
+          "source": "Example Payments Network",
           "news": [
             {
               "title": "Some payments may be delayed",
-              "source": "Willow Pay",
+              "source": "Example Payments Network",
               "date": "2026-12-11T09:20:00.000Z",
               "url": "#replay-provider"
             }
           ],
           "sources": [
             {
-              "name": "Willow Pay status",
+              "name": "Example Payments Network",
               "url": "#replay-provider",
               "kind": "status",
               "ok": true,
+              "feedUrl": "#replay-provider",
+              "updates": [
+                {
+                  "title": "Some payments may be delayed",
+                  "date": "2026-12-11T09:20:00.000Z",
+                  "url": "#replay-provider"
+                }
+              ],
               "checkedAt": "2026-12-11T09:20:00.000Z",
               "attribution": ""
             }
@@ -451,27 +459,35 @@
           "id": "example-1",
           "country": "GB",
           "level": 2,
-          "summary": "Meadow Pay reports part of the service may be unavailable.",
+          "summary": "Example Payments Network reports part of the service may be unavailable.",
           "unknown": "It is unclear how widely this affects people.",
           "action": "Check the latest service update before trying again.",
           "use": "partly",
           "confidence": "Stated by the service",
           "checkedAt": "2026-12-11T09:20:00.000Z",
-          "source": "Meadow Pay",
+          "source": "Example Payments Network",
           "news": [
             {
               "title": "Some payments may be delayed",
-              "source": "Meadow Pay",
+              "source": "Example Payments Network",
               "date": "2026-12-11T09:20:00.000Z",
               "url": "#replay-provider"
             }
           ],
           "sources": [
             {
-              "name": "Meadow Pay status",
+              "name": "Example Payments Network",
               "url": "#replay-provider",
               "kind": "status",
               "ok": true,
+              "feedUrl": "#replay-provider",
+              "updates": [
+                {
+                  "title": "Some payments may be delayed",
+                  "date": "2026-12-11T09:20:00.000Z",
+                  "url": "#replay-provider"
+                }
+              ],
               "checkedAt": "2026-12-11T09:20:00.000Z",
               "attribution": ""
             }
@@ -483,27 +499,35 @@
           "id": "example-2",
           "country": "GB",
           "level": 2,
-          "summary": "Harbour Pay reports part of the service may be unavailable.",
+          "summary": "Example Payments Network reports part of the service may be unavailable.",
           "unknown": "It is unclear how widely this affects people.",
           "action": "Check the latest service update before trying again.",
           "use": "partly",
           "confidence": "Stated by the service",
           "checkedAt": "2026-12-11T09:20:00.000Z",
-          "source": "Harbour Pay",
+          "source": "Example Payments Network",
           "news": [
             {
               "title": "Some payments may be delayed",
-              "source": "Harbour Pay",
+              "source": "Example Payments Network",
               "date": "2026-12-11T09:20:00.000Z",
               "url": "#replay-provider"
             }
           ],
           "sources": [
             {
-              "name": "Harbour Pay status",
+              "name": "Example Payments Network",
               "url": "#replay-provider",
               "kind": "status",
               "ok": true,
+              "feedUrl": "#replay-provider",
+              "updates": [
+                {
+                  "title": "Some payments may be delayed",
+                  "date": "2026-12-11T09:20:00.000Z",
+                  "url": "#replay-provider"
+                }
+              ],
               "checkedAt": "2026-12-11T09:20:00.000Z",
               "attribution": ""
             }
@@ -585,8 +609,8 @@
       },
       "groups": [
         {
-          "group": "Payments",
           "country": "GB",
+          "group": "Some payments may be delayed",
           "count": 3,
           "providers": [
             {
@@ -602,7 +626,8 @@
               "url": "#replay-provider"
             }
           ],
-          "text": "Several services may be affected by a shared provider."
+          "text": "Example Payments Network reports part of the service may be unavailable.",
+          "evidence": "#replay-provider"
         }
       ],
       "sectorNews": {}

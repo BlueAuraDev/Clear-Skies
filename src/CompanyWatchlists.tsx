@@ -201,6 +201,9 @@ export function CompanyWatchlists({
               >
                 {pinned ? "Remove from My places" : "Pin to My places"}
               </button>
+              <a className="out" href={"#place/WW:" + c.id}>
+                Provider details and source timeline
+              </a>
               <CommunityReports id={"WW:" + c.id} timezone="UTC" />
               {c.sectorWatch && (
                 <p>

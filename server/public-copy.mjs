@@ -1,3 +1,4 @@
+import { sharedIncidents } from "../shared/incidents.mjs";
 export const banned =
   /\b(?:hack(?:s|ed|ers?|ing)?|breach(?:es|ed|ing)?|attack(?:s|ed|ers?|ing)?|stolen)\b/i;
 export function blank(p) {
@@ -75,24 +76,24 @@ export function describe(report, source) {
   };
 }
 export function commonNotes(places, rows) {
-  const active = new Set(
-    rows.filter((r) => r.level > 0 && !r.partial).map((r) => r.id),
+  const incidents = sharedIncidents(
+    places,
+    new Map(rows.map((r) => [r.id, r])),
   );
-  const groups = new Map();
-  for (const p of places.filter((p) => active.has(p.id)))
-    for (const group of p.groups) {
-      const key = p.country + "|" + group;
-      const list = groups.get(key) || [];
-      list.push(p);
-      groups.set(key, list);
-    }
-  return [...groups]
-    .filter(([, ps]) => ps.length >= 3)
-    .map(([group, ps]) => ({
-      group: group.split("|")[1],
-      country: ps[0].country,
-      count: ps.length,
-      providers: ps.map((p) => ({ name: p.name, url: p.status || p.website })),
-      text: "Several services may be affected by a shared provider.",
-    }));
+  return incidents.flatMap((i) => {
+    const members = places.filter((p) => i.ids.includes(p.id));
+    return [...new Set(members.map((p) => p.country))].map((country) => {
+      const providers = members
+        .filter((p) => p.country === country)
+        .map((p) => ({ name: p.name, url: p.status || p.website }));
+      return {
+        country,
+        group: i.title,
+        count: providers.length,
+        providers,
+        text: i.summary,
+        evidence: i.url,
+      };
+    });
+  });
 }

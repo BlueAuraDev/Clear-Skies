@@ -24,10 +24,14 @@ export function FeedSettings({
   places,
   hidden,
   toggle,
+  pins,
+  togglePin,
 }: {
   places: Place[];
   hidden: string[];
   toggle: (id: string) => void;
+  pins: string[];
+  togglePin: (id: string) => void;
 }) {
   const [query, setQuery] = useState(""),
     [name, setName] = useState(""),
@@ -75,7 +79,10 @@ export function FeedSettings({
   return (
     <>
       <h2 id="dialog-title">Manage providers</h2>
-      <p>Choose which providers appear in your feed on this device.</p>
+      <p>
+        Your pins and hidden providers are saved on this device. Search to add a
+        provider to My places, hide it, or restore it.
+      </p>
       <label className="provider-field">
         Find a provider to hide or restore
         <input
@@ -85,6 +92,29 @@ export function FeedSettings({
           placeholder="Provider name"
         />
       </label>
+      {!search && pins.length > 0 && (
+        <section>
+          <h3>My places</h3>
+          <ul className="provider-choices">
+            {places
+              .filter((p) => pins.includes(p.id) && !hidden.includes(p.id))
+              .map((p) => (
+                <li key={p.id}>
+                  <a className="out" href={"#place/" + p.id}>
+                    {p.name} · {p.country}
+                  </a>
+                  <button
+                    className="pin"
+                    onClick={() => togglePin(p.id)}
+                    aria-label={"Unpin " + p.name}
+                  >
+                    Unpin
+                  </button>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
       <h3>{search ? "Matching providers" : "Hidden providers"}</h3>
       {!matches.length && (
         <p>
@@ -99,6 +129,21 @@ export function FeedSettings({
               <span>
                 {p.name} <small>· {p.country}</small>
               </span>
+              {!isHidden && (
+                <button
+                  className="pin"
+                  aria-pressed={pins.includes(p.id)}
+                  aria-label={
+                    (pins.includes(p.id) ? "Unpin " : "Pin ") +
+                    p.name +
+                    " · " +
+                    p.country
+                  }
+                  onClick={() => togglePin(p.id)}
+                >
+                  {pins.includes(p.id) ? "Unpin" : "Pin"}
+                </button>
+              )}
               <button
                 className="pin"
                 aria-label={
@@ -169,6 +214,10 @@ export function FeedSettings({
                 onChange={(e) => setWebsite(e.target.value)}
               />
             </label>
+            <small>
+              This sends the provider name, coverage area and any website you
+              enter to the review team.
+            </small>
             <button
               className="primary"
               disabled={busy || !name.trim() || !country}

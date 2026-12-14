@@ -23,7 +23,7 @@ const dest =
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(base);
-    await page.waitForSelector(".card");
+    await page.waitForSelector(".country-card");
     assert.equal(await page.locator(".country-card").count(), 3);
     await page
       .getByRole("link", { name: "Companies & AI", exact: true })
@@ -167,7 +167,7 @@ const dest =
       () => document.activeElement?.getAttribute("data-place") === "monzo",
     );
     await page.reload();
-    await page.waitForSelector(".card");
+    await page.waitForSelector(".country-card");
     assert.equal(
       await page.locator(".card").first().getAttribute("data-place"),
       "monzo",
@@ -263,7 +263,7 @@ const dest =
     }
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(base);
-    await page.waitForSelector(".card");
+    await page.waitForSelector(".country-card");
     await page.evaluate(() => (document.documentElement.style.zoom = "200%"));
     assert.ok(
       await page.evaluate(
@@ -294,7 +294,7 @@ const dest =
     );
     await context.setOffline(true);
     await page.reload();
-    await page.locator(".card").first().waitFor();
+    await page.locator(".country-card").first().waitFor();
     assert.equal(await page.locator(".country-card").count(), 3);
     // A fixed offline timestamp tests local dates and half-hour offsets independently of live reports.
     const fixture = require("../shared/first-forecast.json"),
@@ -303,7 +303,10 @@ const dest =
     await page.evaluate(
       ({ fixture, stamp }) => {
         fixture.at = stamp;
-        for (const r of fixture.rows) r.checkedAt = stamp;
+        for (const r of fixture.rows) {
+          r.checkedAt = stamp;
+          for (const source of r.sources) source.checkedAt = stamp;
+        }
         localStorage.setItem(
           "clear-skies.forecast.v3",
           JSON.stringify(fixture),

@@ -72,7 +72,7 @@ test("ambiguous names need company context", () => {
     assert.equal(matches(p, { title: yes }), true, yes);
   }
 });
-test("all five example levels use the production rules, with a common provider note only at three places", () => {
+test("all five example levels use the production rules, and group listings with the same published incident", () => {
   assert.deepEqual(
     replay.frames.map((f) => f.rows[0].level),
     [0, 1, 2, 3, 4],
@@ -81,7 +81,7 @@ test("all five example levels use the production rules, with a common provider n
   assert.equal(replay.frames[2].groups[0].providers.length, 3);
   assert.equal(
     commonNotes(replay.places, replay.frames[2].rows.slice(0, 2)).length,
-    0,
+    1,
   );
 });
 test("templates, fixtures, fallbacks and emitted forecast copy pass the wording filter", () => {

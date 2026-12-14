@@ -65,6 +65,12 @@ for (let level = 0; level < 5; level++) {
       name: level === 1 ? "Example News" : p.name,
       kind: level === 1 ? "news" : "company",
     };
+    if (level === 2 && p.country === "GB") {
+      source.name = "Example Payments Network";
+      checks[i].source.name = source.name;
+      checks[i].source.url = "#replay-provider";
+      checks[i].data.items = [{ url: "#replay-provider", title, date: at }];
+    }
     signals.push({
       source,
       success: now,
