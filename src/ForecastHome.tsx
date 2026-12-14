@@ -1,5 +1,5 @@
 import { savedPlacesStatus } from "../shared/incidents.mjs";
-import { ProviderSearch } from "./ProviderSearch";
+import { serviceInfo } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import type { Place, Row } from "./types";
 import { clockText } from "./types";
@@ -10,14 +10,8 @@ export function PersonalForecast({
   places,
   rows,
   incidents,
-  companyListFor,
-  providers,
-  addProvider,
 }: {
   places: Place[];
-  providers: Place[];
-  addProvider: (id: string) => void;
-  companyListFor: (id: string) => string;
   rows: Map<string, Row>;
   incidents: SharedIncident[];
 }) {
@@ -37,7 +31,7 @@ export function PersonalForecast({
         </span>
         <div>
           <p className="eyebrow">
-            {places.length ? "My places · Overall status" : "My places"}
+            {places.length ? "My services · Overall status" : "My services"}
           </p>
           <h2>
             {places.length > 0 && (
@@ -66,32 +60,23 @@ export function PersonalForecast({
           )}
         </div>
       </div>
-      <ProviderSearch
-        providers={providers}
-        pins={places.map((p) => p.id)}
-        add={addProvider}
-      />
       {places.length > 0 && (
         <div className="my-links">
           {sorted.map((p) => (
             <a
               key={p.id}
-              aria-label={p.name}
+              aria-label={serviceInfo(p).name}
               aria-describedby={"pin-status-" + p.id}
               className="my-chip card"
               data-place={p.id}
-              href={
-                p.country === "WW" && !p.id.startsWith("WW:submitted-")
-                  ? "#companies/all?" +
-                    new URLSearchParams({
-                      q: p.name,
-                      list: companyListFor(p.id),
-                    })
-                  : "#place/" + p.id
-              }
+              href={"#place/" + p.id}
             >
-              <span>{p.name}</span>
-              {p.sector === "energy" && <small>{listingScope(p)}</small>}
+              <span>{serviceInfo(p).name}</span>
+              <small>
+                {p.sector === "energy"
+                  ? listingScope(p)
+                  : serviceInfo(p).category}
+              </small>
               <small id={"pin-status-" + p.id}>
                 {incidents.some((i) => i.ids.includes(p.id)) &&
                 rows.get(p.id)!.level <= 0
@@ -102,13 +87,6 @@ export function PersonalForecast({
           ))}
         </div>
       )}
-      <a className="home-company-lists" href="#companies">
-        Company lists <Icon name="arrow" />
-      </a>
-      <a className="verdict-link" href="#providers">
-        {places.length ? "Edit my places" : "Choose my places"}{" "}
-        <Icon name="arrow" />
-      </a>
     </section>
   );
 }

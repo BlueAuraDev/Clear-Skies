@@ -12,6 +12,7 @@ async function check(browser, width) {
   });
   try {
     const page = await context.newPage();
+    page.setDefaultTimeout(9000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(base);
@@ -21,95 +22,103 @@ async function check(browser, width) {
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
     assert(await page.evaluate(() => !!navigator.serviceWorker.controller));
-    const input = page.getByRole("combobox", { name: "Add a provider" });
-    await input.fill("eon");
-    const eon = page.getByRole("option", { name: /E.ON Next/ });
-    if (width === 390) await eon.tap();
-    else await eon.click();
-    await page
-      .locator("#my-places")
-      .getByRole("link", { name: "E.ON Next", exact: true })
-      .waitFor();
-    await input.fill("E.ON");
-    await input.press("ArrowDown");
-    await input.press("Enter");
-    await page.getByText("E.ON Next is already in My places.").waitFor();
-    await input.fill("AARNet");
-    await page
-      .getByText("No matching provider for your selected countries.")
-      .waitFor();
-    await page.reload();
-    await page
-      .locator("#my-places")
-      .getByRole("link", { name: "E.ON Next", exact: true })
-      .waitFor();
-    const uk = page.locator(".country-card[data-country=GB]");
-    if (width === 390) await uk.getByRole("button", { name: /View all .* sectors/ }).click();
-    await uk.getByRole("button", { name: /^Energy/ }).click();
-    assert.equal(
-      await page.getByLabel("Country or coverage").inputValue(),
-      "GB",
-    );
-    assert.equal(
-      await page
-        .getByRole("combobox", { name: "Sector", exact: true })
-        .inputValue(),
-      "energy",
-    );
-    const onHome = (name) =>
-      page.getByRole("checkbox", {
-        name: "Show " + name + " on Home",
+    const directory = page.locator(".service-directory");
+    const savedServices = page.locator("#my-places");
+    const search = directory.getByRole("searchbox");
+    const country = page.getByRole("combobox", {
+      name: "Country",
+      exact: true,
+    });
+    const sector = directory.getByRole("combobox", {
+      name: "Sector",
+      exact: true,
+    });
+    const initial = directory.getByLabel("Browse A–Z");
+    const save = (name) =>
+      directory.getByRole("checkbox", {
+        name: "Save " + name + " to My services",
         exact: true,
       });
-    await onHome("Cadent Gas").check();
-    await onHome("EDF (supplier)").check();
-    assert(await onHome("E.ON Next").isChecked());
-    await page
-      .getByRole("link", { name: "View my selections on Home" })
-      .click();
-    await page.waitForFunction(
-      () => document.activeElement?.id === "my-places",
+    assert.equal(await country.inputValue(), "GB");
+    assert(
+      (await savedServices.boundingBox()).y < (await directory.boundingBox()).y,
     );
-    for (const name of ["Cadent Gas", "EDF (supplier)"])
-      await page
-        .locator("#my-places")
-        .getByRole("link", { name, exact: true })
-        .waitFor();
-    await page.reload();
-    assert(await page.locator("#my-places .overall-dot").isVisible());
-    await page
-      .locator("#my-places")
-      .getByRole("link", { name: "Cadent Gas", exact: true })
-      .waitFor();
-    await page.goto(base + "/#places?country=GB&sector=energy");
-    assert(await onHome("EDF (supplier)").isChecked());
-    await onHome("Cadent Gas").uncheck();
-    await page
-      .getByRole("link", { name: "View my selections on Home" })
-      .click();
-    await page
-      .locator("#my-places")
-      .getByRole("link", { name: "EDF (supplier)", exact: true })
-      .waitFor();
+    assert(await savedServices.locator(".overall-dot").isVisible());
     assert.equal(
       await page
-        .locator("#my-places")
-        .getByRole("link", { name: "Cadent Gas", exact: true })
+        .getByRole("link", { name: "Companies & AI", exact: true })
         .count(),
       0,
     );
-    const picker = page.getByRole("link", {
-      name: "Company lists",
-      exact: true,
-    });
-    await picker.evaluate((el) => el.scrollIntoView({ block: "start" }));
-    assert(await page.evaluate(() => scrollY > 0));
-    await picker.click();
-    await page.waitForFunction(
-      () =>
-        document.activeElement?.id === "companies-title" &&
-        window.scrollY === 0,
+    await search.fill("hsbc");
+    await save("HSBC UK").waitFor();
+    assert.equal(await directory.locator("li").count(), 1);
+    await save("HSBC UK").check();
+    await directory.locator("a[data-place=hsbc]").click();
+    await page
+      .getByRole("dialog")
+      .getByRole("heading", { name: "HSBC UK" })
+      .waitFor();
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    assert.equal(await search.inputValue(), "hsbc");
+    await search.fill("bank");
+    await save("HSBC UK").waitFor();
+    await search.fill("eon");
+    await save("E.ON Next").check();
+    await savedServices
+      .getByRole("link", { name: "E.ON Next", exact: true })
+      .waitFor();
+    await search.fill("");
+    await sector.selectOption("energy");
+    await initial.selectOption("E");
+    const energy = await directory.locator("li strong").allTextContents();
+    assert(
+      energy.includes("E.ON Next") && energy.every((n) => n.startsWith("E")),
     );
+    await save("EDF (supplier)").check();
+    await directory.getByRole("button", { name: "Clear filters" }).click();
+    await search.fill("amazon");
+    await save("Amazon UK shopping").waitFor();
+    await save("Amazon Web Services").waitFor();
+    await search.fill("ChatGPT");
+    await save("ChatGPT (OpenAI)").waitFor();
+    await search.fill("AARNet");
+    await directory.getByText(/No services match/).waitFor();
+    await country.selectOption("AU");
+    assert.equal(await search.inputValue(), "");
+    await search.fill("AARNet");
+    await save("AARNet").check();
+    await save("AARNet").uncheck();
+    assert.equal(
+      await savedServices
+        .getByRole("link", { name: "HSBC UK", exact: true })
+        .count(),
+      0,
+    );
+    await country.selectOption("ZA");
+    await search.fill("Capitec");
+    await save("Capitec").waitFor();
+    assert.equal(
+      await savedServices
+        .getByRole("link", { name: "AARNet", exact: true })
+        .count(),
+      0,
+    );
+    await country.selectOption("GB");
+    await page.reload();
+    await savedServices
+      .getByRole("link", { name: "HSBC UK", exact: true })
+      .waitFor();
+    await savedServices
+      .getByRole("link", { name: "EDF (supplier)", exact: true })
+      .waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.goto(base + "/#places");
+    await page.getByRole("link", { name: "Company watchlists" }).click();
     const letters = page.getByLabel("Browse A–Z");
     const pin = (name) =>
       page.getByRole("checkbox", {
@@ -152,7 +161,11 @@ async function check(browser, width) {
       ),
     );
     await page.goto(base);
-    for (const name of ["Arm Holdings plc", "AstraZeneca PLC", "OpenAI"])
+    for (const name of [
+      "Arm Holdings plc",
+      "AstraZeneca PLC",
+      "ChatGPT (OpenAI)",
+    ])
       await page
         .locator("#my-places")
         .getByRole("link", { name, exact: true })
@@ -214,7 +227,7 @@ async function check(browser, width) {
     );
     await page
       .locator("#my-places")
-      .getByRole("link", { name: "OpenAI", exact: true })
+      .getByRole("link", { name: "ChatGPT (OpenAI)", exact: true })
       .waitFor();
     await page.evaluate(() =>
       localStorage.setItem(
@@ -225,7 +238,7 @@ async function check(browser, width) {
     await page.reload();
     await page
       .locator("#my-places")
-      .getByRole("link", { name: "OpenAI", exact: true })
+      .getByRole("link", { name: "ChatGPT (OpenAI)", exact: true })
       .waitFor();
     assert.equal(
       await page
@@ -237,16 +250,14 @@ async function check(browser, width) {
     await page.goto(base + "/#companies/all?list=AU&saved=1");
     assert(await pin("AARNet").isChecked());
     await page.goto(base);
-    await page.getByRole("button", { name: "Australia", exact: true }).click();
-    await page
-      .getByRole("button", { name: "United Kingdom", exact: true })
-      .click();
-    await page
-      .locator("#my-places")
+    await country.selectOption("AU");
+    await savedServices
       .getByRole("link", { name: "AARNet", exact: true })
       .click();
-    assert.equal(await list.inputValue(), "AU");
-    assert(await pin("AARNet").isChecked());
+    await page
+      .getByRole("dialog")
+      .getByRole("heading", { name: "AARNet", exact: true })
+      .waitFor();
     await page.goto(base + "/#companies");
     assert.equal(await list.inputValue(), "AU");
     assert.equal(await pin("Pay.UK").count(), 0);

@@ -1,3 +1,5 @@
+import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
+import { isServiceListing } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import { starterPins } from "./starter-pins";
 import {
@@ -597,18 +599,19 @@ function getCountries(): string[] {
     const raw = JSON.parse(
       localStorage.getItem("clear-skies.countries") || "null",
     );
-    const ids = countries
-      .filter((c) => Array.isArray(raw) && raw.includes(c.code))
-      .map((c) => c.code);
-    if (ids.length) return ids;
+    const code =
+      Array.isArray(raw) &&
+      raw.find((id) => countries.some((c) => c.code === id));
+    if (code) return [code];
   } catch {}
-  return countries.map((c) => c.code);
+  return ["GB"];
 }
 function App() {
   const [live, setLive] = useState<Snapshot>(saved),
     [online, setOnline] = useState(false),
     [now, setNow] = useState(Date.now),
     [selected, setSelected] = useState(getCountries),
+    [homeFilters, setHomeFilters] = useState(emptyDirectoryFilters),
     [area, setArea] = useState("all"),
     [sector, setSector] = useState("all"),
     [level, setLevel] = useState("all"),
@@ -675,7 +678,7 @@ function App() {
   }
   const activeList = listFromHash(pageHash, selected[0]);
   const pins = pinsForLists(storedPins, selected);
-  function toggle(id: string, lists: string[] = selected, addOnly = false) {
+  function toggle(id: string, lists: string[] = selected) {
     setPins((prev) => {
       const keys = companyIds.has(id)
         ? lists.map((code) => code + "|" + id)
@@ -688,7 +691,6 @@ function App() {
           id
         : id;
       const already = keys.some((key) => prev.includes(key));
-      if (already && addOnly) return prev;
       const next = already
         ? prev.filter((pin) => !keys.includes(pin))
         : [...prev, target];
@@ -867,14 +869,43 @@ function App() {
           !hidden.includes(p.id) &&
           (p.sector !== "companies" || companyMatchesCountries(p.id, selected)),
       );
+  const regionalByService = new Map(
+    directory
+      .filter((p) => p.status)
+      .map((p) => [p.name + "|" + p.status, p.id]),
+  );
+  const aliases = new Map<string, string>();
+  const companyServices = visible.filter((p) => {
+    if (
+      p.sector !== "companies" ||
+      !isServiceListing(p) ||
+      !companyMatchesCountries(p.id, selected)
+    )
+      return false;
+    const regional = p.status && regionalByService.get(p.name + "|" + p.status);
+    if (!regional) return true;
+    aliases.set(p.id, regional);
+    return false;
+  });
+  const homePins = new Set(pins.map((id) => aliases.get(id) || id));
+  const homeSaved = [
+    ...directory,
+    ...pinnedCompanies.filter((p) => !aliases.has(p.id)),
+  ].filter((p) => homePins.has(p.id));
+  function toggleHome(id: string) {
+    const canonical = aliases.get(id) || id;
+    const savedIds = pins.filter(
+      (pin) => (aliases.get(pin) || pin) === canonical,
+    );
+    if (!savedIds.length) toggle(canonical);
+    else savedIds.forEach((pin) => toggle(pin));
+  }
   const countryRows = [...byId.values()].filter((r) =>
     directory.some((p) => p.id === r.id),
   );
   function changeCountry(code: string) {
-    if (selected.includes(code) && selected.length === 1) return;
-    const next = selected.includes(code)
-      ? selected.filter((c) => c !== code)
-      : [...selected, code];
+    const next = [code];
+    setHomeFilters(emptyDirectoryFilters);
     setSelected(next);
     try {
       localStorage.setItem("clear-skies.countries", JSON.stringify(next));
@@ -883,8 +914,10 @@ function App() {
   }
   function drill(code: string, id: string) {
     if (!inlineDirectory) {
-      location.hash =
-        "#places?" + new URLSearchParams({ country: code, sector: id });
+      setHomeFilters({ ...emptyDirectoryFilters, sector: id });
+      requestAnimationFrame(() =>
+        document.getElementById("services-title")?.focus(),
+      );
       return;
     }
     setArea(code);
@@ -992,13 +1025,6 @@ function App() {
               }
             >
               Forecast
-            </a>
-            <a
-              href="#companies"
-              aria-current={companiesView ? "page" : undefined}
-              className={companiesView ? "current" : ""}
-            >
-              Companies &amp; AI
             </a>
             <a
               href="#personal"
@@ -1156,25 +1182,19 @@ function App() {
                     )}
                   </p>
                 </div>
-                <div
-                  className="country-toggles"
-                  role="group"
-                  aria-label="Countries to show"
-                >
-                  {countries.map((c) => (
-                    <button
-                      key={c.code}
-                      aria-label={c.name}
-                      aria-pressed={selected.includes(c.code)}
-                      aria-disabled={
-                        selected.length === 1 && selected.includes(c.code)
-                      }
-                      onClick={() => changeCountry(c.code)}
-                    >
-                      {c.code}
-                    </button>
-                  ))}
-                </div>
+                <label className="forecast-country">
+                  Country
+                  <select
+                    value={selected[0]}
+                    onChange={(e) => changeCountry(e.target.value)}
+                  >
+                    {countries.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               </section>
               {example && (
                 <div className="replay-bar">
@@ -1197,6 +1217,29 @@ function App() {
                   </label>
                   <a href="#">Return to live forecast</a>
                 </div>
+              )}
+              {!example && (
+                <>
+                  <PersonalForecast
+                    places={homeSaved}
+                    rows={byId}
+                    incidents={incidents}
+                  />
+                  {!standalone && (
+                    <ServiceDirectory
+                      key={selected[0]}
+                      country={
+                        countries.find((c) => c.code === selected[0])!.name
+                      }
+                      places={[...directory, ...companyServices]}
+                      pins={[...homePins]}
+                      rows={byId}
+                      toggle={toggleHome}
+                      filters={homeFilters}
+                      change={setHomeFilters}
+                    />
+                  )}
+                </>
               )}
               <div className="country-summaries">
                 {countries
@@ -1235,40 +1278,10 @@ function App() {
                             replayFrame={example ? frame : undefined}
                           />
                         ))}
-                        {!inlineDirectory && (
-                          <a
-                            className="verdict-link"
-                            href={"#places?country=" + c.code}
-                          >
-                            Browse services · {c.name}
-                            <Icon name="arrow" />
-                          </a>
-                        )}
                       </section>
                     );
                   })}
               </div>
-              {!example && (
-                <PersonalForecast
-                  providers={[
-                    ...directory,
-                    ...visible.filter(
-                      (p) =>
-                        p.sector === "companies" &&
-                        companyMatchesCountries(p.id, selected),
-                    ),
-                  ]}
-                  addProvider={(id) => toggle(id, selected, true)}
-                  companyListFor={(id) =>
-                    selected.find((code) =>
-                      storedPins.includes(code + "|" + id),
-                    ) || selected[0]
-                  }
-                  places={[...pinned, ...pinnedCompanies]}
-                  rows={byId}
-                  incidents={incidents}
-                />
-              )}
             </div>
             <span className="sr-only" role="status" aria-live="polite">
               Forecast updated {view.at}.{" "}
@@ -1536,12 +1549,18 @@ function App() {
               r={row}
               now={times}
               example={example}
-              pinned={pinsForLists(
-                storedPins,
-                companiesView ? [activeList] : selected,
-              ).includes(p.id)}
+              pinned={
+                !pageHash
+                  ? homePins.has(aliases.get(p.id) || p.id)
+                  : pinsForLists(
+                      storedPins,
+                      companiesView ? [activeList] : selected,
+                    ).includes(p.id)
+              }
               toggle={() =>
-                toggle(p.id, companiesView ? [activeList] : selected)
+                !pageHash
+                  ? toggleHome(p.id)
+                  : toggle(p.id, companiesView ? [activeList] : selected)
               }
               members={visible}
               incidents={incidents.filter((i) => i.ids.includes(p.id))}
