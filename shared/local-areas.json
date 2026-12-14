@@ -1,0 +1,56 @@
+[
+  {
+    "id": "streatham-hill",
+    "name": "Streatham Hill",
+    "region": "London",
+    "country": "GB",
+    "sources": [
+      {
+        "id": "met",
+        "name": "Metropolitan Police",
+        "kind": "Police",
+        "url": "https://news.met.police.uk/latest_news"
+      },
+      {
+        "id": "lfb",
+        "name": "London Fire Brigade",
+        "kind": "Fire & emergency",
+        "url": "https://www.london-fire.gov.uk/incidents/?borough=1664&initialLoad=False"
+      },
+      {
+        "id": "tfl",
+        "name": "Transport for London",
+        "kind": "Road services",
+        "url": "https://api.tfl.gov.uk/Road/A23/Disruption",
+        "page": "https://tfl.gov.uk/traffic/status/"
+      }
+    ]
+  },
+  {
+    "id": "darling",
+    "name": "Darling",
+    "region": "Western Cape",
+    "country": "ZA",
+    "sources": [
+      {
+        "id": "saps",
+        "name": "South African Police Service",
+        "kind": "Police",
+        "url": "https://www.saps.gov.za/newsroom/news_search.php?descr=Darling&prov_id=9&type_id=0"
+      },
+      {
+        "id": "swartland",
+        "name": "Swartland Municipality",
+        "kind": "Municipal services",
+        "url": "https://www.swartland.org.za/news-and-events"
+      },
+      {
+        "id": "west-coast",
+        "name": "West Coast District Municipality",
+        "kind": "Fire & emergency",
+        "url": "https://westcoastdm.co.za/feed/",
+        "page": "https://westcoastdm.co.za/"
+      }
+    ]
+  }
+]

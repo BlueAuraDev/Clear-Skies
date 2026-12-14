@@ -1,3 +1,4 @@
+import areas from "../shared/local-areas.json";
 import countries from "../shared/countries.json";
 import sectors from "../shared/sectors.json";
 import { Icon, Weather } from "./icons";
@@ -13,8 +14,10 @@ export function CountryOverview({
   drill,
   select,
   incidents,
+  localReports,
 }: {
   code: string;
+  localReports: boolean;
   members: Place[];
   rows: Map<string, Row>;
   now: number;
@@ -52,7 +55,7 @@ export function CountryOverview({
           : levels.includes(-3)
             ? "Local notices"
             : pending
-              ? pending + " awaiting checks"
+              ? "Awaiting a check"
               : levels.includes(0)
                 ? "Checked clear"
                 : levels.includes(-2)
@@ -65,23 +68,11 @@ export function CountryOverview({
   const highest =
     maximum <= 0 && members.some((p) => rows.get(p.id)?.level === -3)
       ? -3
-      : maximum;
+      : maximum === 0 && members.some((p) => rows.get(p.id)?.level === -1)
+        ? -1
+        : maximum;
   const active = tiles.filter((t) => t.active);
-  const counts = [
-    ["checked clear", 0],
-    ["quiet news coverage", -2],
-    ["awaiting checks", -1],
-    ["local notices", -3],
-    ["information only", -4],
-  ] as const;
-  const breakdown = counts
-    .map(([label, level]) => ({
-      label,
-      count: members.filter((p) => rows.get(p.id)?.level === level).length,
-    }))
-    .filter((x) => x.count)
-    .map((x) => x.count + " " + x.label)
-    .join(" · ");
+  const localArea = localReports && areas.find((a) => a.country === code);
   return (
     <article
       className={"country-card" + (expanded ? " sectors-expanded" : "")}
@@ -97,9 +88,11 @@ export function CountryOverview({
       <div className={"pill p" + highest}>
         {highest === 0 ? "Clear in checked services" : statusName(highest)}
       </div>
-      <p className="scope-count">
-        {breakdown || members.length + " listed places"}
-      </p>
+      {localArea && (
+        <a className="local-area-link" href={"#local/" + localArea.id}>
+          {localArea.name} local reports
+        </a>
+      )}
       <div className="sector-grid">
         {tiles.map((s) => (
           <button

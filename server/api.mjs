@@ -1,3 +1,4 @@
+import { localNotices } from "./local-notices.mjs";
 import { submitFeedback, reviewFeedback } from "./feedback.mjs";
 import {
   providerReviews,
@@ -12,6 +13,10 @@ export async function api(req, db, env = {}) {
   const path = new URL(req.url).pathname;
   const reply = (body, status = 200) =>
     Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (path.startsWith("/api/local/") && req.method === "GET") {
+    const data = await localNotices(path.slice("/api/local/".length), db);
+    return data ? reply(data) : reply({}, 404);
+  }
   if (path === "/api/feedback") return submitFeedback(req, db);
   if (path === "/api/admin/feedback")
     return reviewFeedback(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);

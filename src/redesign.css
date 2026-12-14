@@ -1600,3 +1600,68 @@ dialog:has(.provider-sheet) {
     row-gap: 0;
   }
 }
+
+.local-area-link,
+.local-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #185568;
+}
+.local-area-link {
+  display: flex;
+  width: fit-content;
+}
+.local-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+.local-switch [aria-current="page"] {
+  color: #183c47;
+  font-weight: 700;
+}
+.local-reports .places-panel {
+  margin: 1rem 0;
+}
+.local-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.local-list li {
+  padding: 0.8rem 0;
+  border-top: 1px solid #d5dfe3;
+}
+.local-list a {
+  font-weight: 650;
+  color: #185568;
+}
+.local-list small {
+  display: block;
+  margin-top: 0.3rem;
+  color: #465a65;
+}
+.admin-coverage {
+  margin: 1rem 0;
+}
+.admin-coverage label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.admin-coverage dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 1rem;
+}
+.admin-coverage dt {
+  color: #465a65;
+}
+.admin-coverage dd {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+  font-size: 1.4rem;
+}

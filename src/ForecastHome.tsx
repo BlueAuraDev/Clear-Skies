@@ -18,12 +18,7 @@ export function PersonalForecast({
       rows.get(p.id)?.level === -3 ||
       incidents.some((i) => i.ids.includes(p.id)),
   );
-  const counts = new Map<string, number>();
-  for (const p of places) {
-    if (reported.includes(p)) continue;
-    const label = coverageLabel(rows.get(p.id)!);
-    counts.set(label, (counts.get(label) ?? 0) + 1);
-  }
+  const allClear = places.every((p) => rows.get(p.id)?.level === 0);
   const sorted = [...reported, ...places.filter((p) => !reported.includes(p))];
   return (
     <section className="personal-forecast" id="my-places">
@@ -38,15 +33,16 @@ export function PersonalForecast({
               ? "Which services do you rely on?"
               : reported.length
                 ? `${reported.length} of your ${places.length} ${places.length === 1 ? "place" : "places"} ${reported.length === 1 ? "has" : "have"} a report`
-                : counts.size === 1 && counts.has("checked clear")
+                : allClear
                   ? "Your places checked clear"
                   : "Latest checks for your places"}
           </h2>
-          <p>
-            {places.length
-              ? [...counts].map(([label, n]) => n + " " + label).join(" · ")
-              : "Add your bank, energy supplier or mobile network to see their latest checks here."}
-          </p>
+          {!places.length && (
+            <p>
+              Add your bank, energy supplier or mobile network to see their
+              latest checks here.
+            </p>
+          )}
         </div>
       </div>
       {places.length > 0 && (

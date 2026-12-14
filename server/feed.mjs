@@ -76,6 +76,25 @@ export function budgetedFeedFetch(maxRequests, fetcher = fetch) {
   };
 }
 
+export async function boundedText(r, limit = 2_000_000) {
+  const reader = r.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0,
+    body = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) {
+      await reader.cancel();
+      throw Error("Feed too large");
+    }
+    body += decoder.decode(value, { stream: true });
+  }
+  body += decoder.decode();
+  return body;
+}
+
 export async function readFeed(source, fetcher = fetch) {
   const r = await fetcher(source.url, {
     signal: AbortSignal.timeout(15000),
@@ -117,23 +136,10 @@ export async function readFeed(source, fetcher = fetch) {
     }
     throw error;
   }
-  const reader = r.body.getReader();
-  const decoder = new TextDecoder();
-  let size = 0,
-    body = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.length;
-    if (
-      size > (source.owners?.includes("GB:northern") ? 6_000_000 : 2_000_000)
-    ) {
-      await reader.cancel();
-      throw Error("Feed too large");
-    }
-    body += decoder.decode(value, { stream: true });
-  }
-  body += decoder.decode();
+  const body = await boundedText(
+    r,
+    source.owners?.includes("GB:northern") ? 6_000_000 : 2_000_000,
+  );
   if (source.format === "pdf-report") {
     const modified = Date.parse(r.headers.get("last-modified"));
     if (

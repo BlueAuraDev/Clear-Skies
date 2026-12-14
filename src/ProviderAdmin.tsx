@@ -131,7 +131,13 @@ function Review({
   );
 }
 
-export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
+export function ProviderAdmin({
+  onPublish,
+  coveragePanel,
+}: {
+  onPublish: () => void;
+  coveragePanel: React.ReactNode;
+}) {
   const [showFeedback, setShowFeedback] = useState(false);
   const [draft, setDraft] = useState(""),
     [token, setToken] = useState(""),
@@ -310,6 +316,7 @@ export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
               Sign out
             </button>
           </div>
+          {data && coveragePanel}
           {data && (
             <div className="admin-feedback">
               <button

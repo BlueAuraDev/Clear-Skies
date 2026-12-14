@@ -11,6 +11,8 @@ import {
 } from "./forecast-view";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceTimeline } from "./SourceTimeline";
+import { LocalReports, areas as reportAreas } from "./LocalReports";
+import { AdminCoverage } from "./AdminCoverage";
 import { ProviderAdmin } from "./ProviderAdmin";
 import { CommunityReports } from "./CommunityReports";
 import { useEffect, useRef, useState } from "react";
@@ -593,6 +595,8 @@ function App() {
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
   const feedback = !standalone && pageHash === "#feedback";
+  const localArea =
+    !standalone && reportAreas.find((a) => pageHash === "#local/" + a.id);
   const admin = !standalone && pageHash === "#admin";
   const companiesView = /^#companies(?:\/|$)/.test(pageHash);
   const browse = /^#places(?:\?|$)/.test(pageHash),
@@ -635,6 +639,7 @@ function App() {
         detailOrigin.current =
           from === "#feedback" ||
           from === "#admin" ||
+          reportAreas.some((a) => from === "#local/" + a.id) ||
           from === "#providers" ||
           from === "#about" ||
           /^#places(?:\?|$)/.test(from) ||
@@ -728,20 +733,22 @@ function App() {
     };
   }, [open]);
   useEffect(() => {
-    if (!browse && !about && !admin && !feedback) return;
+    if (!browse && !about && !admin && !feedback && !localArea) return;
     document
       .getElementById(
-        feedback
-          ? "feedback-title"
-          : browse
-            ? "browse-title"
-            : about
-              ? "about-title"
-              : "admin-title",
+        localArea
+          ? "local-title"
+          : feedback
+            ? "feedback-title"
+            : browse
+              ? "browse-title"
+              : about
+                ? "about-title"
+                : "admin-title",
       )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [browse, about, admin, feedback]);
+  }, [browse, about, admin, feedback, localArea]);
   function close() {
     const dest = example ? "#replay/" + frame : detailOrigin.current;
     history.replaceState(null, "", location.pathname + location.search + dest);
@@ -823,21 +830,23 @@ function App() {
     history.replaceState(null, "", next);
     setHash(next);
   }
-  const pageTitle = feedback
-    ? "feedback-title"
-    : browse
-      ? "browse-title"
-      : about
-        ? "about-title"
-        : admin
-          ? "admin-title"
-          : companiesView
-            ? "companies-title"
-            : manage
-              ? "my-places-title"
-              : personal
-                ? "personal-title"
-                : "";
+  const pageTitle = localArea
+    ? "local-title"
+    : feedback
+      ? "feedback-title"
+      : browse
+        ? "browse-title"
+        : about
+          ? "about-title"
+          : admin
+            ? "admin-title"
+            : companiesView
+              ? "companies-title"
+              : manage
+                ? "my-places-title"
+                : personal
+                  ? "personal-title"
+                  : "";
   return (
     <>
       <a
@@ -848,19 +857,21 @@ function App() {
           document.getElementById(pageTitle || "list-heading")?.focus();
         }}
       >
-        {feedback
-          ? "Skip to feedback"
-          : admin
-            ? "Skip to provider requests"
-            : about
-              ? "Skip to About"
-              : companiesView
-                ? "Skip to companies"
-                : manage
-                  ? "Skip to My places"
-                  : personal
-                    ? "Skip to personal checks"
-                    : "Skip to places"}
+        {localArea
+          ? "Skip to local reports"
+          : feedback
+            ? "Skip to feedback"
+            : admin
+              ? "Skip to provider requests"
+              : about
+                ? "Skip to About"
+                : companiesView
+                  ? "Skip to companies"
+                  : manage
+                    ? "Skip to My places"
+                    : personal
+                      ? "Skip to personal checks"
+                      : "Skip to places"}
       </a>
       <header>
         <div className="mast">
@@ -872,6 +883,7 @@ function App() {
             <a
               href="#"
               className={
+                !localArea &&
                 !browse &&
                 !companiesView &&
                 !manage &&
@@ -935,10 +947,20 @@ function App() {
         </div>
       </header>
       <main className="wrap">
-        {feedback ? (
+        {localArea ? (
+          <LocalReports key={localArea.id} area={localArea} />
+        ) : feedback ? (
           <Feedback />
         ) : admin ? (
           <ProviderAdmin
+            coveragePanel={
+              <AdminCoverage
+                places={allPlaces}
+                rows={byId}
+                snapshot={view.at}
+                online={online}
+              />
+            }
             onPublish={() =>
               window.dispatchEvent(new Event("provider-published"))
             }
@@ -1051,6 +1073,7 @@ function App() {
                     <CountryOverview
                       key={c.code}
                       code={c.code}
+                      localReports={!example && !standalone}
                       members={directory.filter((p) => p.country === c.code)}
                       rows={byId}
                       incidents={incidents}
