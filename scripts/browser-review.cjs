@@ -175,7 +175,7 @@ const dest =
     await page
       .getByRole("link", { name: "Am I affected?", exact: true })
       .click();
-    await page.locator("dialog[open] input[type=password]").waitFor();
+    await page.getByRole("heading", { name: "Am I affected?" }).waitFor();
     const value = "fictional-review-input",
       hash = createHash("sha1").update(value).digest("hex").toUpperCase();
     let hits = 0,
@@ -215,7 +215,6 @@ const dest =
         value,
       ),
     );
-    await page.keyboard.press("Escape");
     for (const [device, viewport] of Object.entries({
       desktop: { width: 1440, height: 900 },
       mobile: { width: 390, height: 844 },

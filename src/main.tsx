@@ -451,7 +451,7 @@ function Detail({
       {!example && (
         <>
           <p>
-            <a className="out" href="#personal">
+            <a className="out" href={"#personal/" + p.id}>
               Am I affected? Free checks
             </a>
           </p>
@@ -583,10 +583,10 @@ function App() {
   const pageHash = p ? detailOrigin.current : hash;
   const companiesView = /^#companies(?:\/|$)/.test(pageHash);
   const isGuide = hash === "#guide",
-    personal = hash === "#personal",
+    personal = /^#personal(?:\/|$)/.test(pageHash),
     about = hash === "#about",
     manage = pageHash === "#providers",
-    open = !!p || isGuide || personal || about;
+    open = !!p || isGuide || about;
   const times = example ? Date.parse(view.at) : now;
   function toggleHidden(id: string) {
     const next = hidden.includes(id)
@@ -619,7 +619,9 @@ function App() {
       if (!location.hash.startsWith("#place/")) detailOrigin.current = "";
       else if (!from.startsWith("#place/"))
         detailOrigin.current =
-          from === "#providers" || /^#companies(?:\/|$)/.test(from) ? from : "";
+          from === "#providers" || /^#(?:companies|personal)(?:\/|$)/.test(from)
+            ? from
+            : "";
       setHash(location.hash);
     }
     const remember = (e: MouseEvent) => {
@@ -789,7 +791,9 @@ function App() {
       ? "companies-title"
       : manage
         ? "my-places-title"
-        : "";
+        : personal
+          ? "personal-title"
+          : "";
   return (
     <>
       <a
@@ -808,7 +812,9 @@ function App() {
             ? "Skip to companies"
             : manage
               ? "Skip to My places"
-              : "Skip to places"}
+              : personal
+                ? "Skip to personal checks"
+                : "Skip to places"}
       </a>
       <header>
         <div className="mast">
@@ -840,7 +846,11 @@ function App() {
             >
               Companies &amp; AI
             </a>
-            <a href="#personal" className={personal ? "current" : ""}>
+            <a
+              href="#personal"
+              aria-current={personal ? "page" : undefined}
+              className={personal ? "current" : ""}
+            >
               Am I affected?
             </a>
             <a
@@ -861,6 +871,15 @@ function App() {
             onPublish={() =>
               window.dispatchEvent(new Event("provider-published"))
             }
+          />
+        ) : personal ? (
+          <Personal
+            places={visible}
+            pins={pins}
+            rows={byId}
+            incidents={incidents}
+            providerId={pageHash.split("/")[1]}
+            now={times}
           />
         ) : manage ? (
           <>
@@ -1189,7 +1208,11 @@ function App() {
           <a
             key={url}
             href={url}
-            aria-current={(hash || "#") === url ? "page" : undefined}
+            aria-current={
+              (hash || "#") === url || (personal && url === "#personal")
+                ? "page"
+                : undefined
+            }
           >
             <Icon name={icon} size={21} />
             {label}
@@ -1228,7 +1251,9 @@ function App() {
                 ? "Back to My places"
                 : companiesView
                   ? "Back to Companies & AI"
-                  : "Back to forecast"}
+                  : personal
+                    ? "Back to Am I affected?"
+                    : "Back to forecast"}
             </button>
             <button className="close" aria-label="Close" onClick={close}>
               <Icon name="close" />
@@ -1238,8 +1263,6 @@ function App() {
             <About />
           ) : isGuide ? (
             <Guide />
-          ) : personal ? (
-            <Personal />
           ) : p && row ? (
             <Detail
               p={p}

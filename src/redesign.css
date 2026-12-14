@@ -897,3 +897,125 @@ dialog:has(.provider-sheet) {
     padding: 12px 14px;
   }
 }
+
+.impact-page {
+  margin: 24px 0 40px;
+}
+.impact-picker {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+.impact-picker input,
+.impact-picker select,
+.account-check input {
+  width: 100%;
+  border: 1px solid #9daeb6;
+  padding: 8px 12px;
+}
+.impact-picker p {
+  grid-column: 1/-1;
+  color: #dbe9ec;
+  max-width: 70ch;
+}
+.impact-guide,
+.account-checks {
+  margin-top: 16px;
+}
+.account-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.impact-options,
+.impact-answer-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.impact-options {
+  margin: 10px 0 16px;
+}
+.impact-options label,
+.email-check-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid #b6cbd2;
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.impact-options label:has(:checked) {
+  background: #e2f0f4;
+  border-color: #497685;
+}
+.impact-options input {
+  accent-color: #16596b;
+}
+.impact-answer,
+.impact-shared {
+  padding: 14px 16px;
+  background: #f1f5f7;
+  border-radius: 10px;
+}
+.impact-answer p,
+.impact-shared p,
+.account-check > p {
+  margin: 6px 0;
+  color: #354e59;
+  line-height: 1.5;
+}
+.impact-answer small {
+  color: var(--muted);
+}
+.impact-answer h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.impact-shared {
+  margin-top: 8px;
+  background: #edf5f9;
+}
+.impact-timeline,
+.email-check-links a,
+.impact-shared a {
+  color: #0f5e73;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
+}
+.impact-timeline,
+.impact-shared a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 44px;
+}
+.email-check-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.account-check .provider-request {
+  gap: 8px;
+}
+.account-check .check-result:not(:empty) {
+  background: #eef4f6;
+  border-left: 3px solid #527a88;
+  padding: 10px 12px;
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .impact-page {
+    margin-top: 16px;
+  }
+  .impact-picker,
+  .account-checks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
