@@ -1,5 +1,7 @@
 import { useState } from "react";
-import type { Place } from "./types";
+import { ListingStatus } from "./ListingStatus";
+import type { SharedIncident } from "./forecast-view";
+import type { Place, Row } from "./types";
 
 const regions = {
   GB: "United Kingdom",
@@ -22,12 +24,16 @@ export function saveHidden(ids: string[]) {
 
 export function FeedSettings({
   places,
+  rows,
+  incidents,
   hidden,
   toggle,
   pins,
   togglePin,
 }: {
   places: Place[];
+  rows: Map<string, Row>;
+  incidents: SharedIncident[];
   hidden: string[];
   toggle: (id: string) => void;
   pins: string[];
@@ -41,13 +47,32 @@ export function FeedSettings({
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState("");
   const search = query.trim().toLowerCase();
-  const matches = places.filter((p) =>
-    search
-      ? [p.name, ...p.news_aliases].some((n) =>
-          n.toLowerCase().includes(search),
-        )
-      : hidden.includes(p.id),
+  const saved = places.filter(
+    (p) => pins.includes(p.id) && !hidden.includes(p.id),
   );
+  const removed = places.filter((p) => hidden.includes(p.id));
+  const matches = search
+    ? places.filter((p) =>
+        [p.name, ...p.news_aliases].some((n) =>
+          n.toLowerCase().includes(search),
+        ),
+      )
+    : removed;
+  function identity(p: Place) {
+    return (
+      <div className="place-identity">
+        {hidden.includes(p.id) ? (
+          <strong>{p.name}</strong>
+        ) : (
+          <a href={"#place/" + p.id}>{p.name}</a>
+        )}
+        <small>
+          {regions[p.country as keyof typeof regions] || p.country} ·{" "}
+          {p.category}
+        </small>
+      </div>
+    );
+  }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
@@ -77,157 +102,193 @@ export function FeedSettings({
     }
   }
   return (
-    <>
-      <h2 id="dialog-title">Manage providers</h2>
-      <p>
-        Your pins and hidden providers are saved on this device. Search to add a
-        provider to My places, hide it, or restore it.
-      </p>
-      <label className="provider-field">
-        Find a provider to hide or restore
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Provider name"
-        />
-      </label>
-      {!search && pins.length > 0 && (
-        <section>
-          <h3>My places</h3>
-          <ul className="provider-choices">
-            {places
-              .filter((p) => pins.includes(p.id) && !hidden.includes(p.id))
-              .map((p) => (
-                <li key={p.id}>
-                  <a className="out" href={"#place/" + p.id}>
-                    {p.name} · {p.country}
-                  </a>
-                  <button
-                    className="pin"
-                    onClick={() => togglePin(p.id)}
-                    aria-label={"Unpin " + p.name}
-                  >
-                    Unpin
-                  </button>
-                </li>
-              ))}
-          </ul>
-        </section>
-      )}
-      <h3>{search ? "Matching providers" : "Hidden providers"}</h3>
-      {!matches.length && (
+    <section className="places-page" aria-labelledby="my-places-title">
+      <div className="directory-heading">
+        <h1 id="my-places-title" tabIndex={-1}>
+          My places
+        </h1>
+        <p>Your pins and hidden providers are saved on this device.</p>
+      </div>
+      <div className="directory-tools places-search">
+        <label className="provider-field">
+          Find a provider
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Provider name"
+          />
+        </label>
         <p>
-          {search ? "No matching providers." : "All providers are visible."}
+          Pin a provider to your forecast, hide it from your feed, or restore
+          it.
         </p>
-      )}
-      <ul className="provider-choices">
-        {matches.slice(0, 50).map((p) => {
-          const isHidden = hidden.includes(p.id);
-          return (
-            <li key={p.id}>
-              <span>
-                {p.name} <small>· {p.country}</small>
-              </span>
-              {!isHidden && (
-                <button
-                  className="pin"
-                  aria-pressed={pins.includes(p.id)}
-                  aria-label={
-                    (pins.includes(p.id) ? "Unpin " : "Pin ") +
-                    p.name +
-                    " · " +
-                    p.country
-                  }
-                  onClick={() => togglePin(p.id)}
-                >
-                  {pins.includes(p.id) ? "Unpin" : "Pin"}
-                </button>
+      </div>
+      <div className="places-columns">
+        <div className="places-lists">
+          {!search && (
+            <section className="places-panel">
+              <div className="list-heading">
+                <h2>Pinned places</h2>
+                <span>{saved.length} pinned</span>
+              </div>
+              {!saved.length && (
+                <p className="directory-empty">
+                  Search for a provider above to add your first place.
+                </p>
               )}
-              <button
-                className="pin"
-                aria-label={
-                  (isHidden ? "Restore " : "Hide ") + p.name + " · " + p.country
-                }
-                onClick={() => {
-                  toggle(p.id);
-                  setNotice(
-                    p.name +
-                      (isHidden
-                        ? " restored to your feed."
-                        : " hidden from your feed."),
-                  );
-                }}
-              >
-                {isHidden ? "Restore" : "Hide"}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {matches.length > 50 && (
-        <small>
-          Showing 50 of {matches.length}. Search by name to narrow the list.
-        </small>
-      )}
-      <p role="status">{notice}</p>
-      <section>
-        <h3>Request a new provider</h3>
-        {location.protocol === "file:" ? (
-          <p>
-            Open the hosted or locally running app to submit a provider request.
-          </p>
-        ) : (
-          <form className="provider-request" onSubmit={submit}>
-            <label>
-              Provider name
-              <input
-                required
-                maxLength={120}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-            <label>
-              Country or coverage
-              <select
-                required
-                value={country}
-                onChange={(e) => setCountry(e.target.value)}
-              >
-                <option value="">Select coverage</option>
-                {Object.entries(regions).map(([code, n]) => (
-                  <option key={code} value={code}>
-                    {n}
-                  </option>
+              <ul className="saved-places">
+                {saved.map((p) => (
+                  <li key={p.id}>
+                    {identity(p)}
+                    <div className="saved-status">
+                      <ListingStatus row={rows.get(p.id)} />
+                      {incidents.some((i) => i.ids.includes(p.id)) && (
+                        <small>Shared report</small>
+                      )}
+                    </div>
+                    <button
+                      className="pin"
+                      onClick={() => togglePin(p.id)}
+                      aria-label={"Unpin " + p.name + " · " + p.country}
+                    >
+                      Unpin
+                    </button>
+                  </li>
                 ))}
-              </select>
-            </label>
-            <label>
-              Official website (optional)
-              <input
-                type="url"
-                maxLength={500}
-                pattern="https?://.+"
-                placeholder="https://"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-              />
-            </label>
-            <small>
-              This sends the provider name, coverage area and any website you
-              enter to the review team.
-            </small>
-            <button
-              className="primary"
-              disabled={busy || !name.trim() || !country}
-            >
-              {busy ? "Submitting…" : "Submit provider request"}
-            </button>
-            <p role="status">{result}</p>
-          </form>
-        )}
-      </section>
-    </>
+              </ul>
+            </section>
+          )}
+          <section className="places-panel">
+            <div className="list-heading">
+              <h2>{search ? "Matching providers" : "Hidden providers"}</h2>
+              <span role="status">
+                {matches.length} {search ? "found" : "hidden"}
+              </span>
+            </div>
+            {!matches.length && (
+              <p className="directory-empty">
+                {search
+                  ? "No matching providers. You can request a new provider below."
+                  : "All providers are visible in your feed."}
+              </p>
+            )}
+            <ul className="saved-places">
+              {(search ? matches.slice(0, 50) : matches).map((p) => {
+                const isHidden = hidden.includes(p.id),
+                  isPinned = pins.includes(p.id);
+                return (
+                  <li key={p.id}>
+                    {identity(p)}
+                    <div className="place-actions">
+                      {!isHidden && (
+                        <button
+                          className="pin"
+                          aria-pressed={isPinned}
+                          aria-label={
+                            (isPinned ? "Unpin " : "Pin ") +
+                            p.name +
+                            " · " +
+                            p.country
+                          }
+                          onClick={() => togglePin(p.id)}
+                        >
+                          {isPinned ? "Unpin" : "Pin"}
+                        </button>
+                      )}
+                      <button
+                        className="pin"
+                        aria-label={
+                          (isHidden ? "Restore " : "Hide ") +
+                          p.name +
+                          " · " +
+                          p.country
+                        }
+                        onClick={() => {
+                          toggle(p.id);
+                          setNotice(
+                            p.name +
+                              (isHidden
+                                ? " restored to your feed."
+                                : " hidden from your feed."),
+                          );
+                        }}
+                      >
+                        {isHidden ? "Restore" : "Hide"}
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            {search && matches.length > 50 && (
+              <small>
+                Showing 50 of {matches.length}. Search by name to narrow the
+                list.
+              </small>
+            )}
+            <p role="status">{notice}</p>
+          </section>
+        </div>
+        <section className="places-panel request-panel">
+          <h2>Request a new provider</h2>
+          {location.protocol === "file:" ? (
+            <p>
+              Open the hosted or locally running app to submit a provider
+              request.
+            </p>
+          ) : (
+            <form className="provider-request" onSubmit={submit}>
+              <label>
+                Provider name
+                <input
+                  required
+                  maxLength={120}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
+              <label>
+                Country or coverage
+                <select
+                  required
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
+                >
+                  <option value="">Select coverage</option>
+                  {Object.entries(regions).map(([code, n]) => (
+                    <option key={code} value={code}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Official website (optional)
+                <input
+                  type="url"
+                  maxLength={500}
+                  pattern="https?://.+"
+                  placeholder="https://"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </label>
+              <small>
+                This sends the provider name, coverage area and any website you
+                enter to the review team.
+              </small>
+              <button
+                className="primary"
+                disabled={busy || !name.trim() || !country}
+              >
+                {busy ? "Submitting…" : "Submit provider request"}
+              </button>
+              <p role="status">{result}</p>
+            </form>
+          )}
+        </section>
+      </div>
+    </section>
   );
 }

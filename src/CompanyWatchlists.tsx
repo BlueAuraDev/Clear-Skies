@@ -1,5 +1,6 @@
 import { CommunityReports } from "./CommunityReports";
-import { useState } from "react";
+import { ListingStatus } from "./ListingStatus";
+import { Icon } from "./icons";
 import directory from "../shared/company-watchlists.json";
 import verified from "../shared/ai-status-feeds.json";
 import { clockText } from "./types";
@@ -50,21 +51,23 @@ export function findCompanies(query: string) {
 }
 export function CompanyWatchlists({
   hash,
+  onSearch,
   rows,
   pins,
   hidden,
   togglePin,
 }: {
   hash: string;
+  onSearch: (hash: string) => void;
   rows: Map<string, Row>;
   pins: string[];
   hidden: string[];
   togglePin: (id: string) => void;
 }) {
   const [path, params] = hash.split("?");
-  const [query, setQuery] = useState(
-    () => new URLSearchParams(params).get("q") || "",
-  );
+  const query = new URLSearchParams(params).get("q") || "";
+  const queryString = (term: string) =>
+    term ? "?" + new URLSearchParams({ q: term }).toString() : "";
   const value = path.split("/")[1] || "all";
   const group: Group = Object.hasOwn(labels, value) ? (value as Group) : "all";
   const inGroup = (c: Company) =>
@@ -87,16 +90,20 @@ export function CompanyWatchlists({
   );
   return (
     <section className="company-watch" aria-labelledby="companies-title">
-      <h1 id="companies-title" tabIndex={-1}>
-        Companies &amp; AI
-      </h1>
-      <div className="watch-controls">
+      <div className="directory-heading">
+        <h1 id="companies-title" tabIndex={-1}>
+          Companies &amp; AI
+        </h1>
+        <p>Find a company, check its sources, or pin it to your forecast.</p>
+      </div>
+      <div className="directory-tools watch-controls">
         <label>
           Watchlist
           <select
             value={group}
             onChange={(e) => {
-              location.hash = "companies/" + e.target.value;
+              location.hash =
+                "companies/" + e.target.value + queryString(query);
             }}
           >
             {Object.entries(labels).map(([key, label]) => (
@@ -111,207 +118,247 @@ export function CompanyWatchlists({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) =>
+              onSearch("#companies/" + group + queryString(e.target.value))
+            }
             placeholder="Name, product or ticker"
           />
         </label>
       </div>
-      {market && (
-        <p>
-          {group === "pharma"
-            ? "30 large listed drugmakers by market value. The list excludes pharmacy retail and contract-only services."
-            : "100 distinct listed companies by market value. Each issuer counts once per list. Exchange lists include cross-listings."}{" "}
-          Snapshot of {directory.asOf}.{" "}
-          <a href={directory.sources[market]} target="_blank" rel="noreferrer">
-            Ranking source
-          </a>
+      <div className="watch-context">
+        {market && (
+          <p>
+            {group === "pharma"
+              ? "30 large listed drugmakers by market value. The list excludes pharmacy retail and contract-only services."
+              : "100 distinct listed companies by market value. Each issuer counts once per list. Exchange lists include cross-listings."}{" "}
+            Snapshot of {directory.asOf}.{" "}
+            <a
+              href={directory.sources[market]}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ranking source
+            </a>
+          </p>
+        )}
+        {group === "ai" && (
+          <p>
+            Major public model and API providers. Cloud-wide notices can cover
+            products beyond AI.
+          </p>
+        )}
+        {group === "tech" && (
+          <p>
+            Selected large computing, cloud, semiconductor and consumer
+            technology companies.
+          </p>
+        )}
+        {group === "distribution" && (
+          <p>
+            These distributors publish dated company announcements. For medicine
+            availability or an individual delivery, check with your pharmacy or
+            supplier.
+          </p>
+        )}
+        {group === "pharma" && (
+          <p>
+            Check medicine availability and recalls by product and country.{" "}
+            <a href="https://www.gov.uk/guidance/medicine-supply-management">
+              UK supply guidance
+            </a>{" "}
+            ·{" "}
+            <a href="https://www.sahpra.org.za/product-recalls/">
+              South African recalls
+            </a>{" "}
+            ·{" "}
+            <a href="https://www.tga.gov.au/safety/shortages-and-supply-disruptions/medicine-shortages">
+              Australian shortages
+            </a>
+          </p>
+        )}
+      </div>
+      <div className="list-heading">
+        <h2>{labels[group]}</h2>
+        <p role="status">
+          {shown.length} {shown.length === 1 ? "company" : "companies"}
+        </p>
+      </div>
+      {!shown.length && (
+        <p className="directory-empty">
+          No matching companies. Try another watchlist or search term.
         </p>
       )}
-      {group === "ai" && (
-        <p>
-          Major public model and API providers. Cloud-wide notices can cover
-          products beyond AI.
-        </p>
-      )}
-      {group === "tech" && (
-        <p>
-          Selected large computing, cloud, semiconductor and consumer technology
-          companies.
-        </p>
-      )}
-      {group === "distribution" && (
-        <p>
-          These distributors publish dated company announcements. For medicine
-          availability or an individual delivery, check with your pharmacy or
-          supplier.
-        </p>
-      )}
-      {group === "pharma" && (
-        <p>
-          Check medicine availability and recalls by product and country.{" "}
-          <a href="https://www.gov.uk/guidance/medicine-supply-management">
-            UK supply guidance
-          </a>{" "}
-          ·{" "}
-          <a href="https://www.sahpra.org.za/product-recalls/">
-            South African recalls
-          </a>{" "}
-          ·{" "}
-          <a href="https://www.tga.gov.au/safety/shortages-and-supply-disruptions/medicine-shortages">
-            Australian shortages
-          </a>
-        </p>
-      )}
-      <p role="status">
-        {shown.length} {shown.length === 1 ? "company" : "companies"}
-      </p>
-      {shown.map((c) => {
-        const row = rows.get("WW:" + c.id),
-          service = row?.sources.find((s) => s.feedUrl),
-          news = row?.sources.find((s) => s.kind === "news" && !s.feedUrl),
-          press = row?.sources.find((s) => s.kind === "company" && !s.feedUrl);
-        const coverage = service
-          ? feedInfo[c.id]?.scope === "Cloud platform"
-            ? "Cloud status feed"
-            : "Official status feed"
-          : press
-            ? "Company announcements"
-            : news
-              ? "News search"
-              : c.ai?.status
-                ? "Status page link"
-                : "Directory listing";
-        const pinned = pins.includes("WW:" + c.id);
-        return (
-          <details className="company-entry" key={c.id}>
-            <summary>
-              {market && (
-                <span className="market-rank">
-                  #{c.memberships[market]!.rank}
-                </span>
-              )}
-              <strong>{c.name}</strong>
-              <span className="watch-coverage">{coverage}</span>
-            </summary>
-            <div className="watch-body">
-              <button
-                className="pin"
-                aria-pressed={pinned}
-                onClick={() => togglePin("WW:" + c.id)}
-              >
-                {pinned ? "Remove from My places" : "Pin to My places"}
-              </button>
-              <a className="out" href={"#place/WW:" + c.id}>
-                Provider details and source timeline
-              </a>
-              <CommunityReports id={"WW:" + c.id} timezone="UTC" />
-              {c.sectorWatch && (
-                <p>
-                  {c.sectorWatch.description}{" "}
-                  <a href={c.sectorWatch.page} target="_blank" rel="noreferrer">
-                    {c.sectorWatch.role === "service"
-                      ? "Official service page"
-                      : "Publisher website"}
-                  </a>
-                </p>
-              )}
-              {!!c.technology?.length && <p>{c.technology.join(" · ")}</p>}
-              {c.ai && (
-                <p>
-                  <a href={c.ai.home} target="_blank" rel="noreferrer">
-                    {c.ai.provider}
-                  </a>{" "}
-                  · {c.ai.products}
-                </p>
-              )}
-              {c.newsroom && !press && (
-                <p>
-                  <a href={c.newsroom} target="_blank" rel="noreferrer">
-                    Company newsroom
-                  </a>
-                </p>
-              )}
-              <div className="issuer-lists">
-                {Object.entries(c.memberships).map(([key, m]) => (
-                  <a href={m.source} key={key} target="_blank" rel="noreferrer">
-                    {labels[key as Market]} #{m.rank} · {m.ticker}
-                  </a>
-                ))}
-              </div>
-              {service && (
-                <p>
-                  <a href={service.feedUrl} target="_blank" rel="noreferrer">
-                    {coverage}
-                  </a>{" "}
-                  ·{" "}
-                  {service.ok
-                    ? service.indicator === "none"
-                      ? "Provider lists no current change"
-                      : service.indicator
-                        ? "Provider lists a service change"
-                        : "Publisher feed available"
-                    : "Latest read unavailable"}
-                  .{" "}
-                  {service.checkedAt &&
-                    "Last successful read " +
-                      clockText(service.checkedAt, "UTC", true)}
-                  .
-                </p>
-              )}
-              {service?.scope && <p>{service.scope}</p>}
-              {c.ai?.status && (
-                <p>
-                  <a
-                    href={feedInfo[c.id]?.page || c.ai.status}
-                    target="_blank"
-                    rel="noreferrer"
+      <div className="company-results">
+        {shown.map((c) => {
+          const row = rows.get("WW:" + c.id),
+            service = row?.sources.find((s) => s.feedUrl),
+            news = row?.sources.find((s) => s.kind === "news" && !s.feedUrl),
+            press = row?.sources.find(
+              (s) => s.kind === "company" && !s.feedUrl,
+            );
+          const coverage = service
+            ? feedInfo[c.id]?.scope === "Cloud platform"
+              ? "Cloud status feed"
+              : "Official status feed"
+            : press
+              ? "Company announcements"
+              : news
+                ? "News search"
+                : c.ai?.status
+                  ? "Status page link"
+                  : "Directory listing";
+          const pinned = pins.includes("WW:" + c.id);
+          return (
+            <details className="company-entry" key={c.id}>
+              <summary>
+                <div className="issuer-identity">
+                  {market && (
+                    <span className="market-rank">
+                      #{c.memberships[market]!.rank}
+                    </span>
+                  )}
+                  <div>
+                    <strong>{c.name}</strong>
+                    <span className="watch-coverage">
+                      {coverage}
+                      {pinned && " · Pinned"}
+                    </span>
+                  </div>
+                </div>
+                <ListingStatus row={row} />
+                <Icon name="down" size={18} />
+              </summary>
+              <div className="watch-body">
+                <div className="issuer-actions">
+                  <button
+                    className="pin"
+                    aria-pressed={pinned}
+                    onClick={() => togglePin("WW:" + c.id)}
                   >
-                    Provider status page
+                    {pinned ? "Remove from My places" : "Pin to My places"}
+                  </button>
+                  <a className="out" href={"#place/WW:" + c.id}>
+                    Provider details and source timeline <Icon name="arrow" />
                   </a>
-                </p>
-              )}
-              {service?.updates?.map((n) => (
-                <p key={n.url}>
-                  <a href={n.url} target="_blank" rel="noreferrer">
-                    {n.title}
-                  </a>{" "}
-                  · {clockText(n.date, "UTC", true)}
-                </p>
-              ))}
-              {press?.scope && <p>{press.scope}</p>}
-              {press && (
-                <p>
-                  <a href={press.url} target="_blank" rel="noreferrer">
-                    Official company announcements
-                  </a>{" "}
-                  · {press.ok ? "Feed checked" : "Awaiting a fresh check"}
-                  {press.checkedAt &&
-                    " · " + clockText(press.checkedAt, "UTC", true)}
-                </p>
-              )}
-              {news && (
-                <p>
-                  <a href={news.url} target="_blank" rel="noreferrer">
-                    Google News search
-                  </a>{" "}
-                  · {news.ok ? "Feed checked" : "Awaiting a fresh check"}
-                  {news.checkedAt &&
-                    " · " + clockText(news.checkedAt, "UTC", true)}
-                </p>
-              )}
-              {row?.news.map((n) => (
-                <p key={n.url}>
-                  <a href={n.url} target="_blank" rel="noreferrer">
-                    {n.title}
-                  </a>{" "}
-                  · {n.source} · {clockText(n.date, "UTC", true)}
-                </p>
-              ))}
-              {!service && <p>Service availability is unconfirmed.</p>}
-            </div>
-          </details>
-        );
-      })}
+                </div>
+                <CommunityReports id={"WW:" + c.id} timezone="UTC" />
+                {c.sectorWatch && (
+                  <p>
+                    {c.sectorWatch.description}{" "}
+                    <a
+                      href={c.sectorWatch.page}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {c.sectorWatch.role === "service"
+                        ? "Official service page"
+                        : "Publisher website"}
+                    </a>
+                  </p>
+                )}
+                {!!c.technology?.length && <p>{c.technology.join(" · ")}</p>}
+                {c.ai && (
+                  <p>
+                    <a href={c.ai.home} target="_blank" rel="noreferrer">
+                      {c.ai.provider}
+                    </a>{" "}
+                    · {c.ai.products}
+                  </p>
+                )}
+                {c.newsroom && !press && (
+                  <p>
+                    <a href={c.newsroom} target="_blank" rel="noreferrer">
+                      Company newsroom
+                    </a>
+                  </p>
+                )}
+                <div className="issuer-lists">
+                  {Object.entries(c.memberships).map(([key, m]) => (
+                    <a
+                      href={m.source}
+                      key={key}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {labels[key as Market]} #{m.rank} · {m.ticker}
+                    </a>
+                  ))}
+                </div>
+                {service && (
+                  <p>
+                    <a href={service.feedUrl} target="_blank" rel="noreferrer">
+                      {coverage}
+                    </a>{" "}
+                    ·{" "}
+                    {service.ok
+                      ? service.indicator === "none"
+                        ? "Provider lists no current change"
+                        : service.indicator
+                          ? "Provider lists a service change"
+                          : "Publisher feed available"
+                      : "Latest read unavailable"}
+                    .{" "}
+                    {service.checkedAt &&
+                      "Last successful read " +
+                        clockText(service.checkedAt, "UTC", true)}
+                    .
+                  </p>
+                )}
+                {service?.scope && <p>{service.scope}</p>}
+                {c.ai?.status && (
+                  <p>
+                    <a
+                      href={feedInfo[c.id]?.page || c.ai.status}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Provider status page
+                    </a>
+                  </p>
+                )}
+                {service?.updates?.map((n) => (
+                  <p key={n.url}>
+                    <a href={n.url} target="_blank" rel="noreferrer">
+                      {n.title}
+                    </a>{" "}
+                    · {clockText(n.date, "UTC", true)}
+                  </p>
+                ))}
+                {press?.scope && <p>{press.scope}</p>}
+                {press && (
+                  <p>
+                    <a href={press.url} target="_blank" rel="noreferrer">
+                      Official company announcements
+                    </a>{" "}
+                    · {press.ok ? "Feed checked" : "Awaiting a fresh check"}
+                    {press.checkedAt &&
+                      " · " + clockText(press.checkedAt, "UTC", true)}
+                  </p>
+                )}
+                {news && (
+                  <p>
+                    <a href={news.url} target="_blank" rel="noreferrer">
+                      Google News search
+                    </a>{" "}
+                    · {news.ok ? "Feed checked" : "Awaiting a fresh check"}
+                    {news.checkedAt &&
+                      " · " + clockText(news.checkedAt, "UTC", true)}
+                  </p>
+                )}
+                {row?.news.map((n) => (
+                  <p key={n.url}>
+                    <a href={n.url} target="_blank" rel="noreferrer">
+                      {n.title}
+                    </a>{" "}
+                    · {n.source} · {clockText(n.date, "UTC", true)}
+                  </p>
+                ))}
+                {!service && <p>Service availability is unconfirmed.</p>}
+              </div>
+            </details>
+          );
+        })}
+      </div>
     </section>
   );
 }

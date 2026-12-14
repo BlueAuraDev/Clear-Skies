@@ -554,7 +554,8 @@ function App() {
     [hidden, setHidden] = useState(readHidden),
     [preferenceError, setPreferenceError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null),
-    opener = useRef<HTMLElement | null>(null);
+    opener = useRef<HTMLElement | null>(null),
+    detailOrigin = useRef("");
   const replayRoute =
     /^#replay(?:\/([0-4]))?(?:\/(example-(?:[0-2]|za|au)))?$/.exec(hash);
   const example = !!replayRoute,
@@ -579,12 +580,13 @@ function App() {
           ),
     );
   const admin = !standalone && hash === "#admin";
-  const companiesView = /^#companies(?:\/|$)/.test(hash);
+  const pageHash = p ? detailOrigin.current : hash;
+  const companiesView = /^#companies(?:\/|$)/.test(pageHash);
   const isGuide = hash === "#guide",
     personal = hash === "#personal",
     about = hash === "#about",
-    manage = hash === "#providers",
-    open = !!p || isGuide || personal || about || manage;
+    manage = pageHash === "#providers",
+    open = !!p || isGuide || personal || about;
   const times = example ? Date.parse(view.at) : now;
   function toggleHidden(id: string) {
     const next = hidden.includes(id)
@@ -612,7 +614,12 @@ function App() {
     });
   }
   useEffect(() => {
-    function nav() {
+    function nav(event: HashChangeEvent) {
+      const from = new URL(event.oldURL).hash;
+      if (!location.hash.startsWith("#place/")) detailOrigin.current = "";
+      else if (!from.startsWith("#place/"))
+        detailOrigin.current =
+          from === "#providers" || /^#companies(?:\/|$)/.test(from) ? from : "";
       setHash(location.hash);
     }
     const remember = (e: MouseEvent) => {
@@ -700,7 +707,7 @@ function App() {
     };
   }, [open]);
   function close() {
-    const dest = example ? "#replay/" + frame : "";
+    const dest = example ? "#replay/" + frame : p ? detailOrigin.current : "";
     history.replaceState(null, "", location.pathname + location.search + dest);
     setHash(dest);
   }
@@ -776,23 +783,22 @@ function App() {
     );
   }
   const row = p ? byId.get(p.id) : null;
+  const pageTitle = admin
+    ? "admin-title"
+    : companiesView
+      ? "companies-title"
+      : manage
+        ? "my-places-title"
+        : "";
   return (
     <>
       <a
-        href={
-          admin
-            ? "#admin-title"
-            : companiesView
-              ? "#companies-title"
-              : "#places"
-        }
+        href={pageTitle ? "#" + pageTitle : "#places"}
         className="skip"
         onClick={(e) => {
-          if (admin || companiesView) {
+          if (pageTitle) {
             e.preventDefault();
-            document
-              .getElementById(admin ? "admin-title" : "companies-title")
-              ?.focus();
+            document.getElementById(pageTitle)?.focus();
           }
         }}
       >
@@ -800,7 +806,9 @@ function App() {
           ? "Skip to provider requests"
           : companiesView
             ? "Skip to companies"
-            : "Skip to places"}
+            : manage
+              ? "Skip to My places"
+              : "Skip to places"}
       </a>
       <header>
         <div className="mast">
@@ -825,14 +833,22 @@ function App() {
             >
               Forecast
             </a>
-            <a href="#companies" className={companiesView ? "current" : ""}>
+            <a
+              href="#companies"
+              aria-current={companiesView ? "page" : undefined}
+              className={companiesView ? "current" : ""}
+            >
               Companies &amp; AI
             </a>
             <a href="#personal" className={personal ? "current" : ""}>
               Am I affected?
             </a>
-            <a href="#providers" className={manage ? "current" : ""}>
-              Manage providers
+            <a
+              href="#providers"
+              aria-current={manage ? "page" : undefined}
+              className={manage ? "current" : ""}
+            >
+              My places
             </a>
             <a href="#places">Browse</a>
             <a href="#about">About</a>
@@ -846,9 +862,26 @@ function App() {
               window.dispatchEvent(new Event("provider-published"))
             }
           />
+        ) : manage ? (
+          <>
+            <FeedSettings
+              places={allPlaces}
+              rows={byId}
+              incidents={incidents}
+              hidden={hidden}
+              pins={pins}
+              togglePin={toggle}
+              toggle={toggleHidden}
+            />
+            {preferenceError && <p role="alert">{preferenceError}</p>}
+          </>
         ) : companiesView ? (
           <CompanyWatchlists
-            hash={hash}
+            hash={pageHash}
+            onSearch={(next) => {
+              history.replaceState(null, "", next);
+              setHash(next);
+            }}
             rows={byId}
             pins={pins}
             hidden={hidden}
@@ -1191,24 +1224,17 @@ function App() {
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
-              Back to forecast
+              {manage
+                ? "Back to My places"
+                : companiesView
+                  ? "Back to Companies & AI"
+                  : "Back to forecast"}
             </button>
             <button className="close" aria-label="Close" onClick={close}>
               <Icon name="close" />
             </button>
           </div>
-          {manage ? (
-            <>
-              <FeedSettings
-                places={allPlaces}
-                hidden={hidden}
-                pins={pins}
-                togglePin={toggle}
-                toggle={toggleHidden}
-              />
-              {preferenceError && <p role="alert">{preferenceError}</p>}
-            </>
-          ) : about ? (
+          {about ? (
             <About />
           ) : isGuide ? (
             <Guide />
