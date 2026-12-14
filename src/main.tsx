@@ -109,7 +109,7 @@ function Outside({
     return (
       <details className="fictional-source">
         <summary>{children}</summary>
-        <small>This is a fictional provider notice in the replay.</small>
+        <small>This sample notice is about a made-up provider.</small>
       </details>
     );
   return (
@@ -294,7 +294,9 @@ function Detail({
         </p>
       </div>
       {example ? (
-        <p className="notice">Fictional replay · example sources</p>
+        <p className="notice">
+          Example forecast · fictional provider and sources
+        </p>
       ) : (
         <button className="pin" aria-pressed={pinned} onClick={toggle}>
           {pinned ? "Remove from My places" : "Pin to My places"}
@@ -1083,16 +1085,16 @@ function App() {
                 <div>
                   <p className="dateline">
                     {example
-                      ? "FICTIONAL EXAMPLE FORECAST"
+                      ? "HOW TO READ A FORECAST"
                       : online
                         ? "SERVICE FORECAST · PUBLIC BETA"
                         : "SAVED SERVICE FORECAST"}
                   </p>
                   <h1 id="home-title" tabIndex={-1}>
-                    {example ? "Forecast replay" : "Your daily forecast"}
+                    {example ? "Example forecast" : "Your daily forecast"}
                   </h1>
                   <p className="forecast-date">
-                    {example ? "Example forecast" : "Latest collection"} ·{" "}
+                    {example ? "Example date" : "Latest collection"} ·{" "}
                     {clockText(
                       view.at,
                       Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -1120,6 +1122,28 @@ function App() {
                   ))}
                 </div>
               </section>
+              {example && (
+                <div className="replay-bar">
+                  <strong>These providers and reports are fictional.</strong>
+                  <label>
+                    Example level{" "}
+                    <select
+                      aria-label="Example level"
+                      value={frame}
+                      onChange={(e) => {
+                        location.hash = "replay/" + e.target.value;
+                      }}
+                    >
+                      {levels.map((s, i) => (
+                        <option value={i} key={s}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <a href="#">Return to live forecast</a>
+                </div>
+              )}
               <div className="country-summaries">
                 {countries
                   .filter((c) => selected.includes(c.code))
@@ -1183,35 +1207,6 @@ function App() {
               {countryRows.filter((r) => countryLevel(r) > 0).length} places
               with a reported change.
             </span>
-            <div className="replay-bar">
-              {example ? (
-                <>
-                  <strong>Fictional replay</strong>
-                  <label>
-                    Example level{" "}
-                    <select
-                      aria-label="Example level"
-                      value={frame}
-                      onChange={(e) => {
-                        location.hash = "replay/" + e.target.value;
-                      }}
-                    >
-                      {levels.map((s, i) => (
-                        <option value={i} key={s}>
-                          {s}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <a href="#">Return to forecast</a>
-                </>
-              ) : (
-                <>
-                  {standalone && <span>{directory.length} listed places</span>}
-                  <a href="#replay/0">Try the fictional replay →</a>
-                </>
-              )}
-            </div>
             {inlineDirectory && (
               <section id="places">
                 <div className="section-heading">

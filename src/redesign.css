@@ -1705,3 +1705,7 @@ dialog:has(.provider-sheet) {
 .personal-forecast .my-chip { max-width: 100%; flex-wrap: wrap; }
 .country-summaries > section { min-width: 0; }
 .country-summaries .verdict-link { margin: 8px 0 14px; }
+
+.forecast-example { margin-block: 1rem; }
+.forecast-example summary { cursor: pointer; font-weight: 650; }
+.forecast-example .provider-field { max-width: 18rem; margin-block: 1rem; }

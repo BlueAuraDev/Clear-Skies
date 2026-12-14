@@ -2,7 +2,8 @@ import areas from "../shared/local-areas.json";
 import countries from "../shared/countries.json";
 import sectors from "../shared/sectors.json";
 import { Icon, Weather } from "./icons";
-import { clockText, statusName } from "./types";
+import replay from "../shared/replay.json";
+import { clockText, statusName, levels } from "./types";
 import type { Place, Row } from "./types";
 import { countryLevel } from "../shared/incidents.mjs";
 import { useState } from "react";
@@ -175,6 +176,11 @@ export function CoverageKey() {
   );
 }
 export function About() {
+  const [exampleLevel, setExampleLevel] = useState(0);
+  const provider = replay.places[0];
+  const report = replay.frames[exampleLevel].rows.find(
+    (row) => row.id === provider.id,
+  )!;
   return (
     <section className="about-page" aria-labelledby="about-title">
       <div className="directory-heading">
@@ -198,6 +204,35 @@ export function About() {
           Open the weather guide <Icon name="arrow" />
         </a>
       </section>
+      <details className="places-panel forecast-example">
+        <summary>What do the forecast levels look like?</summary>
+        <p>
+          Try the five levels with {provider.name}, a made-up payment service.
+        </p>
+        <label className="provider-field">
+          Forecast level
+          <select
+            aria-label="Forecast level"
+            value={exampleLevel}
+            onChange={(e) => setExampleLevel(Number(e.target.value))}
+          >
+            {levels.map((name, i) => (
+              <option key={name} value={i}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div className="incident-title" aria-live="polite">
+          <Weather level={exampleLevel} size={32} />
+          <div>
+            <strong>
+              {provider.name} · {levels[exampleLevel]}
+            </strong>
+            <p>{report.summary}</p>
+          </div>
+        </div>
+      </details>
       <div className="about-method">
         <section className="places-panel">
           <h2>What the labels mean</h2>
