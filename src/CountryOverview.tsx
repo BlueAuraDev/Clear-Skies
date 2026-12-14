@@ -1,6 +1,6 @@
 import countries from "../shared/countries.json";
 import sectors from "../shared/sectors.json";
-import { Weather } from "./icons";
+import { Icon, Weather } from "./icons";
 import { clockText, statusName } from "./types";
 import type { Place, Row } from "./types";
 import { useState } from "react";
@@ -130,45 +130,103 @@ export function CountryOverview({
 }
 export function About() {
   return (
-    <>
-      <h2 id="dialog-title">About these sources</h2>
-      <p>
-        Clear Skies summarises public reports. Each place links to its sources
-        and shows the last successful check. A quiet news feed cannot confirm
-        that a service is working.
-      </p>
-      <section>
-        <h3>United Kingdom</h3>
+    <section className="about-page" aria-labelledby="about-title">
+      <div className="directory-heading">
+        <h1 id="about-title" tabIndex={-1}>
+          About these sources
+        </h1>
         <p>
-          GOV.UK and Environment Agency information is licensed under the Open
-          Government Licence v3.0. Transport for London information is powered
-          by TfL Data. BBC feeds are for this non-commercial prototype.
+          Clear Skies brings provider notices and public reports into one
+          service forecast.
         </p>
+      </div>
+      <section className="about-intro">
+        <div>
+          <h2>How to read a forecast</h2>
+          <p>
+            Open a provider’s source timeline to see what was published, who
+            reported it, and when Clear Skies last checked.
+          </p>
+        </div>
+        <a className="verdict-link" href="#guide">
+          Open the weather guide <Icon name="arrow" />
+        </a>
       </section>
-      <section>
-        <h3>South Africa</h3>
-        <p>
-          The directory records no general open licence for government sites. We
-          show the headline and link to the publisher. Eskom’s official status
-          covers national load shedding. Local arrangements may differ.
-        </p>
-      </section>
-      <section>
-        <h3>Australia</h3>
-        <p>
-          Australian Government material is generally available under CC BY 4.0
-          with attribution. Check each publisher’s terms. Bureau of Meteorology
-          RSS is for personal and non-commercial use only.
-        </p>
-      </section>
-      <section>
-        <h3>Search and shared providers</h3>
-        <p>
-          Google News searches are labelled prototype fallbacks. Shared provider
-          notices can describe a wider network. Check the linked source for the
-          areas involved. A shared cause is only a possibility.
-        </p>
-      </section>
-    </>
+      <div className="about-method">
+        <section className="places-panel">
+          <h2>What the labels mean</h2>
+          <dl className="source-key">
+            <dt>Checked clear</dt>
+            <dd>
+              A recent service check found no current problem in the services
+              covered by that source.
+            </dd>
+            <dt>Quiet news coverage</dt>
+            <dd>
+              No recent reports appeared in the news feeds checked. A local
+              problem can take time to appear.
+            </dd>
+            <dt>Awaiting a check</dt>
+            <dd>
+              Clear Skies needs a fresh source check before it can confirm the
+              current status.
+            </dd>
+            <dt>Local notices</dt>
+            <dd>
+              A source has published an advisory. Open the notice to see the
+              areas it covers.
+            </dd>
+            <dt>Information only</dt>
+            <dd>
+              The listing offers background, contacts or publisher updates.
+              Service availability is unconfirmed.
+            </dd>
+          </dl>
+        </section>
+        <section className="places-panel">
+          <h2>Search and shared providers</h2>
+          <p>
+            Google News searches are labelled prototype fallbacks. A shared
+            report can cover several providers on the same network. Each
+            provider’s own status appears separately.
+          </p>
+          <p>
+            Community reports have their own history on each provider page.
+            Follow the publisher’s link to check which services and areas an
+            official notice covers.
+          </p>
+          <a className="out" href="#places">
+            Browse providers <Icon name="arrow" />
+          </a>
+        </section>
+      </div>
+      <h2 className="about-regions-title">Sources by country</h2>
+      <div className="about-regions">
+        <section className="places-panel">
+          <h3>United Kingdom</h3>
+          <p>
+            GOV.UK and Environment Agency information is licensed under the Open
+            Government Licence v3.0. Transport for London information is powered
+            by TfL Data. BBC feeds are for this non-commercial prototype.
+          </p>
+        </section>
+        <section className="places-panel">
+          <h3>South Africa</h3>
+          <p>
+            The directory records no general open licence for government sites.
+            We show the headline and link to the publisher. Eskom’s official
+            status covers national load shedding. Local arrangements may differ.
+          </p>
+        </section>
+        <section className="places-panel">
+          <h3>Australia</h3>
+          <p>
+            Australian Government material is generally available under CC BY
+            4.0 with attribution. Check each publisher’s terms. Bureau of
+            Meteorology RSS is for personal and non-commercial use only.
+          </p>
+        </section>
+      </div>
+    </section>
   );
 }

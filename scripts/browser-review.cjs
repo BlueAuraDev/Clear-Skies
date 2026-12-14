@@ -142,7 +142,7 @@ const dest =
     await page.getByRole("button", { name: "Clear ZA sector filter" }).click();
     await page.getByRole("link", { name: "About", exact: true }).click();
     await page.getByRole("heading", { name: "About these sources" }).waitFor();
-    await page.keyboard.press("Escape");
+    await page.getByRole("link", { name: "Forecast", exact: true }).click();
     await page.getByLabel("Find a place").fill("eskom");
     await page.locator('[data-place="ZA:eskom"]').first().click();
     await page.locator("dialog[open] .detail-lead").waitFor();

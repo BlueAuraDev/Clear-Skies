@@ -1,0 +1,226 @@
+import { useState } from "react";
+import countries from "../shared/countries.json";
+import sectors from "../shared/sectors.json";
+import { findCompanies } from "./CompanyWatchlists";
+import { ListingStatus } from "./ListingStatus";
+import { Icon } from "./icons";
+import { checked, statusName, type Place, type Row } from "./types";
+import type { SharedIncident } from "./forecast-view";
+
+const regions = [...countries, { code: "WW", name: "Worldwide" }];
+const categories = [...sectors, { id: "companies", name: "Companies & AI" }];
+const pageSize = 24;
+
+export function UpcomingPlaces({ places }: { places: Place[] }) {
+  if (!places.length) return null;
+  return (
+    <details className="coming">
+      <summary>Coming soon · {places.length} local entries</summary>
+      <ul>
+        {places.map((p) => (
+          <li key={p.id}>
+            {p.country} · {p.name}
+            {p.info ? " · information only" : ""}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+export function Browse({
+  places,
+  upcoming,
+  rows,
+  incidents,
+  hash,
+  onFilter,
+  now,
+}: {
+  places: Place[];
+  upcoming: Place[];
+  rows: Map<string, Row>;
+  incidents: SharedIncident[];
+  hash: string;
+  onFilter: (hash: string) => void;
+  now: number;
+}) {
+  const filters = new URLSearchParams(hash.split("?")[1]);
+  const query = filters.get("q") || "",
+    term = query.trim().toLowerCase();
+  const country = filters.get("country") || "",
+    sector = filters.get("sector") || "",
+    level = filters.get("level") || "";
+  const [limit, setLimit] = useState(pageSize);
+  const filtered = Boolean(query || country || sector || level);
+  const issuers = new Set(
+    term ? findCompanies(term).map((c) => "WW:" + c.id) : [],
+  );
+  const shared = new Set(incidents.flatMap((i) => i.ids));
+  const matches = places
+    .filter(
+      (p) =>
+        (!country || p.country === country) &&
+        (!sector || p.sector === sector) &&
+        (!level || level === String(rows.get(p.id)?.level)) &&
+        (!term ||
+          issuers.has(p.id) ||
+          [p.name, ...p.news_aliases].some((n) =>
+            n.toLowerCase().includes(term),
+          )),
+    )
+    .sort(
+      (a, b) =>
+        a.name.localeCompare(b.name) || a.country.localeCompare(b.country),
+    );
+  const upcomingMatches = level
+    ? []
+    : upcoming.filter(
+        (p) =>
+          (!country || p.country === country) &&
+          (!sector || p.sector === sector) &&
+          (!term ||
+            [p.name, ...p.news_aliases].some((n) =>
+              n.toLowerCase().includes(term),
+            )),
+      );
+  function update(key: string, value: string) {
+    if (value) filters.set(key, value);
+    else filters.delete(key);
+    setLimit(pageSize);
+    onFilter("#places" + (filters.size ? "?" + filters.toString() : ""));
+  }
+  function clear() {
+    setLimit(pageSize);
+    onFilter("#places");
+  }
+  return (
+    <section className="browse-page" aria-labelledby="browse-title">
+      <div className="directory-heading">
+        <h1 id="browse-title" tabIndex={-1}>
+          Browse
+        </h1>
+        <p>Find a provider and open its latest report and source timeline.</p>
+      </div>
+      <div className="directory-tools browse-filters">
+        <label>
+          Find a place
+          <input
+            type="search"
+            placeholder="Name, product or ticker"
+            value={query}
+            onChange={(e) => update("q", e.target.value)}
+          />
+        </label>
+        <label>
+          Country or coverage
+          <select
+            value={country}
+            onChange={(e) => update("country", e.target.value)}
+          >
+            <option value="">All regions</option>
+            {regions.map((r) => (
+              <option key={r.code} value={r.code}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Sector
+          <select
+            value={sector}
+            onChange={(e) => update("sector", e.target.value)}
+          >
+            <option value="">All sectors</option>
+            {categories.map((c) => (
+              <option value={c.id} key={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Provider status
+          <select
+            value={level}
+            onChange={(e) => update("level", e.target.value)}
+          >
+            <option value="">All statuses</option>
+            {[0, 1, 2, 3, 4, -1, -2, -3, -4].map((l) => (
+              <option key={l} value={l}>
+                {l === 0
+                  ? "Checked clear"
+                  : l === -2
+                    ? "Quiet news coverage"
+                    : statusName(l)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="browse-heading">
+        <h2 aria-live="polite" aria-atomic="true">
+          {matches.length} {matches.length === 1 ? "provider" : "providers"}
+        </h2>
+        {filtered && (
+          <button className="text-button" onClick={clear}>
+            Clear filters
+          </button>
+        )}
+        <a className="out" href="#companies">
+          Company watchlists <Icon name="arrow" />
+        </a>
+      </div>
+      {matches.length === 0 ? (
+        <div className="places-panel">
+          <h3>No matching providers</h3>
+          <p>Try another name or clear the filters to see more providers.</p>
+        </div>
+      ) : (
+        <ul className="browse-results">
+          {matches.slice(0, limit).map((p) => {
+            const row = rows.get(p.id);
+            return (
+              <li key={p.id}>
+                <a href={"#place/" + p.id} data-place={p.id}>
+                  <div className="browse-identity">
+                    <h3>{p.name}</h3>
+                    <p>
+                      {regions.find((r) => r.code === p.country)?.name} ·{" "}
+                      {p.category}
+                    </p>
+                  </div>
+                  <Icon name="arrow" size={18} />
+                  <div className="browse-status">
+                    <ListingStatus row={row} />
+                    {shared.has(p.id) && <small>Shared report</small>}
+                  </div>
+                  <small className="browse-check">
+                    {checked(row?.checkedAt ?? null, now, p.timezone)}
+                  </small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {matches.length > limit && (
+        <button
+          className="browse-more"
+          onClick={() => {
+            setLimit(limit + pageSize);
+            requestAnimationFrame(() =>
+              document
+                .querySelectorAll<HTMLElement>(".browse-results a")
+                [limit]?.focus(),
+            );
+          }}
+        >
+          Show {Math.min(pageSize, matches.length - limit)} more providers
+        </button>
+      )}
+      <UpcomingPlaces places={upcomingMatches} />
+    </section>
+  );
+}

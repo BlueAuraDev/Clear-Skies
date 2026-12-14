@@ -30,6 +30,7 @@ import { Icon, Mark, Weather } from "./icons";
 import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
 import { Personal } from "./Personal";
+import { Browse, UpcomingPlaces } from "./Browse";
 import { CompanyWatchlists, findCompanies } from "./CompanyWatchlists";
 import { CountryOverview, About } from "./CountryOverview";
 import { Disclosure } from "./Disclosure";
@@ -498,7 +499,8 @@ function Guide() {
     </>
   );
 }
-const livePlaces = places.filter((p) => !p.local),
+const localPlaces = places.filter((p) => p.local),
+  livePlaces = places.filter((p) => !p.local),
   pinKey = "clear-skies.pinned";
 function getPins(): string[] {
   try {
@@ -580,13 +582,14 @@ function App() {
           ),
     );
   const admin = !standalone && hash === "#admin";
-  const pageHash = p ? detailOrigin.current : hash;
+  const isGuide = hash === "#guide";
+  const pageHash = p || isGuide ? detailOrigin.current : hash;
   const companiesView = /^#companies(?:\/|$)/.test(pageHash);
-  const isGuide = hash === "#guide",
+  const browse = /^#places(?:\?|$)/.test(pageHash),
     personal = /^#personal(?:\/|$)/.test(pageHash),
-    about = hash === "#about",
+    about = pageHash === "#about",
     manage = pageHash === "#providers",
-    open = !!p || isGuide || about;
+    open = !!p || isGuide;
   const times = example ? Date.parse(view.at) : now;
   function toggleHidden(id: string) {
     const next = hidden.includes(id)
@@ -616,10 +619,14 @@ function App() {
   useEffect(() => {
     function nav(event: HashChangeEvent) {
       const from = new URL(event.oldURL).hash;
-      if (!location.hash.startsWith("#place/")) detailOrigin.current = "";
-      else if (!from.startsWith("#place/"))
+      if (!location.hash.startsWith("#place/") && location.hash !== "#guide")
+        detailOrigin.current = "";
+      else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
-          from === "#providers" || /^#(?:companies|personal)(?:\/|$)/.test(from)
+          from === "#providers" ||
+          from === "#about" ||
+          /^#places(?:\?|$)/.test(from) ||
+          /^#(?:companies|personal)(?:\/|$)/.test(from)
             ? from
             : "";
       setHash(location.hash);
@@ -708,8 +715,15 @@ function App() {
       document.body.style.overflow = "";
     };
   }, [open]);
+  useEffect(() => {
+    if (!browse && !about) return;
+    document
+      .getElementById(browse ? "browse-title" : "about-title")
+      ?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [browse, about]);
   function close() {
-    const dest = example ? "#replay/" + frame : p ? detailOrigin.current : "";
+    const dest = example ? "#replay/" + frame : detailOrigin.current;
     history.replaceState(null, "", location.pathname + location.search + dest);
     setHash(dest);
   }
@@ -785,36 +799,44 @@ function App() {
     );
   }
   const row = p ? byId.get(p.id) : null;
-  const pageTitle = admin
-    ? "admin-title"
-    : companiesView
-      ? "companies-title"
-      : manage
-        ? "my-places-title"
-        : personal
-          ? "personal-title"
-          : "";
+  function replacePageHash(next: string) {
+    history.replaceState(null, "", next);
+    setHash(next);
+  }
+  const pageTitle = browse
+    ? "browse-title"
+    : about
+      ? "about-title"
+      : admin
+        ? "admin-title"
+        : companiesView
+          ? "companies-title"
+          : manage
+            ? "my-places-title"
+            : personal
+              ? "personal-title"
+              : "";
   return (
     <>
       <a
-        href={pageTitle ? "#" + pageTitle : "#places"}
+        href={"#" + (pageTitle || "list-heading")}
         className="skip"
         onClick={(e) => {
-          if (pageTitle) {
-            e.preventDefault();
-            document.getElementById(pageTitle)?.focus();
-          }
+          e.preventDefault();
+          document.getElementById(pageTitle || "list-heading")?.focus();
         }}
       >
         {admin
           ? "Skip to provider requests"
-          : companiesView
-            ? "Skip to companies"
-            : manage
-              ? "Skip to My places"
-              : personal
-                ? "Skip to personal checks"
-                : "Skip to places"}
+          : about
+            ? "Skip to About"
+            : companiesView
+              ? "Skip to companies"
+              : manage
+                ? "Skip to My places"
+                : personal
+                  ? "Skip to personal checks"
+                  : "Skip to places"}
       </a>
       <header>
         <div className="mast">
@@ -826,6 +848,7 @@ function App() {
             <a
               href="#"
               className={
+                !browse &&
                 !companiesView &&
                 !manage &&
                 !about &&
@@ -860,8 +883,20 @@ function App() {
             >
               My places
             </a>
-            <a href="#places">Browse</a>
-            <a href="#about">About</a>
+            <a
+              href="#places"
+              className={browse ? "current" : ""}
+              aria-current={browse ? "page" : undefined}
+            >
+              Browse
+            </a>
+            <a
+              href="#about"
+              className={about ? "current" : ""}
+              aria-current={about ? "page" : undefined}
+            >
+              About
+            </a>
           </nav>
         </div>
       </header>
@@ -871,6 +906,18 @@ function App() {
             onPublish={() =>
               window.dispatchEvent(new Event("provider-published"))
             }
+          />
+        ) : about ? (
+          <About />
+        ) : browse ? (
+          <Browse
+            upcoming={localPlaces}
+            places={visible}
+            rows={byId}
+            incidents={incidents}
+            hash={pageHash}
+            onFilter={replacePageHash}
+            now={times}
           />
         ) : personal ? (
           <Personal
@@ -897,10 +944,7 @@ function App() {
         ) : companiesView ? (
           <CompanyWatchlists
             hash={pageHash}
-            onSearch={(next) => {
-              history.replaceState(null, "", next);
-              setHash(next);
-            }}
+            onSearch={replacePageHash}
             rows={byId}
             pins={pins}
             hidden={hidden}
@@ -1172,27 +1216,11 @@ function App() {
                 </div>
               )}
               {!example && (
-                <details className="coming">
-                  <summary>
-                    Coming soon ·{" "}
-                    {
-                      places.filter(
-                        (p) => p.local && selected.includes(p.country),
-                      ).length
-                    }{" "}
-                    local entries
-                  </summary>
-                  <ul>
-                    {places
-                      .filter((p) => p.local && selected.includes(p.country))
-                      .map((p) => (
-                        <li key={p.id}>
-                          {p.country} · {p.name}
-                          {p.info ? " · information only" : ""}
-                        </li>
-                      ))}
-                  </ul>
-                </details>
+                <UpcomingPlaces
+                  places={localPlaces.filter((p) =>
+                    selected.includes(p.country),
+                  )}
+                />
               )}
             </section>
           </>
@@ -1209,7 +1237,9 @@ function App() {
             key={url}
             href={url}
             aria-current={
-              (hash || "#") === url || (personal && url === "#personal")
+              (hash || "#") === url ||
+              (browse && url === "#places") ||
+              (personal && url === "#personal")
                 ? "page"
                 : undefined
             }
@@ -1247,21 +1277,23 @@ function App() {
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
-              {manage
-                ? "Back to My places"
-                : companiesView
-                  ? "Back to Companies & AI"
-                  : personal
-                    ? "Back to Am I affected?"
-                    : "Back to forecast"}
+              {browse
+                ? "Back to Browse"
+                : about
+                  ? "Back to About"
+                  : manage
+                    ? "Back to My places"
+                    : companiesView
+                      ? "Back to Companies & AI"
+                      : personal
+                        ? "Back to Am I affected?"
+                        : "Back to forecast"}
             </button>
             <button className="close" aria-label="Close" onClick={close}>
               <Icon name="close" />
             </button>
           </div>
-          {about ? (
-            <About />
-          ) : isGuide ? (
+          {isGuide ? (
             <Guide />
           ) : p && row ? (
             <Detail
