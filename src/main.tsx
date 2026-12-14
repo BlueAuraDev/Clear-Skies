@@ -1045,7 +1045,7 @@ function App() {
                     {example
                       ? "FICTIONAL EXAMPLE FORECAST"
                       : online
-                        ? "SERVICE FORECAST"
+                        ? "SERVICE FORECAST · PUBLIC BETA"
                         : "SAVED SERVICE FORECAST"}
                   </p>
                   <h1>{example ? "Forecast replay" : "Your daily forecast"}</h1>

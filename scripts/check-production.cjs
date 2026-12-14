@@ -21,7 +21,7 @@ function verify(snapshot, now = Date.now()) {
   };
 }
 async function check() {
-  const base = "https://clear-skies.letter6coaching.workers.dev";
+  const base = "https://clear-skies-b24.pages.dev";
   const { chromium } = require("playwright");
   const b = await chromium.launch({
     executablePath: process.env.REVIEW_CHROMIUM || undefined,

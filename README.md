@@ -1,5 +1,7 @@
 # Clear Skies
 
+[Open the Clear Skies public beta](https://clear-skies-b24.pages.dev/)
+
 A service forecast for the United Kingdom, South Africa and Australia. Choose any combination of countries. The overview shows each country’s local time, highest reported level and coverage by sector. Select a sector cell to open its country and sector in the directory. Search, filter and pin places on your device.
 
 ## Run the app
