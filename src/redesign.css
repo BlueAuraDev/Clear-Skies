@@ -1111,7 +1111,18 @@ dialog:has(.provider-sheet) {
 }
 .browse-results li {
   display: grid;
+  grid-template-rows: 1fr auto;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
 }
+.browse-results li > a { border: 0; border-radius: 14px 14px 0 0; }
+.browse-pin { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; padding: 4px 16px; border-top: 1px solid var(--edge); }
+.browse-pin input { width: 20px; height: 20px; accent-color: #0f5e73; }
+.overall-dot { display: inline-block; width: 0.65em; height: 0.65em; border-radius: 50%; margin-right: 0.35em; background: #b3bfc4; }
+.overall-dot.green { background: #75db97; }
+.overall-dot.amber { background: #ffd079; }
+.overall-dot.red { background: #ff9087; }
 .browse-results a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 18px;

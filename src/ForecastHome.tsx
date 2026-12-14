@@ -1,3 +1,4 @@
+import { savedPlacesStatus } from "../shared/incidents.mjs";
 import { ProviderSearch } from "./ProviderSearch";
 import { listingScope } from "./provider-scope";
 import type { Place, Row } from "./types";
@@ -26,25 +27,37 @@ export function PersonalForecast({
       rows.get(p.id)?.level === -3 ||
       incidents.some((i) => i.ids.includes(p.id)),
   );
-  const allClear = places.every((p) => rows.get(p.id)?.level === 0);
+  const status = savedPlacesStatus(places, rows, incidents);
   const sorted = [...reported, ...places.filter((p) => !reported.includes(p))];
   return (
-    <section className="personal-forecast" id="my-places">
+    <section className="personal-forecast" id="my-places" tabIndex={-1}>
       <div className="verdict-intro">
         <span className="verdict-icon">
           <Icon name="pin" size={24} />
         </span>
         <div>
-          <p className="eyebrow">My places</p>
+          <p className="eyebrow">
+            {places.length ? "My places · Overall status" : "My places"}
+          </p>
           <h2>
-            {!places.length
-              ? "Which services do you rely on?"
-              : reported.length
-                ? `${reported.length} of your ${places.length} ${places.length === 1 ? "place" : "places"} ${reported.length === 1 ? "has" : "have"} a report`
-                : allClear
-                  ? "Your places checked clear"
-                  : "Latest checks for your places"}
+            {places.length > 0 && (
+              <span
+                aria-hidden="true"
+                className={"overall-dot " + status.tone}
+              />
+            )}
+            {status.label}
           </h2>
+          {reported.length > 0 && (
+            <p>
+              {reported.length} of {places.length} selected{" "}
+              {places.length === 1 ? "provider has" : "providers have"} a report
+              or notice.
+            </p>
+          )}
+          {places.length > 0 && status.tone === "neutral" && (
+            <p>Current service checks are incomplete.</p>
+          )}
           {!places.length && (
             <p>
               Add your bank, energy supplier or mobile network to see their

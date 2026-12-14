@@ -111,3 +111,27 @@ export function sharedIncidents(places, rows) {
   }
   return shared;
 }
+
+// Rows passed by the forecast have already had stale checks downgraded.
+export function savedPlacesStatus(places, rows, incidents) {
+  if (!places.length)
+    return { tone: "neutral", label: "Which services do you rely on?" };
+  const selected = places.map((p) => rows.get(p.id));
+  const levels = selected.map((row) => (row ? countryLevel(row) : -1));
+  if (levels.some((n) => n >= 3))
+    return { tone: "red", label: "Provider security alert" };
+  if (levels.includes(2))
+    return { tone: "red", label: "Service issue reported" };
+  if (levels.includes(1))
+    return { tone: "amber", label: "Possible service issue" };
+  if (
+    selected.some((row) => row && row.level > 0) ||
+    incidents.some((i) => places.some((p) => i.ids.includes(p.id)))
+  )
+    return { tone: "amber", label: "Related service report" };
+  if (levels.includes(-3))
+    return { tone: "amber", label: "Local notice reported" };
+  if (selected.every((row) => row?.level === 0 && !row.partial))
+    return { tone: "green", label: "All selected places checked clear" };
+  return { tone: "neutral", label: "Overall status unconfirmed" };
+}

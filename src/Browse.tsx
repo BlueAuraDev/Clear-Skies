@@ -1,4 +1,4 @@
-import { companyMatchesCountries } from "./company-regions";
+import { companyMatchesCountries, pinsForLists } from "./company-regions";
 import { listingScope } from "./provider-scope";
 import { useState } from "react";
 import countries from "../shared/countries.json";
@@ -31,6 +31,8 @@ export function UpcomingPlaces({ places }: { places: Place[] }) {
 }
 
 export function Browse({
+  storedPins,
+  togglePin,
   selectedCountries,
   places,
   upcoming,
@@ -40,6 +42,8 @@ export function Browse({
   onFilter,
   now,
 }: {
+  storedPins: string[];
+  togglePin: (id: string, lists: string[]) => void;
   selectedCountries: string[];
   places: Place[];
   upcoming: Place[];
@@ -55,6 +59,8 @@ export function Browse({
   const country = filters.get("country") || "",
     sector = filters.get("sector") || "",
     level = filters.get("level") || "";
+  const lists = country ? [country] : selectedCountries;
+  const pins = pinsForLists(storedPins, lists);
   const [limit, setLimit] = useState(pageSize);
   const filtered = Boolean(query || country || sector || level);
   const issuers = new Set(
@@ -110,7 +116,10 @@ export function Browse({
         <h1 id="browse-title" tabIndex={-1}>
           Browse
         </h1>
-        <p>Find a provider and open its latest report and source timeline.</p>
+        <p>
+          Tick providers to show them in My places on Home. Tap a name to read
+          its report.
+        </p>
       </div>
       <div className="directory-tools browse-filters">
         <label>
@@ -175,6 +184,9 @@ export function Browse({
         <h2 aria-live="polite" aria-atomic="true">
           {matches.length} {matches.length === 1 ? "provider" : "providers"}
         </h2>
+        <a className="out" href="#my-places">
+          View my selections on Home <Icon name="arrow" />
+        </a>
         {filtered && (
           <button className="text-button" onClick={clear}>
             Clear filters
@@ -220,6 +232,15 @@ export function Browse({
                     {checked(row?.checkedAt ?? null, now, p.timezone)}
                   </small>
                 </a>
+                <label className="browse-pin">
+                  <input
+                    type="checkbox"
+                    aria-label={"Show " + p.name + " on Home"}
+                    checked={pins.includes(p.id)}
+                    onChange={() => togglePin(p.id, lists)}
+                  />
+                  Show on Home
+                </label>
               </li>
             );
           })}

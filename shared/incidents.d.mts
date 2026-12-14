@@ -16,3 +16,8 @@ export function sharedIncidents(
   places: Place[],
   rows: Map<string, Row>,
 ): SharedIncident[];
+export function savedPlacesStatus(
+  places: Place[],
+  rows: Map<string, Row>,
+  incidents: SharedIncident[],
+): { tone: "neutral" | "red" | "amber" | "green"; label: string };

@@ -830,6 +830,9 @@ function App() {
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }, [companiesView, browse, about, admin, feedback, localArea]);
+  useEffect(() => {
+    if (hash === "#my-places") document.getElementById("my-places")?.focus();
+  }, [hash]);
   function close() {
     const dest = example ? "#replay/" + frame : detailOrigin.current;
     history.replaceState(null, "", location.pathname + location.search + dest);
@@ -1070,6 +1073,8 @@ function App() {
           <About />
         ) : browse ? (
           <Browse
+            storedPins={storedPins}
+            togglePin={toggle}
             selectedCountries={selected}
             upcoming={localPlaces}
             places={visible}
@@ -1453,6 +1458,7 @@ function App() {
             href={url}
             aria-current={
               (hash || "#") === url ||
+              (hash === "#my-places" && url === "#") ||
               (browse && url === "#places") ||
               (personal && url === "#personal")
                 ? "page"

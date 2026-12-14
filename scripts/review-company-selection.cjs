@@ -43,6 +43,61 @@ async function check(browser, width) {
       .locator("#my-places")
       .getByRole("link", { name: "E.ON Next", exact: true })
       .waitFor();
+    const uk = page.locator(".country-card[data-country=GB]");
+    if (width === 390) await uk.getByRole("button", { name: /View all .* sectors/ }).click();
+    await uk.getByRole("button", { name: /^Energy/ }).click();
+    assert.equal(
+      await page.getByLabel("Country or coverage").inputValue(),
+      "GB",
+    );
+    assert.equal(
+      await page
+        .getByRole("combobox", { name: "Sector", exact: true })
+        .inputValue(),
+      "energy",
+    );
+    const onHome = (name) =>
+      page.getByRole("checkbox", {
+        name: "Show " + name + " on Home",
+        exact: true,
+      });
+    await onHome("Cadent Gas").check();
+    await onHome("EDF (supplier)").check();
+    assert(await onHome("E.ON Next").isChecked());
+    await page
+      .getByRole("link", { name: "View my selections on Home" })
+      .click();
+    await page.waitForFunction(
+      () => document.activeElement?.id === "my-places",
+    );
+    for (const name of ["Cadent Gas", "EDF (supplier)"])
+      await page
+        .locator("#my-places")
+        .getByRole("link", { name, exact: true })
+        .waitFor();
+    await page.reload();
+    assert(await page.locator("#my-places .overall-dot").isVisible());
+    await page
+      .locator("#my-places")
+      .getByRole("link", { name: "Cadent Gas", exact: true })
+      .waitFor();
+    await page.goto(base + "/#places?country=GB&sector=energy");
+    assert(await onHome("EDF (supplier)").isChecked());
+    await onHome("Cadent Gas").uncheck();
+    await page
+      .getByRole("link", { name: "View my selections on Home" })
+      .click();
+    await page
+      .locator("#my-places")
+      .getByRole("link", { name: "EDF (supplier)", exact: true })
+      .waitFor();
+    assert.equal(
+      await page
+        .locator("#my-places")
+        .getByRole("link", { name: "Cadent Gas", exact: true })
+        .count(),
+      0,
+    );
     const picker = page.getByRole("link", {
       name: "Company lists",
       exact: true,
