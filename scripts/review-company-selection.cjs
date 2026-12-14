@@ -8,7 +8,7 @@ async function check(browser, width) {
     viewport: { width, height: 900 },
     isMobile: width === 390,
     hasTouch: width === 390,
-    serviceWorkers: "block",
+    serviceWorkers: "allow",
   });
   try {
     const page = await context.newPage();
@@ -18,16 +18,30 @@ async function check(browser, width) {
     await page.evaluate(() =>
       localStorage.setItem("clear-skies.countries", JSON.stringify(["GB"])),
     );
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
-    await page
-      .getByLabel("Choose providers by sector")
-      .selectOption("companies");
+    assert(await page.evaluate(() => !!navigator.serviceWorker.controller));
+    const picker = page.getByLabel("Choose providers by sector");
+    await picker.evaluate((el) => el.scrollIntoView({ block: "start" }));
+    assert(await page.evaluate(() => scrollY > 0));
+    await picker.selectOption("companies");
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.id === "companies-title" &&
+        window.scrollY === 0,
+    );
     const letters = page.getByLabel("Browse A–Z");
     const pin = (name) =>
       page.getByRole("checkbox", {
         name: "Pin " + name + " to My places",
         exact: true,
       });
+    assert.equal(await page.locator(".watch-body").count(), 0);
+    const entry = page.locator(".company-entry").first();
+    await entry.locator("summary").first().click();
+    await entry.locator(".watch-body").waitFor();
+    assert.equal(await page.locator(".watch-body").count(), 1);
+    await entry.locator("summary").first().click();
     await letters.selectOption("A");
     const names = await page
       .locator(".issuer-identity strong")
@@ -70,7 +84,9 @@ async function check(browser, width) {
       .first()
       .waitFor();
     await page.goto(base + "/#places?country=GB");
-    await page.getByRole("combobox", { name: "Sector", exact: true }).selectOption("companies");
+    await page
+      .getByRole("combobox", { name: "Sector", exact: true })
+      .selectOption("companies");
     await page.locator(".browse-results li").first().waitFor();
     assert.equal(
       await page.getByLabel("Country or coverage").inputValue(),

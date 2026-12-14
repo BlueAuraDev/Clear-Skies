@@ -102,6 +102,8 @@ export const when = (s: string, options: Intl.DateTimeFormatOptions) =>
 const fmtCache = new Map<string, Intl.DateTimeFormat>();
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 export function clockText(time: string | number, zone: string, dated = false) {
+  const date = new Date(time);
+  if (!Number.isFinite(date.getTime())) return "Time unavailable";
   function stamp(z: string) {
     const key = z + dated;
     let f = fmtCache.get(key);
@@ -116,7 +118,7 @@ export function clockText(time: string | number, zone: string, dated = false) {
       });
       fmtCache.set(key, f);
     }
-    return f.format(new Date(time)) + " " + z;
+    return f.format(date) + " " + z;
   }
   return (
     stamp(zone) +

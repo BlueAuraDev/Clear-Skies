@@ -774,22 +774,32 @@ function App() {
     };
   }, [open]);
   useEffect(() => {
-    if (!browse && !about && !admin && !feedback && !localArea) return;
+    if (
+      !companiesView &&
+      !browse &&
+      !about &&
+      !admin &&
+      !feedback &&
+      !localArea
+    )
+      return;
     document
       .getElementById(
-        localArea
-          ? "local-title"
-          : feedback
-            ? "feedback-title"
-            : browse
-              ? "browse-title"
-              : about
-                ? "about-title"
-                : "admin-title",
+        companiesView
+          ? "companies-title"
+          : localArea
+            ? "local-title"
+            : feedback
+              ? "feedback-title"
+              : browse
+                ? "browse-title"
+                : about
+                  ? "about-title"
+                  : "admin-title",
       )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [browse, about, admin, feedback, localArea]);
+  }, [companiesView, browse, about, admin, feedback, localArea]);
   function close() {
     const dest = example ? "#replay/" + frame : detailOrigin.current;
     history.replaceState(null, "", location.pathname + location.search + dest);
