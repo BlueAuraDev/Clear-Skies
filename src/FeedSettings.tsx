@@ -1,3 +1,5 @@
+import sectors from "../shared/sectors.json";
+import { listingScope } from "./provider-scope";
 import { useEffect, useState } from "react";
 import { ListingStatus } from "./ListingStatus";
 import type { SharedIncident } from "./forecast-view";
@@ -23,6 +25,9 @@ export function saveHidden(ids: string[]) {
 }
 
 export function FeedSettings({
+  selectedCountries,
+  sector,
+  setSector,
   requestFocus,
   places,
   rows,
@@ -32,6 +37,9 @@ export function FeedSettings({
   pins,
   togglePin,
 }: {
+  selectedCountries: string[];
+  sector: string;
+  setSector: (sector: string) => void;
   requestFocus: boolean;
   places: Place[];
   rows: Map<string, Row>;
@@ -53,17 +61,29 @@ export function FeedSettings({
     if (requestFocus) document.getElementById("new-provider-name")?.focus();
   }, [requestFocus]);
   const search = query.trim().toLowerCase();
-  const saved = places.filter(
+  const [region, setRegion] = useState("selected");
+  const [limit, setLimit] = useState(50);
+  const regional = places.filter(
+    (p) =>
+      region === "all" ||
+      (region === "selected"
+        ? selectedCountries.includes(p.country) ||
+          (p.country === "WW" && pins.includes(p.id))
+        : p.country === region),
+  );
+  const saved = regional.filter(
     (p) => pins.includes(p.id) && !hidden.includes(p.id),
   );
-  const removed = places.filter((p) => hidden.includes(p.id));
-  const matches = search
-    ? places.filter((p) =>
-        [p.name, ...p.news_aliases].some((n) =>
-          n.toLowerCase().includes(search),
-        ),
-      )
-    : removed;
+  const choosing = Boolean(search || sector);
+  const matches = regional.filter(
+    (p) =>
+      (!sector || p.sector === sector) &&
+      (choosing
+        ? [p.name, ...p.news_aliases].some((n) =>
+            n.toLowerCase().includes(search),
+          )
+        : hidden.includes(p.id)),
+  );
   function identity(p: Place) {
     return (
       <div className="place-identity">
@@ -76,6 +96,7 @@ export function FeedSettings({
           {regions[p.country as keyof typeof regions] || p.country} ·{" "}
           {p.category}
         </small>
+        <small>{listingScope(p)}</small>
       </div>
     );
   }
@@ -122,10 +143,63 @@ export function FeedSettings({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setLimit(50);
+            }}
             placeholder="Provider name"
           />
         </label>
+        <label className="provider-field">
+          Region
+          <select
+            aria-label="Region"
+            value={region}
+            onChange={(e) => {
+              setRegion(e.target.value);
+              setLimit(50);
+            }}
+          >
+            <option value="selected">
+              Forecast countries ·{" "}
+              {selectedCountries
+                .map((code) => regions[code as keyof typeof regions])
+                .join(", ")}
+            </option>
+            <option value="all">All regions</option>
+            {Object.entries(regions).map(([code, name]) => (
+              <option key={code} value={code}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="provider-field">
+          Sector
+          <select
+            aria-label="Sector"
+            value={sector}
+            onChange={(e) => {
+              setSector(e.target.value);
+              setLimit(50);
+            }}
+          >
+            <option value="">All sectors</option>
+            {[...sectors, { id: "companies", name: "Companies & AI" }].map(
+              (s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ),
+            )}
+          </select>
+        </label>
+        {sector === "energy" && (
+          <p>
+            Energy includes individual suppliers, regional networks and system
+            operators. Each listing shows its coverage.
+          </p>
+        )}
         <p>
           Pin a provider to your forecast, hide it from your feed, or restore
           it.
@@ -133,7 +207,7 @@ export function FeedSettings({
       </div>
       <div className="places-columns">
         <div className="places-lists">
-          {!search && (
+          {!choosing && (
             <section className="places-panel">
               <div className="list-heading">
                 <h2>Pinned places</h2>
@@ -168,20 +242,20 @@ export function FeedSettings({
           )}
           <section className="places-panel">
             <div className="list-heading">
-              <h2>{search ? "Matching providers" : "Hidden providers"}</h2>
+              <h2>{choosing ? "Matching providers" : "Hidden providers"}</h2>
               <span role="status">
-                {matches.length} {search ? "found" : "hidden"}
+                {matches.length} {choosing ? "found" : "hidden"}
               </span>
             </div>
             {!matches.length && (
               <p className="directory-empty">
-                {search
+                {choosing
                   ? "No matching providers. You can request a new provider below."
                   : "All providers are visible in your feed."}
               </p>
             )}
             <ul className="saved-places">
-              {(search ? matches.slice(0, 50) : matches).map((p) => {
+              {(choosing ? matches.slice(0, limit) : matches).map((p) => {
                 const isHidden = hidden.includes(p.id),
                   isPinned = pins.includes(p.id);
                 return (
@@ -228,11 +302,10 @@ export function FeedSettings({
                 );
               })}
             </ul>
-            {search && matches.length > 50 && (
-              <small>
-                Showing 50 of {matches.length}. Search by name to narrow the
-                list.
-              </small>
+            {choosing && matches.length > limit && (
+              <button className="pin" onClick={() => setLimit((n) => n + 50)}>
+                Show more providers
+              </button>
             )}
             <p role="status">{notice}</p>
           </section>

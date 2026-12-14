@@ -1,3 +1,5 @@
+import { listingScope } from "./provider-scope";
+import { starterPins } from "./starter-pins";
 import {
   FeedSettings,
   hiddenPreference,
@@ -9,6 +11,7 @@ import {
   sharedIncidents,
   type SharedIncident,
 } from "./forecast-view";
+import { countryLevel } from "../shared/incidents.mjs";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { SourceTimeline } from "./SourceTimeline";
@@ -267,6 +270,18 @@ function Detail({
           <span className="coverage-label">{p.coverage}</span>
           <span>{r.confidence}</span>
         </div>
+        {!example && (
+          <p>
+            <strong>Listing scope</strong> · {listingScope(p)}.{" "}
+            {p.coverage === "News only" &&
+              "Clear Skies monitors news for this listing."}
+          </p>
+        )}
+        {p.id === "GB:ukpn" && (
+          <Outside url="https://www.ukpowernetworks.co.uk/our-company/areas-we-cover">
+            Check your network by postcode
+          </Outside>
+        )}
         {p.watch && (
           <p className="notice">
             Sector watch. There is no public service page for this sector.
@@ -378,7 +393,14 @@ function Detail({
                   </Outside>
                 </div>
               )}
-              {s.scope && <small>{s.scope}</small>}
+              {!example && (
+                <small>
+                  {s.scope ||
+                    (s.kind === "news"
+                      ? "News coverage. Check the location in each report."
+                      : "Geographic coverage of this source is unverified.")}
+                </small>
+              )}
               {!!s.announcements?.length && (
                 <>
                   <strong>Official announcements</strong>
@@ -525,7 +547,9 @@ const localPlaces = places.filter((p) => p.local),
   pinKey = "clear-skies.pinned";
 function getPins(): string[] {
   try {
-    const v = JSON.parse(localStorage.getItem(pinKey) || "[]");
+    const stored = localStorage.getItem(pinKey);
+    if (stored === null) return [...starterPins];
+    const v = JSON.parse(stored);
     return Array.isArray(v)
       ? [
           ...new Set<string>(
@@ -614,7 +638,8 @@ function App() {
   const browse = /^#places(?:\?|$)/.test(pageHash),
     personal = /^#personal(?:\/|$)/.test(pageHash),
     about = pageHash === "#about",
-    manage = ["#providers", "#providers/request"].includes(pageHash),
+    manage =
+      /^#providers(?:\?|$)/.test(pageHash) || pageHash === "#providers/request",
     open = !!p || isGuide;
   const times = example ? Date.parse(view.at) : now;
   function toggleHidden(id: string) {
@@ -653,7 +678,7 @@ function App() {
           from === "#feedback/management" ||
           from === "#admin" ||
           reportAreas.some((a) => from === "#local/" + a.id) ||
-          from === "#providers" ||
+          /^#providers(?:\?|$)/.test(from) ||
           from === "#providers/request" ||
           from === "#about" ||
           /^#places(?:\?|$)/.test(from) ||
@@ -777,12 +802,7 @@ function App() {
   const byId = new Map(view.rows.map((r) => [r.id, currentRow(r, times)]));
   const visible = allPlaces.filter((p) => example || !hidden.includes(p.id));
   const incidents = sharedIncidents(visible, byId);
-  const shownIncidents = incidents.filter(
-    (i) =>
-      directory.some((p) => i.ids.includes(p.id)) ||
-      visible.some((p) => pins.includes(p.id) && i.ids.includes(p.id)),
-  );
-
+  const inlineDirectory = example || standalone;
   const filtered = directory.filter(
     (p) =>
       (area === "all" || p.country === area) &&
@@ -814,6 +834,11 @@ function App() {
     if (!next.includes(area)) setArea("all");
   }
   function drill(code: string, id: string) {
+    if (!inlineDirectory) {
+      location.hash =
+        "#places?" + new URLSearchParams({ country: code, sector: id });
+      return;
+    }
     setArea(code);
     setSector(id);
     setLevel("all");
@@ -862,7 +887,9 @@ function App() {
                   ? "my-places-title"
                   : personal
                     ? "personal-title"
-                    : "";
+                    : inlineDirectory
+                      ? "list-heading"
+                      : "home-title";
   return (
     <>
       <a
@@ -887,7 +914,9 @@ function App() {
                     ? "Skip to My places"
                     : personal
                       ? "Skip to personal checks"
-                      : "Skip to places"}
+                      : inlineDirectory
+                        ? "Skip to places"
+                        : "Skip to forecast"}
       </a>
       <header>
         <div className="mast">
@@ -1007,7 +1036,7 @@ function App() {
         ) : personal ? (
           <Personal
             places={visible}
-            pins={pins}
+            pins={[...pinned, ...pinnedCompanies].map((p) => p.id)}
             rows={byId}
             incidents={incidents}
             providerId={pageHash.split("/")[1]}
@@ -1016,6 +1045,17 @@ function App() {
         ) : manage ? (
           <>
             <FeedSettings
+              selectedCountries={selected}
+              sector={
+                new URLSearchParams(pageHash.split("?")[1]).get("sector") || ""
+              }
+              setSector={(value) =>
+                replacePageHash(
+                  value
+                    ? "#providers?sector=" + encodeURIComponent(value)
+                    : "#providers",
+                )
+              }
               requestFocus={pageHash === "#providers/request"}
               places={allPlaces}
               rows={byId}
@@ -1048,7 +1088,9 @@ function App() {
                         ? "SERVICE FORECAST · PUBLIC BETA"
                         : "SAVED SERVICE FORECAST"}
                   </p>
-                  <h1>{example ? "Forecast replay" : "Your daily forecast"}</h1>
+                  <h1 id="home-title" tabIndex={-1}>
+                    {example ? "Forecast replay" : "Your daily forecast"}
+                  </h1>
                   <p className="forecast-date">
                     {example ? "Example forecast" : "Latest collection"} ·{" "}
                     {clockText(
@@ -1078,6 +1120,56 @@ function App() {
                   ))}
                 </div>
               </section>
+              <div className="country-summaries">
+                {countries
+                  .filter((c) => selected.includes(c.code))
+                  .map((c) => {
+                    const members = directory.filter(
+                      (p) => p.country === c.code,
+                    );
+                    const localIncidents = sharedIncidents(
+                      members.filter(
+                        (p) =>
+                          countryLevel(byId.get(p.id)!) ===
+                          byId.get(p.id)!.level,
+                      ),
+                      byId,
+                    );
+                    return (
+                      <section key={c.code}>
+                        <CountryOverview
+                          code={c.code}
+                          localReports={!example && !standalone}
+                          members={members}
+                          rows={byId}
+                          incidents={localIncidents}
+                          now={times}
+                          drill={area + ":" + sector}
+                          select={(id) => drill(c.code, id)}
+                        />
+                        {localIncidents.map((i) => (
+                          <IncidentNote
+                            key={i.key}
+                            incident={i}
+                            places={members}
+                            pins={pins}
+                            timezone={c.timezone}
+                            replayFrame={example ? frame : undefined}
+                          />
+                        ))}
+                        {!inlineDirectory && (
+                          <a
+                            className="verdict-link"
+                            href={"#places?country=" + c.code}
+                          >
+                            Browse services · {c.name}
+                            <Icon name="arrow" />
+                          </a>
+                        )}
+                      </section>
+                    );
+                  })}
+              </div>
               {!example && (
                 <PersonalForecast
                   places={[...pinned, ...pinnedCompanies]}
@@ -1085,37 +1177,11 @@ function App() {
                   incidents={incidents}
                 />
               )}
-              {shownIncidents.map((i) => (
-                <IncidentNote
-                  key={i.key}
-                  incident={i}
-                  places={visible}
-                  pins={pins}
-                  replayFrame={example ? frame : undefined}
-                />
-              ))}
-              <div className="country-summaries">
-                {countries
-                  .filter((c) => selected.includes(c.code))
-                  .map((c) => (
-                    <CountryOverview
-                      key={c.code}
-                      code={c.code}
-                      localReports={!example && !standalone}
-                      members={directory.filter((p) => p.country === c.code)}
-                      rows={byId}
-                      incidents={incidents}
-                      now={times}
-                      drill={area + ":" + sector}
-                      select={(id) => drill(c.code, id)}
-                    />
-                  ))}
-              </div>
             </div>
             <span className="sr-only" role="status" aria-live="polite">
               Forecast updated {view.at}.{" "}
-              {countryRows.filter((r) => r.level > 0).length} places with a
-              reported change.
+              {countryRows.filter((r) => countryLevel(r) > 0).length} places
+              with a reported change.
             </span>
             <div className="replay-bar">
               {example ? (
@@ -1141,175 +1207,176 @@ function App() {
                 </>
               ) : (
                 <>
-                  <span>
-                    {directory.length} listed places · 13 sectors and Retail
-                  </span>
+                  {standalone && <span>{directory.length} listed places</span>}
                   <a href="#replay/0">Try the fictional replay →</a>
                 </>
               )}
             </div>
-            <section id="places">
-              <div className="section-heading">
-                <a className="browse-companies" href="#companies">
-                  Browse companies &amp; AI <Icon name="arrow" />
-                </a>
-                <div className="title-line">
-                  <h2 id="list-heading" tabIndex={-1}>
-                    {example ? "Example places" : "All places"}
-                  </h2>
-                  <span className="count">{filtered.length}</span>
+            {inlineDirectory && (
+              <section id="places">
+                <div className="section-heading">
+                  <a className="browse-companies" href="#companies">
+                    Browse companies &amp; AI <Icon name="arrow" />
+                  </a>
+                  <div className="title-line">
+                    <h2 id="list-heading" tabIndex={-1}>
+                      {example ? "Example places" : "All places"}
+                    </h2>
+                    <span className="count">{filtered.length}</span>
+                  </div>
                 </div>
-              </div>
-              {
-                <div className="search-tools">
-                  <label>
-                    Find a place
-                    <input
-                      type="search"
-                      placeholder="Search a bank, shop or service"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Sector
-                    <select
-                      aria-label="Sector"
-                      value={sector}
-                      onChange={(e) => {
-                        setArea("all");
-                        setSector(e.target.value);
-                      }}
-                    >
-                      <option value="all">
-                        All sectors ({directory.length})
-                      </option>
-                      {sectors.map((s) => (
-                        <option value={s.id} key={s.id}>
-                          {s.name} (
-                          {directory.filter((p) => p.sector === s.id).length})
+                {
+                  <div className="search-tools">
+                    <label>
+                      Find a place
+                      <input
+                        type="search"
+                        placeholder="Search a bank, shop or service"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Sector
+                      <select
+                        aria-label="Sector"
+                        value={sector}
+                        onChange={(e) => {
+                          setArea("all");
+                          setSector(e.target.value);
+                        }}
+                      >
+                        <option value="all">
+                          All sectors ({directory.length})
                         </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    Weather level
-                    <select
-                      aria-label="Weather level"
-                      value={level}
-                      onChange={(e) => setLevel(e.target.value)}
-                    >
-                      <option value="all">All levels</option>
-                      {[-1, -2, -3, -4, 0, 1, 2, 3, 4].map((i) => (
-                        <option value={i} key={i}>
-                          {statusName(i)}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-              }
-              {area !== "all" && (
-                <button className="pin" onClick={reset}>
-                  Clear {area} sector filter
-                </button>
-              )}
-              {countries
-                .filter((c) => selected.includes(c.code))
-                .map((c) => {
-                  const ps = filtered.filter((p) => p.country === c.code);
-                  if (!ps.length) return null;
-                  const reveal = !!query || sector !== "all" || level !== "all";
-                  const changing = (p: Place) =>
-                    byId.get(p.id)!.level > 0 ||
-                    byId.get(p.id)!.level === -3 ||
-                    incidents.some((i) => i.ids.includes(p.id));
-                  return (
-                    <Disclosure
-                      key={[
-                        c.code,
-                        sector,
-                        level,
-                        !!query,
-                        area,
-                        example,
-                        frame,
-                      ].join("/")}
-                      title={c.name + " · " + ps.length}
-                      initial={reveal || ps.some(changing)}
-                      className="country-fold"
-                    >
-                      {sectors.map((s) => {
-                        const ss = ps.filter((p) => p.sector === s.id);
-                        if (!ss.length) return null;
-                        const active = ss
-                            .filter(changing)
-                            .sort(
-                              (a, b) =>
-                                byId.get(b.id)!.level - byId.get(a.id)!.level,
-                            ),
-                          quiet = ss.filter((p) => !changing(p));
-                        return (
-                          <Disclosure
-                            key={s.id}
-                            title={s.name + " · " + ss.length}
-                            initial={reveal || active.length > 0}
-                          >
-                            {active.length > 0 && cards(active)}
-                            {quiet.length > 0 &&
-                              (reveal || !active.length ? (
-                                cards(quiet)
-                              ) : (
-                                <Disclosure
-                                  title={quiet.length + " other listings"}
-                                  initial={false}
-                                >
-                                  {cards(quiet)}
-                                </Disclosure>
-                              ))}
-                          </Disclosure>
-                        );
-                      })}
-                    </Disclosure>
-                  );
-                })}
-              {filtered.some((p) => p.country === "WW") && (
-                <section>
-                  <h3>Worldwide providers</h3>
-                  {cards(filtered.filter((p) => p.country === "WW"))}
-                </section>
-              )}
-              {!example &&
-                query.trim() &&
-                findCompanies(query).some(
-                  (c) => !hidden.includes("WW:" + c.id),
-                ) && (
-                  <p>
-                    <a
-                      href={
-                        "#companies/all?q=" + encodeURIComponent(query.trim())
-                      }
-                    >
-                      See company watchlist results for “{query.trim()}”
-                    </a>
-                  </p>
-                )}
-              {!filtered.length && (
-                <div className="empty">
-                  <h3>No matching places</h3>
-                  <button className="primary" onClick={reset}>
-                    Show all places
+                        {sectors.map((s) => (
+                          <option value={s.id} key={s.id}>
+                            {s.name} (
+                            {directory.filter((p) => p.sector === s.id).length})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Weather level
+                      <select
+                        aria-label="Weather level"
+                        value={level}
+                        onChange={(e) => setLevel(e.target.value)}
+                      >
+                        <option value="all">All levels</option>
+                        {[-1, -2, -3, -4, 0, 1, 2, 3, 4].map((i) => (
+                          <option value={i} key={i}>
+                            {statusName(i)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                }
+                {area !== "all" && (
+                  <button className="pin" onClick={reset}>
+                    Clear {area} sector filter
                   </button>
-                </div>
-              )}
-              {!example && (
-                <UpcomingPlaces
-                  places={localPlaces.filter((p) =>
-                    selected.includes(p.country),
+                )}
+                {countries
+                  .filter((c) => selected.includes(c.code))
+                  .map((c) => {
+                    const ps = filtered.filter((p) => p.country === c.code);
+                    if (!ps.length) return null;
+                    const reveal =
+                      !!query || sector !== "all" || level !== "all";
+                    const changing = (p: Place) =>
+                      byId.get(p.id)!.level > 0 ||
+                      byId.get(p.id)!.level === -3 ||
+                      incidents.some((i) => i.ids.includes(p.id));
+                    return (
+                      <Disclosure
+                        key={[
+                          c.code,
+                          sector,
+                          level,
+                          !!query,
+                          area,
+                          example,
+                          frame,
+                        ].join("/")}
+                        title={c.name + " · " + ps.length}
+                        initial={reveal || ps.some(changing)}
+                        className="country-fold"
+                      >
+                        {sectors.map((s) => {
+                          const ss = ps.filter((p) => p.sector === s.id);
+                          if (!ss.length) return null;
+                          const active = ss
+                              .filter(changing)
+                              .sort(
+                                (a, b) =>
+                                  byId.get(b.id)!.level - byId.get(a.id)!.level,
+                              ),
+                            quiet = ss.filter((p) => !changing(p));
+                          return (
+                            <Disclosure
+                              key={s.id}
+                              title={s.name + " · " + ss.length}
+                              initial={reveal || active.length > 0}
+                            >
+                              {active.length > 0 && cards(active)}
+                              {quiet.length > 0 &&
+                                (reveal || !active.length ? (
+                                  cards(quiet)
+                                ) : (
+                                  <Disclosure
+                                    title={quiet.length + " other listings"}
+                                    initial={false}
+                                  >
+                                    {cards(quiet)}
+                                  </Disclosure>
+                                ))}
+                            </Disclosure>
+                          );
+                        })}
+                      </Disclosure>
+                    );
+                  })}
+                {filtered.some((p) => p.country === "WW") && (
+                  <section>
+                    <h3>Worldwide providers</h3>
+                    {cards(filtered.filter((p) => p.country === "WW"))}
+                  </section>
+                )}
+                {!example &&
+                  query.trim() &&
+                  findCompanies(query).some(
+                    (c) => !hidden.includes("WW:" + c.id),
+                  ) && (
+                    <p>
+                      <a
+                        href={
+                          "#companies/all?q=" + encodeURIComponent(query.trim())
+                        }
+                      >
+                        See company watchlist results for “{query.trim()}”
+                      </a>
+                    </p>
                   )}
-                />
-              )}
-            </section>
+                {!filtered.length && (
+                  <div className="empty">
+                    <h3>No matching places</h3>
+                    <button className="primary" onClick={reset}>
+                      Show all places
+                    </button>
+                  </div>
+                )}
+                {!example && (
+                  <UpcomingPlaces
+                    places={localPlaces.filter((p) =>
+                      selected.includes(p.country),
+                    )}
+                  />
+                )}
+              </section>
+            )}
           </>
         )}
       </main>

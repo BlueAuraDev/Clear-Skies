@@ -11,6 +11,7 @@ export type SharedIncident = {
   relationship?: string;
   aggregate?: boolean;
 };
+export function countryLevel(row: Row): number;
 export function sharedIncidents(
   places: Place[],
   rows: Map<string, Row>,

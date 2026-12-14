@@ -1,3 +1,5 @@
+import sectors from "../shared/sectors.json";
+import { listingScope } from "./provider-scope";
 import type { Place, Row } from "./types";
 import { clockText } from "./types";
 import { coverageLabel, type SharedIncident } from "./forecast-view";
@@ -61,6 +63,7 @@ export function PersonalForecast({
               }
             >
               <span>{p.name}</span>
+              {p.sector === "energy" && <small>{listingScope(p)}</small>}
               <small id={"pin-status-" + p.id}>
                 {incidents.some((i) => i.ids.includes(p.id)) &&
                 rows.get(p.id)!.level <= 0
@@ -71,6 +74,26 @@ export function PersonalForecast({
           ))}
         </div>
       )}
+      <label className="provider-field home-sector">
+        Choose providers by sector
+        <select
+          value=""
+          onChange={(e) => {
+            if (e.target.value)
+              location.hash =
+                "#providers?sector=" + encodeURIComponent(e.target.value);
+          }}
+        >
+          <option value="">Select a sector</option>
+          {[...sectors, { id: "companies", name: "Companies & AI" }].map(
+            (s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ),
+          )}
+        </select>
+      </label>
       <a className="verdict-link" href="#providers">
         {places.length ? "Edit my places" : "Choose my places"}{" "}
         <Icon name="arrow" />

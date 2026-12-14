@@ -1699,3 +1699,9 @@ dialog:has(.provider-sheet) {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+
+
+.home-sector { grid-column: 1 / -1; max-width: 100%; width: fit-content; color: white; }
+.personal-forecast .my-chip { max-width: 100%; flex-wrap: wrap; }
+.country-summaries > section { min-width: 0; }
+.country-summaries .verdict-link { margin: 8px 0 14px; }

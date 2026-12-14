@@ -19,6 +19,18 @@ const fpsMembers = new Set([
 ]);
 const participantList =
   "https://www.wearepay.uk/what-we-do/payment-systems/faster-payment-system/payment-system-participant-list/";
+// Older saved forecasts identify the same multi-country status in their summary.
+export function countryLevel(row) {
+  if (
+    row.level > 0 &&
+    (row.worldwideStatus ||
+      row.summary?.endsWith(
+        " lists a change on its worldwide page. Local effects are unclear.",
+      ))
+  )
+    return -1;
+  return row.level;
+}
 export function sharedIncidents(places, rows) {
   const indexed = new Map();
   for (const p of places) {

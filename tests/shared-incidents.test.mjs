@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { sharedIncidents } from "../shared/incidents.mjs";
+import { countryLevel, sharedIncidents } from "../shared/incidents.mjs";
 import replay from "../shared/replay.json" with { type: "json" };
 
 test("one common bulletin groups listings, while a common sector alone cannot establish a cause", () => {
@@ -41,4 +41,27 @@ test("a Faster Payments report links listed participants only when the evidence 
   r.level = 2;
   r.news[0].title = "Faster Payments annual statement";
   assert.deepEqual(find(), []);
+});
+
+test("country forecasts distinguish local evidence from new and saved worldwide notices", () => {
+  const legacy = {
+    level: 2,
+    summary:
+      "Provider lists a change on its worldwide page. Local effects are unclear.",
+  };
+  assert.equal(countryLevel(legacy), -1);
+  assert.equal(
+    countryLevel({
+      level: 2,
+      worldwideStatus: true,
+      summary: "Updated provider wording",
+    }),
+    -1,
+  );
+  assert.equal(
+    countryLevel({ level: 2, summary: "Service change in London" }),
+    2,
+  );
+  assert.equal(countryLevel({ level: -3 }), -3);
+  assert.equal(legacy.level, 2);
 });

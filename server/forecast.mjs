@@ -285,6 +285,9 @@ export function snapshot({
                 : " lists a possible service change."),
           unknown: "Some parts may still be working.",
           action: "Check the service page before you use it.",
+          ...(status.source.countries.length > 1
+            ? { worldwideStatus: true }
+            : {}),
           use: status.source.countries.length > 1 ? "unknown" : "partly",
           source: status.source.name,
           evidence: status.source.home,

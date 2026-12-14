@@ -1,3 +1,4 @@
+import { listingScope } from "./provider-scope";
 import { useState } from "react";
 import countries from "../shared/countries.json";
 import sectors from "../shared/sectors.json";
@@ -190,6 +191,7 @@ export function Browse({
                       {regions.find((r) => r.code === p.country)?.name} ·{" "}
                       {p.category}
                     </p>
+                    <small>{listingScope(p)}</small>
                   </div>
                   <Icon name="arrow" size={18} />
                   <div className="browse-status">

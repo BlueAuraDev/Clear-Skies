@@ -33,6 +33,7 @@ export type Row = {
   news: Story[];
   sources: Source[];
   partial: boolean;
+  worldwideStatus?: boolean;
   evidence?: string;
 };
 export type Snapshot = {

@@ -4,6 +4,7 @@ import sectors from "../shared/sectors.json";
 import { Icon, Weather } from "./icons";
 import { clockText, statusName } from "./types";
 import type { Place, Row } from "./types";
+import { countryLevel } from "../shared/incidents.mjs";
 import { useState } from "react";
 import type { SharedIncident } from "./forecast-view";
 export function CountryOverview({
@@ -30,13 +31,13 @@ export function CountryOverview({
   const tiles = sectors
     .map((s) => {
       const places = members.filter((p) => p.sector === s.id);
-      const levels = places.map((p) => rows.get(p.id)!.level);
+      const levels = places.map((p) => countryLevel(rows.get(p.id)!));
       const shared = incidents.filter((i) =>
         places.some((p) => i.ids.includes(p.id)),
       );
       const own = places.filter(
         (p) =>
-          rows.get(p.id)!.level > 0 &&
+          countryLevel(rows.get(p.id)!) > 0 &&
           !shared.some(
             (i) => i.ids.includes(p.id) && i.url === rows.get(p.id)!.evidence,
           ),
@@ -68,7 +69,8 @@ export function CountryOverview({
   const highest =
     maximum <= 0 && members.some((p) => rows.get(p.id)?.level === -3)
       ? -3
-      : maximum === 0 && members.some((p) => rows.get(p.id)?.level === -1)
+      : maximum === 0 &&
+          members.some((p) => countryLevel(rows.get(p.id)!) === -1)
         ? -1
         : maximum;
   const active = tiles.filter((t) => t.active);
@@ -90,6 +92,21 @@ export function CountryOverview({
       <div className={"pill p" + highest}>
         {highest === 0 ? "Clear in checked services" : statusName(highest)}
       </div>
+      {localReports &&
+        members
+          .filter(
+            (p) =>
+              countryLevel(rows.get(p.id)!) > 0 &&
+              !incidents.some(
+                (i) =>
+                  i.ids.includes(p.id) && i.url === rows.get(p.id)?.evidence,
+              ),
+          )
+          .map((p) => (
+            <a key={p.id} className="local-area-link" href={"#place/" + p.id}>
+              {p.name} service report
+            </a>
+          ))}
       {localAreas.map((localArea) => (
         <a
           key={localArea.id}
@@ -104,7 +121,6 @@ export function CountryOverview({
           <button
             key={s.id}
             className={s.active ? "has-reports" : "other-sector"}
-            aria-controls="places"
             aria-pressed={drill === code + ":" + s.id}
             onClick={() => select(s.id)}
           >
