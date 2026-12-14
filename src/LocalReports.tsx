@@ -2,7 +2,14 @@ import { SourceSuggestion } from "./SourceSuggestion";
 import { useEffect, useState } from "react";
 import areas from "../shared/local-areas.json";
 export { areas };
-type Notice = { title: string; date: string; url: string; until?: string };
+type Notice = {
+  title: string;
+  date: string;
+  url: string;
+  until?: string;
+  schedule?: string;
+  dateLabel?: string;
+};
 type Result = {
   id: string;
   sources: {
@@ -43,6 +50,9 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
     };
   }, [area.id]);
   const items = (data?.sources || [])
+    .filter(
+      (s) => !failed || !["qfd-warnings", "energex-brisbane"].includes(s.id),
+    )
     .flatMap((s) =>
       s.items.map((n) => ({
         ...n,
@@ -50,7 +60,13 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
         stale: failed || !s.ok,
       })),
     )
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort(
+      (a, b) =>
+        Number(!!a.schedule) - Number(!!b.schedule) ||
+        (a.schedule
+          ? a.date.localeCompare(b.date)
+          : b.date.localeCompare(a.date)),
+    );
   const incomplete = failed || data?.sources.some((s) => !s.ok);
   return (
     <section className="local-reports">
@@ -62,8 +78,12 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
           {area.name} local reports
         </h1>
         <p>
-          {area.region} · Police, fire and service notices that name {area.name}
-          . Published reports can describe past events.
+          {area.region} ·{" "}
+          {area.description ||
+            "Police, fire and service notices that name " +
+              area.name +
+              "."}{" "}
+          Published reports can describe past events.
         </p>
       </div>
       <nav className="local-switch" aria-label="Local report areas">
@@ -81,7 +101,14 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
         <h2>Recent notices</h2>
         <p>
           Publications from the past 30 days
-          {area.country === "GB" ? " and current A23 road disruptions" : ""}.
+          {area.country === "GB"
+            ? " and current A23 road disruptions"
+            : area.id === "melbourne"
+              ? " and rail works scheduled over the next seven days"
+              : area.id === "brisbane"
+                ? " and current power outages"
+                : ""}
+          .
         </p>
         {incomplete && (
           <p role="status">
@@ -95,7 +122,7 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
               ? "Checking local publications…"
               : incomplete
                 ? "No matching notices are available to display."
-                : "The publications checked have no recent notices naming this area."}
+                : "The official sources checked have no matching recent notices."}
           </p>
         )}
         {items.length > 0 && (
@@ -107,14 +134,21 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
                 </a>
                 <small>
                   {n.source.kind} · {n.source.name} ·{" "}
-                  <time dateTime={n.date}>
-                    {new Date(n.date).toLocaleDateString("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                      timeZone: "UTC",
-                    })}
-                  </time>
+                  {n.schedule ? (
+                    "Scheduled · " + n.schedule
+                  ) : (
+                    <>
+                      {n.dateLabel ? n.dateLabel + " · " : ""}
+                      <time dateTime={n.date}>
+                        {new Date(n.date).toLocaleDateString("en-GB", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                          timeZone: "UTC",
+                        })}
+                      </time>
+                    </>
+                  )}
                   {n.stale ? " · Saved notice" : ""}
                 </small>
               </li>

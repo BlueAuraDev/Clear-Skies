@@ -72,7 +72,9 @@ export function CountryOverview({
         ? -1
         : maximum;
   const active = tiles.filter((t) => t.active);
-  const localArea = localReports && areas.find((a) => a.country === code);
+  const localAreas = localReports
+    ? areas.filter((a) => a.country === code)
+    : [];
   return (
     <article
       className={"country-card" + (expanded ? " sectors-expanded" : "")}
@@ -88,11 +90,15 @@ export function CountryOverview({
       <div className={"pill p" + highest}>
         {highest === 0 ? "Clear in checked services" : statusName(highest)}
       </div>
-      {localArea && (
-        <a className="local-area-link" href={"#local/" + localArea.id}>
+      {localAreas.map((localArea) => (
+        <a
+          key={localArea.id}
+          className="local-area-link"
+          href={"#local/" + localArea.id}
+        >
           {localArea.name} local reports
         </a>
-      )}
+      ))}
       <div className="sector-grid">
         {tiles.map((s) => (
           <button

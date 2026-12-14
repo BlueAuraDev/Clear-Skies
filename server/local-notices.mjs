@@ -1,3 +1,9 @@
+import {
+  australianRecords,
+  australianDate,
+  policeNewsRequest,
+  calendarVisible,
+} from "./australian-notices.mjs";
 import { parseHTML } from "linkedom";
 import areas from "../shared/local-areas.json" with { type: "json" };
 import { boundedText, parseFeed } from "./feed.mjs";
@@ -89,6 +95,7 @@ function records(source, body, now) {
 }
 
 function visible(item, now) {
+  if (item.calendarEnd) return calendarVisible(item.calendarEnd, now);
   return item.until
     ? Date.parse(item.until) >= now
     : Date.parse(item.date) >= Math.floor(now / DAY) * DAY - 29 * DAY;
@@ -96,7 +103,11 @@ function visible(item, now) {
 
 export function localItems(area, source, body, now) {
   const items = new Map();
-  for (const r of records(source, body, now)) {
+  const australian = area === "brisbane" || area === "melbourne";
+  const entries = australian
+    ? australianRecords(source, body, now)
+    : records(source, body, now);
+  for (const r of entries) {
     const copy = r.location || [r.title, r.excerpt].filter(Boolean).join(" ");
     if (area === "darling") {
       if (!darlingTown.test(copy)) continue;
@@ -105,12 +116,12 @@ export function localItems(area, source, body, now) {
         (!serviceTopic.test(copy) || /\btender\b/i.test(r.title))
       )
         continue;
-    } else if (!/\bstreatham[ -]+hill\b/i.test(copy)) continue;
+    } else if (!australian && !/\bstreatham[ -]+hill\b/i.test(copy)) continue;
     if (
       !r.title ||
       !r.url ||
       !Number.isFinite(Date.parse(r.date)) ||
-      Date.parse(r.date) > now
+      (!r.schedule && Date.parse(r.date) > now)
     )
       continue;
     const url = new URL(r.url, source.url);
@@ -118,13 +129,22 @@ export function localItems(area, source, body, now) {
     const item = {
       title: r.title.slice(0, 280),
       url: url.href,
-      date: new Date(r.date).toISOString().slice(0, 10),
+      date: australian
+        ? australianDate(area, Date.parse(r.date))
+        : new Date(r.date).toISOString().slice(0, 10),
       ...(r.until && { until: r.until }),
+      ...(r.schedule && { calendarEnd: r.calendarEnd, schedule: r.schedule }),
+      ...(r.dateLabel && { dateLabel: r.dateLabel }),
     };
-    if (visible(item, now)) items.set(r.key || item.url, item);
+    if (visible(item, now) || source.id === "energex-brisbane")
+      items.set(r.key || item.url, item);
   }
   return [...items.values()]
-    .sort((a, b) => b.date.localeCompare(a.date))
+    .sort((a, b) =>
+      source.id === "metro-melbourne"
+        ? a.date.localeCompare(b.date)
+        : b.date.localeCompare(a.date),
+    )
     .slice(0, 30);
 }
 
@@ -143,13 +163,16 @@ export async function localNotices(id, db, fetcher = fetch, now = Date.now()) {
       area.sources.map(async (s) => {
         let reason = "Connection unavailable";
         try {
+          const search = s.id === "vicpol-melbourne";
           const res = await fetcher(s.url, {
+            ...(search && policeNewsRequest()),
             signal: AbortSignal.timeout(20000),
             headers: {
+              ...(search && { "Content-Type": "application/json" }),
               Accept:
-                s.id === "tfl"
+                s.id === "tfl" || s.format === "json"
                   ? "application/json"
-                  : s.id === "west-coast"
+                  : s.id === "west-coast" || ["rss", "atom"].includes(s.format)
                     ? "application/rss+xml, application/xml"
                     : "text/html",
               "User-Agent":
@@ -171,7 +194,9 @@ export async function localNotices(id, db, fetcher = fetch, now = Date.now()) {
             reason:
               error?.name === "TimeoutError" ? "Publisher timed out" : reason,
             checkedAt: last?.checkedAt ?? null,
-            items: last?.items || [],
+            items: ["energex-brisbane", "qfd-warnings"].includes(s.id)
+              ? []
+              : last?.items || [],
           };
         }
       }),
@@ -187,7 +212,9 @@ export async function localNotices(id, db, fetcher = fetch, now = Date.now()) {
     id,
     sources: sources.map((s) => ({
       ...s,
-      items: s.items.filter((i) => visible(i, now)),
+      items: s.items.filter(
+        (i) => s.id === "energex-brisbane" || visible(i, now),
+      ),
     })),
   };
 }

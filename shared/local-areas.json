@@ -52,5 +52,71 @@
         "page": "https://westcoastdm.co.za/"
       }
     ]
+  },
+  {
+    "id": "brisbane",
+    "name": "Brisbane",
+    "region": "Queensland",
+    "country": "AU",
+    "description": "Brisbane police reports, bushfire warnings naming the city, and unplanned power outages in listed Brisbane suburbs.",
+    "sources": [
+      {
+        "id": "qps-brisbane",
+        "name": "Queensland Police Service",
+        "kind": "Police",
+        "url": "https://mypolice.qld.gov.au/brisbanecentral/feed/",
+        "page": "https://mypolice.qld.gov.au/brisbanecentral/",
+        "format": "rss"
+      },
+      {
+        "id": "qfd-warnings",
+        "name": "Queensland Fire Department",
+        "kind": "Bushfire warnings",
+        "url": "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.xml",
+        "page": "https://www.fire.qld.gov.au/Current-Incidents",
+        "format": "atom"
+      },
+      {
+        "id": "energex-brisbane",
+        "name": "Energex",
+        "kind": "Power outages",
+        "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/VwEnergexOutages/FeatureServer/0/query?where=STATUS%3D%27In+Progress%27+AND+TYPE%3D%27UNPLANNED%27&outFields=SUBURBS%2CSTART&returnGeometry=false&f=json",
+        "page": "https://www.energex.com.au/outages/outage-finder",
+        "format": "json"
+      }
+    ]
+  },
+  {
+    "id": "melbourne",
+    "name": "Melbourne",
+    "region": "Victoria",
+    "country": "AU",
+    "description": "Police and fire reports naming Melbourne or selected metropolitan suburbs, plus planned works across the Melbourne Metro Trains network.",
+    "sources": [
+      {
+        "id": "vicpol-melbourne",
+        "name": "Victoria Police",
+        "kind": "Police",
+        "url": "https://www.police.vic.gov.au/api/tide/elasticsearch/content-vicpol-vic-gov-au__production__sapi_node/_search",
+        "page": "https://www.police.vic.gov.au/breaking-news",
+        "format": "json"
+      },
+      {
+        "id": "frv-melbourne",
+        "name": "Fire Rescue Victoria",
+        "kind": "Fire & emergency",
+        "url": "https://www.frv.vic.gov.au/media-centre",
+        "page": "https://www.frv.vic.gov.au/media-centre",
+        "format": "html"
+      },
+      {
+        "id": "metro-melbourne",
+        "name": "Metro Trains Melbourne",
+        "kind": "Planned rail works",
+        "url": "https://www.metrotrains.com.au/wp-admin/admin-ajax.php?action=mt_get_planned_works",
+        "page": "https://www.metrotrains.com.au/planned-works/",
+        "format": "json"
+      }
+    ]
   }
 ]
