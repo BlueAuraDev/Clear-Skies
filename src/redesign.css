@@ -1736,7 +1736,15 @@ dialog:has(.provider-sheet) {
 }
 
 
-.home-sector { grid-column: 1 / -1; max-width: 100%; width: fit-content; color: white; }
+.provider-search { grid-column: 1 / -1; width: min(100%, 36rem); }
+.provider-search label { display: block; font-weight: 700; margin-bottom: 5px; }
+.provider-search input { width: 100%; min-height: 46px; padding: 8px 12px; background: white; color: var(--ink); border: 1px solid var(--edge); border-radius: 8px; font: inherit; }
+.provider-search ul { background: white; color: var(--ink); border-radius: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.provider-search li { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 12px; border-bottom: 1px solid var(--edge); }
+.provider-search li:hover, .provider-search li[aria-selected="true"] { background: #d9eef1; }
+.provider-search small { display: block; color: var(--muted); }
+.provider-search [role="status"]:not(:empty) { margin-top: 8px; }
+.home-company-lists { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; width: fit-content; text-decoration: underline; }
 .personal-forecast .my-chip { max-width: 100%; flex-wrap: wrap; }
 .country-summaries > section { min-width: 0; }
 .country-summaries .verdict-link { margin: 8px 0 14px; }

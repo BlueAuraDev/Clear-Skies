@@ -21,10 +21,35 @@ async function check(browser, width) {
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await page.reload();
     assert(await page.evaluate(() => !!navigator.serviceWorker.controller));
-    const picker = page.getByLabel("Choose providers by sector");
+    const input = page.getByRole("combobox", { name: "Add a provider" });
+    await input.fill("eon");
+    const eon = page.getByRole("option", { name: /E.ON Next/ });
+    if (width === 390) await eon.tap();
+    else await eon.click();
+    await page
+      .locator("#my-places")
+      .getByRole("link", { name: "E.ON Next", exact: true })
+      .waitFor();
+    await input.fill("E.ON");
+    await input.press("ArrowDown");
+    await input.press("Enter");
+    await page.getByText("E.ON Next is already in My places.").waitFor();
+    await input.fill("AARNet");
+    await page
+      .getByText("No matching provider for your selected countries.")
+      .waitFor();
+    await page.reload();
+    await page
+      .locator("#my-places")
+      .getByRole("link", { name: "E.ON Next", exact: true })
+      .waitFor();
+    const picker = page.getByRole("link", {
+      name: "Company lists",
+      exact: true,
+    });
     await picker.evaluate((el) => el.scrollIntoView({ block: "start" }));
     assert(await page.evaluate(() => scrollY > 0));
-    await picker.selectOption("companies");
+    await picker.click();
     await page.waitForFunction(
       () =>
         document.activeElement?.id === "companies-title" &&

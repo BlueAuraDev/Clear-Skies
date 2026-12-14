@@ -675,7 +675,7 @@ function App() {
   }
   const activeList = listFromHash(pageHash, selected[0]);
   const pins = pinsForLists(storedPins, selected);
-  function toggle(id: string, lists: string[] = selected) {
+  function toggle(id: string, lists: string[] = selected, addOnly = false) {
     setPins((prev) => {
       const keys = companyIds.has(id)
         ? lists.map((code) => code + "|" + id)
@@ -687,7 +687,9 @@ function App() {
           "|" +
           id
         : id;
-      const next = keys.some((key) => prev.includes(key))
+      const already = keys.some((key) => prev.includes(key));
+      if (already && addOnly) return prev;
+      const next = already
         ? prev.filter((pin) => !keys.includes(pin))
         : [...prev, target];
       try {
@@ -1243,6 +1245,15 @@ function App() {
               </div>
               {!example && (
                 <PersonalForecast
+                  providers={[
+                    ...directory,
+                    ...visible.filter(
+                      (p) =>
+                        p.sector === "companies" &&
+                        companyMatchesCountries(p.id, selected),
+                    ),
+                  ]}
+                  addProvider={(id) => toggle(id, selected, true)}
                   companyListFor={(id) =>
                     selected.find((code) =>
                       storedPins.includes(code + "|" + id),

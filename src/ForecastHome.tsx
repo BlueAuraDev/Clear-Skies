@@ -1,4 +1,4 @@
-import sectors from "../shared/sectors.json";
+import { ProviderSearch } from "./ProviderSearch";
 import { listingScope } from "./provider-scope";
 import type { Place, Row } from "./types";
 import { clockText } from "./types";
@@ -10,8 +10,12 @@ export function PersonalForecast({
   rows,
   incidents,
   companyListFor,
+  providers,
+  addProvider,
 }: {
   places: Place[];
+  providers: Place[];
+  addProvider: (id: string) => void;
   companyListFor: (id: string) => string;
   rows: Map<string, Row>;
   incidents: SharedIncident[];
@@ -49,6 +53,11 @@ export function PersonalForecast({
           )}
         </div>
       </div>
+      <ProviderSearch
+        providers={providers}
+        pins={places.map((p) => p.id)}
+        add={addProvider}
+      />
       {places.length > 0 && (
         <div className="my-links">
           {sorted.map((p) => (
@@ -80,28 +89,9 @@ export function PersonalForecast({
           ))}
         </div>
       )}
-      <label className="provider-field home-sector">
-        Choose providers by sector
-        <select
-          value=""
-          onChange={(e) => {
-            if (e.target.value)
-              location.hash =
-                e.target.value === "companies"
-                  ? "#companies"
-                  : "#providers?sector=" + encodeURIComponent(e.target.value);
-          }}
-        >
-          <option value="">Select a sector</option>
-          {[...sectors, { id: "companies", name: "Companies & AI" }].map(
-            (s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ),
-          )}
-        </select>
-      </label>
+      <a className="home-company-lists" href="#companies">
+        Company lists <Icon name="arrow" />
+      </a>
       <a className="verdict-link" href="#providers">
         {places.length ? "Edit my places" : "Choose my places"}{" "}
         <Icon name="arrow" />
