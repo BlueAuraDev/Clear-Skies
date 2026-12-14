@@ -1,3 +1,4 @@
+import { FeedbackUpdates } from "./FeedbackUpdates";
 import { useRef, useState } from "react";
 import { imageBytes, maxImages } from "../shared/feedback.mjs";
 
@@ -41,8 +42,8 @@ async function prepareScreenshot(file: File) {
   }
 }
 
-export function Feedback() {
-  const [category, setCategory] = useState("bug"),
+export function Feedback({ management = false }: { management?: boolean }) {
+  const [category, setCategory] = useState(management ? "improvement" : "bug"),
     [message, setMessage] = useState(""),
     [images, setImages] = useState<string[]>([]);
   const [preparing, setPreparing] = useState(false),
@@ -88,7 +89,8 @@ export function Feedback() {
         body: JSON.stringify({
           id: id.current,
           category,
-          message: message.trim(),
+          message:
+            (management ? "Management feedback · " : "") + message.trim(),
           images,
         }),
       });
@@ -123,15 +125,21 @@ export function Feedback() {
     <section className="feedback-page" aria-labelledby="feedback-title">
       <div className="directory-heading">
         <h1 id="feedback-title" tabIndex={-1}>
-          Feedback
+          {management ? "Management feedback" : "Feedback"}
         </h1>
         <p>Report a bug or suggest an improvement to Clear Skies.</p>
       </div>
       {receipt ? (
         <div className="places-panel feedback-receipt" role="status">
           <h2>Feedback received</h2>
-          <p>Your report is in the team’s private inbox.</p>
-          <small>Reference {receipt}</small>
+          <p>
+            Thank you for contributing. We’ve received your feedback. Come back
+            to this page for the team’s decision and the reason.
+          </p>
+          <small>
+            Keep this private reference to check your update on another device.
+            Reference {receipt}
+          </small>
           <button
             className="pin"
             onClick={() => {
@@ -172,7 +180,7 @@ export function Feedback() {
               : "What would you improve?"}
             <textarea
               required
-              maxLength={2000}
+              maxLength={management ? 1950 : 2000}
               rows={4}
               value={message}
               disabled={sending}
@@ -245,6 +253,7 @@ export function Feedback() {
           </button>
         </form>
       )}
+      <FeedbackUpdates receipt={receipt} />
     </section>
   );
 }

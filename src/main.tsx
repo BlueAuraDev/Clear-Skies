@@ -603,7 +603,8 @@ function App() {
     );
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
-  const feedback = !standalone && pageHash === "#feedback";
+  const feedback =
+    !standalone && ["#feedback", "#feedback/management"].includes(pageHash);
   const localArea =
     !standalone && reportAreas.find((a) => pageHash === "#local/" + a.id);
   const admin = !standalone && pageHash === "#admin";
@@ -647,6 +648,7 @@ function App() {
       else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
           from === "#feedback" ||
+          from === "#feedback/management" ||
           from === "#admin" ||
           reportAreas.some((a) => from === "#local/" + a.id) ||
           from === "#providers" ||
@@ -960,7 +962,10 @@ function App() {
         {localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
         ) : feedback ? (
-          <Feedback />
+          <Feedback
+            key={pageHash}
+            management={pageHash === "#feedback/management"}
+          />
         ) : admin ? (
           <ProviderAdmin
             coveragePanel={

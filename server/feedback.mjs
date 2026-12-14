@@ -56,10 +56,69 @@ export async function submitFeedback(req, db) {
     });
   return reply({ id }, result.changes ? 201 : 200);
 }
+export async function feedbackStatus(req, db) {
+  if (req.method !== "POST") return reply({}, 405);
+  const input = await readSubmission(req, 2000);
+  if (input instanceof Response) return input;
+  const ids = input.body?.ids;
+  if (
+    !Array.isArray(ids) ||
+    ids.length < 1 ||
+    ids.length > 25 ||
+    !ids.every((id) => typeof id === "string" && uuid.test(id))
+  )
+    return reply({}, 400);
+  const items = await db.all(
+    `SELECT f.id,coalesce(u.status,'received') status,coalesce(u.reply,'') reply,coalesce(u.created,f.created) updated,coalesce(u.revision,0) revision
+    FROM feedback f LEFT JOIN feedback_updates u ON u.feedback_id=f.id AND u.revision=(SELECT max(revision) FROM feedback_updates WHERE feedback_id=f.id)
+    WHERE f.id IN (SELECT value FROM json_each(?)) ORDER BY f.created DESC`,
+    JSON.stringify(ids),
+  );
+  return reply({ items });
+}
 export async function reviewFeedback(req, db, token) {
   if (!token) return reply({}, 503);
   if (!(await authorised(req, token))) return reply({}, 401);
-  if (req.method !== "GET") return reply({}, 405, { Allow: "GET" });
+  if (req.method === "POST") {
+    const input = await readSubmission(req, 5500);
+    if (input instanceof Response) return input;
+    const { id, status, message, revision } = input.body || {};
+    if (
+      typeof id !== "string" ||
+      !uuid.test(id) ||
+      !["reviewing", "implemented", "declined"].includes(status) ||
+      typeof message !== "string" ||
+      !message.trim() ||
+      message.length > 1000 ||
+      !Number.isSafeInteger(revision) ||
+      revision < 0
+    )
+      return reply({}, 400);
+    const saved = await db.run(
+      `INSERT INTO feedback_updates(feedback_id,revision,status,reply,created)
+      SELECT id,?,?,?,? FROM feedback WHERE id=? AND coalesce((SELECT max(revision) FROM feedback_updates WHERE feedback_id=?),0)=?`,
+      revision + 1,
+      status,
+      message.trim(),
+      Date.now(),
+      id,
+      id,
+      revision,
+    );
+    if (saved.changes) return reply({ revision: revision + 1 });
+    const last = await db.get(
+      "SELECT revision,status,reply FROM feedback_updates WHERE feedback_id=? ORDER BY revision DESC LIMIT 1",
+      id,
+    );
+    if (
+      last?.revision === revision + 1 &&
+      last.status === status &&
+      last.reply === message.trim()
+    )
+      return reply({ revision: last.revision });
+    return reply({}, last ? 409 : 404);
+  }
+  if (req.method !== "GET") return reply({}, 405, { Allow: "GET, POST" });
   const params = new URL(req.url).searchParams;
   if (params.has("id")) {
     const id = params.get("id");
@@ -70,7 +129,9 @@ export async function reviewFeedback(req, db, token) {
   const before = Number(params.get("before") ?? Number.MAX_SAFE_INTEGER);
   if (!Number.isSafeInteger(before) || before < 1) return reply({}, 400);
   const rows = await db.all(
-    "SELECT rowid AS cursor,id,created,category,message,image_count FROM feedback WHERE rowid<? ORDER BY rowid DESC LIMIT 21",
+    `SELECT f.rowid AS cursor,f.id,f.created,f.category,f.message,f.image_count,coalesce(u.status,'received') status,coalesce(u.revision,0) revision,coalesce(u.reply,'') reply
+    FROM feedback f LEFT JOIN feedback_updates u ON u.feedback_id=f.id AND u.revision=(SELECT max(revision) FROM feedback_updates WHERE feedback_id=f.id)
+    WHERE f.rowid<? ORDER BY f.rowid DESC LIMIT 21`,
     before,
   );
   return reply({

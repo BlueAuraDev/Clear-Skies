@@ -1,3 +1,4 @@
+import { OperationsLog } from "./OperationsLog";
 import { SourceReview } from "./SourceReview";
 import { FeedbackInbox } from "./FeedbackInbox";
 import { useEffect, useState } from "react";
@@ -159,6 +160,7 @@ export function ProviderAdmin({
   onPublish: () => void;
   coveragePanel: React.ReactNode;
 }) {
+  const [showLog, setShowLog] = useState(false);
   const [showSources, setShowSources] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
   const [draft, setDraft] = useState(""),
@@ -332,6 +334,7 @@ export function ProviderAdmin({
                 setError("");
                 setShowFeedback(false);
                 setShowSources(false);
+                setShowLog(false);
                 setStatus("pending");
                 setPage(0);
               }}
@@ -342,6 +345,14 @@ export function ProviderAdmin({
           {data && coveragePanel}
           {data && (
             <div className="admin-feedback">
+              <button
+                className="pin"
+                aria-expanded={showLog}
+                onClick={() => setShowLog(!showLog)}
+              >
+                {showLog ? "Close management log" : "Open management log"}
+              </button>
+              {showLog && <OperationsLog token={token} />}
               <button
                 className="pin"
                 aria-expanded={showSources}

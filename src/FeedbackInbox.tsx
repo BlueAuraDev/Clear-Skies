@@ -1,3 +1,4 @@
+import { feedbackLabels } from "./FeedbackUpdates";
 import { useEffect, useState } from "react";
 type Item = {
   id: string;
@@ -5,6 +6,9 @@ type Item = {
   category: string;
   message: string;
   image_count: number;
+  status: keyof typeof feedbackLabels;
+  revision: number;
+  reply: string;
 };
 type Page = { items: Item[]; next: number | null };
 const endpoint = "/api/admin/feedback";
@@ -70,6 +74,91 @@ function Screenshots({
     </div>
   );
 }
+function ReplyForm({
+  item,
+  token,
+  onSaved,
+}: {
+  item: Item;
+  token: string;
+  onSaved: () => void;
+}) {
+  const [status, setStatus] = useState(
+      item.status === "received" ? "reviewing" : item.status,
+    ),
+    [message, setMessage] = useState(item.reply),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  return (
+    <details>
+      <summary>Reply to contributor · {feedbackLabels[item.status]}</summary>
+      <form
+        className="provider-request"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setBusy(true);
+          setError("");
+          try {
+            const r = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                Authorization: "Bearer " + token,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                id: item.id,
+                status,
+                message: message.trim(),
+                revision: item.revision,
+              }),
+            });
+            if (!r.ok)
+              throw Error(
+                r.status === 409
+                  ? "This feedback changed. Refresh the inbox before replying."
+                  : "Could not save the reply.",
+              );
+            onSaved();
+          } catch (e) {
+            setError(
+              e instanceof Error ? e.message : "Could not save the reply.",
+            );
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        <label>
+          Outcome
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value as typeof status)}
+          >
+            {(["reviewing", "implemented", "declined"] as const).map((s) => (
+              <option key={s} value={s}>
+                {feedbackLabels[s]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Reply for the contributor
+          <textarea
+            required
+            maxLength={1000}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Explain what changed or why the team made this decision."
+          />
+        </label>
+        <button className="primary" disabled={busy || !message.trim()}>
+          Publish feedback update
+        </button>
+        {error && <p role="alert">{error}</p>}
+      </form>
+    </details>
+  );
+}
 export function FeedbackInbox({ token }: { token: string }) {
   const [page, setPage] = useState<Page | null>(null),
     [cursors, setCursors] = useState<number[]>([]),
@@ -127,6 +216,11 @@ export function FeedbackInbox({ token }: { token: string }) {
                 {new Date(item.created).toLocaleString()} · Reference {item.id}
               </small>
               <p>{item.message}</p>
+              <ReplyForm
+                item={item}
+                token={token}
+                onSaved={() => setVersion((n) => n + 1)}
+              />
               {item.image_count > 0 && (
                 <Screenshots
                   id={item.id}

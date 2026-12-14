@@ -32,11 +32,28 @@ export default {
   },
   scheduled(event, env, ctx) {
     const fetchFeed = budgetedFeedFetch(50);
+    const db = database(env.DB);
     ctx.waitUntil(
-      collect(database(env.DB), env, {
+      collect(db, env, {
         limit: 40,
         read: (source) => readFeed(source, fetchFeed),
-      }),
+      })
+        .then(async (view) => {
+          if (!view)
+            await db.run(
+              "INSERT INTO operations_log(created,actor,action,reference,detail) VALUES(?, 'Collector','Collection skipped',?,'Previous run still holds the collection lease.')",
+              Date.now(),
+              new Date(event.scheduledTime).toISOString(),
+            );
+        })
+        .catch(async (error) => {
+          await db.run(
+            "INSERT INTO operations_log(created,actor,action,reference,detail) VALUES(?, 'Collector','Collection failed',?,'Inspect the Worker invocation and verify the latest forecast.')",
+            Date.now(),
+            new Date(event.scheduledTime).toISOString(),
+          );
+          throw error;
+        }),
     );
   },
 };
