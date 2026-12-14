@@ -86,6 +86,7 @@ export function Browse({
             )),
       );
   function update(key: string, value: string) {
+    if (key === "sector" && value === "companies") filters.set("country", "WW");
     if (value) filters.set(key, value);
     else filters.delete(key);
     setLimit(pageSize);

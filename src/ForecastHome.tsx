@@ -81,7 +81,9 @@ export function PersonalForecast({
           onChange={(e) => {
             if (e.target.value)
               location.hash =
-                "#providers?sector=" + encodeURIComponent(e.target.value);
+                e.target.value === "companies"
+                  ? "#companies"
+                  : "#providers?sector=" + encodeURIComponent(e.target.value);
           }}
         >
           <option value="">Select a sector</option>

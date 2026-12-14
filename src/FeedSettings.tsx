@@ -61,7 +61,7 @@ export function FeedSettings({
     if (requestFocus) document.getElementById("new-provider-name")?.focus();
   }, [requestFocus]);
   const search = query.trim().toLowerCase();
-  const [region, setRegion] = useState("selected");
+  const [region, setRegion] = useState(sector === "companies" ? "WW" : "selected");
   const [limit, setLimit] = useState(50);
   const regional = places.filter(
     (p) =>
@@ -180,6 +180,7 @@ export function FeedSettings({
             aria-label="Sector"
             value={sector}
             onChange={(e) => {
+              if (e.target.value === "companies") setRegion("WW");
               setSector(e.target.value);
               setLimit(50);
             }}
@@ -194,6 +195,9 @@ export function FeedSettings({
             )}
           </select>
         </label>
+        {sector === "companies" && (
+          <a href="#companies">Browse companies A–Z and pin several</a>
+        )}
         {sector === "energy" && (
           <p>
             Energy includes individual suppliers, regional networks and system
