@@ -32,7 +32,7 @@ import replay from "../shared/replay.json";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
 import { CompanyWatchlists, findCompanies } from "./CompanyWatchlists";
-import { CountryOverview, About } from "./CountryOverview";
+import { CountryOverview, About, CoverageKey } from "./CountryOverview";
 import { Disclosure } from "./Disclosure";
 import countries from "../shared/countries.json";
 import "./style.css";
@@ -469,33 +469,41 @@ function Detail({
 function Guide() {
   return (
     <>
-      <div className="type">
-        <Icon name="book" /> Field guide
-      </div>
-      <h2 id="dialog-title">The weather guide</h2>
-      <p className="guide-intro">
-        Five levels show what the sources say and whether there’s anything to
-        do.
-      </p>
-      {levels.map((name, i) => (
-        <div className="guide-row" key={name}>
-          <Weather level={i} />
-          <div>
-            <h3>{name}</h3>
-            <p>{explanations[i]}</p>
-          </div>
-        </div>
-      ))}
-      <div className="guide-row">
-        <Weather level={-1} />
+      <div className="guide-banner">
+        <Icon name="book" size={30} />
         <div>
-          <h3>Awaiting a check</h3>
+          <h2 id="dialog-title">The weather guide</h2>
           <p>
-            We need a completed check before we can give this place a weather
-            level.
+            Read the five forecast levels or open a fictional example to see how
+            it appears in the feed.
           </p>
         </div>
       </div>
+      <section aria-labelledby="forecast-levels-title">
+        <h3 id="forecast-levels-title">Forecast levels</h3>
+        <ul className="guide-levels">
+          {levels.map((name, i) => (
+            <li key={name}>
+              <Weather level={i} size={36} />
+              <div>
+                <h4>{name}</h4>
+                <p>{explanations[i]}</p>
+              </div>
+              <a
+                className="out"
+                aria-label={"View fictional " + name + " example"}
+                href={"#replay/" + i}
+              >
+                Example <Icon name="arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="guide-coverage-title">
+        <h3 id="guide-coverage-title">Coverage labels</h3>
+        <CoverageKey />
+      </section>
     </>
   );
 }
@@ -581,9 +589,9 @@ function App() {
             (id) => id && hash === "#place/" + id,
           ),
     );
-  const admin = !standalone && hash === "#admin";
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
+  const admin = !standalone && pageHash === "#admin";
   const companiesView = /^#companies(?:\/|$)/.test(pageHash);
   const browse = /^#places(?:\?|$)/.test(pageHash),
     personal = /^#personal(?:\/|$)/.test(pageHash),
@@ -623,6 +631,7 @@ function App() {
         detailOrigin.current = "";
       else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
+          from === "#admin" ||
           from === "#providers" ||
           from === "#about" ||
           /^#places(?:\?|$)/.test(from) ||
@@ -716,12 +725,14 @@ function App() {
     };
   }, [open]);
   useEffect(() => {
-    if (!browse && !about) return;
+    if (!browse && !about && !admin) return;
     document
-      .getElementById(browse ? "browse-title" : "about-title")
+      .getElementById(
+        browse ? "browse-title" : about ? "about-title" : "admin-title",
+      )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [browse, about]);
+  }, [browse, about, admin]);
   function close() {
     const dest = example ? "#replay/" + frame : detailOrigin.current;
     history.replaceState(null, "", location.pathname + location.search + dest);
@@ -1271,23 +1282,29 @@ function App() {
         }}
       >
         <article
-          className={"dialog-card" + (p ? " provider-sheet" : "")}
+          className={
+            "dialog-card" +
+            (p || isGuide ? " provider-sheet" : "") +
+            (isGuide ? " weather-guide" : "")
+          }
           key={hash}
         >
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
-              {browse
-                ? "Back to Browse"
-                : about
-                  ? "Back to About"
-                  : manage
-                    ? "Back to My places"
-                    : companiesView
-                      ? "Back to Companies & AI"
-                      : personal
-                        ? "Back to Am I affected?"
-                        : "Back to forecast"}
+              {admin
+                ? "Back to Provider admin"
+                : browse
+                  ? "Back to Browse"
+                  : about
+                    ? "Back to About"
+                    : manage
+                      ? "Back to My places"
+                      : companiesView
+                        ? "Back to Companies & AI"
+                        : personal
+                          ? "Back to Am I affected?"
+                          : "Back to forecast"}
             </button>
             <button className="close" aria-label="Close" onClick={close}>
               <Icon name="close" />

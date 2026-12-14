@@ -1222,3 +1222,243 @@ dialog:has(.provider-sheet) {
   color: #164b5b;
   font-weight: 650;
 }
+
+.guide-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: #14343f;
+  color: white;
+}
+.guide-banner > svg {
+  flex: none;
+  color: #c3e3ea;
+}
+.weather-guide .guide-banner h2 {
+  font:
+    700 clamp(1.55rem, 3vw, 2rem) / 1.1 "Atkinson Next",
+    sans-serif;
+  letter-spacing: -0.035em;
+  color: white;
+}
+.guide-banner p {
+  color: #e2edf0;
+  margin-top: 5px;
+}
+.guide-levels {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.guide-levels li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 0;
+}
+.guide-levels li + li {
+  border-top: 1px solid var(--edge);
+}
+.guide-levels h4 {
+  font-weight: 700;
+}
+.guide-levels p {
+  margin: 2px 0 0;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.guide-levels a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
+}
+.weather-guide .source-key {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 3fr;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.weather-guide .source-key dt,
+.weather-guide .source-key dd {
+  margin: 0;
+}
+.provider-admin {
+  max-width: none;
+  margin: 24px 0 40px;
+}
+.provider-admin h1 {
+  margin-bottom: 0.35rem;
+}
+.provider-admin form {
+  max-width: none;
+}
+.provider-admin .admin-signin,
+.queue-controls {
+  align-items: end;
+  justify-content: start;
+  grid-template-columns: minmax(180px, 28rem) auto;
+  gap: 12px;
+}
+.queue-controls {
+  grid-template-columns: minmax(180px, 24rem) auto auto;
+}
+.provider-admin .directory-tools label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.provider-admin .directory-tools input,
+.queue-controls select {
+  width: 100%;
+  padding: 8px 12px;
+}
+.provider-admin .directory-tools button {
+  margin: 0;
+  min-height: 46px;
+  border-radius: 9px;
+  color: #14343f;
+  background: #e4f1f3;
+  border: 1px solid #b5cbd2;
+  font-size: 0.94rem;
+  font-weight: 650;
+  padding: 8px 16px;
+}
+.queue-heading,
+.review-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.queue-heading {
+  margin: 20px 0 6px;
+}
+.queue-heading h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.queue-heading span,
+.review-meta {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.queue-help {
+  color: var(--muted);
+}
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.review-list:not(:empty),
+.queue-empty,
+.queue-pages {
+  margin-top: 14px;
+}
+.review-entry {
+  margin: 0;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.review-heading h3 {
+  font-size: 1.16rem;
+  font-weight: 700;
+}
+.review-status {
+  font-size: 0.82rem;
+  font-weight: 650;
+  border-radius: 20px;
+  padding: 3px 10px;
+  background: #edf2f4;
+  color: #354d59;
+  text-transform: capitalize;
+}
+.review-status.pending {
+  background: #fbefda;
+  color: #714812;
+}
+.review-status.approved,
+.queue-notice:not(:empty) {
+  background: #e4f2ec;
+  color: #235946;
+}
+.review-entry > p {
+  margin-top: 6px;
+}
+.review-entry a {
+  color: #0f5e73;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.review-entry .provider-request {
+  margin-top: 14px;
+}
+.provider-admin .review-actions {
+  gap: 8px;
+}
+.provider-admin .review-actions .pin {
+  margin: 0;
+  background: #edf5f7;
+  border-color: #aac0c8;
+  color: #194758;
+  font-size: 0.94rem;
+  border-radius: 8px;
+}
+.queue-notice:not(:empty),
+.queue-error {
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.queue-error {
+  background: #f9ebe6;
+  color: #7c321d;
+}
+@media (max-width: 760px) {
+  .provider-admin {
+    margin-top: 16px;
+  }
+  .provider-admin .admin-signin,
+  .review-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .queue-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .queue-controls label {
+    grid-column: 1/-1;
+  }
+  .guide-banner {
+    padding: 14px;
+  }
+  .guide-levels li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0 10px;
+  }
+  .guide-levels a {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .weather-guide .source-key {
+    display: block;
+  }
+  .weather-guide .source-key dt:not(:first-child) {
+    margin-top: 12px;
+  }
+  .review-entry {
+    padding: 14px;
+  }
+}

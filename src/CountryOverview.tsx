@@ -128,6 +128,37 @@ export function CountryOverview({
     </article>
   );
 }
+export function CoverageKey() {
+  return (
+    <dl className="source-key">
+      <dt>Checked clear</dt>
+      <dd>
+        A recent service check found no current problem in the services covered
+        by that source.
+      </dd>
+      <dt>Quiet news coverage</dt>
+      <dd>
+        No recent reports appeared in the news feeds checked. A local problem
+        can take time to appear.
+      </dd>
+      <dt>Awaiting a check</dt>
+      <dd>
+        Clear Skies needs a fresh source check before it can confirm the current
+        status.
+      </dd>
+      <dt>Local notices</dt>
+      <dd>
+        A source has published an advisory. Open the notice to see the areas it
+        covers.
+      </dd>
+      <dt>Information only</dt>
+      <dd>
+        The listing offers background, contacts or publisher updates. Service
+        availability is unconfirmed.
+      </dd>
+    </dl>
+  );
+}
 export function About() {
   return (
     <section className="about-page" aria-labelledby="about-title">
@@ -155,33 +186,7 @@ export function About() {
       <div className="about-method">
         <section className="places-panel">
           <h2>What the labels mean</h2>
-          <dl className="source-key">
-            <dt>Checked clear</dt>
-            <dd>
-              A recent service check found no current problem in the services
-              covered by that source.
-            </dd>
-            <dt>Quiet news coverage</dt>
-            <dd>
-              No recent reports appeared in the news feeds checked. A local
-              problem can take time to appear.
-            </dd>
-            <dt>Awaiting a check</dt>
-            <dd>
-              Clear Skies needs a fresh source check before it can confirm the
-              current status.
-            </dd>
-            <dt>Local notices</dt>
-            <dd>
-              A source has published an advisory. Open the notice to see the
-              areas it covers.
-            </dd>
-            <dt>Information only</dt>
-            <dd>
-              The listing offers background, contacts or publisher updates.
-              Service availability is unconfirmed.
-            </dd>
-          </dl>
+          <CoverageKey />
         </section>
         <section className="places-panel">
           <h2>Search and shared providers</h2>

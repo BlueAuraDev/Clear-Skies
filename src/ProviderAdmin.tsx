@@ -17,7 +17,15 @@ type Page = { requests: Entry[]; more: boolean };
 const endpoint = "/api/admin/provider-requests";
 const coverage = (code: string) =>
   countries.find((c) => c.code === code)?.name || "Worldwide";
-const date = (value: number) => new Date(value).toLocaleString();
+const reviewDate = new Intl.DateTimeFormat(undefined, {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZoneName: "short",
+});
+const date = (value: number) => reviewDate.format(value);
 
 function Review({
   item,
@@ -39,8 +47,11 @@ function Review({
     [website, setWebsite] = useState(item.website);
   return (
     <article className="review-entry">
-      <h3>{item.name}</h3>
-      <p>
+      <div className="review-heading">
+        <h3>{item.name}</h3>
+        <span className={"review-status " + status}>{status}</span>
+      </div>
+      <p className="review-meta">
         {coverage(item.country)} · Requested {date(item.created)}
       </p>
       {item.website && (
@@ -100,8 +111,10 @@ function Review({
         </form>
       ) : (
         <p>
-          {status === "approved" ? "Approved" : "Declined"}{" "}
-          {item.reviewed && date(item.reviewed)}
+          {item.reviewed && "Reviewed " + date(item.reviewed)}
+          {item.sector &&
+            " · " +
+              (sectors.find((s) => s.id === item.sector)?.name || item.sector)}
           {item.publishedWebsite && (
             <>
               {" "}
@@ -214,13 +227,21 @@ export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
     }
   }
   return (
-    <section className="provider-admin">
-      <h1 id="admin-title" tabIndex={-1}>
-        Provider request review
-      </h1>
+    <section className="provider-admin" aria-labelledby="admin-title">
+      <div className="directory-heading">
+        <h1 id="admin-title" tabIndex={-1}>
+          Provider admin
+        </h1>
+        <p>Review requests to add providers to the Clear Skies feed.</p>
+      </div>
+      {error && (
+        <p className="queue-error" role="alert">
+          {error}
+        </p>
+      )}
       {!token ? (
         <form
-          className="provider-request"
+          className="directory-tools admin-signin"
           onSubmit={(e) => {
             e.preventDefault();
             setError("");
@@ -244,7 +265,7 @@ export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
         </form>
       ) : (
         <>
-          <div className="review-actions">
+          <div className="directory-tools queue-controls">
             <label>
               Request status{" "}
               <select
@@ -286,26 +307,46 @@ export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
               Sign out
             </button>
           </div>
+          <p className="queue-notice" role="status">
+            {notice}
+          </p>
+          <div className="queue-heading">
+            <h2>{status[0].toUpperCase() + status.slice(1)} requests</h2>
+            {data && data.requests.length > 0 && (
+              <span>
+                Page {page + 1} · {data.requests.length} on this page
+              </span>
+            )}
+          </div>
           {status === "pending" && (
-            <p>
+            <p className="queue-help">
               Approval publishes the provider for community reporting. Existing
               listings keep their current sources.
             </p>
           )}
           {data ? (
             <>
-              {!data.requests.length && <p>No {status} requests.</p>}
-              {data.requests.map((item) => (
-                <Review
-                  key={JSON.stringify([item.name, item.country])}
-                  item={item}
-                  status={status}
-                  busy={busy}
-                  decide={decide}
-                />
-              ))}
+              {!data.requests.length && (
+                <p className="places-panel queue-empty" role="status">
+                  No {status} requests.
+                </p>
+              )}
+              <div className="review-list">
+                {data.requests.map((item) => (
+                  <Review
+                    key={JSON.stringify([item.name, item.country])}
+                    item={item}
+                    status={status}
+                    busy={busy}
+                    decide={decide}
+                  />
+                ))}
+              </div>
               {(page > 0 || data.more) && (
-                <div className="review-actions">
+                <nav
+                  className="review-actions queue-pages"
+                  aria-label="Request pages"
+                >
                   <button
                     className="pin"
                     disabled={busy || page === 0}
@@ -321,16 +362,14 @@ export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
                   >
                     Next page
                   </button>
-                </div>
+                </nav>
               )}
             </>
           ) : (
-            !error && <p>Loading requests…</p>
+            !error && <p role="status">Loading requests…</p>
           )}
         </>
       )}
-      <p role="status">{notice}</p>
-      {error && <p role="alert">{error}</p>}
     </section>
   );
 }
