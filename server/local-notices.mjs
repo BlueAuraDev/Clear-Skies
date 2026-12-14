@@ -131,7 +131,7 @@ export function localItems(area, source, body, now) {
 export async function localNotices(id, db, fetcher = fetch, now = Date.now()) {
   const area = areas.find((a) => a.id === id);
   if (!area) return null;
-  const key = "local-notices:v1:" + id;
+  const key = "local-notices:v2:" + id;
   const cached = await db.get(
     "SELECT created,result FROM cache WHERE id=?",
     key,
@@ -141,22 +141,35 @@ export async function localNotices(id, db, fetcher = fetch, now = Date.now()) {
   if (!cached || cached.created <= now - 600000) {
     sources = await Promise.all(
       area.sources.map(async (s) => {
+        let reason = "Connection unavailable";
         try {
           const res = await fetcher(s.url, {
-            signal: AbortSignal.timeout(12000),
+            signal: AbortSignal.timeout(20000),
             headers: {
+              Accept:
+                s.id === "tfl"
+                  ? "application/json"
+                  : s.id === "west-coast"
+                    ? "application/rss+xml, application/xml"
+                    : "text/html",
               "User-Agent":
                 "ClearSkiesPrototype/0.3 (+https://github.com/BlueAuraDev/Clear-Skies)",
             },
           });
-          if (!res.ok) throw Error("Source unavailable");
+          if (!res.ok) {
+            reason = "Publisher returned HTTP " + res.status;
+            throw Error(reason);
+          }
+          reason = "Publication format unavailable";
           const items = localItems(id, s, await boundedText(res), now);
           return { id: s.id, ok: true, checkedAt: now, items };
-        } catch {
+        } catch (error) {
           const last = previous.find((p) => p.id === s.id);
           return {
             id: s.id,
             ok: false,
+            reason:
+              error?.name === "TimeoutError" ? "Publisher timed out" : reason,
             checkedAt: last?.checkedAt ?? null,
             items: last?.items || [],
           };

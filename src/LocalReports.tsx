@@ -8,6 +8,7 @@ type Result = {
     id: string;
     ok: boolean;
     checkedAt: number | null;
+    reason?: string;
     items: Notice[];
   }[];
 };
@@ -83,8 +84,8 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
         </p>
         {incomplete && (
           <p role="status">
-            Some sources could not be refreshed. Check the publisher for its
-            latest update.
+            Some sources could not be refreshed. Open the official sources below
+            for their latest updates.
           </p>
         )}
         {!items.length && (
@@ -120,7 +121,7 @@ export function LocalReports({ area }: { area: (typeof areas)[number] }) {
           </ul>
         )}
       </section>
-      <details className="places-panel">
+      <details className="places-panel" open={incomplete || undefined}>
         <summary>Official sources</summary>
         <ul className="local-list">
           {area.sources.map((s) => (
