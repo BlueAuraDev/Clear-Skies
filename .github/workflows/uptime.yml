@@ -1,0 +1,21 @@
+name: Clear Skies uptime
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser driver
+        run: npm install --prefix "$RUNNER_TEMP/skies-monitor" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - name: Check home and forecast
+        env:
+          REVIEW_CHROMIUM: /usr/bin/google-chrome
+        run: NODE_PATH="$RUNNER_TEMP/skies-monitor/node_modules" node scripts/check-production.cjs
