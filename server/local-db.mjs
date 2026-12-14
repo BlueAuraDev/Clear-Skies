@@ -63,7 +63,14 @@ export function localDB(path) {
     ),
   );
   db.exec("BEGIN IMMEDIATE");
+
   try {
+    db.exec(
+      readFileSync(
+        new URL("../migrations/0011_skye_support.sql", import.meta.url),
+        "utf8",
+      ),
+    );
     if (
       !db
         .prepare(

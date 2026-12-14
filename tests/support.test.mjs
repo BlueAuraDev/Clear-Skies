@@ -136,3 +136,57 @@ test("a missed support check posts one automatic dated notice without an operato
     1,
   );
 });
+
+test("only an authorised, explicitly attributed reply uses Skye's byline", async (t) => {
+  const { call, db, token } = setup(t);
+  const path = "/api/support",
+    admin = "/api/admin/support",
+    id = crypto.randomUUID(),
+    key = crypto.randomUUID();
+  await call(path, {
+    id,
+    key,
+    topic: "question",
+    action: "start",
+    body: "Hello",
+  });
+  const msg = {
+    action: "send",
+    id,
+    clientId: crypto.randomUUID(),
+    body: "Thanks!",
+    status: "answered",
+    handledBy: "skye",
+  };
+  assert.equal((await call(path, { ...msg, key })).status, 400);
+  assert.equal((await call(admin, msg)).status, 401);
+  assert.equal((await call(admin, msg, token)).status, 201);
+  assert.equal((await call(admin, msg, token)).status, 200);
+  assert.equal(
+    (await call(admin, { ...msg, handledBy: undefined }, token)).status,
+    409,
+  );
+  assert.equal(
+    db.get("SELECT waiting FROM support_threads WHERE id=?", id).waiting,
+    0,
+  );
+  assert.equal(
+    db.get(
+      "SELECT COUNT(*) AS n FROM operations_log WHERE reference=? AND actor='Skye'",
+      id,
+    ).n,
+    1,
+  );
+  await call(
+    admin,
+    { ...msg, clientId: crypto.randomUUID(), handledBy: undefined },
+    token,
+  );
+  const { messages } = await (
+    await call(path, { id, key, action: "read" })
+  ).json();
+  assert.deepEqual(
+    messages.map((m) => m.author),
+    ["Contributor", "Automatic acknowledgement", "Skye", "Team"],
+  );
+});

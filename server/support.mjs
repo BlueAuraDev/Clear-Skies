@@ -103,8 +103,11 @@ async function message(db, id, input, admin) {
     status = admin ? input.status : "open";
   if (!valid(clientId) || !bodyOK(body) || !statuses.includes(status))
     return reply({}, 400);
+  if (input.handledBy !== undefined && (!admin || input.handledBy !== "skye"))
+    return reply({}, 400);
   const now = Date.now(),
-    author = admin ? "Team" : "Contributor";
+    author =
+      input.handledBy === "skye" ? "Skye" : admin ? "Team" : "Contributor";
   const row = await db.run(
     `INSERT INTO support_messages(thread,client_id,author,body,status,created)
     SELECT ?,?,?,?,?,? WHERE ?=1 OR (SELECT count(*) FROM support_messages WHERE thread=? AND author='Contributor' AND created>?)<12

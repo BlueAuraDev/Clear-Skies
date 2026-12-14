@@ -189,16 +189,21 @@ function Conversation({
         {messages.map((m) => (
           <li key={m.seq}>
             <strong>
-              {m.author === "Contributor" && !token ? "You" : m.author}
+              {m.author === "Skye"
+                ? "Skye · Clear Skies support"
+                : m.author === "Contributor" && !token
+                  ? "You"
+                  : m.author}
             </strong>{" "}
             <small>{new Date(m.created).toLocaleString()}</small>
             <p>{m.body}</p>
-            {m.author === "Team" && m.status !== "open" && (
-              <small>
-                {statuses[m.status]} · Thank you for contributing to Clear
-                Skies.
-              </small>
-            )}
+            {(m.author === "Team" || m.author === "Skye") &&
+              m.status !== "open" && (
+                <small>
+                  {statuses[m.status]} · Thank you for contributing to Clear
+                  Skies.
+                </small>
+              )}
           </li>
         ))}
       </ol>
