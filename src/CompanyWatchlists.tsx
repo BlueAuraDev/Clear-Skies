@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { companyCoverage, companyMatchesCountries } from "./company-regions";
+import countries from "../shared/countries.json";
 import { CommunityReports } from "./CommunityReports";
 import { ListingStatus } from "./ListingStatus";
 import { Icon } from "./icons";
@@ -53,6 +55,7 @@ export function findCompanies(query: string) {
 }
 export function CompanyWatchlists({
   hash,
+  activeList,
   onSearch,
   rows,
   pins,
@@ -60,6 +63,7 @@ export function CompanyWatchlists({
   togglePin,
 }: {
   hash: string;
+  activeList: string;
   onSearch: (hash: string) => void;
   rows: Map<string, Row>;
   pins: string[];
@@ -71,14 +75,29 @@ export function CompanyWatchlists({
   const query = filters.get("q") || "";
   const initial = filters.get("letter") || "";
   const letter = alphabet.includes(initial) ? initial : "";
-  function companyHash(nextGroup: string, term: string, prefix: string) {
-    const next = new URLSearchParams();
+  const worldwide = activeList === "WW";
+  const savedOnly = filters.get("saved") === "1";
+  function companyHash(
+    nextGroup: string,
+    term: string,
+    prefix: string,
+    list = activeList,
+    saved = savedOnly,
+  ) {
+    const next = new URLSearchParams({ list });
+    if (saved) next.set("saved", "1");
     if (term) next.set("q", term);
     if (prefix) next.set("letter", prefix);
     return "#companies/" + nextGroup + (next.size ? "?" + next : "");
   }
   const value = path.split("/")[1] || "all";
-  const group: Group = Object.hasOwn(labels, value) ? (value as Group) : "all";
+  const availableGroups = Object.entries(labels).filter(
+    ([key]) =>
+      worldwide || !countries.some((c) => c.code === key) || key === activeList,
+  );
+  const group: Group = availableGroups.some(([key]) => key === value)
+    ? (value as Group)
+    : "all";
   const inGroup = (c: Company) =>
     group === "all" ||
     (group in directory.operatorGroups
@@ -90,6 +109,8 @@ export function CompanyWatchlists({
           : !!c.memberships[group as Market]);
   const shown = findCompanies(query).filter(
     (c) =>
+      (worldwide || companyMatchesCountries("WW:" + c.id, [activeList])) &&
+      (!savedOnly || pins.includes("WW:" + c.id)) &&
       inGroup(c) &&
       c.name.toUpperCase().startsWith(letter) &&
       !hidden.includes("WW:" + c.id),
@@ -107,11 +128,27 @@ export function CompanyWatchlists({
           Companies &amp; AI
         </h1>
         <p>
-          Tick any companies you want in My places. Each choice is saved on this
-          device.
+          Choose a country list and tick the companies you want to follow. Your
+          lists are saved separately on this device.
         </p>
       </div>
       <div className="directory-tools watch-controls">
+        <label>
+          Company list
+          <select
+            value={activeList}
+            onChange={(e) =>
+              onSearch(companyHash("all", "", "", e.target.value))
+            }
+          >
+            {countries.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name}
+              </option>
+            ))}
+            <option value="WW">Worldwide</option>
+          </select>
+        </label>
         <label>
           Watchlist
           <select
@@ -120,7 +157,7 @@ export function CompanyWatchlists({
               location.hash = companyHash(e.target.value, query, letter);
             }}
           >
-            {Object.entries(labels).map(([key, label]) => (
+            {availableGroups.map(([key, label]) => (
               <option key={key} value={key}>
                 {label}
               </option>
@@ -206,14 +243,28 @@ export function CompanyWatchlists({
         )}
       </div>
       <div className="list-heading">
-        <h2>{labels[group]}</h2>
+        <h2>{savedOnly ? "Saved companies" : labels[group]}</h2>
+        <label className="company-saved-filter">
+          <input
+            type="checkbox"
+            checked={savedOnly}
+            onChange={(e) =>
+              onSearch(
+                companyHash(group, query, letter, activeList, e.target.checked),
+              )
+            }
+          />{" "}
+          Show saved only
+        </label>
         <p role="status">
           {shown.length} {shown.length === 1 ? "company" : "companies"}
         </p>
       </div>
       {!shown.length && (
         <p className="directory-empty">
-          No matching companies. Try another letter, watchlist or search term.
+          {savedOnly
+            ? "No saved companies match. Turn off Show saved only to browse and add companies."
+            : "No matching companies. Try another letter, watchlist or company list."}
         </p>
       )}
       <div className="company-results">
@@ -336,6 +387,11 @@ function CompanyEntry({
               </p>
             )}
             <div className="issuer-lists">
+              {companyCoverage(c.id).map(({ name, url }) => (
+                <a key={name} href={url} target="_blank" rel="noreferrer">
+                  {name} coverage
+                </a>
+              ))}
               {Object.entries(c.memberships).map(([key, m]) => (
                 <a href={m.source} key={key} target="_blank" rel="noreferrer">
                   {labels[key as Market]} #{m.rank} · {m.ticker}

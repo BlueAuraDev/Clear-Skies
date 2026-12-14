@@ -1,0 +1,563 @@
+{
+  "aarnet": {
+    "AU": "https://status.aarnet.edu.au/"
+  },
+  "absa-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/ABG/company/"
+  },
+  "advtech-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/ADH/company/"
+  },
+  "african-rainbow-minerals-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/ARI/company/"
+  },
+  "agl-energy-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/AGL/company/"
+  },
+  "alphabet-inc": {
+    "GB": "https://ai.google.dev/gemini-api/docs/available-regions",
+    "ZA": "https://ai.google.dev/gemini-api/docs/available-regions",
+    "AU": "https://ai.google.dev/gemini-api/docs/available-regions"
+  },
+  "als-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ALQ/company/"
+  },
+  "amazon-com-inc": {
+    "GB": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+    "ZA": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/",
+    "AU": "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+  },
+  "ampol-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ALD/company/"
+  },
+  "anglo-american-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/AAL/company/"
+  },
+  "ansell-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ANN/company/"
+  },
+  "anthropic-pbc": {
+    "GB": "https://www.anthropic.com/supported-countries",
+    "ZA": "https://www.anthropic.com/supported-countries",
+    "AU": "https://www.anthropic.com/supported-countries"
+  },
+  "anz-group-holdings-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ANZ/company/"
+  },
+  "apa-group": {
+    "AU": "https://stockanalysis.com/quote/asx/APA/company/"
+  },
+  "apple-inc": {
+    "GB": "https://www.apple.com/uk/",
+    "AU": "https://www.apple.com/au/",
+    "ZA": "https://www.apple.com/za/"
+  },
+  "argo-investments-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ARG/company/"
+  },
+  "aristocrat-leisure-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ALL/company/"
+  },
+  "arm-holdings-plc": {
+    "GB": "https://stockanalysis.com/stocks/arm/company/"
+  },
+  "aspen-pharmacare-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/APN/company/"
+  },
+  "astrazeneca-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/AZN/company/"
+  },
+  "asx-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ASX/company/"
+  },
+  "atlas-arteria-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ALX/company/"
+  },
+  "attacq-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/ATT/company/"
+  },
+  "aurizon-holdings-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/AZJ/company/"
+  },
+  "australian-foundation-investment-company-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/AFI/company/"
+  },
+  "australian-payments-plus": {
+    "AU": "https://www.auspayplus.com.au/"
+  },
+  "avi-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/AVI/company/"
+  },
+  "bendigo-and-adelaide-bank-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/BEN/company/"
+  },
+  "bhp-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/BHP/company/"
+  },
+  "bid-corporation-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/BID/company/"
+  },
+  "bluescope-steel-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/BSL/company/"
+  },
+  "boxer-retail-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/BOX/company/"
+  },
+  "brambles-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/BXB/company/"
+  },
+  "british-american-tobacco-p-l-c": {
+    "GB": "https://stockanalysis.com/quote/lon/BATS/company/"
+  },
+  "bytes-technology-group-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/BYIT/company/"
+  },
+  "capitec-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/CPI/company/"
+  },
+  "capricorn-metals-ltd": {
+    "AU": "https://stockanalysis.com/quote/asx/CMM/company/"
+  },
+  "car-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/CAR/company/"
+  },
+  "challenger-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/CGF/company/"
+  },
+  "charter-hall-group": {
+    "AU": "https://stockanalysis.com/quote/asx/CHC/company/"
+  },
+  "cleanaway-waste-management-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/CWY/company/"
+  },
+  "clicks-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/CLS/company/"
+  },
+  "cochlear-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/COH/company/"
+  },
+  "codan-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/CDA/company/"
+  },
+  "coles-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/COL/company/"
+  },
+  "commonwealth-bank-of-australia": {
+    "AU": "https://stockanalysis.com/quote/asx/CBA/company/"
+  },
+  "computershare-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/CPU/company/"
+  },
+  "coronation-fund-managers-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/CML/company/"
+  },
+  "csl-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/CSL/company/"
+  },
+  "datatec-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/DTC/company/"
+  },
+  "dexus": {
+    "AU": "https://stockanalysis.com/quote/asx/DXS/company/"
+  },
+  "dis-chem-pharmacies-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/DCP/company/"
+  },
+  "discovery-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/DSY/company/"
+  },
+  "drdgold-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/DRD/company/"
+  },
+  "dyno-nobel-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/DNL/company/"
+  },
+  "equites-property-fund-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/EQU/company/"
+  },
+  "evolution-mining-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/EVN/company/"
+  },
+  "exxaro-resources-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/EXX/company/"
+  },
+  "fairvest-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/FTA/company/"
+  },
+  "firstrand-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/FSR/company/"
+  },
+  "form3": {
+    "GB": "https://status.form3.tech/"
+  },
+  "fortescue-ltd": {
+    "AU": "https://stockanalysis.com/quote/asx/FMG/company/"
+  },
+  "fortress-real-estate-investments-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/FFB/company/"
+  },
+  "genesis-minerals-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/GMD/company/"
+  },
+  "gold-fields-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/GFI/company/"
+  },
+  "goodman-group": {
+    "AU": "https://stockanalysis.com/quote/asx/GMG/company/"
+  },
+  "greatland-resources-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/GGP/company/"
+  },
+  "grindrod-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/GND/company/"
+  },
+  "growthpoint-properties-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/GRT/company/"
+  },
+  "gsk-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/GSK/company/"
+  },
+  "hammerson-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/HMSO/company/"
+  },
+  "harmony-gold-mining-company-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/HAR/company/"
+  },
+  "hosken-consolidated-investments-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/HCI/company/"
+  },
+  "hsbc-holdings-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/HSBA/company/"
+  },
+  "hyprop-investments-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/HYP/company/"
+  },
+  "impala-platinum-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/IMP/company/"
+  },
+  "insurance-australia-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/IAG/company/"
+  },
+  "investec-group": {
+    "ZA": "https://stockanalysis.com/quote/jse/INL/company/"
+  },
+  "jb-hi-fi-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/JBH/company/"
+  },
+  "jse-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/JSE/company/"
+  },
+  "kumba-iron-ore-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/KIO/company/"
+  },
+  "life-healthcare-group-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/LHC/company/"
+  },
+  "linde-plc": {
+    "GB": "https://stockanalysis.com/stocks/lin/company/"
+  },
+  "lynas-rare-earths-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/LYC/company/"
+  },
+  "macquarie-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/MQG/company/"
+  },
+  "mawdsleys": {
+    "GB": "https://www.mawdsleys.co.uk/"
+  },
+  "medibank-private-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/MPL/company/"
+  },
+  "microsoft-corporation": {
+    "GB": "https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/",
+    "ZA": "https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/",
+    "AU": "https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/"
+  },
+  "mineral-resources-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/MIN/company/"
+  },
+  "mirvac-group": {
+    "AU": "https://stockanalysis.com/quote/asx/MGR/company/"
+  },
+  "momentum-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/MTM/company/"
+  },
+  "mondi-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/MNDI/company/"
+  },
+  "motus-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/MTH/company/"
+  },
+  "mr-price-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/MRP/company/"
+  },
+  "mtn-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/MTN/company/"
+  },
+  "naspers-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/NPN/company/"
+  },
+  "national-australia-bank-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/NAB/company/"
+  },
+  "nedbank-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/NED/company/"
+  },
+  "netcare-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/NTC/company/"
+  },
+  "nextdc-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/NXT/company/"
+  },
+  "ninety-one-group": {
+    "ZA": "https://stockanalysis.com/quote/lon/N91/company/"
+  },
+  "northam-platinum-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/NPH/company/"
+  },
+  "northern-star-resources-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/NST/company/"
+  },
+  "old-mutual-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/OMU/company/"
+  },
+  "omnia-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/OMN/company/"
+  },
+  "openai": {
+    "GB": "https://developers.openai.com/api/docs/supported-countries",
+    "ZA": "https://developers.openai.com/api/docs/supported-countries",
+    "AU": "https://developers.openai.com/api/docs/supported-countries"
+  },
+  "orica-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ORI/company/"
+  },
+  "origin-energy-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/ORG/company/"
+  },
+  "outsurance-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/OUT/company/"
+  },
+  "pan-african-resources-plc": {
+    "ZA": "https://stockanalysis.com/quote/lon/PAF/company/"
+  },
+  "pay-uk": {
+    "GB": "https://www.wearepay.uk/news-and-insight/"
+  },
+  "pepkor-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/PPH/company/"
+  },
+  "perseus-mining-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/PRU/company/"
+  },
+  "pick-n-pay-stores-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/PIK/company/"
+  },
+  "pls-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/PLS/company/"
+  },
+  "ppc-ltd": {
+    "ZA": "https://stockanalysis.com/quote/jse/PPC/company/"
+  },
+  "premier-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/PMR/company/"
+  },
+  "primary-health-properties-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/PHP/company/"
+  },
+  "pro-medicus-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/PME/company/"
+  },
+  "psg-financial-services-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/KST/company/"
+  },
+  "qantas-airways-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/QAN/company/"
+  },
+  "qbe-insurance-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/QBE/company/"
+  },
+  "quilter-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/QLT/company/"
+  },
+  "ramelius-resources-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/RMS/company/"
+  },
+  "ramsay-health-care-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/RHC/company/"
+  },
+  "rea-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/REA/company/"
+  },
+  "recraft": {
+    "GB": "https://www.recraft.ai/about"
+  },
+  "redefine-properties-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/RDF/company/"
+  },
+  "reece-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/REH/company/"
+  },
+  "remgro-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/REM/company/"
+  },
+  "resilient-reit-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/RES/company/"
+  },
+  "rio-tinto-group": {
+    "GB": "https://stockanalysis.com/quote/lon/RIO/company/"
+  },
+  "sandfire-resources-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/SFR/company/"
+  },
+  "sanlam-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/SLM/company/"
+  },
+  "santam-ltd": {
+    "ZA": "https://stockanalysis.com/quote/jse/SNT/company/"
+  },
+  "santos-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/STO/company/"
+  },
+  "sasol-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/SOL/company/"
+  },
+  "scentre-group": {
+    "AU": "https://stockanalysis.com/quote/asx/SCG/company/"
+  },
+  "sgh-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/SGH/company/"
+  },
+  "shaftesbury-capital-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/SHC/company/"
+  },
+  "shell-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/SHEL/company/"
+  },
+  "shoprite-holdings-ltd": {
+    "ZA": "https://stockanalysis.com/quote/jse/SHP/company/"
+  },
+  "sibanye-stillwater-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/SSW/company/"
+  },
+  "sigma-healthcare-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/SIG/company/"
+  },
+  "sonic-healthcare-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/SHL/company/"
+  },
+  "south32-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/S32/company/"
+  },
+  "southern-sun-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/SSU/company/"
+  },
+  "stability-ai": {
+    "GB": "https://stability.ai/terms-of-service"
+  },
+  "stadio-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/SDO/company/"
+  },
+  "standard-bank-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/SBK/company/"
+  },
+  "steadfast-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/SDF/company/"
+  },
+  "stockland": {
+    "AU": "https://stockanalysis.com/quote/asx/SGP/company/"
+  },
+  "sun-international-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/SUI/company/"
+  },
+  "suncorp-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/SUN/company/"
+  },
+  "supermarket-income-reit-plc": {
+    "GB": "https://stockanalysis.com/quote/lon/SUPR/company/"
+  },
+  "technology-one-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/TNE/company/"
+  },
+  "telkom-sa-soc-ltd": {
+    "ZA": "https://stockanalysis.com/quote/jse/TKG/company/"
+  },
+  "telstra-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/TLS/company/"
+  },
+  "the-bidvest-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/BVT/company/"
+  },
+  "the-foschini-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/TFG/company/"
+  },
+  "the-gpt-group": {
+    "AU": "https://stockanalysis.com/quote/asx/GPT/company/"
+  },
+  "the-lottery-corporation-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/TLC/company/"
+  },
+  "the-spar-group-ltd": {
+    "ZA": "https://stockanalysis.com/quote/jse/SPP/company/"
+  },
+  "thungela-resources-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/TGA/company/"
+  },
+  "tiger-brands-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/TBS/company/"
+  },
+  "tpg-telecom-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/TPG/company/"
+  },
+  "transurban-group": {
+    "AU": "https://stockanalysis.com/quote/asx/TCL/company/"
+  },
+  "truworths-international-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/TRU/company/"
+  },
+  "valterra-platinum-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/VAL/company/"
+  },
+  "vicinity-centres": {
+    "AU": "https://stockanalysis.com/quote/asx/VCX/company/"
+  },
+  "vodacom-group-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/VOD/company/"
+  },
+  "vukile-property-fund-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/VKE/company/"
+  },
+  "washington-h-soul-pattinson-and-company-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/SOL/company/"
+  },
+  "we-buy-cars-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/WBC/company/"
+  },
+  "wesfarmers-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/WES/company/"
+  },
+  "westpac-banking-corporation": {
+    "AU": "https://stockanalysis.com/quote/asx/WBC/company/"
+  },
+  "whitehaven-coal-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/WHC/company/"
+  },
+  "wisetech-global-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/WTC/company/"
+  },
+  "woodside-energy-group-ltd": {
+    "AU": "https://stockanalysis.com/quote/asx/WDS/company/"
+  },
+  "woolworths-group-limited": {
+    "AU": "https://stockanalysis.com/quote/asx/WOW/company/"
+  },
+  "woolworths-holdings-limited": {
+    "ZA": "https://stockanalysis.com/quote/jse/WHL/company/"
+  },
+  "yancoal-australia-ltd": {
+    "AU": "https://stockanalysis.com/quote/asx/YAL/company/"
+  },
+  "za-registry-consortium": {
+    "ZA": "https://status.zarc.net.za/"
+  }
+}

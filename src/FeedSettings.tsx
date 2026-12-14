@@ -1,3 +1,8 @@
+import {
+  companyMatchesCountries,
+  companyLists,
+  pinsForLists,
+} from "./company-regions";
 import sectors from "../shared/sectors.json";
 import { listingScope } from "./provider-scope";
 import { useEffect, useState } from "react";
@@ -34,7 +39,7 @@ export function FeedSettings({
   incidents,
   hidden,
   toggle,
-  pins,
+  storedPins,
   togglePin,
 }: {
   selectedCountries: string[];
@@ -46,8 +51,8 @@ export function FeedSettings({
   incidents: SharedIncident[];
   hidden: string[];
   toggle: (id: string) => void;
-  pins: string[];
-  togglePin: (id: string) => void;
+  storedPins: string[];
+  togglePin: (id: string, lists: string[]) => void;
 }) {
   const [query, setQuery] = useState(""),
     [name, setName] = useState(""),
@@ -61,15 +66,24 @@ export function FeedSettings({
     if (requestFocus) document.getElementById("new-provider-name")?.focus();
   }, [requestFocus]);
   const search = query.trim().toLowerCase();
-  const [region, setRegion] = useState(sector === "companies" ? "WW" : "selected");
+  const [region, setRegion] = useState("selected");
   const [limit, setLimit] = useState(50);
+  const lists =
+    region === "all"
+      ? companyLists
+      : region === "selected"
+        ? selectedCountries
+        : [region];
+  const pins = pinsForLists(storedPins, lists);
   const regional = places.filter(
     (p) =>
       region === "all" ||
-      (region === "selected"
-        ? selectedCountries.includes(p.country) ||
-          (p.country === "WW" && pins.includes(p.id))
-        : p.country === region),
+      (p.sector === "companies"
+        ? region === "WW" || companyMatchesCountries(p.id, lists)
+        : region === "selected"
+          ? selectedCountries.includes(p.country) ||
+            (p.country === "WW" && pins.includes(p.id))
+          : p.country === region),
   );
   const saved = regional.filter(
     (p) => pins.includes(p.id) && !hidden.includes(p.id),
@@ -180,7 +194,6 @@ export function FeedSettings({
             aria-label="Sector"
             value={sector}
             onChange={(e) => {
-              if (e.target.value === "companies") setRegion("WW");
               setSector(e.target.value);
               setLimit(50);
             }}
@@ -196,7 +209,11 @@ export function FeedSettings({
           </select>
         </label>
         {sector === "companies" && (
-          <a href="#companies">Browse companies A–Z and pin several</a>
+          <a
+            href={"#companies/all?list=" + (region === "all" ? "WW" : lists[0])}
+          >
+            Browse companies A–Z and pin several
+          </a>
         )}
         {sector === "energy" && (
           <p>
@@ -234,7 +251,7 @@ export function FeedSettings({
                     </div>
                     <button
                       className="pin"
-                      onClick={() => togglePin(p.id)}
+                      onClick={() => togglePin(p.id, lists)}
                       aria-label={"Unpin " + p.name + " · " + p.country}
                     >
                       Unpin
@@ -276,7 +293,7 @@ export function FeedSettings({
                             " · " +
                             p.country
                           }
-                          onClick={() => togglePin(p.id)}
+                          onClick={() => togglePin(p.id, lists)}
                         >
                           {isPinned ? "Unpin" : "Pin"}
                         </button>

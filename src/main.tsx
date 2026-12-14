@@ -39,6 +39,12 @@ import { Support } from "./Support";
 import { Feedback } from "./Feedback";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
+import {
+  companyMatchesCountries,
+  companyLists,
+  pinsForLists,
+  listFromHash,
+} from "./company-regions";
 import { CompanyWatchlists, findCompanies } from "./CompanyWatchlists";
 import { CountryOverview, About, CoverageKey } from "./CountryOverview";
 import { Disclosure } from "./Disclosure";
@@ -547,32 +553,41 @@ function Guide() {
 const localPlaces = places.filter((p) => p.local),
   livePlaces = places.filter((p) => !p.local),
   pinKey = "clear-skies.pinned";
+const companyIds = new Set(
+  livePlaces.filter((p) => p.sector === "companies").map((p) => p.id),
+);
 function getPins(): string[] {
   try {
     const stored = localStorage.getItem(pinKey);
     if (stored === null) return [...starterPins];
-    const v = JSON.parse(stored);
-    return Array.isArray(v)
-      ? [
-          ...new Set<string>(
-            v
-              .map(
-                (id) =>
-                  livePlaces.find(
-                    (p) =>
-                      p.id === id ||
-                      p.uid === id ||
-                      (p.country === "GB" && p.oldId === id),
-                  )?.id ??
-                  (typeof id === "string" &&
-                  /^(GB|ZA|AU|WW):submitted-[0-9a-f-]{36}$/.test(id)
-                    ? id
-                    : undefined),
-              )
-              .filter((id): id is string => !!id),
-          ),
-        ]
-      : [];
+    const input: unknown = JSON.parse(stored);
+    if (!Array.isArray(input)) return [];
+    const pins = new Set<string>();
+    for (const value of input) {
+      if (typeof value !== "string") continue;
+      const [list, scopedId] = value.split("|");
+      if (scopedId) {
+        if (companyLists.includes(list) && companyIds.has(scopedId))
+          pins.add(list + "|" + scopedId);
+        continue;
+      }
+      const id = livePlaces.find(
+        (p) =>
+          p.id === value ||
+          p.uid === value ||
+          (p.country === "GB" && p.oldId === value),
+      )?.id;
+      if (id && companyIds.has(id)) {
+        // Old pins had no country. Retain them worldwide and wherever coverage is documented.
+        for (const code of companyLists) {
+          if (code === "WW" || companyMatchesCountries(id, [code]))
+            pins.add(code + "|" + id);
+        }
+      } else if (id) pins.add(id);
+      else if (/^(GB|ZA|AU|WW):submitted-[0-9a-f-]{36}$/.test(value))
+        pins.add(value);
+    }
+    return [...pins];
   } catch {
     return [];
   }
@@ -599,7 +614,7 @@ function App() {
     [level, setLevel] = useState("all"),
     [query, setQuery] = useState(""),
     [hash, setHash] = useState(location.hash),
-    [pins, setPins] = useState(getPins),
+    [storedPins, setPins] = useState(getPins),
     [hidden, setHidden] = useState(readHidden),
     [preferenceError, setPreferenceError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null),
@@ -658,11 +673,23 @@ function App() {
       );
     }
   }
-  function toggle(id: string) {
+  const activeList = listFromHash(pageHash, selected[0]);
+  const pins = pinsForLists(storedPins, selected);
+  function toggle(id: string, lists: string[] = selected) {
     setPins((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((s) => s !== id)
-        : [...prev, id];
+      const keys = companyIds.has(id)
+        ? lists.map((code) => code + "|" + id)
+        : [id];
+      const target = companyIds.has(id)
+        ? (lists.find(
+            (code) => code === "WW" || companyMatchesCountries(id, [code]),
+          ) || "WW") +
+          "|" +
+          id
+        : id;
+      const next = keys.some((key) => prev.includes(key))
+        ? prev.filter((pin) => !keys.includes(pin))
+        : [...prev, target];
       try {
         localStorage.setItem(pinKey, JSON.stringify(next));
       } catch {}
@@ -694,6 +721,7 @@ function App() {
       if (a && !dialog.current?.open) opener.current = a;
     };
     const syncHidden = (e: StorageEvent) => {
+      if (!e.key || e.key === pinKey) setPins(getPins());
       if (!e.key || e.key === hiddenPreference) setHidden(readHidden());
     };
     window.addEventListener("storage", syncHidden);
@@ -829,7 +857,10 @@ function App() {
     ? []
     : livePlaces.filter(
         (p) =>
-          p.country === "WW" && pins.includes(p.id) && !hidden.includes(p.id),
+          p.country === "WW" &&
+          pins.includes(p.id) &&
+          !hidden.includes(p.id) &&
+          (p.sector !== "companies" || companyMatchesCountries(p.id, selected)),
       );
   const countryRows = [...byId.values()].filter((r) =>
     directory.some((p) => p.id === r.id),
@@ -1037,6 +1068,7 @@ function App() {
           <About />
         ) : browse ? (
           <Browse
+            selectedCountries={selected}
             upcoming={localPlaces}
             places={visible}
             rows={byId}
@@ -1047,7 +1079,11 @@ function App() {
           />
         ) : personal ? (
           <Personal
-            places={visible}
+            places={visible.filter(
+              (p) =>
+                p.sector !== "companies" ||
+                companyMatchesCountries(p.id, selected),
+            )}
             pins={[...pinned, ...pinnedCompanies].map((p) => p.id)}
             rows={byId}
             incidents={incidents}
@@ -1073,7 +1109,7 @@ function App() {
               rows={byId}
               incidents={incidents}
               hidden={hidden}
-              pins={pins}
+              storedPins={storedPins}
               togglePin={toggle}
               toggle={toggleHidden}
             />
@@ -1081,12 +1117,13 @@ function App() {
           </>
         ) : companiesView ? (
           <CompanyWatchlists
+            activeList={activeList}
             hash={pageHash}
             onSearch={replacePageHash}
             rows={byId}
-            pins={pins}
+            pins={pinsForLists(storedPins, [activeList])}
             hidden={hidden}
-            togglePin={toggle}
+            togglePin={(id) => toggle(id, [activeList])}
           />
         ) : (
           <>
@@ -1206,6 +1243,11 @@ function App() {
               </div>
               {!example && (
                 <PersonalForecast
+                  companyListFor={(id) =>
+                    selected.find((code) =>
+                      storedPins.includes(code + "|" + id),
+                    ) || selected[0]
+                  }
                   places={[...pinned, ...pinnedCompanies]}
                   rows={byId}
                   incidents={incidents}
@@ -1353,7 +1395,9 @@ function App() {
                 {!example &&
                   query.trim() &&
                   findCompanies(query).some(
-                    (c) => !hidden.includes("WW:" + c.id),
+                    (c) =>
+                      companyMatchesCountries("WW:" + c.id, selected) &&
+                      !hidden.includes("WW:" + c.id),
                   ) && (
                     <p>
                       <a
@@ -1475,8 +1519,13 @@ function App() {
               r={row}
               now={times}
               example={example}
-              pinned={pins.includes(p.id)}
-              toggle={() => toggle(p.id)}
+              pinned={pinsForLists(
+                storedPins,
+                companiesView ? [activeList] : selected,
+              ).includes(p.id)}
+              toggle={() =>
+                toggle(p.id, companiesView ? [activeList] : selected)
+              }
               members={visible}
               incidents={incidents.filter((i) => i.ids.includes(p.id))}
               sectorNews={view.sectorNews[p.country + ":" + p.sector] || []}

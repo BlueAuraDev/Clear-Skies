@@ -709,6 +709,14 @@ dialog:has(.provider-sheet) {
   min-height: 48px;
   cursor: pointer;
 }
+.company-saved-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.company-saved-filter input,
 .company-check input {
   width: 20px;
   height: 20px;
@@ -720,7 +728,7 @@ dialog:has(.provider-sheet) {
 }
 @media (min-width: 800px) {
   .company-watch .watch-controls {
-    grid-template-columns: minmax(160px, 1fr) minmax(190px, 2fr) minmax(105px, 0.6fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .places-panel,

@@ -9,8 +9,10 @@ export function PersonalForecast({
   places,
   rows,
   incidents,
+  companyListFor,
 }: {
   places: Place[];
+  companyListFor: (id: string) => string;
   rows: Map<string, Row>;
   incidents: SharedIncident[];
 }) {
@@ -58,7 +60,11 @@ export function PersonalForecast({
               data-place={p.id}
               href={
                 p.country === "WW" && !p.id.startsWith("WW:submitted-")
-                  ? "#companies/all?q=" + encodeURIComponent(p.name)
+                  ? "#companies/all?" +
+                    new URLSearchParams({
+                      q: p.name,
+                      list: companyListFor(p.id),
+                    })
                   : "#place/" + p.id
               }
             >

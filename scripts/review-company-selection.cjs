@@ -36,6 +36,12 @@ async function check(browser, width) {
         name: "Pin " + name + " to My places",
         exact: true,
       });
+    const list = page.getByRole("combobox", { name: "Company list" });
+    const saved = page.getByRole("checkbox", { name: "Show saved only" });
+    assert.equal(await list.inputValue(), "GB");
+    assert.equal(await pin("AARNet").count(), 0);
+    assert.equal(await pin("ZA Registry Consortium").count(), 0);
+    assert.equal(await pin("Pay.UK").count(), 1);
     assert.equal(await page.locator(".watch-body").count(), 0);
     const entry = page.locator(".company-entry").first();
     await entry.locator("summary").first().click();
@@ -51,8 +57,8 @@ async function check(browser, width) {
       names,
       [...names].sort((a, b) => a.localeCompare(b)),
     );
-    await pin("AARNet").check();
-    await pin("AbbVie Inc.").check();
+    await pin("Arm Holdings plc").check();
+    await pin("AstraZeneca PLC").check();
     await letters.selectOption("O");
     await page.getByLabel("Watchlist").selectOption("ai");
     await page.getByRole("searchbox").fill("ChatGPT");
@@ -66,21 +72,21 @@ async function check(browser, width) {
       ),
     );
     await page.goto(base);
-    for (const name of ["AARNet", "AbbVie Inc.", "OpenAI"])
+    for (const name of ["Arm Holdings plc", "AstraZeneca PLC", "OpenAI"])
       await page
         .locator("#my-places")
         .getByRole("link", { name, exact: true })
         .waitFor();
     await page.goto(base + "/#companies");
     await letters.selectOption("A");
-    await pin("AARNet").uncheck();
-    assert(await pin("AbbVie Inc.").isChecked());
+    await pin("Arm Holdings plc").uncheck();
+    assert(await pin("AstraZeneca PLC").isChecked());
     await page.reload();
-    assert.equal(await pin("AARNet").isChecked(), false);
+    assert.equal(await pin("Arm Holdings plc").isChecked(), false);
     await page.goto(base + "/#providers?sector=companies");
     await page
       .locator(".saved-places li")
-      .filter({ hasText: "AbbVie Inc." })
+      .filter({ hasText: "AstraZeneca PLC" })
       .first()
       .waitFor();
     await page.goto(base + "/#places?country=GB");
@@ -90,12 +96,84 @@ async function check(browser, width) {
     await page.locator(".browse-results li").first().waitFor();
     assert.equal(
       await page.getByLabel("Country or coverage").inputValue(),
-      "WW",
+      "GB",
     );
+    assert.equal(
+      await page.getByRole("heading", { name: "AARNet", exact: true }).count(),
+      0,
+    );
+    await page.goto(base + "/#companies");
+    await saved.check();
+    assert(await pin("OpenAI").isChecked());
+    await list.selectOption("AU");
+    await page.getByText(/No saved companies match/).waitFor();
+    await saved.uncheck();
+    assert.equal(await pin("Pay.UK").count(), 0);
+    await pin("AARNet").check();
+    await pin("OpenAI").check();
+    await list.selectOption("ZA");
+    assert.equal(await pin("AARNet").count(), 0);
+    assert.equal(await pin("OpenAI").isChecked(), false);
+    await pin("ZA Registry Consortium").check();
+    await list.selectOption("AU");
+    await pin("OpenAI").uncheck();
+    await saved.check();
+    await page.reload();
+    assert.equal(await list.inputValue(), "AU");
+    assert(await pin("AARNet").isChecked());
+    assert.equal(await pin("OpenAI").count(), 0);
+    await list.selectOption("GB");
+    assert(await pin("OpenAI").isChecked());
+    await page.goto(base);
+    assert.equal(
+      await page
+        .locator("#my-places")
+        .getByRole("link", { name: "AARNet", exact: true })
+        .count(),
+      0,
+    );
+    await page
+      .locator("#my-places")
+      .getByRole("link", { name: "OpenAI", exact: true })
+      .waitFor();
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "clear-skies.pinned",
+        JSON.stringify(["WW:openai", "WW:aarnet", "GB:british-gas"]),
+      ),
+    );
+    await page.reload();
+    await page
+      .locator("#my-places")
+      .getByRole("link", { name: "OpenAI", exact: true })
+      .waitFor();
+    assert.equal(
+      await page
+        .locator("#my-places")
+        .getByRole("link", { name: "AARNet", exact: true })
+        .count(),
+      0,
+    );
+    await page.goto(base + "/#companies/all?list=AU&saved=1");
+    assert(await pin("AARNet").isChecked());
+    await page.goto(base);
+    await page.getByRole("button", { name: "Australia", exact: true }).click();
+    await page
+      .getByRole("button", { name: "United Kingdom", exact: true })
+      .click();
+    await page
+      .locator("#my-places")
+      .getByRole("link", { name: "AARNet", exact: true })
+      .click();
+    assert.equal(await list.inputValue(), "AU");
+    assert(await pin("AARNet").isChecked());
+    await page.goto(base + "/#companies");
+    assert.equal(await list.inputValue(), "AU");
+    assert.equal(await pin("Pay.UK").count(), 0);
     assert.deepEqual(errors, []);
     console.log(
       width +
-        "px passed regional entry, A–Z, multi-pin, search, reload, removal and Browse.",
+        "px passed UK, South African and Australian list isolation, multi-pin, saved-only, legacy migration, regional navigation and reload.",
     );
   } finally {
     await context.close();

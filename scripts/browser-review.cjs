@@ -29,6 +29,7 @@ const dest =
       .getByRole("link", { name: "Companies & AI", exact: true })
       .click();
     const list = page.getByRole("combobox", { name: "Watchlist", exact: true });
+    await page.getByRole("combobox", {name:"Company list"}).selectOption("WW");
     for (const [group, count] of [
       ["global", 100],
       ["GB", 100],

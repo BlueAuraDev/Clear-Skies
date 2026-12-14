@@ -1,3 +1,4 @@
+import { companyMatchesCountries } from "./company-regions";
 import { listingScope } from "./provider-scope";
 import { useState } from "react";
 import countries from "../shared/countries.json";
@@ -30,6 +31,7 @@ export function UpcomingPlaces({ places }: { places: Place[] }) {
 }
 
 export function Browse({
+  selectedCountries,
   places,
   upcoming,
   rows,
@@ -38,6 +40,7 @@ export function Browse({
   onFilter,
   now,
 }: {
+  selectedCountries: string[];
   places: Place[];
   upcoming: Place[];
   rows: Map<string, Row>;
@@ -61,7 +64,13 @@ export function Browse({
   const matches = places
     .filter(
       (p) =>
-        (!country || p.country === country) &&
+        (p.sector === "companies"
+          ? country === "WW" ||
+            companyMatchesCountries(
+              p.id,
+              country ? [country] : selectedCountries,
+            )
+          : !country || p.country === country) &&
         (!sector || p.sector === sector) &&
         (!level || level === String(rows.get(p.id)?.level)) &&
         (!term ||
@@ -86,7 +95,6 @@ export function Browse({
             )),
       );
   function update(key: string, value: string) {
-    if (key === "sector" && value === "companies") filters.set("country", "WW");
     if (value) filters.set(key, value);
     else filters.delete(key);
     setLimit(pageSize);
@@ -120,7 +128,9 @@ export function Browse({
             value={country}
             onChange={(e) => update("country", e.target.value)}
           >
-            <option value="">All regions</option>
+            <option value="">
+              {sector === "companies" ? "Forecast countries" : "All regions"}
+            </option>
             {regions.map((r) => (
               <option key={r.code} value={r.code}>
                 {r.name}
@@ -170,7 +180,14 @@ export function Browse({
             Clear filters
           </button>
         )}
-        <a className="out" href="#companies">
+        <a
+          className="out"
+          href={
+            country
+              ? "#companies/all?list=" + encodeURIComponent(country)
+              : "#companies"
+          }
+        >
           Company watchlists <Icon name="arrow" />
         </a>
       </div>
