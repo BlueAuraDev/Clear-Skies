@@ -1,3 +1,4 @@
+import { submitFeedback, reviewFeedback } from "./feedback.mjs";
 import {
   providerReviews,
   additions,
@@ -11,6 +12,9 @@ export async function api(req, db, env = {}) {
   const path = new URL(req.url).pathname;
   const reply = (body, status = 200) =>
     Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (path === "/api/feedback") return submitFeedback(req, db);
+  if (path === "/api/admin/feedback")
+    return reviewFeedback(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);
   if (path === "/api/admin/provider-requests")
     return providerReviews(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);
   if (path === "/api/provider-requests") return providerRequest(req, db);

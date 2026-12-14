@@ -1,3 +1,4 @@
+import { FeedbackInbox } from "./FeedbackInbox";
 import { useEffect, useState } from "react";
 import countries from "../shared/countries.json";
 import sectors from "../shared/sectors.json";
@@ -131,6 +132,7 @@ function Review({
 }
 
 export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
+  const [showFeedback, setShowFeedback] = useState(false);
   const [draft, setDraft] = useState(""),
     [token, setToken] = useState(""),
     [status, setStatus] = useState<Status>("pending"),
@@ -300,6 +302,7 @@ export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
                 setData(null);
                 setNotice("");
                 setError("");
+                setShowFeedback(false);
                 setStatus("pending");
                 setPage(0);
               }}
@@ -307,6 +310,18 @@ export function ProviderAdmin({ onPublish }: { onPublish: () => void }) {
               Sign out
             </button>
           </div>
+          {data && (
+            <div className="admin-feedback">
+              <button
+                className="pin"
+                aria-expanded={showFeedback}
+                onClick={() => setShowFeedback(!showFeedback)}
+              >
+                {showFeedback ? "Close feedback inbox" : "Open feedback inbox"}
+              </button>
+              {showFeedback && <FeedbackInbox token={token} />}
+            </div>
+          )}
           <p className="queue-notice" role="status">
             {notice}
           </p>

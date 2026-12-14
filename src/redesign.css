@@ -1462,3 +1462,141 @@ dialog:has(.provider-sheet) {
     padding: 14px;
   }
 }
+.feedback-page {
+  margin: 24px 0 40px;
+}
+.feedback-form,
+.feedback-receipt {
+  display: grid;
+  gap: 16px;
+  max-width: 46rem;
+}
+.feedback-form legend,
+.feedback-file-label,
+.feedback-form .provider-field {
+  font-weight: 650;
+}
+.feedback-form .impact-options {
+  margin: 6px 0 0;
+}
+.feedback-form textarea {
+  padding: 10px;
+  border: 1px solid #8da7b0;
+  border-radius: 8px;
+  resize: vertical;
+  min-height: 100px;
+  font: inherit;
+  font-weight: 400;
+}
+.feedback-picker {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+}
+.feedback-picker input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.feedback-picker:focus-within {
+  outline: 3px solid #22777b;
+  outline-offset: 3px;
+}
+.feedback-picker:has(:disabled) {
+  opacity: 0.55;
+}
+.feedback-count {
+  margin-left: 10px;
+  color: var(--muted);
+}
+.feedback-picker,
+.feedback-form .primary {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: #173c48;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 650;
+}
+.feedback-form .primary,
+.feedback-receipt .pin {
+  justify-self: start;
+}
+.feedback-form #feedback-image-help,
+.feedback-item small,
+.feedback-receipt small {
+  color: var(--muted);
+  margin: 5px 0 8px;
+  overflow-wrap: anywhere;
+}
+.feedback-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.feedback-previews img {
+  width: 116px;
+  height: 96px;
+  object-fit: contain;
+  background: #f2f5f6;
+  border-radius: 8px;
+}
+.feedback-previews button,
+.dialog-feedback {
+  min-height: 44px;
+  color: #0f5e73;
+  font-weight: 650;
+}
+.dialog-feedback {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  text-decoration: underline;
+}
+.feedback-item {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.feedback-item p {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+.feedback-item h3 {
+  font-weight: 700;
+}
+.feedback-full {
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0;
+}
+.feedback-form [role="alert"] {
+  color: #7c321d;
+}
+@media (max-width: 760px) {
+  .mobile-tabs:has(a[href="#feedback"]) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mobile-tabs a {
+    text-align: center;
+  }
+  .feedback-page {
+    margin-top: 16px;
+  }
+}
+@media (min-width: 761px) {
+  .mast .top-nav {
+    min-width: 0;
+    flex-wrap: wrap;
+    column-gap: clamp(10px, 1.6vw, 22px);
+    row-gap: 0;
+  }
+}

@@ -54,7 +54,7 @@ export async function additions(db) {
     })),
   };
 }
-async function authorised(req, token) {
+export async function authorised(req, token) {
   if (!token) return false;
   const value = req.headers.get("Authorization");
   if (!value?.startsWith("Bearer ")) return false;

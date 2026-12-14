@@ -16,6 +16,7 @@ export function Mark() {
   );
 }
 const shapes: Record<string, React.ReactNode> = {
+  message: <path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="8.5" />

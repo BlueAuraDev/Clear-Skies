@@ -1,3 +1,4 @@
+import { maxFeedbackBody } from "../shared/feedback.mjs";
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -32,7 +33,9 @@ const server = http.createServer(async (req, res) => {
       let size = 0;
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > 2400) {
+        if (
+          size > (url.pathname === "/api/feedback" ? maxFeedbackBody : 2400)
+        ) {
           res.writeHead(413).end();
           return;
         }

@@ -38,6 +38,12 @@ export function localDB(path) {
       "utf8",
     ),
   );
+  db.exec(
+    readFileSync(
+      new URL("../migrations/0007_feedback.sql", import.meta.url),
+      "utf8",
+    ),
+  );
   db.exec("BEGIN IMMEDIATE");
   try {
     if (

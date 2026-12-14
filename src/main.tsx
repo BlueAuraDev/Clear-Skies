@@ -29,6 +29,7 @@ import type { Row, Place, Snapshot } from "./types";
 import { Icon, Mark, Weather } from "./icons";
 import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
+import { Feedback } from "./Feedback";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
 import { CompanyWatchlists, findCompanies } from "./CompanyWatchlists";
@@ -591,6 +592,7 @@ function App() {
     );
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
+  const feedback = !standalone && pageHash === "#feedback";
   const admin = !standalone && pageHash === "#admin";
   const companiesView = /^#companies(?:\/|$)/.test(pageHash);
   const browse = /^#places(?:\?|$)/.test(pageHash),
@@ -631,6 +633,7 @@ function App() {
         detailOrigin.current = "";
       else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
+          from === "#feedback" ||
           from === "#admin" ||
           from === "#providers" ||
           from === "#about" ||
@@ -725,14 +728,20 @@ function App() {
     };
   }, [open]);
   useEffect(() => {
-    if (!browse && !about && !admin) return;
+    if (!browse && !about && !admin && !feedback) return;
     document
       .getElementById(
-        browse ? "browse-title" : about ? "about-title" : "admin-title",
+        feedback
+          ? "feedback-title"
+          : browse
+            ? "browse-title"
+            : about
+              ? "about-title"
+              : "admin-title",
       )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [browse, about, admin]);
+  }, [browse, about, admin, feedback]);
   function close() {
     const dest = example ? "#replay/" + frame : detailOrigin.current;
     history.replaceState(null, "", location.pathname + location.search + dest);
@@ -814,19 +823,21 @@ function App() {
     history.replaceState(null, "", next);
     setHash(next);
   }
-  const pageTitle = browse
-    ? "browse-title"
-    : about
-      ? "about-title"
-      : admin
-        ? "admin-title"
-        : companiesView
-          ? "companies-title"
-          : manage
-            ? "my-places-title"
-            : personal
-              ? "personal-title"
-              : "";
+  const pageTitle = feedback
+    ? "feedback-title"
+    : browse
+      ? "browse-title"
+      : about
+        ? "about-title"
+        : admin
+          ? "admin-title"
+          : companiesView
+            ? "companies-title"
+            : manage
+              ? "my-places-title"
+              : personal
+                ? "personal-title"
+                : "";
   return (
     <>
       <a
@@ -837,17 +848,19 @@ function App() {
           document.getElementById(pageTitle || "list-heading")?.focus();
         }}
       >
-        {admin
-          ? "Skip to provider requests"
-          : about
-            ? "Skip to About"
-            : companiesView
-              ? "Skip to companies"
-              : manage
-                ? "Skip to My places"
-                : personal
-                  ? "Skip to personal checks"
-                  : "Skip to places"}
+        {feedback
+          ? "Skip to feedback"
+          : admin
+            ? "Skip to provider requests"
+            : about
+              ? "Skip to About"
+              : companiesView
+                ? "Skip to companies"
+                : manage
+                  ? "Skip to My places"
+                  : personal
+                    ? "Skip to personal checks"
+                    : "Skip to places"}
       </a>
       <header>
         <div className="mast">
@@ -866,6 +879,7 @@ function App() {
                 !example &&
                 !admin &&
                 !personal &&
+                !feedback &&
                 !isGuide
                   ? "current"
                   : ""
@@ -908,11 +922,22 @@ function App() {
             >
               About
             </a>
+            {!standalone && (
+              <a
+                href="#feedback"
+                aria-current={feedback ? "page" : undefined}
+                className={feedback ? "current" : ""}
+              >
+                Feedback
+              </a>
+            )}
           </nav>
         </div>
       </header>
       <main className="wrap">
-        {admin ? (
+        {feedback ? (
+          <Feedback />
+        ) : admin ? (
           <ProviderAdmin
             onPublish={() =>
               window.dispatchEvent(new Event("provider-published"))
@@ -1243,6 +1268,7 @@ function App() {
           ["#providers", "pin", "My places"],
           ["#places", "book", "Browse"],
           ["#personal", "info", "Am I affected?"],
+          ...(!standalone ? [["#feedback", "message", "Feedback"]] : []),
         ].map(([url, icon, label]) => (
           <a
             key={url}
@@ -1292,20 +1318,27 @@ function App() {
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
-              {admin
-                ? "Back to Provider admin"
-                : browse
-                  ? "Back to Browse"
-                  : about
-                    ? "Back to About"
-                    : manage
-                      ? "Back to My places"
-                      : companiesView
-                        ? "Back to Companies & AI"
-                        : personal
-                          ? "Back to Am I affected?"
-                          : "Back to forecast"}
+              {feedback
+                ? "Back to Feedback"
+                : admin
+                  ? "Back to Provider admin"
+                  : browse
+                    ? "Back to Browse"
+                    : about
+                      ? "Back to About"
+                      : manage
+                        ? "Back to My places"
+                        : companiesView
+                          ? "Back to Companies & AI"
+                          : personal
+                            ? "Back to Am I affected?"
+                            : "Back to forecast"}
             </button>
+            {!standalone && (
+              <a className="dialog-feedback" href="#feedback">
+                Feedback
+              </a>
+            )}
             <button className="close" aria-label="Close" onClick={close}>
               <Icon name="close" />
             </button>
