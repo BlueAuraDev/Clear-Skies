@@ -1,3 +1,4 @@
+import { SupportInbox } from "./Support";
 import { OperationsLog } from "./OperationsLog";
 import { SourceReview } from "./SourceReview";
 import { FeedbackInbox } from "./FeedbackInbox";
@@ -160,6 +161,7 @@ export function ProviderAdmin({
   onPublish: () => void;
   coveragePanel: React.ReactNode;
 }) {
+  const [showSupport, setShowSupport] = useState(false);
   const [showLog, setShowLog] = useState(false);
   const [showSources, setShowSources] = useState(false);
   const [showFeedback, setShowFeedback] = useState(false);
@@ -335,6 +337,7 @@ export function ProviderAdmin({
                 setShowFeedback(false);
                 setShowSources(false);
                 setShowLog(false);
+                setShowSupport(false);
                 setStatus("pending");
                 setPage(0);
               }}
@@ -345,6 +348,14 @@ export function ProviderAdmin({
           {data && coveragePanel}
           {data && (
             <div className="admin-feedback">
+              <button
+                className="pin"
+                aria-expanded={showSupport}
+                onClick={() => setShowSupport(!showSupport)}
+              >
+                {showSupport ? "Close support inbox" : "Open support inbox"}
+              </button>
+              {showSupport && <SupportInbox token={token} />}
               <button
                 className="pin"
                 aria-expanded={showLog}

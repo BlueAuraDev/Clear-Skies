@@ -1,3 +1,4 @@
+import { notifyDelayedChats } from "./support.mjs";
 import { api } from "./api.mjs";
 import { budgetedFeedFetch, readFeed } from "./feed.mjs";
 import { collect } from "./collect.mjs";
@@ -33,6 +34,7 @@ export default {
   scheduled(event, env, ctx) {
     const fetchFeed = budgetedFeedFetch(50);
     const db = database(env.DB);
+    ctx.waitUntil(notifyDelayedChats(db));
     ctx.waitUntil(
       collect(db, env, {
         limit: 40,

@@ -17,7 +17,8 @@ def verify(path):
         if not rows or not snapshot.get("at") or len({r["id"] for r in rows}) != len(rows):
             raise ValueError("The restored forecast is missing or has duplicate providers")
         for table in ("feedback", "source_suggestions", "community_reports", "corrections",
-                      "provider_requests", "provider_reviews", "events", "feed_checks"):
+                      "provider_requests", "provider_reviews", "events", "feed_checks", "operations_log",
+                      "support_capacity", "support_threads", "support_messages"):
             db.execute(f"SELECT count(*) FROM {table}").fetchone()
         if not db.execute("SELECT 1 FROM feed_checks WHERE success IS NOT NULL LIMIT 1").fetchone():
             raise ValueError("Missing successful source check history")
@@ -27,6 +28,9 @@ def verify(path):
             '','https://example.org/status','restore drill',0)""")
         if not db.execute("SELECT 1 FROM provider_requests WHERE name='Restore drill' AND country='GB'").fetchone():
             raise ValueError("Restored provider-request trigger failed")
+        db.execute("INSERT INTO support_threads(id,secret_hash,topic,opening,created,updated) VALUES('restore-probe','local','question','Hello',0,0)")
+        assert db.execute("SELECT 1 FROM support_messages WHERE thread='restore-probe' AND client_id='ack'").fetchone()
+        assert db.execute("SELECT 1 FROM operations_log WHERE reference='restore-probe' AND action='Support message'").fetchone()
         print(f"Restore passed: {len(rows)} forecast rows, snapshot {snapshot['at']}, integrity, references and review trigger OK.")
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 import { suggestSource, reviewSources } from "./source-suggestions.mjs";
 import { localNotices } from "./local-notices.mjs";
+import { support } from "./support.mjs";
 import { operations } from "./operations.mjs";
 import { feedbackStatus, submitFeedback, reviewFeedback } from "./feedback.mjs";
 import {
@@ -22,6 +23,13 @@ export async function api(req, db, env = {}) {
   if (path === "/api/source-suggestions") return suggestSource(req, db);
   if (path === "/api/admin/source-suggestions")
     return reviewSources(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);
+  if (path === "/api/support" || path === "/api/admin/support")
+    return support(
+      req,
+      db,
+      env.CLEAR_SKIES_ADMIN_TOKEN,
+      path === "/api/admin/support",
+    );
   if (path === "/api/admin/operations")
     return operations(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);
   if (path === "/api/feedback/status") return feedbackStatus(req, db);

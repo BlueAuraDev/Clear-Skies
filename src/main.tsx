@@ -32,6 +32,7 @@ import type { Row, Place, Snapshot } from "./types";
 import { Icon, Mark, Weather } from "./icons";
 import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
+import { Support } from "./Support";
 import { Feedback } from "./Feedback";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
@@ -603,6 +604,7 @@ function App() {
     );
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
+  const support = !standalone && /^#support(?:\/|$)/.test(pageHash);
   const feedback =
     !standalone && ["#feedback", "#feedback/management"].includes(pageHash);
   const localArea =
@@ -842,23 +844,25 @@ function App() {
     history.replaceState(null, "", next);
     setHash(next);
   }
-  const pageTitle = localArea
-    ? "local-title"
-    : feedback
-      ? "feedback-title"
-      : browse
-        ? "browse-title"
-        : about
-          ? "about-title"
-          : admin
-            ? "admin-title"
-            : companiesView
-              ? "companies-title"
-              : manage
-                ? "my-places-title"
-                : personal
-                  ? "personal-title"
-                  : "";
+  const pageTitle = support
+    ? "support-title"
+    : localArea
+      ? "local-title"
+      : feedback
+        ? "feedback-title"
+        : browse
+          ? "browse-title"
+          : about
+            ? "about-title"
+            : admin
+              ? "admin-title"
+              : companiesView
+                ? "companies-title"
+                : manage
+                  ? "my-places-title"
+                  : personal
+                    ? "personal-title"
+                    : "";
   return (
     <>
       <a
@@ -903,6 +907,7 @@ function App() {
                 !example &&
                 !admin &&
                 !personal &&
+                !support &&
                 !feedback &&
                 !isGuide
                   ? "current"
@@ -955,12 +960,19 @@ function App() {
                 Feedback
               </a>
             )}
+            {!standalone && (
+              <a href="#support" aria-current={support ? "page" : undefined}>
+                Ask support
+              </a>
+            )}
           </nav>
         </div>
       </header>
       <main className="wrap">
         {localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
+        ) : support ? (
+          <Support route={pageHash} />
         ) : feedback ? (
           <Feedback
             key={pageHash}
@@ -1330,6 +1342,7 @@ function App() {
           <span>
             <Mark /> Clear Skies
           </span>
+          {!standalone && <a href="#support">Ask support</a>}
           {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
           <a href="#guide">Weather guide</a>

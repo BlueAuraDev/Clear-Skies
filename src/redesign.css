@@ -1685,3 +1685,17 @@ dialog:has(.provider-sheet) {
 .review-entry p {
   overflow-wrap: anywhere;
 }
+.support-messages {
+  list-style: none;
+  padding: 0;
+}
+.support-messages li {
+  border-top: 1px solid #cedade;
+  padding: 0.85rem 0;
+}
+.support-messages p,
+.feedback-item p,
+.support-conversation p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

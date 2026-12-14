@@ -56,6 +56,12 @@ export function localDB(path) {
       "utf8",
     ),
   );
+  db.exec(
+    readFileSync(
+      new URL("../migrations/0010_support_chat.sql", import.meta.url),
+      "utf8",
+    ),
+  );
   db.exec("BEGIN IMMEDIATE");
   try {
     if (

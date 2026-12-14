@@ -128,6 +128,9 @@ export function Feedback({ management = false }: { management?: boolean }) {
           {management ? "Management feedback" : "Feedback"}
         </h1>
         <p>Report a bug or suggest an improvement to Clear Skies.</p>
+        <a className="out" href="#support">
+          Ask support a question or start a private chat
+        </a>
       </div>
       {receipt ? (
         <div className="places-panel feedback-receipt" role="status">

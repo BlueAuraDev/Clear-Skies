@@ -37,7 +37,14 @@ const server = http.createServer(async (req, res) => {
           size >
           (url.pathname === "/api/feedback"
             ? maxFeedbackBody
-            : url.pathname === "/api/source-suggestions"
+            : [
+                  "/api/support",
+                  "/api/admin/support",
+                  "/api/feedback/status",
+                  "/api/admin/operations",
+                  "/api/admin/feedback",
+                  "/api/source-suggestions",
+                ].includes(url.pathname)
               ? 10000
               : url.pathname === "/api/provider-requests"
                 ? 3600
