@@ -1267,7 +1267,7 @@ function App() {
         ) : (
           <>
             <div className="forecast-board">
-              <section className="atlas-title">
+              <section className={"atlas-title"+(!example&&!standalone&&setup.skipped?" daily-dashboard-title":"")}>
                 <div>
                   <p className="dateline">
                     {example

@@ -1,4 +1,4 @@
-import { browseSelection } from "./browse-selection";
+import { browseSelection, browseListingMatches, browseCompanyLists } from "./browse-selection";
 import type { Setup } from "../shared/onboarding.mjs";
 import { displayCategory } from "./service-directory";
 import { companyMatchesCountries, pinsForLists } from "./company-regions";
@@ -66,8 +66,7 @@ export function Browse({
   const country = selection.country,
     sector = filters.get("sector") || "",
     level = filters.get("level") || "";
-  const lists = country ? [country] : selectedCountries;
-  const pins = pinsForLists(storedPins, lists);
+  const [companyPinList,setCompanyPinList]=useState<Record<string,string>>({});
   const [limit, setLimit] = useState(pageSize);
   const filtered = Boolean(query || filters.has("country") || sector || level);
   const issuers = new Set(
@@ -77,13 +76,7 @@ export function Browse({
   const matches = places
     .filter(
       (p) =>
-        (p.sector === "companies"
-          ? country === "WW" ||
-            companyMatchesCountries(
-              p.id,
-              country ? [country] : selectedCountries,
-            )
-          : !country || p.country === country) &&
+        browseListingMatches(p,country,companyMatchesCountries) &&
         (!sector || p.sector === sector) &&
         (!level || level === String(rows.get(p.id)?.level)) &&
         (!term ||
@@ -124,8 +117,7 @@ export function Browse({
           Browse
         </h1>
         <p>
-          Tick providers to show them in My places on Home. Tap a name to read
-          its report.
+          Save providers to a country or Worldwide list. Tap a name to read its report.
         </p>
       </div>
         <p className="setup-note">{selection.regionName ? "Your saved area: " + selection.regionName + ". Suggested national and regional essentials appear first; other services are still listed." : "Browse does not change your saved forecast location."}</p>
@@ -218,6 +210,13 @@ export function Browse({
         <ul className="browse-results">
           {matches.slice(0, limit).map((p) => {
             const row = rows.get(p.id);
+            const company=p.sector==="companies";
+            const allowedLists=company?browseCompanyLists(p,companyMatchesCountries):[];
+            const explicitList=company && !country ? companyPinList[p.id] : country || p.country;
+            const lists=company ? (explicitList&&allowedLists.includes(explicitList)?[explicitList]:[]) : [p.country];
+            const canPin=!company||lists.length>0;
+            const pinName=regions.find(r=>r.code===lists[0])?.name||"selected list";
+            const pins=pinsForLists(storedPins,lists);
             return (
               <li key={p.id}>
                 <a href={"#place/" + p.id} data-place={p.id}>
@@ -240,14 +239,22 @@ export function Browse({
                     {checked(row?.checkedAt ?? null, now, p.timezone)}
                   </small>
                 </a>
+                {company&&!country&&<label className="browse-company-list">
+                  Choose a list for {p.name}
+                  <select aria-label={"Choose a list for "+p.name} value={explicitList||""} onChange={e=>setCompanyPinList(old=>({...old,[p.id]:e.target.value}))}>
+                    <option value="">Choose a country or Worldwide</option>
+                    {allowedLists.map(code=><option key={code} value={code}>{regions.find(r=>r.code===code)?.name}</option>)}
+                  </select>
+                </label>}
                 <label className="browse-pin">
                   <input
                     type="checkbox"
-                    aria-label={"Show " + p.name + " on Home"}
-                    checked={pins.includes(p.id)}
-                    onChange={() => togglePin(p.id, lists)}
+                    aria-label={"Save " + p.name + " to " + pinName}
+                    checked={canPin&&pins.includes(p.id)}
+                    disabled={!canPin}
+                    onChange={() => {if(canPin)togglePin(p.id, lists);}}
                   />
-                  Show on Home
+                  {canPin?"Save to "+pinName:"Choose a list first"}
                 </label>
               </li>
             );

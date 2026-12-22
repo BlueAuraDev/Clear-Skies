@@ -79,9 +79,16 @@ async function verify(browser,viewport){
  try{
   await page.goto(base);await page.locator("#home-title").waitFor();await page.locator(".forecast-country select").selectOption("AU");
   const briefing=page.locator(".morning-briefing"), selector=briefing.locator(".briefing-location select");
-  await briefing.getByText("What you may need to act on today",{exact:true}).waitFor();await selector.selectOption("QLD");
+  await briefing.getByText("Today's actions",{exact:true}).waitFor();await selector.selectOption("QLD");
   const local=briefing.locator(".briefing-section").first();
   assert.equal(await local.locator(".briefing-group > ul > .briefing-item:visible").count(),1);
+  if(viewport.width===390){
+    const urgent=local.locator(".briefing-act .briefing-item h4").first();
+    await urgent.waitFor();await page.evaluate(()=>window.scrollTo(0,0));
+    const box=await urgent.boundingBox();const bottom=await page.locator(".mobile-tabs").boundingBox();
+    assert(box&&bottom&&box.y+box.height<=bottom.y+2,"First urgent headline must fit above bottom navigation at 390px");
+  }
+
   assert.equal(await local.locator(".briefing-prepare .briefing-first").getAttribute("open"),null);
   await openDisclosure(local.locator(".briefing-prepare .briefing-first"));
   await openDisclosure(local.locator(".briefing-prepare .briefing-more"));
@@ -281,8 +288,20 @@ async function verifyOnboarding(browser,viewport){
   assert.equal(await browse.getByRole("option",{name:"Banking",exact:true}).count(),1);
   await countryFilter.selectOption("AU");await browse.getByText(/Your saved area: Queensland/).waitFor();
   await countryFilter.selectOption("all");assert.equal(await countryFilter.inputValue(),"all");
+  await browse.getByRole("heading",{name:places.length+" providers",exact:true}).waitFor();
+  await browse.getByRole("combobox",{name:"Sector",exact:true}).selectOption("companies");
+  const allCompanies=places.filter(p=>p.sector==="companies");
+  await browse.getByRole("heading",{name:allCompanies.length+" providers",exact:true}).waitFor();
+  const firstCompany=browse.locator(".browse-results > li").first();
+  const pinSelector=firstCompany.locator(".browse-company-list select");const pinBox=firstCompany.locator(".browse-pin input");
+  assert.equal(await pinSelector.inputValue(),"");assert.equal(await pinBox.isDisabled(),true);
+  const beforePreview=await page.evaluate(()=>localStorage.getItem("clear-skies.pinned"));
+  await pinSelector.selectOption("WW");assert.equal(await pinBox.isEnabled(),true);
+  assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),beforePreview);
+
   await browse.getByRole("button",{name:"Clear filters"}).click();assert.equal(await countryFilter.inputValue(),"GB");
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
+  await page.goto(base+"/#");await morning.waitFor();
   await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
   assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Scotland rail disruption.",{exact:true}).count(),0);
   await morning.locator(".briefing-other > summary").filter({hasText:/Other United Kingdom reports.*urgent/}).waitFor();

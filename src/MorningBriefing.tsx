@@ -26,17 +26,11 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
   const region=options?.[confirmedRegion]?confirmedRegion:"";
   const briefing = morningBriefing({country,selectedRegion:region,region:places,saved,rows,now,collectedAt,online});
   const otherHeading = "Other " + countryName + " reports";
-  return <section className="morning-briefing" aria-labelledby="briefing-heading">
+  return <section className={"morning-briefing"+(briefing.relevantGroups[0].items.length?" has-urgent":"")} aria-labelledby="briefing-heading">
     <p className="eyebrow">Your morning briefing · {countryName}{selectionOptions?.[confirmedRegion] ? " · " + selectionOptions[confirmedRegion] : ""}</p>
     <p className="briefing-time">Forecast collected {clockText(collectedAt,"UTC",true)} · <a href="#emergency">Emergency contacts and official warnings</a></p>
-    <h2 id="briefing-heading" tabIndex={-1}>{!briefing.fresh ? "A current briefing is not available" : briefing.relevantTotal ? "What you may need to act on today" : "No confirmed problem to act on in these checks"}</h2>
-    <p>{!briefing.fresh ? "The forecast is delayed or offline. Check official publishers directly before relying on service availability." : "Reports and practical steps for today. No reports does not mean every service is working."}</p>
-    {selectionOptions && <details className="briefing-location" open={!confirmedRegion || undefined}><summary>Change your area</summary><label className="briefing-region">My {country==="AU"?"state or territory":"region"}
-      <select value={Object.hasOwn(selectionOptions,confirmedRegion)?confirmedRegion:""} onChange={e=>onRegionChange(e.target.value)}>
-        <option value="">Whole country / not sure</option>
-        {Object.entries(selectionOptions).map(([id,name])=><option key={id} value={id}>{name}</option>)}
-      </select>
-    </label>{confirmedRegion&&!region&&<p>Your region is saved. We cannot yet match every report to this area; national and saved service reports remain available.</p>}</details>}
+    <h2 id="briefing-heading" tabIndex={-1}>{!briefing.fresh ? "A current briefing is not available" : briefing.relevantTotal ? "Today's actions" : "No confirmed problem to act on in these checks"}</h2>
+    {!briefing.fresh ? <p>The forecast is delayed or offline. Check official publishers directly before relying on service availability.</p> : !briefing.relevantTotal&&<p>No reports does not mean every service is working.</p>}
     {briefing.fresh && <>
       <div className="briefing-section">
         <h3 className="sr-only">For your country and selected places</h3>
@@ -70,7 +64,14 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
         </li>)}</ul>
       </details>}
     </>}
+    {selectionOptions && <details className="briefing-location" open={!confirmedRegion || undefined}><summary>Change your area</summary><label className="briefing-region">My {country==="AU"?"state or territory":"region"}
+      <select value={Object.hasOwn(selectionOptions,confirmedRegion)?confirmedRegion:""} onChange={e=>onRegionChange(e.target.value)}>
+        <option value="">Whole country / not sure</option>
+        {Object.entries(selectionOptions).map(([id,name])=><option key={id} value={id}>{name}</option>)}
+      </select>
+    </label>{confirmedRegion&&!region&&<p>Your region is saved. We cannot yet match every report to this area; national and saved service reports remain available.</p>}</details>}
     <div className="briefing-coverage">
+      {briefing.fresh&&briefing.relevantTotal>0&&<p>Other services may still have problems; these are limited checks.</p>}
       {briefing.savedCount>0 && <p>{briefing.incomplete} of {briefing.savedCount} saved services still need a current status check.</p>}
       {country==="AU" && <a href="https://www.nema.gov.au/about-us/media-centre/ausalert-now-operational" target="_blank" rel="noopener noreferrer">About AusAlert ↗</a>}
     </div>

@@ -1862,3 +1862,22 @@ dialog:has(.provider-sheet) {
 .provider-check-summary {background:#fff;border:1px solid #6b8089;border-radius:10px;padding:.9rem;margin:.8rem 0;overflow-wrap:anywhere}
 .provider-check-summary h3 {margin:0 0 .5rem}.provider-check-summary ul {padding:0;list-style:none;margin:0}.provider-check p {margin:.35rem 0}.provider-check+.provider-check {border-top:1px solid #6b8089;padding-top:.75rem;margin-top:.75rem}
 .mobile-tabs a[aria-current="location"] {color:#07596d;background:#edf5f7;border-radius:8px;outline:2px solid #07596d;outline-offset:-2px}
+.browse-company-list {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.45rem 1rem;border-top:1px solid var(--edge);font-size:.88rem}
+.browse-company-list select {min-height:44px;max-width:100%;font:inherit;border:1px solid #a8b8bd;border-radius:.35rem;padding:.35rem}
+@media(max-width:760px) {
+  .daily-dashboard-title {display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,43%);align-items:center;margin:.35rem 0;gap:.4rem}
+  .daily-dashboard-title h1 {font-size:1.25rem;letter-spacing:-.02em;margin:.1rem 0}
+  .daily-dashboard-title .dateline {font-size:.7rem;letter-spacing:.035em;margin:0}
+  .daily-dashboard-title .forecast-date {display:none} /* collection time repeated in dashboard */
+  .daily-dashboard-title .forecast-country {margin:0;gap:2px;font-size:.8rem}
+  .setup-countries {margin:.35rem 0;gap:.25rem}
+  .setup-countries button {padding-inline:.45rem}
+  .morning-briefing {margin:.4rem 0;padding:.7rem}
+  .morning-briefing .eyebrow {margin:.15rem 0;font-size:.78rem}
+  .morning-briefing .briefing-time {margin:.15rem 0 .35rem}
+  .morning-briefing h2 {font-size:1.25rem;line-height:1.2;margin:.25rem 0}
+  .morning-briefing .briefing-section {margin:.35rem 0 0;padding-top:.35rem}
+  .morning-briefing .briefing-indicators {margin-bottom:.35rem;gap:.3rem}
+  .morning-briefing .briefing-group > ul {margin:.2rem 0}
+  .morning-briefing .briefing-item h4 {font-size:1rem}
+}
