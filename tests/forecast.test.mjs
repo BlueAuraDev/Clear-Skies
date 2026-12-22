@@ -146,12 +146,14 @@ test("a stalled scheduled run cannot overwrite its successful retry", async (t) 
   t.after(() => db.close());
   const retryTime = now + 5 * 60000;
   let retry;
+  const stages = [];
   const stalled = await run(
     db,
     {},
     {
       now,
       scheduledTime: now,
+      onStage: stage => stages.push(stage),
       read: async () => {
         retry ??= run(
           db,
@@ -164,6 +166,8 @@ test("a stalled scheduled run cannot overwrite its successful retry", async (t) 
     },
   );
   assert.equal(stalled, null);
+  assert.ok(stages.includes("publish-superseded"));
+  assert.ok(!stages.includes("published"));
   assert.equal(Date.parse((await readSnapshot(db)).at), retryTime);
   assert.equal(
     db.get("SELECT min(attempted) AS oldest FROM feed_checks").oldest,
@@ -279,4 +283,42 @@ test("a source asking for more time is skipped until its retry time", async () =
   await run(db, {}, { now: now + 600000, read: wait });
   assert.equal(calls, 1);
   db.close();
+});
+
+test("collector diagnostics preserve normal results and are limited to stages/counts", async () => {
+  const plain = localDB(":memory:");
+  const instrumented = localDB(":memory:");
+  try {
+    const expected = await run(plain, {}, { now, read, classify: fake });
+    const stages = [];
+    const actual = await run(instrumented, {}, { now, read, classify: fake,
+      onStage(stage, counts) {
+        stages.push([stage, counts]);
+        if (stage === "register-finished") throw Error("diagnostic sink failure");
+      },
+    });
+    assert.deepEqual(actual, expected);
+    assert.deepEqual(await readSnapshot(instrumented), expected);
+    assert.deepEqual(stages.map(([stage]) => stage), [
+      "lease-acquiring", "slot-check", "register-start", "register-finished", "poll-start",
+      "poll-selected", "poll-finished", "classify-start", "classify-finished",
+      "render-start", "publish-start", "published", "cleanup-start", "cleanup-finished",
+    ]);
+    assert.deepEqual(stages.find(([stage]) => stage === "published")[1],
+      { rows: expected.rows.length, collectedAt: expected.at });
+    const counts = stages.find(([stage]) => stage === "poll-finished")[1];
+    assert.equal(counts.budgetReached, false);
+    assert.equal(counts.attempted, counts.settled);
+    assert.equal(JSON.stringify(stages).includes(story.url), false);
+    const slot = [];
+    assert.equal((await run(instrumented, {}, { now: now + 300000, scheduledTime: now + 300000, read, onStage: s => slot.push(s) })).at, expected.at);
+    assert.deepEqual(slot, ["lease-acquiring", "slot-check", "slot-already-current"]);
+    instrumented.run("INSERT INTO lease VALUES(1,?,?)", "another", now + 10000);
+    const skipped = [];
+    assert.equal(await run(instrumented, {}, { now, read, onStage: s => skipped.push(s) }), null);
+    assert.deepEqual(skipped, ["lease-acquiring", "lease-skipped"]);
+  } finally {
+    plain.close();
+    instrumented.close();
+  }
 });
