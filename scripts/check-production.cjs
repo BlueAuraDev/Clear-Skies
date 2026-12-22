@@ -66,10 +66,10 @@ async function checkHost(base, b, fetcher = fetch) {
       await label.waitFor({ timeout: 20000 });
       const status = await p
         .getByRole("status")
-        .filter({ hasText: /^Forecast updated / })
+        .filter({ hasText: /^\s*Forecast updated\s+/ })
         .textContent({ timeout: 20000 });
-      const match = status?.match(/^Forecast updated (.+?Z)\./);
-      return { label: await label.textContent(), at: match?.[1] };
+      const match = status?.match(/^\s*Forecast updated\s+(\S+Z)\s*\./);
+      return { label: (await label.textContent())?.trim(), at: match?.[1] };
     }
     let rendered = await renderedForecast();
     // Allow the collection to roll over between the independent checks.
