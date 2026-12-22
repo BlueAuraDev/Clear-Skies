@@ -369,8 +369,8 @@ async function verifyIntegratedSources(browser,viewport){
   await page.reload();await main.getByRole("heading",{name:"Official emergency phone alert · London",exact:true}).waitFor();
   assert.equal(await morning.getByText("Ofgem · named scheme portal notices",{exact:true}).count(),0);
   const nav=page.getByRole("navigation",{name:"Saved forecast countries"});await nav.getByRole("button",{name:"Australia",exact:true}).click();
-  await main.locator(".briefing-prepare .briefing-first > summary").filter({hasText:"SA CFS fire danger · 3 Catastrophic, 11 Extreme, 14 fire bans"}).waitFor();
-  await openDisclosure(main.locator(".briefing-prepare .briefing-first"));await main.getByText(/This is a preparation schedule, not a live fire warning/).waitFor();
+  await main.getByRole("heading",{name:"SA CFS fire danger · 3 Catastrophic, 11 Extreme, 14 fire bans",exact:true}).waitFor();
+  await main.getByText(/This is a preparation schedule, not a live fire warning/).waitFor();
   const districtDetails=main.locator("details.briefing-source").filter({has:page.getByText("Listed CFS districts (14)",{exact:true})});await openDisclosure(districtDetails);
   await districtDetails.getByText("Yorke Peninsula · Catastrophic fire danger · Total Fire Ban",{exact:true}).waitFor();
   assert.equal(await morning.getByText(/Official emergency phone alert · London/).count(),0);
@@ -385,7 +385,7 @@ async function verifyIntegratedSources(browser,viewport){
    // Reestablish current evidence before each negative fixture, so an old
    // empty result cannot accidentally pass the separate expiry check.
    mode="hazardsActive";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));
-   await main.locator(".briefing-prepare .briefing-first > summary").filter({hasText:"SA CFS fire danger · 3 Catastrophic, 11 Extreme, 14 fire bans"}).waitFor();
+   await main.getByRole("heading",{name:"SA CFS fire danger · 3 Catastrophic, 11 Extreme, 14 fire bans",exact:true}).waitFor();
    await nav.getByRole("button",{name:"United Kingdom",exact:true}).click();
    await main.getByRole("heading",{name:"Official emergency phone alert · London",exact:true}).waitFor();
    mode=fixture;await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));
@@ -430,7 +430,7 @@ async function verifyOnboarding(browser,viewport){
   await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("NW1");await setup.getByRole("button",{name:"London",exact:true}).click();
   const thames=setup.getByRole("checkbox",{name:/Thames Water/});await thames.waitFor();assert.equal(await thames.isChecked(),false);
   await setup.getByText(/Possible water supplier in London; supply areas vary/).waitFor();
-  assert.match(await setup.locator("li").filter({has:thames}).textContent(),/News coverage only/);
+  assert.match(await setup.locator("li").filter({has:page.getByRole("checkbox",{name:/Thames Water/})}).textContent(),/News coverage only/);
 
   await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
