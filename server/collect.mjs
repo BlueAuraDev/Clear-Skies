@@ -56,7 +56,15 @@ async function register(db, registry, directory) {
     "{}",
   );
 }
-export async function poll(db, registry, now, read, limit) {
+// Diagnostic callbacks must never change collection control flow.
+function emitStage(onStage, stage, counts = {}) {
+  try {
+    onStage?.(stage, counts);
+  } catch {
+    // Preserve normal collection even if a diagnostic sink fails.
+  }
+}
+export async function poll(db, registry, now, read, limit, onStage) {
   const saved = new Map(
     (await db.all("SELECT * FROM feed_checks")).map((r) => [r.id, r]),
   );
@@ -101,7 +109,10 @@ export async function poll(db, registry, now, read, limit) {
     .slice(0, limit)
     .map((entry) => entry.source);
   let cursor = 0,
-    exhausted = false;
+    exhausted = false,
+    attempted = 0,
+    completed = 0;
+  emitStage(onStage, "poll-selected", { selected: selection.length });
   async function worker() {
     while (!exhausted && cursor < selection.length) {
       const source = selection[cursor++];
@@ -111,6 +122,7 @@ export async function poll(db, registry, now, read, limit) {
         success = saved.get(source.id)?.success ?? null,
         data = saved.get(source.id)?.data ?? null;
       try {
+        attempted++;
         const result = await read(source);
         data = JSON.stringify({
           ...result,
@@ -153,9 +165,16 @@ export async function poll(db, registry, now, read, limit) {
         data,
       );
       saved.set(source.id, { success, ok, data });
+      completed++;
     }
   }
   await Promise.all(Array.from({ length: 4 }, worker));
+  emitStage(onStage, "poll-finished", {
+    selected: selection.length,
+    attempted,
+    completed,
+    budgetReached: exhausted,
+  });
   return registry
     .filter((s) => s.verified)
     .map((source) => {
@@ -174,23 +193,33 @@ export async function collect(db, env, options = {}) {
     token = crypto.randomUUID(),
     registry = options.feeds ?? feeds,
     directory = options.places ?? places;
+  const stage = (name, counts) => emitStage(options.onStage, name, counts);
+  stage("lease-acquiring");
   const lock = await db.run(
     "INSERT INTO lease VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token,expires=excluded.expires WHERE lease.expires < ?",
     token,
     now + 10 * MIN,
     now,
   );
-  if (!lock.changes) return null;
+  if (!lock.changes) {
+    stage("lease-skipped");
+    return null;
+  }
+  stage("register-start");
   try {
     await register(db, registry, directory);
+    stage("register-finished");
     const prior = await readSnapshot(db);
+    stage("poll-start");
     const checks = await poll(
       db,
       registry,
       now,
       options.read ?? readFeed,
       options.limit ?? 155,
+      stage,
     );
+    stage("classify-start");
     const items = new Map();
     for (const c of checks.filter((c) => c.ok)) {
       if (c.source.announcementsOnly) continue;
@@ -264,6 +293,8 @@ export async function collect(db, env, options = {}) {
         if (c) signals.push({ ...c, report, item: entry.item });
       }
     }
+    stage("classify-finished");
+    stage("render-start");
     const view = snapshot({
       places: directory,
       prior: prior?.version === 3 ? prior : null,
@@ -297,6 +328,7 @@ export async function collect(db, env, options = {}) {
         JSON.stringify(changes.slice(i, i + 30)),
       );
     const json = JSON.stringify(view);
+    stage("publish-start");
     await db.run(
       "INSERT OR REPLACE INTO snapshots VALUES(?,?),(?,?)",
       "latest",
@@ -304,6 +336,8 @@ export async function collect(db, env, options = {}) {
       view.day,
       json,
     );
+    stage("published", { rows: view.rows.length, collectedAt: view.at });
+    stage("cleanup-start");
     await db.run(
       "DELETE FROM community_reports WHERE created<=?",
       now - historyMs,
@@ -313,6 +347,7 @@ export async function collect(db, env, options = {}) {
       "DELETE FROM snapshots WHERE id GLOB '????-??-??' AND id<?",
       londonDay(now - 30 * DAY),
     );
+    stage("cleanup-finished");
     return view;
   } finally {
     await db.run("DELETE FROM lease WHERE token=?", token);
