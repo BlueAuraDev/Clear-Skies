@@ -127,7 +127,7 @@ export function publishedPage(source, html) {
           detail: text(n),
         }));
   } else if (uid === "GB:national-rail") {
-    const notices = [], summaries = [], seen = new Set();
+    const notices = [], disruptedSummaries = [], summaries = [], seen = new Set();
     for (const list of doc.querySelectorAll("main ul[aria-label]")) {
       const category = list.getAttribute("aria-label");
       if (
@@ -158,7 +158,8 @@ export function publishedPage(source, html) {
             !/^\/disruptions\/[^/]+\/?$/.test(url.pathname)
           )
             continue;
-          const detail = text(link.closest("li")?.querySelector("p"));
+          const detail = [...(link.closest("li")?.querySelectorAll("p") || [])]
+            .map(text).filter(Boolean).join(" · ");
           if (!detail || !operator) continue;
           count++;
           const key = operator + "\n" + url.href;
@@ -170,13 +171,18 @@ export function publishedPage(source, html) {
             url: url.href,
           });
         }
-        if (!count)
-          (disrupted ? notices : summaries).push({ label: category, detail: summary });
+        if (count && operator)
+          (disrupted ? disruptedSummaries : summaries).push({
+            label: "Publisher's operator status · " + operator,
+            detail: summary,
+          });
+        else
+          (disrupted ? disruptedSummaries : summaries).push({ label: category, detail: summary });
       }
     }
     // Keep route-specific notices ahead of routine operator summaries. A
     // publisher's "good service" label may coexist with future notices.
-    bulletins = [...notices, ...summaries];
+    bulletins = [...notices, ...disruptedSummaries, ...summaries];
   } else if (uid === "GB:national-highways") {
     const categories = new Map();
     for (const card of doc.querySelectorAll("li.traffic-search-result")) {
