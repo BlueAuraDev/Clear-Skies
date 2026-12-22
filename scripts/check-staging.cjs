@@ -32,6 +32,7 @@ function forecast(mode){
   set("AU:energex",[source("Synthetic Energex official source","energex",at)],{summary:"Synthetic SE Queensland outage."});
   set("AU:translink",[source("Synthetic TransLink source","translink",at,{kind:"company",indicator:"maintenance"})],{summary:"Synthetic Queensland planned maintenance."});
   set("AU:ptv",[source("Synthetic Victorian rail source","ptv",at,{indicator:"minor"})],{summary:"Synthetic Victorian regional disruption."});
+  set("AU:nsw-rfs",[source("Synthetic official local map","local-map",at,{kind:"company",indicator:"advisory"})],{level:-3,summary:"NSW RFS lists local notices. Synthetic map-only item.",use:"unknown"});
   const actText="The ACT Emergency Services Agency response incident list was read. It is not a public warning feed or an all-clear; use the official map and alerts for your area.";
   set("AU:act-esa",[source("Synthetic ACT response list","act-response",at,{kind:"company",role:"publisher",indicator:"advisory",freshForMinutes:12,pageRead:true,advisoryText:actText,bulletins:[{label:"ACT response incident · GRASS FIRE",detail:"Synthetic locality · listed "+at+" · not a public warning."}]})],{level:-3,summary:actText,use:"unknown",confidence:"Official local notices"});
   set("GB:fsa",[{...fsaPublisher,checkedAt:at,attemptedAt:at,readState:"read",ok:true,announcements:fsaAnnouncements}],{level:-3,summary:"Official published food recall notices, not service availability.",use:"unknown",confidence:"Official local notices"});
@@ -77,6 +78,10 @@ async function verify(browser,viewport){
   assert.match(await local.locator(".briefing-item").filter({hasText:"Synthetic SE Queensland outage."}).locator(".briefing-area").textContent(),/Queensland/);assert.equal(await local.getByText("Synthetic Victorian regional disruption.",{exact:true}).count(),0);
   for(const title of ["Act now","Prepare today","Keep watch"])await local.getByRole("heading",{name:title,exact:true}).waitFor();
   assert.deepEqual(await local.locator(".briefing-group > h4").allTextContents(),["Act now","Prepare today","Keep watch"]);
+  const mapNotes=briefing.locator("details").filter({has:page.getByText("Local notices and maps (1)",{exact:true})});
+  assert.equal(await mapNotes.getAttribute("open"),null);assert.equal(await local.getByText(/Synthetic map-only item/).count(),0);
+  await mapNotes.locator("summary").click();await mapNotes.getByRole("link",{name:/official notices/}).waitFor();await mapNotes.locator("summary").click();
+  assert.equal(await briefing.locator(".emergency-notice").count(),0);
   await local.getByText(/Synthetic official Telstra status lists no current problems/).waitFor();assert.equal(await local.getByRole("link",{name:/Synthetic official Telstra status/}).count(),1);assert.equal(await local.getByText(/Synthetic bank news/).count(),0);
   await page.reload();await local.getByText("Synthetic SE Queensland outage.",{exact:true}).waitFor();assert.equal(await selector.inputValue(),"QLD");
   await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.getByText("Synthetic food recall (fixture)",{exact:true}).count(),1);
@@ -252,6 +257,16 @@ async function verifyOnboarding(browser,viewport){
   await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("NW1");await setup.getByRole("button",{name:"London",exact:true}).click();
   await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
+  await page.goto(base+"/#places");const browse=page.locator(".browse-page"), countryFilter=browse.getByRole("combobox",{name:"Country or coverage"});
+  await browse.getByText(/Your saved area: London/).waitFor();assert.equal(await countryFilter.inputValue(),"GB");
+  await browse.getByText("Suggested for your country or area",{exact:true}).first().waitFor();
+  assert.equal(await browse.getByRole("option",{name:"Banking",exact:true}).count(),1);
+  await countryFilter.selectOption("AU");await browse.getByText(/Your saved area: Queensland/).waitFor();
+  await countryFilter.selectOption("all");assert.equal(await countryFilter.inputValue(),"all");
+  await browse.getByRole("button",{name:"Clear filters"}).click();assert.equal(await countryFilter.inputValue(),"GB");
+  assert.equal((await getPrefs()).byCountry.GB.region,"LON");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
+  await page.goto(base+"/#");await nav.getByRole("button",{name:"United Kingdom"}).waitFor();
+
   await nav.getByRole("button",{name:"South Africa"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
   await setup.getByRole("combobox",{name:/Confirm your region/i}).selectOption("WCCT");await setup.getByRole("checkbox",{name:/City of Cape Town electricity/}).check();
   await setup.getByRole("button",{name:"Save setup and selected places"}).click();await page.reload();

@@ -16,6 +16,7 @@ export type MorningItem = {
   checkedAt: string;
   relatedSource?: {name:string; url:string; checkedAt:string};
   priority: number;
+  referenceOnly?: boolean;
   geography: { kind: "national" | "regional" | "unknown"; regions: string[] };
 };
 type BriefingInput = {
@@ -164,9 +165,10 @@ function itemForRow(p: Place, row: Row, now: number, saved: boolean): MorningIte
       / lists (?:local (?:flood )?notices|service notices|local power-cut records|(?:unplanned|planned)(?: and planned)? outages in progress)\b/i.test(row.summary)) {
     return record(p, source, saved, {
       group: "watch",
-      title: p.name + " · check local notices",
+      referenceOnly: true,
+      title: p.name + " · local notices",
       detail: row.summary,
-      action: "Check the official notices or map for your area before making plans. The forecast does not establish that your address or route is affected.",
+      action: "The publisher lists local notices. We cannot tell from this report whether your address or route is affected.",
       sourceUrl: row.evidence,
       priority: 110 + (saved ? 30 : 0) + (p.sector === "emergency" ? 10 : 0),
     });
@@ -229,15 +231,17 @@ export function morningBriefing(input: BriefingInput) {
     const all = list.filter((i) => i.group === key);
     return {key, items: all.slice(0, limit), additional: Math.max(0, all.length - limit)};
   });
+  const references = unique.filter(i => i.referenceOnly);
+  const actionable = unique.filter(i => !i.referenceOnly);
   const scopes = countryRegions[country] ? {
-    national: unique.filter(i => i.geography.kind === "national"),
-    local: unique.filter(i => i.geography.kind !== "national" && (i.saved ||
+    national: actionable.filter(i => i.geography.kind === "national"),
+    local: actionable.filter(i => i.geography.kind !== "national" && (i.saved ||
       (selectedRegion && i.geography.regions.includes(selectedRegion)))),
-    other: unique.filter(i => i.geography.kind !== "national" && !i.saved &&
+    other: actionable.filter(i => i.geography.kind !== "national" && !i.saved &&
       !(selectedRegion && i.geography.regions.includes(selectedRegion))),
-  } : {national:[],local:unique,other:[]};
+  } : {national:[],local:actionable,other:[]};
   const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list), total:list.length}));
-  const groups = groupBy(unique);
+  const groups = groupBy(actionable);
   const relevant = unique.filter(i=>scopes.national.includes(i)||scopes.local.includes(i));
   const relevantGroups=groupBy(relevant,8);
   const pins = saved.filter((p) => p.country === country || p.country === "WW");
@@ -248,5 +252,5 @@ export function morningBriefing(input: BriefingInput) {
     return !fresh || !r || r.partial || r.level < 0 || !rowFresh(r, now) ||
       !r.sources.some((s) => s.kind === "status" && recent(s, now) && s.indicator !== "advisory");
   }).length;
-  return {fresh, groups, sections, relevantGroups, relevantTotal:relevant.length, total: unique.length, savedCount: pins.length, incomplete};
+  return {fresh, groups, sections, references, relevantGroups, relevantTotal:relevant.length, total: unique.length, savedCount: pins.length, incomplete};
 }

@@ -1,0 +1,29 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {browseSelection} from "../src/browse-selection.ts";
+import {initialSetup,saveSetup} from "../shared/onboarding.mjs";
+import places from "../shared/places.json" with {type:"json"};
+import sectors from "../shared/sectors.json" with {type:"json"};
+const setup=saveSetup(saveSetup(initialSetup(null,null,"GB"),{country:"GB",savedCountries:["GB","AU"],region:"LON",selectedInterests:[]}),{country:"AU",savedCountries:["GB","AU"],region:"QLD",selectedInterests:[]});
+test("Browse inherits active country and saved region without mutating preferences",()=>{
+ const before=JSON.stringify(setup);
+ const london=browseSelection(null,"GB",setup,places);assert.equal(london.country,"GB");assert.equal(london.regionName,"London");
+ assert(london.essentials.has("GB:tfl"));assert(!london.essentials.has("AU:qfes"));
+ const qld=browseSelection("AU","GB",setup,places);assert.equal(qld.regionName,"Queensland");assert(qld.essentials.has("AU:qfes"));assert(!qld.essentials.has("GB:tfl"));
+ const all=browseSelection("all","GB",setup,places);assert.equal(all.country,"");assert.equal(all.essentials.size,0);
+ const world=browseSelection("WW","GB",setup,places);assert.equal(world.country,"WW");assert.equal(world.regionName,"");
+ assert.equal(browseSelection("invalid","GB",setup,places).country,"GB");
+ assert.equal(JSON.stringify(setup),before);
+});
+test("display label is Banking but stable finance IDs are unchanged",()=>{
+ assert.equal(sectors.find(x=>x.id==="finance").name,"Banking");
+ assert(places.some(p=>p.sector==="finance"&&p.category==="Finance"));
+});
+test("routine emergency action copy is not the morning intro; neutral references remain reachable",async()=>{
+ const source=await readFile(new URL("../src/MorningBriefing.tsx",import.meta.url),"utf8");
+ assert.doesNotMatch(source,/className="emergency-notice"/);
+ assert.match(source,/href="#emergency">Emergency contacts and official warnings/);
+ assert.match(source,/Local notices and maps/);
+ assert.doesNotMatch(source,/Impact location not confirmed/);
+});

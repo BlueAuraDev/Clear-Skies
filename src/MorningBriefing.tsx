@@ -5,8 +5,8 @@ import { clockText, type Place, type Row } from "./types";
 const titles: Record<BriefingGroup, string> = {act:"Act now", prepare:"Prepare today", watch:"Keep watch"};
 function Item({item, country}: {item:MorningItem;country:string}) {
   const area = item.geography.kind === "national" ? "Nationwide impact reported" :
-    item.geography.kind === "regional" ? item.geography.regions.map(r => countryRegions[country]?.[r]).join(", ") + " · publisher area, check affected locality" :
-    "Impact location not confirmed";
+    item.geography.kind === "regional" ? item.geography.regions.map(r => countryRegions[country]?.[r]).join(", ") + " · publisher covers this area, not necessarily your address" :
+    "We cannot tell which local areas are affected";
   return <li className="briefing-item">
     <span className="briefing-area">{area}{item.saved ? " · Saved service" : ""}</span>
     <h4>{item.title}</h4><p>{item.detail}</p>
@@ -27,9 +27,8 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
   const headings: Record<string,string> = {national:countryName + "-wide",local:options ? (region ? options[region] + " and saved services" : "Saved services") : countryName + " and saved services", other:"Other " + countryName + " reports"};
   return <section className="morning-briefing" aria-labelledby="briefing-heading">
     <p className="eyebrow">Your morning briefing</p>
-    <p className="emergency-notice"><a href="#emergency">Emergency contacts and official warnings</a> · In immediate danger, contact your local emergency services directly.</p>
     <h2 id="briefing-heading" tabIndex={-1}>{!briefing.fresh ? "A current briefing is not available" : briefing.relevantTotal ? "What you may need to act on today" : "No verified actionable report for your selected area and services"}</h2>
-    <p>{!briefing.fresh ? "The forecast is delayed or offline. Check official publishers directly before relying on service availability." : "Current reported impacts and practical next steps. Absence of a report is not confirmation that all services are working."}</p>
+    <p>{!briefing.fresh ? "The forecast is delayed or offline. Check official publishers directly before relying on service availability." : "Reports and practical steps for today. No reports does not mean every service is working."}</p>
     {selectionOptions && <div><label className="briefing-region">My {country==="AU"?"state or territory":"region"}
       <select value={Object.hasOwn(selectionOptions,confirmedRegion)?confirmedRegion:""} onChange={e=>onRegionChange(e.target.value)}>
         <option value="">Whole country / not sure</option>
@@ -48,17 +47,25 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
       </div>
       {briefing.sections.filter(s=>s.key==="other" && s.total>0).map(s=><details className="briefing-details briefing-other" key={s.key}>
         <summary>{headings[s.key]} ({s.total})</summary>
-        <p>These may concern other regions or services whose impact location is not yet confirmed.</p>
+        <p>These concern other areas, or we cannot tell from the report whether your area is affected.</p>
         {s.groups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key}>
           <h4>{titles[g.key]}</h4><ul>{g.items.map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul>
           {g.additional>0 && <p>{g.additional} more reports. See service and source checks below.</p>}
         </div>)}
       </details>)}
+      {briefing.references.length>0 && <details className="briefing-details briefing-other">
+        <summary>Local notices and maps ({briefing.references.length})</summary>
+        <p>Official publishers list notices, but we cannot tell whether your address or route is affected. These are not confirmed problems for you.</p>
+        <ul>{briefing.references.map(item=><li key={item.providerId+item.sourceUrl}>
+          <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.provider} · official notices ↗</a>
+          <small> · Checked {clockText(item.checkedAt,"UTC",true)}</small>
+        </li>)}</ul>
+      </details>}
     </>}
     <div className="briefing-coverage">
       <p>Forecast collected {clockText(collectedAt,"UTC",true)}.</p>
       {briefing.savedCount>0 && <p>{briefing.incomplete} of {briefing.savedCount} saved services lack a current verified service-status check.</p>}
-      <p>Clear Skies complements, not replaces, official emergency warnings. {country==="AU" && <a href="https://www.nema.gov.au/about-us/media-centre/ausalert-now-operational" target="_blank" rel="noopener noreferrer">About AusAlert ↗</a>}</p>
+      <p><a href="#emergency">Emergency contacts and official warnings</a>. {country==="AU" && <a href="https://www.nema.gov.au/about-us/media-centre/ausalert-now-operational" target="_blank" rel="noopener noreferrer">About AusAlert ↗</a>}</p>
     </div>
   </section>;
 }

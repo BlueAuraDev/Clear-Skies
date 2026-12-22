@@ -1,5 +1,5 @@
 import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
-import { isServiceListing } from "./service-directory";
+import { isServiceListing, displayCategory } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import { starterPins } from "./starter-pins";
 import { addConfirmedPins, updateConfirmedRegion, type Setup, type Candidate } from "../shared/onboarding.mjs";
@@ -161,7 +161,7 @@ function Card({
         <Weather level={r.level} />
         <div>
           <span className="type">
-            {p.country} · {p.category}
+            {p.country} · {displayCategory(p.category)}
           </span>
           <h3>{p.name}</h3>
         </div>
@@ -283,7 +283,7 @@ function Detail({
           <Weather level={r.level} size={54} />
           <div>
             <div className="type">
-              {p.country} · {p.category}
+              {p.country} · {displayCategory(p.category)}
             </div>
             <h2 id="dialog-title">{p.name}</h2>
           </div>
@@ -1206,6 +1206,7 @@ function App() {
             storedPins={storedPins}
             togglePin={toggle}
             selectedCountries={selected}
+            setup={setup}
             upcoming={localPlaces}
             places={visible}
             rows={byId}

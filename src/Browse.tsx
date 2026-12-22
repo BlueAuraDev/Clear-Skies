@@ -1,3 +1,6 @@
+import { browseSelection } from "./browse-selection";
+import type { Setup } from "../shared/onboarding.mjs";
+import { displayCategory } from "./service-directory";
 import { companyMatchesCountries, pinsForLists } from "./company-regions";
 import { listingScope } from "./provider-scope";
 import { useState } from "react";
@@ -35,6 +38,7 @@ export function Browse({
   storedPins,
   togglePin,
   selectedCountries,
+  setup,
   places,
   upcoming,
   rows,
@@ -46,6 +50,7 @@ export function Browse({
   storedPins: string[];
   togglePin: (id: string, lists: string[]) => void;
   selectedCountries: string[];
+  setup: Setup;
   places: Place[];
   upcoming: Place[];
   rows: Map<string, Row>;
@@ -57,13 +62,14 @@ export function Browse({
   const filters = new URLSearchParams(hash.split("?")[1]);
   const query = filters.get("q") || "",
     term = query.trim().toLowerCase();
-  const country = filters.get("country") || "",
+  const selection = browseSelection(filters.get("country"), selectedCountries[0], setup, places);
+  const country = selection.country,
     sector = filters.get("sector") || "",
     level = filters.get("level") || "";
   const lists = country ? [country] : selectedCountries;
   const pins = pinsForLists(storedPins, lists);
   const [limit, setLimit] = useState(pageSize);
-  const filtered = Boolean(query || country || sector || level);
+  const filtered = Boolean(query || filters.has("country") || sector || level);
   const issuers = new Set(
     term ? findCompanies(term).map((c) => "WW:" + c.id) : [],
   );
@@ -88,7 +94,7 @@ export function Browse({
     )
     .sort(
       (a, b) =>
-        a.name.localeCompare(b.name) || a.country.localeCompare(b.country),
+        Number(selection.essentials.has(b.id)) - Number(selection.essentials.has(a.id)) || a.name.localeCompare(b.name) || a.country.localeCompare(b.country),
     );
   const upcomingMatches = level
     ? []
@@ -122,6 +128,7 @@ export function Browse({
           its report.
         </p>
       </div>
+        <p className="setup-note">{selection.regionName ? "Your saved area: " + selection.regionName + ". Suggested national and regional essentials appear first; other services are still listed." : "Browse does not change your saved forecast location."}</p>
       <div className="directory-tools browse-filters">
         <label>
           Find a place
@@ -135,12 +142,10 @@ export function Browse({
         <label>
           Country or coverage
           <select
-            value={country}
+            value={selection.value}
             onChange={(e) => update("country", e.target.value)}
           >
-            <option value="">
-              {sector === "companies" ? "Forecast countries" : "All regions"}
-            </option>
+            <option value="all">All countries (browse only)</option>
             {regions.map((r) => (
               <option key={r.code} value={r.code}>
                 {r.name}
@@ -220,8 +225,9 @@ export function Browse({
                     <h3>{p.name}</h3>
                     <p>
                       {regions.find((r) => r.code === p.country)?.name} ·{" "}
-                      {p.category}
+                      {displayCategory(p.category)}
                     </p>
+                    {selection.essentials.has(p.id) && <small>Suggested for your country or area</small>}
                     <small>{listingScope(p)}</small>
                     <SourceSummary row={row} />
                   </div>

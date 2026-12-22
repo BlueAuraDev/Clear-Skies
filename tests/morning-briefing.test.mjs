@@ -39,10 +39,13 @@ test("planned notice and reported developing news stay distinct from confirmed u
  assert.equal(get(b,"other")[0].geography.kind,"unknown");
  assert.equal(get(b,"other")[0].relatedSource.name,"Other official");
 });
-test("only actual local notices enter watch, not empty or routine source checks",()=>{
+test("actual local map-only notices remain available outside the actionable briefing",()=>{
  const p=place("AU:nsw-rfs","emergency");
  const advisory=row(p,{kind:"company",indicator:"advisory"},{level:-3,summary:"NSW RFS lists local notices. Check its official map for your area."});
- assert.equal(get(run([p],[advisory],{selectedRegion:"NSW"}),"local")[0].group,"watch");
+ const brief=run([p],[advisory],{selectedRegion:"NSW"});
+ assert.equal(brief.relevantTotal,0);assert.equal(brief.references[0].providerId,p.id);
+ assert.equal(brief.references[0].referenceOnly,true);
+ assert.match(brief.references[0].action,/cannot tell/);
  assert.equal(run([p],[{...advisory,summary:"NSW RFS lists no current notices."}]).total,0);
  assert.equal(run([p],[{...advisory,level:-1,summary:"Pending classified news."}],{saved:[p]}).total,0);
 });
