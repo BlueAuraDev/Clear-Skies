@@ -45,6 +45,7 @@ import { Support } from "./Support";
 import { UsefulToday } from "./UsefulToday";
 import { Feedback } from "./Feedback";
 import { HelpEntry } from "./HelpEntry";
+import { EmergencyContacts } from "./EmergencyContacts";
 import { helpRoute } from "./help-navigation";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
@@ -546,6 +547,7 @@ function Guide() {
           </p>
         </div>
       </div>
+      <p className="emergency-notice"><strong>For immediate danger, contact local emergency services directly.</strong> <a href="#emergency">Emergency contacts and official warnings</a></p>
       <section aria-labelledby="forecast-levels-title">
         <h3 id="forecast-levels-title">Forecast levels</h3>
         <ul className="guide-levels">
@@ -672,6 +674,7 @@ function App() {
   const pageHash = p || isGuide ? detailOrigin.current : hash;
   const helpSection = helpRoute(pageHash, standalone);
   const help = helpSection === "help";
+  const emergency = pageHash === "#emergency";
   const support = helpSection === "support";
   const feedback = helpSection === "feedback";
   const localArea =
@@ -732,6 +735,7 @@ function App() {
       else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
           from === "#help" ||
+          from === "#emergency" ||
           from === "#feedback" ||
           from === "#feedback/management" ||
           from === "#admin" ||
@@ -839,6 +843,7 @@ function App() {
       !feedback &&
       !support &&
       !help &&
+      !emergency &&
       !localArea
     )
       return;
@@ -848,7 +853,9 @@ function App() {
           ? "companies-title"
           : localArea
             ? "local-title"
-            : help
+            : emergency
+              ? "emergency-title"
+              : help
               ? "help-title"
               : support
                 ? "support-title"
@@ -862,7 +869,7 @@ function App() {
       )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [companiesView, browse, about, admin, feedback, support, help, localArea]);
+  }, [companiesView, browse, about, admin, feedback, support, help, emergency, localArea]);
   useEffect(() => {
     if (hash === "#my-places") {
       const saved = document.getElementById("home-saved");
@@ -990,6 +997,8 @@ function App() {
   }
   const pageTitle = useful
     ? "useful-title"
+    : emergency
+    ? "emergency-title"
     : help
     ? "help-title"
     : support
@@ -1027,7 +1036,9 @@ function App() {
           ? "Skip to Useful today"
           : localArea
           ? "Skip to local reports"
-          : help
+          : emergency
+            ? "Skip to emergency contacts"
+            : help
             ? "Skip to help and feedback"
             : support
               ? "Skip to support"
@@ -1069,6 +1080,7 @@ function App() {
                 !support &&
                 !feedback &&
                 !help &&
+                !emergency &&
                 !isGuide
                   ? "current"
                   : ""
@@ -1106,8 +1118,8 @@ function App() {
               About
             </a>
             {!standalone && (
-              <a href="#help" className={helpSection ? "current" : ""}
-                aria-current={help ? "page" : support || feedback ? "location" : undefined}>
+              <a href="#help" className={helpSection || emergency ? "current" : ""}
+                aria-current={help ? "page" : support || feedback || emergency ? "location" : undefined}>
                 Help &amp; feedback
               </a>
             )}
@@ -1119,6 +1131,8 @@ function App() {
           <UsefulToday country={selected[0]} onCountryChange={changeCountry} />
         ) : localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
+        ) : emergency ? (
+          <EmergencyContacts />
         ) : help ? (
           <HelpEntry />
         ) : support ? (
@@ -1531,7 +1545,7 @@ function App() {
               (browse && url === "#places") ||
               (personal && url === "#personal")
                 ? "page"
-                : helpSection && url === "#help" ? "location"
+                : (helpSection || emergency) && url === "#help" ? "location"
                 : undefined
             }
           >
@@ -1548,6 +1562,7 @@ function App() {
           {!standalone && <a href="#help">Help &amp; feedback</a>}
           {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
+          <a href="#emergency">Emergency contacts</a>
           <a href="#guide">Weather guide</a>
           <a href="#useful">Useful today</a>
         </div>

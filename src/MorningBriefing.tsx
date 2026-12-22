@@ -39,6 +39,7 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
   const headings: Record<string,string> = {national:countryName + "-wide",local:options ? (region ? options[region] + " and saved services" : "Saved services") : countryName + " and saved services", other:"Other " + countryName + " reports"};
   return <section className="morning-briefing" aria-labelledby="briefing-heading">
     <p className="eyebrow">Your morning briefing</p>
+    <p className="emergency-notice"><a href="#emergency">Emergency contacts and official warnings</a> · In immediate danger, contact your local emergency services directly.</p>
     <h2 id="briefing-heading">{!briefing.fresh ? "A current briefing is not available" : briefing.total ? "What you may need to act on today" : "No actionable report verified in current checks"}</h2>
     <p>{!briefing.fresh ? "The forecast is delayed or offline. Check official publishers directly before relying on service availability." : "Current reported impacts and practical next steps. Absence of a report is not confirmation that all services are working."}</p>
     {options && <label className="briefing-region">My state or territory

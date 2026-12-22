@@ -24,7 +24,7 @@ test("the actual Help entry renders three distinct existing routes without dupli
  const html=renderToStaticMarkup(createElement(mod.exports.HelpEntry));
  const {document}=parseHTML(html);
  assert.equal(document.querySelector("h1").textContent,"Help & feedback");
- assert.deepEqual([...document.querySelectorAll("a")].map(a=>a.getAttribute("href")),["#support","#feedback","#providers/request"]);
+ assert.deepEqual([...document.querySelectorAll("a")].map(a=>a.getAttribute("href")),["#emergency","#support","#feedback","#providers/request"]);
  assert.equal(document.querySelectorAll("form,input,textarea").length,0);
  assert.match(html,/queued for review/); assert.match(html,/private support conversation/); assert.match(html,/rather than a chat/);
 });

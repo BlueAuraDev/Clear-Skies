@@ -88,6 +88,43 @@ async function verify(browser,viewport){
     await page.goto(base+"/#");
    }
   }
+
+  // Unified Help routes and static contacts are available with a stale/unavailable forecast.
+  mode="stale";
+  await page.goto(base+"/#help");
+  await page.getByRole("heading",{name:"Help & feedback",exact:true}).waitFor();
+  await page.getByRole("link",{name:"Ask a question or clarify an update"}).click();
+  await page.getByRole("heading",{name:"Ask support",exact:true}).waitFor();
+  await page.goto(base+"/#help");
+  await page.getByRole("link",{name:"Report an issue or suggest an improvement"}).click();
+  await page.getByRole("heading",{name:"Feedback",exact:true}).waitFor();
+  await page.goto(base+"/#help");
+  await page.getByRole("link",{name:"Request a provider"}).click();
+  await page.locator("#my-places-title").waitFor();
+  await page.goto(base+"/#help");
+  await page.getByRole("link",{name:"Emergency contacts and official warnings",exact:true}).click();
+  await page.locator("#emergency-title").waitFor();
+  const countryChoice=page.getByLabel("Current country",{exact:true});
+  assert.equal(await countryChoice.inputValue(),"");
+  assert.equal(await page.locator('.emergency-page a[href^="tel:"]').count(),0);
+  await countryChoice.selectOption("AU");
+  await page.locator('.emergency-page a[href="tel:000"]').waitFor();
+  assert.equal(await page.locator('.emergency-page a[href="tel:106"]').count(),0);
+  const regionChoice=page.getByLabel("Current region (optional)",{exact:true});
+  await regionChoice.selectOption("VIC");
+  await page.locator('.emergency-page a[href="tel:132500"]').waitFor();
+  await countryChoice.selectOption("GB");
+  assert.equal(await regionChoice.inputValue(),"");
+  await page.locator('.emergency-page a[href="tel:999"]').waitFor();
+  await regionChoice.selectOption("NIR");
+  assert.equal(await page.locator('.emergency-page a[href="tel:111"]').count(),0);
+  await countryChoice.selectOption("ZA");
+  assert.equal(await regionChoice.inputValue(),"");
+  await page.locator('.emergency-page a[href="tel:10111"]').waitFor();
+  await regionChoice.selectOption("WC");
+  await page.getByRole("link",{name:/City of Cape Town contacts/}).waitFor();
+  assert.equal(await page.locator('.emergency-page a[href="tel:107"]').count(),0);
+  await page.goto(base+"/#");
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Home overflow at "+viewport.width);assert.deepEqual(errors,[],"No page errors");
   console.log("Combined Home + Useful Today fixture browser passed",viewport);
  }finally{await context.close();}
