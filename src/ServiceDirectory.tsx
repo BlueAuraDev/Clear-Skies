@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Place, Row } from "./types";
 import { listingScope } from "./provider-scope";
+import { SourceSummary } from "./SourceSummary";
 import { ListingStatus } from "./ListingStatus";
 import { Icon } from "./icons";
 import { searchKey, serviceInfo } from "./service-directory";
@@ -142,6 +143,7 @@ export function ServiceDirectory({
                     {s.category}
                     {s.sector === "energy" && " · " + listingScope(s.place)}
                   </small>
+                  <SourceSummary row={rows.get(s.place.id)} />
                 </span>
                 <ListingStatus row={rows.get(s.place.id)} />
                 <Icon name="arrow" size={18} />

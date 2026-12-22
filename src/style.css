@@ -1287,3 +1287,18 @@ textarea {
 .provider-admin form { max-width: 32rem; }
 .review-entry { margin: 1rem 0; padding: 1.2rem; border: 1px solid #9daeb6; border-radius: .5rem; overflow-wrap: anywhere; }
 .review-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+/* Morning briefing: action first, checks in secondary native disclosures. */
+.morning-briefing { margin: 1rem 0; padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid currentColor; border-radius: 1rem; }
+.morning-briefing h2, .morning-briefing h3, .morning-briefing h4 { margin: .35rem 0; }
+.briefing-region { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0; font-weight: 600; }
+.briefing-region select { max-width: 100%; font: inherit; padding: .5rem; }
+.briefing-section { margin-top: 1.2rem; border-top: 1px solid currentColor; padding-top: .8rem; }
+.briefing-group ul { list-style: none; margin: .5rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: .75rem; }
+.briefing-item { overflow-wrap: anywhere; border: 1px solid currentColor; border-radius: .7rem; padding: .9rem; }
+.briefing-item p { margin: .45rem 0; }
+.briefing-item a { text-decoration: underline; }
+.briefing-item small, .briefing-area { display: block; font-size: .85rem; }
+.briefing-coverage { margin-top: 1.1rem; font-size: .9rem; }
+.briefing-details { margin: .75rem 0; border: 1px solid currentColor; border-radius: .7rem; }
+.briefing-details > summary { cursor: pointer; padding: .9rem; font-weight: 600; }

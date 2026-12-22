@@ -147,21 +147,62 @@ export function publishedPage(source, html, now = Date.now()) {
           detail: text(n),
         }));
   } else if (uid === "GB:national-rail") {
+    const notices = [], disruptedSummaries = [], summaries = [], seen = new Set();
     for (const list of doc.querySelectorAll("main ul[aria-label]")) {
-      const label = list.getAttribute("aria-label");
+      const category = list.getAttribute("aria-label");
       if (
         ![
           "Disruptions on these operators",
           "Good service for all other operators",
-        ].includes(label)
+        ].includes(category)
       )
         continue;
       for (const group of list.querySelectorAll(
         'li [role="group"][aria-label]',
       )) {
-        bulletins.push({ label, detail: group.getAttribute("aria-label") });
+        const summary = group.getAttribute("aria-label").replace(/\s+/g, " ").trim();
+        const operator = text(group.querySelector("p"));
+        if (!summary) continue;
+        const disrupted = category === "Disruptions on these operators";
+        let count = 0;
+        for (const link of group.querySelectorAll("ul li a[href]")) {
+          let url;
+          try {
+            url = new URL(link.getAttribute("href"), source.url);
+          } catch {
+            continue;
+          }
+          if (
+            url.origin !== new URL(source.url).origin ||
+            url.protocol !== "https:" || url.username || url.password ||
+            !/^\/disruptions\/[^/]+\/?$/.test(url.pathname)
+          )
+            continue;
+          const detail = [...(link.closest("li")?.querySelectorAll("p") || [])]
+            .map(text).filter(Boolean).join(" · ");
+          if (!detail || !operator) continue;
+          count++;
+          const key = operator + "\n" + url.href;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          notices.push({
+            label: operator + (disrupted ? " · disruption notice" : " · published notice"),
+            detail,
+            url: url.href,
+          });
+        }
+        if (count && operator)
+          (disrupted ? disruptedSummaries : summaries).push({
+            label: "Publisher's operator status · " + operator,
+            detail: summary,
+          });
+        else
+          (disrupted ? disruptedSummaries : summaries).push({ label: category, detail: summary });
       }
     }
+    // Keep route-specific notices ahead of routine operator summaries. A
+    // publisher's "good service" label may coexist with future notices.
+    bulletins = [...notices, ...disruptedSummaries, ...summaries];
   } else if (uid === "GB:national-highways") {
     const categories = new Map();
     for (const card of doc.querySelectorAll("li.traffic-search-result")) {
@@ -274,9 +315,15 @@ export function publishedPage(source, html, now = Date.now()) {
     throw Error("Status fields unavailable");
   return {
     items: [],
-    bulletins: bulletins.slice(0, 20).map(({ label, detail }) => ({
-      label: label.slice(0, 90),
-      detail: detail.length > 220 ? detail.slice(0, 217) + "…" : detail,
-    })),
+    bulletins: [
+      ...bulletins.slice(0, uid === "GB:national-rail" ? 50 : 20).map(({ label, detail, url }) => ({
+        label: label.slice(0, 90),
+        detail: detail.length > 220 ? detail.slice(0, 217) + "…" : detail,
+        ...(url ? { url } : {}),
+      })),
+      ...(uid === "GB:national-rail" && bulletins.length > 50
+        ? [{ label: "Additional operator notices", detail: "Read the publisher's full list for more entries." }]
+        : []),
+    ],
   };
 }
