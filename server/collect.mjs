@@ -65,9 +65,13 @@ function emitStage(onStage, stage, counts = {}) {
     // Preserve normal collection even if a diagnostic sink fails.
   }
 }
-export async function poll(db, registry, now, read, limit, onStage, directory = places) {
+export async function poll(db, registry, now, read, limit, onStage, directory = places, scheduled = false) {
+  // Schedule from timestamps first. On the Worker, loading every historical
+  // article body before choosing a batch can exhaust CPU before the first read.
   const saved = new Map(
-    (await db.all("SELECT * FROM feed_checks")).map((r) => [r.id, r]),
+    (await db.all(scheduled
+      ? "SELECT id, attempted, success, due, ok FROM feed_checks"
+      : "SELECT * FROM feed_checks")).map((r) => [r.id, r]),
   );
   const pauses = new Map(
     (await db.all("SELECT * FROM source_pauses WHERE until_ms>?", now)).map(
@@ -87,6 +91,29 @@ export async function poll(db, registry, now, read, limit, onStage, directory = 
   const failureCounts = { rateLimited:0, accessDenied:0, notFound:0, upstream:0,
     otherHttp:0, timeout:0, network:0, redirectLimit:0, bodyLimit:0, parseOrShape:0, other:0 };
   emitStage(onStage, "poll-selected", priorityCounts);
+  if (scheduled) {
+    const selected = new Set(selection.map(s => s.id));
+    const ids = [];
+    for (const source of registry) {
+      const prior = saved.get(source.id);
+      if (!source.verified || !prior) continue;
+      // Stale article feeds cannot contribute items. Still load every selected
+      // source so a failed read can retain its last good payload. Keep service
+      // history, expiry-bearing adapters and current news in full.
+      const articles = source.role !== "service" &&
+        (source.format === "rss" || source.format === "atom");
+      if (articles && !selected.has(source.id) &&
+          (!prior.ok || now - prior.success > Math.max(3 * source.interval, 40) * MIN)) continue;
+      ids.push(source.id);
+    }
+    for (let i = 0; i < ids.length; i += 200) {
+      const rows = await db.all(
+        "SELECT id, attempted, success, due, ok, data FROM feed_checks WHERE id IN (SELECT value FROM json_each(?))",
+        JSON.stringify(ids.slice(i, i + 200)),
+      );
+      for (const row of rows) saved.set(row.id, row);
+    }
+  }
   async function worker() {
     while (!exhausted && cursor < selection.length) {
       const source = selection[cursor++];
@@ -225,6 +252,7 @@ export async function collect(db, env, options = {}) {
       options.limit ?? 155,
       stage,
       directory,
+      scheduled,
     );
     stage("classify-start");
     const items = new Map();
