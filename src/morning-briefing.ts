@@ -1,0 +1,250 @@
+import type { Place, Row, Source } from "./types";
+import { forecastIsCurrent } from "../shared/incidents.mjs";
+
+export type BriefingGroup = "act" | "prepare" | "watch";
+export type MorningItem = {
+  group: BriefingGroup;
+  providerId: string;
+  provider: string;
+  scope: string;
+  saved: boolean;
+  title: string;
+  detail: string;
+  action: string;
+  source: string;
+  sourceUrl: string;
+  checkedAt: string;
+  relatedSource?: {name:string; url:string; checkedAt:string};
+  priority: number;
+  geography: { kind: "national" | "regional" | "unknown"; regions: string[] };
+};
+type BriefingInput = {
+  country: string;
+  selectedRegion?: string;
+  region: Place[];
+  saved: Place[];
+  rows: Map<string, Row>;
+  now: number;
+  collectedAt: string;
+  online: boolean;
+};
+type Bulletin = { label: string; detail: string; url?: string };
+export const countryRegions: Record<string, Record<string, string>> = {
+  AU: {ACT:"Australian Capital Territory", NSW:"New South Wales", NT:"Northern Territory",
+    QLD:"Queensland", SA:"South Australia", TAS:"Tasmania", VIC:"Victoria", WA:"Western Australia"},
+};
+// Known first-party jurisdiction, not inferred from the provider's address.
+// A state-specific feed does not imply the entire state is affected.
+const auPublisherAreas: Record<string, string> = {
+  "AU:act-esa":"ACT", "AU:nsw-rfs":"NSW", "AU:nsw-ses":"NSW",
+  "AU:dfes-wa":"WA", "AU:qld-disaster":"QLD", "AU:qfes":"QLD",
+  "AU:sa-cfs":"SA", "AU:tas-fire":"TAS", "AU:vic-emergency":"VIC",
+  "AU:energex":"QLD", "AU:translink":"QLD", "AU:ptv":"VIC",
+};
+function geography(p: Place, source: Source): MorningItem["geography"] {
+  const official = source.kind === "status" || source.kind === "company";
+  // Only an explicitly supplied, publisher-verified impact geography may
+  // indicate whole-country impact. A nationally scoped feed does not.
+  if (official && source.impactGeography?.country === p.country) {
+    const g = source.impactGeography;
+    if (g.nationwide === true) return {kind:"national",regions:[]};
+    const regions = [...new Set(g.regions || [])].filter(r => countryRegions[p.country]?.[r]);
+    if (regions.length) return {kind:"regional", regions};
+  }
+  if (official && auPublisherAreas[p.id]) return {kind:"regional",regions:[auPublisherAreas[p.id]]};
+  return {kind:"unknown",regions:[]};
+}
+const MIN = 60000;
+const publicSectors = new Set(["emergency", "transport", "energy", "water"]);
+const trustedTransport = "GB:national-rail";
+function https(value?: string) {
+  try {
+    const u = new URL(value || "");
+    return u.protocol === "https:" && !u.username && !u.password ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+function recent(source: Source, now: number) {
+  const t = source.checkedAt ? Date.parse(source.checkedAt) : NaN;
+  return source.ok && (!source.readState || source.readState === "read") && Number.isFinite(t) && now >= t - MIN &&
+    now - t <= (source.freshForMinutes ?? 60) * MIN;
+}
+function rowFresh(row: Row, now: number) {
+  const t = row.checkedAt ? Date.parse(row.checkedAt) : NaN;
+  return Number.isFinite(t) && now >= t - MIN && now - t <= 60 * MIN;
+}
+function record(p: Place, source: Source, saved: boolean, detail: Partial<MorningItem>): MorningItem | undefined {
+  const url = https(detail.sourceUrl || source.url);
+  if (!url || !source.checkedAt || !detail.title || !detail.detail || !detail.action || !detail.group) return;
+  return {
+    providerId: p.id,
+    provider: p.name,
+    scope: source.scope || (p.country === "WW" ? "Worldwide provider scope; local impact unknown" : "Publisher's listed services or area; your personal impact is not confirmed"),
+    saved,
+    geography: geography(p, source),
+    source: source.name,
+    checkedAt: source.checkedAt,
+    priority: 0,
+    ...detail,
+    sourceUrl: url,
+    group: detail.group,
+    title: detail.title,
+    detail: detail.detail,
+    action: detail.action,
+  };
+}
+// Narrow date grammar for a first-party *published notice*, not a headline
+// classifier. Do not use a publication date in the incident URL as event date.
+export function hasUpcomingNoticeDate(detail: string, now: number, zone: string): boolean {
+  const day = new Intl.DateTimeFormat("en-CA", {timeZone: zone, year:"numeric", month:"2-digit", day:"2-digit"}).format(now);
+  const start = Date.parse(day + "T00:00:00Z");
+  const year = Number(day.slice(0, 4));
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  for (const m of detail.matchAll(/(\d{1,2}(?:\s*(?:,|and|&)\s*\d{1,2})*)\s+(January|February|March|April|May|June|July|August|September|October|November|December)(?:\s+(20\d{2}))?/gi)) {
+    const month = months.findIndex((x) => x.toLowerCase() === m[2].toLowerCase());
+    for (const raw of m[1].match(/\d+/g) || []) {
+      const d = Number(raw);
+      for (const y of m[3] ? [Number(m[3])] : [year, year + 1]) {
+        const date = new Date(Date.UTC(y, month, d));
+        if (date.getUTCDate() === d && date.getUTCMonth() === month &&
+            +date >= start && +date - start <= 7 * 86400000) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function itemForRow(p: Place, row: Row, now: number, saved: boolean): MorningItem | undefined {
+  if (!rowFresh(row, now)) return;
+  const source = row.sources.find((s) => s.name === row.source && recent(s, now));
+  if (!source) return;
+  const official = source.kind === "status" || source.kind === "company";
+  if (row.level >= 2 && official && source.indicator !== "none" && source.indicator !== "advisory") {
+    // Do not promote broad worldwide signals to a local problem. Keep a
+    // user-selected listing with its reported scope; exclude unsaved ones.
+    if (!saved && (row.worldwideStatus || p.country === "WW" ||
+       (!publicSectors.has(p.sector) && row.use !== "no" && row.use !== "partly" && row.level !== 4))) return;
+    const maintenance = source.indicator === "maintenance";
+    const urgent = !maintenance && !row.worldwideStatus && (row.level === 4 || row.use === "no" ||
+      source.indicator === "major" || source.indicator === "critical");
+    return record(p, source, saved, {
+      group: urgent ? "act" : "prepare",
+      title: p.name + (maintenance ? " · maintenance listed" : " · provider reports a change"),
+      detail: row.summary,
+      action: maintenance
+        ? "Check the publisher's maintenance timing before relying on this service."
+        : row.action,
+      sourceUrl: row.evidence,
+      priority: (urgent ? 300 : 200) + (saved ? 30 : 0) + row.level,
+    });
+  }
+  if (row.level === 1 && row.currentIndependentOutageReport && source.kind === "news" &&
+      row.news.some(n=>n.source===source.name && n.url===row.evidence) &&
+      (saved || publicSectors.has(p.sector))) {
+    // Existing classified news evidence only; raw/pending news must not
+    // become an urgent action or a confirmed service problem.
+    const officialNone = row.sources.find((s) => s.kind === "status" && !s.report && !s.pageRead &&
+      s.indicator === "none" && recent(s, now));
+    const officialUrl = https(officialNone?.url);
+    return record(p, source, saved, {
+      group: "watch",
+      title: p.name + " · developing report",
+      detail: row.summary + (officialNone ? " " + officialNone.name + " lists no current problems for the services it covers; it has not confirmed this report. The overlap and local impact are unconfirmed." : " This is not confirmed by the service."),
+      action: officialNone ? "Check both the report and the official update before changing your plans." : "Check the provider's own update before changing your plans.",
+      ...(officialNone?.checkedAt && officialUrl ? {relatedSource:{name:officialNone.name,url:officialUrl,checkedAt:officialNone.checkedAt}} : {}),
+      sourceUrl: row.evidence,
+      priority: 100 + (saved ? 30 : 0),
+    });
+  }
+  // The existing advisory adapters use controlled copy to distinguish an
+  // actual notice list from an empty feed. No parsing untrusted headline text.
+  if (row.level === -3 && official && source.indicator === "advisory" &&
+      (saved || publicSectors.has(p.sector)) &&
+      / lists (?:local (?:flood )?notices|service notices|local power-cut records|(?:unplanned|planned)(?: and planned)? outages in progress)\b/i.test(row.summary)) {
+    return record(p, source, saved, {
+      group: "watch",
+      title: p.name + " · check local notices",
+      detail: row.summary,
+      action: "Check the official notices or map for your area before making plans. The forecast does not establish that your address or route is affected.",
+      sourceUrl: row.evidence,
+      priority: 110 + (saved ? 30 : 0) + (p.sector === "emergency" ? 10 : 0),
+    });
+  }
+}
+function railNotices(p: Place, row: Row, now: number, saved: boolean): MorningItem[] {
+  // The rail parser PR supplies a trusted individual publisher link and
+  // explicit notice category. Older generic operator summaries are not
+  // time/route-level evidence so do not become briefing actions.
+  if (p.id !== trustedTransport || !rowFresh(row, now)) return [];
+  const source = row.sources.find((s) => s.pageRead && recent(s, now) &&
+    https(s.url)?.startsWith("https://www.nationalrail.co.uk/"));
+  if (!source) return [];
+  const notices: MorningItem[] = [];
+  for (const notice of (source.bulletins || []) as Bulletin[]) {
+    const url = https(notice.url);
+    if (!url || new URL(url).origin !== new URL(source.url).origin ||
+        !new URL(url).pathname.startsWith("/disruptions/")) continue;
+    const active = notice.label.endsWith(" · disruption notice");
+    const planned = notice.label.endsWith(" · published notice") &&
+      hasUpcomingNoticeDate(notice.detail, now, p.timezone);
+    if (!active && !planned) continue;
+    const item = record(p, source, saved, {
+      group: "prepare",
+      title: notice.label,
+      detail: notice.detail,
+      action: "Check the named route, travel date and operator's latest advice before travelling.",
+      sourceUrl: url,
+      priority: 210 + (saved ? 30 : 0) + (active ? 3 : 0),
+    });
+    if (item) notices.push(item);
+  }
+  return notices;
+}
+
+export function morningBriefing(input: BriefingInput) {
+  const {country, selectedRegion, region, saved, rows, now, collectedAt, online} = input;
+  const fresh = forecastIsCurrent(collectedAt, now, online);
+  const selected = new Map<string, Place>();
+  for (const p of region) if (p.country === country) selected.set(p.id, p);
+  for (const p of saved) if (p.country === country || p.country === "WW") selected.set(p.id, p);
+  const pinIds = new Set(saved.map((p) => p.id));
+  const items: MorningItem[] = [];
+  if (fresh)
+    for (const p of selected.values()) {
+      const row = rows.get(p.id);
+      if (!row) continue;
+      const rail = railNotices(p, row, now, pinIds.has(p.id));
+      const item = itemForRow(p, row, now, pinIds.has(p.id));
+      if (item && !rail.length) items.push(item);
+      items.push(...rail);
+    }
+  const order: BriefingGroup[] = ["act", "prepare", "watch"];
+  items.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) ||
+    b.priority - a.priority || Date.parse(b.checkedAt) - Date.parse(a.checkedAt) ||
+    a.provider.localeCompare(b.provider));
+  const unique = items.filter((i, n, all) =>
+    all.findIndex((x) => x.sourceUrl === i.sourceUrl && x.providerId === i.providerId && x.detail === i.detail) === n);
+  const groupBy = (list: MorningItem[]) => order.map((key) => {
+    const all = list.filter((i) => i.group === key);
+    return {key, items: all.slice(0, 4), additional: Math.max(0, all.length - 4)};
+  });
+  const scopes = countryRegions[country] ? {
+    national: unique.filter(i => i.geography.kind === "national"),
+    local: unique.filter(i => i.geography.kind !== "national" && (i.saved ||
+      (selectedRegion && i.geography.regions.includes(selectedRegion)))),
+    other: unique.filter(i => i.geography.kind !== "national" && !i.saved &&
+      !(selectedRegion && i.geography.regions.includes(selectedRegion))),
+  } : {national:[],local:unique,other:[]};
+  const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list), total:list.length}));
+  const groups = groupBy(unique);
+  const pins = saved.filter((p) => p.country === country || p.country === "WW");
+  const incomplete = pins.filter((p) => {
+    const r = rows.get(p.id);
+    // General news or background company information is not verified
+    // availability coverage even when a successful read exists.
+    return !r || r.partial || r.level < 0 || !rowFresh(r, now) ||
+      !r.sources.some((s) => s.kind === "status" && recent(s, now) && s.indicator !== "advisory");
+  }).length;
+  return {fresh, groups, sections, total: unique.length, savedCount: pins.length, incomplete};
+}

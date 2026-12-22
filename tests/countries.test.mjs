@@ -702,3 +702,50 @@ test("only dated major incident posts from Endeavour's own newsroom can appear",
     ],
   );
 });
+
+test("National Rail preserves concurrent linked routes, planned notices and cautious operator summaries", () => {
+  const place = places.find((p) => p.uid === "GB:national-rail");
+  const source = feeds.find((f) => f.owners.includes(place.id) && f.role === "service");
+  const notice = (route, slug) =>
+    `<li><p>${route}</p><a href="/disruptions/${slug}/">Read about this disruption</a></li>`;
+  const operator = (name, status, notices = "") =>
+    `<li><div role="group" aria-label="${status} ${name}"><div><p>${name}</p></div><div><ul>${notices}</ul></div></div></li>`;
+  const html = `<main>
+    <ul aria-label="Disruptions on these operators">
+      ${operator("Test Railway", "Minor incident:", notice("Route A until 11:00", "route-a-20261222") + notice("Route B</p><p>Expected until 12:00", "route-b-20261222") + notice("Route A until 11:00", "route-a-20261222"))}
+      ${operator("Other Railway", "Minor incident:", notice("Route A until 11:00", "route-a-20261222"))}
+      ${operator("Unlinked Railway", "Minor incident:")}
+    </ul>
+    <ul aria-label="Good service for all other operators">
+      ${Array.from({length: 30}, (_, i) => operator("Rail " + i, "Good service on")).join("")}
+      ${operator("Planned Railway", "Good service on", notice("Industrial action on 24, 27 and 31 December", "planned-20261208"))}
+    </ul>
+  </main>`;
+  const data = parseFeed(source, html);
+  const linked = data.bulletins.filter((b) => b.url);
+  assert.equal(linked.length, 4);
+  assert.deepEqual(linked.map((b) => b.detail), [
+    "Route A until 11:00", "Route B · Expected until 12:00",
+    "Route A until 11:00", "Industrial action on 24, 27 and 31 December",
+  ]);
+  assert.match(linked[0].url, /route-a-20261222\/$/);
+  assert.equal(linked[0].url, linked[2].url);
+  assert.notEqual(linked[0].label, linked[2].label);
+  assert.match(linked[3].label, /published notice/);
+  assert.ok(data.bulletins.some((b) => b.label === "Publisher's operator status · Test Railway" && b.detail === "Minor incident: Test Railway"));
+  assert.ok(data.bulletins.some((b) => b.detail.includes("Unlinked Railway")));
+  const now = Date.now();
+  const view = snapshot({ places: [place], checks: [{ source, data, success: now, ok: true }], now }).rows[0];
+  assert.equal(view.level, -4);
+  assert.equal(view.confidence, "Official service page");
+  assert.deepEqual(view.sources[0].bulletins.filter((b) => b.url), linked);
+  const failed = snapshot({ places: [place], checks: [{ source, data, success: now, ok: false }], now }).rows[0];
+  assert.equal(failed.sources[0].bulletins, undefined);
+  const plannedOnly = parseFeed(source, `<main><ul aria-label="Good service for all other operators">${operator("Planned Railway", "Good service on", notice("Engineering work on 24 December", "planned-20261208") + '<li><p>Untrusted URL</p><a href="https://elsewhere.example/disruptions/fake/">Read</a></li>')}</ul></main>`);
+  assert.equal(plannedOnly.bulletins.filter((b) => b.url).length, 1);
+  const plannedView = snapshot({ places: [place], checks: [{source, data: plannedOnly, success: now, ok: true}], now }).rows[0];
+  assert.equal(plannedView.level, -4);
+  assert.equal(plannedView.use, "unknown");
+  assert.equal(plannedView.sources[0].bulletins[0].url, "https://www.nationalrail.co.uk/disruptions/planned-20261208/");
+  assert.throws(() => parseFeed(source, "<main>Good service</main>"));
+});

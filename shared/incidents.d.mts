@@ -11,6 +11,9 @@ export type SharedIncident = {
   relationship?: string;
   aggregate?: boolean;
 };
+export function forecastIsCurrent(collectedAt: string, now: number, online?: boolean): boolean;
+export function currentServiceRow(row: Row, now: number, forecastCurrent?: boolean): Row;
+export function reportEvidenceLabel(row: Row): string;
 export function countryLevel(row: Row): number;
 export function sharedIncidents(
   places: Place[],

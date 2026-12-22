@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { parseFsa } from "../server/useful-today.mjs";
+import { sourceState } from "../src/source-clarity.ts";
 import { parseFeed } from "../server/feed.mjs";
 import { collect, poll } from "../server/collect.mjs";
 import { localDB } from "../server/local-db.mjs";
@@ -36,18 +38,30 @@ test("ACT response data expires while cached and is not offered as current notic
   const first=await collect(db,{}, {now,places:[p],feeds:[act],read:async()=>data});
   assert.equal(first.rows[0].level,-3);
   assert.equal(first.rows[0].sources[0].bulletins.length,1);
+  assert.equal(sourceState(first.rows[0].sources[0],now),"read");
+  assert.equal(sourceState(first.rows[0].sources[0],Date.parse(data.validUntil)),"stale");
   const [cached]=await poll(db,[act],now+13*60000,async()=>{throw Error("must not be due");},0);
   assert.equal(cached.ok,false);
  }finally{db.close()}
 });
+const pubStatus = {"@id":"http://data.food.gov.uk/codes/alerts/def/status/published"};
+const record=(id,status=pubStatus,modified="2026-12-18T18:55:00Z")=>({
+ notation:id,created:"2026-12-17",modified,status,title:"Published product recall",
+ alertURL:"https://alerts.food.gov.uk/news-alerts/alert/"+id,
+ country:[{"@id":"http://example/GB-ENG"}]
+});
 const doc={meta:{publisher:"Food Standards Agency",license:"http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"},items:[
- {title:"Published product recall",status:{label:"Published"},modified:"2026-12-18T18:55:00Z",alertURL:"https://alerts.food.gov.uk/news-alerts/alert/fsa-test"},
- {title:"Withdrawn alert",status:{label:"Withdrawn"},modified:"2026-12-18T18:55:00Z",alertURL:"https://alerts.food.gov.uk/news-alerts/alert/fsa-withdrawn"},
- {title:"Unverified site",status:{label:"Published"},modified:"2026-12-18T18:55:00Z",alertURL:"https://example.com"},
+ record("FSA-AA-62-2026"),
+ record("FSA-AA-62-2026-update-1",pubStatus,"2026-12-18T19:00:00Z"),
+ record("FSA-AA-61-2026",{"@id":"archived"}),
 ]};
 test("FSA actual OGL API keeps dated official published notices separate from news/outage classification",async()=>{
  const d=parseFeed(fsa,JSON.stringify(doc),now);
  assert.equal(d.items.length,1);
+ assert.equal(d.items[0].date,parseFsa(doc,now)[0].updated);
+ assert.equal(d.items[0].url,parseFsa(doc,now)[0].url);
+ assert.equal(d.items[0].title,parseFsa(doc,now)[0].title);
+ assert.throws(()=>parseFeed(fsa,JSON.stringify({...doc,items:[{...record("FSA-AA-63-2026"),alertURL:"https://example.com/"}]}),now));
  assert.equal(d.indicator,"advisory");
  assert.equal(fsa.kind,"company");assert.equal(fsa.announcementsOnly,true);assert.equal(fsa.keepAnnouncements,true);
  assert.match(fsa.scope,/Scotland.*separate authority/);
@@ -57,7 +71,7 @@ test("FSA actual OGL API keeps dated official published notices separate from ne
   const p=place("GB:fsa");
   const v=await collect(db,{}, {now,places:[p],feeds:[fsa],read:async()=>d,classify:async()=>{throw Error("should not classify official food notices")}});
   assert.equal(v.rows[0].level,-3);
-  assert.equal(v.rows[0].sources[0].announcements[0].date,doc.items[0].modified);
+  assert.equal(v.rows[0].sources[0].announcements[0].date,parseFsa(doc,now)[0].updated);
   assert.equal(v.rows[0].news.length,0);
  }finally{db.close()}
 });

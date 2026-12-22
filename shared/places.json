@@ -6058,10 +6058,10 @@
     "sector": "food",
     "website": "https://www.food.gov.uk/",
     "status": "",
-    "newsroom": "https://data.food.gov.uk/food-alerts/id?_limit=30&_sort=-modified",
+    "newsroom": "https://data.food.gov.uk/food-alerts/id?_limit=10&_sort=-modified",
     "status_page": null,
     "news_feed": {
-      "url": "https://data.food.gov.uk/food-alerts/id?_limit=30&_sort=-modified",
+      "url": "https://data.food.gov.uk/food-alerts/id?_limit=10&_sort=-modified",
       "kind": "json-api",
       "found_by": "official open API (food alerts)",
       "verified": true,

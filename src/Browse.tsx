@@ -4,6 +4,7 @@ import { useState } from "react";
 import countries from "../shared/countries.json";
 import sectors from "../shared/sectors.json";
 import { findCompanies } from "./CompanyWatchlists";
+import { SourceSummary } from "./SourceSummary";
 import { ListingStatus } from "./ListingStatus";
 import { Icon } from "./icons";
 import { checked, statusName, type Place, type Row } from "./types";
@@ -173,7 +174,7 @@ export function Browse({
                 {l === 0
                   ? "Checked clear"
                   : l === -2
-                    ? "Quiet news coverage"
+                    ? "No matching news shown"
                     : statusName(l)}
               </option>
             ))}
@@ -222,6 +223,7 @@ export function Browse({
                       {p.category}
                     </p>
                     <small>{listingScope(p)}</small>
+                    <SourceSummary row={row} />
                   </div>
                   <Icon name="arrow" size={18} />
                   <div className="browse-status">

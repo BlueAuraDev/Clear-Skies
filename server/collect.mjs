@@ -166,7 +166,7 @@ export async function poll(db, registry, now, read, limit, onStage) {
         source.id,
         now,
       );
-      saved.set(source.id, { success, ok, data });
+      saved.set(source.id, { success, ok, data, attempted: now });
       settled++;
     }
   }
@@ -190,6 +190,8 @@ export async function poll(db, registry, now, read, limit, onStage) {
         source,
         data,
         success: s?.success || null,
+        attempted: s?.attempted || null,
+        lastAttemptOk: s?.attempted ? !!s.ok : undefined,
         ok:
           !!s?.ok &&
           withinDates &&
@@ -250,7 +252,7 @@ export async function collect(db, env, options = {}) {
       if (c.source.announcementsOnly) continue;
       for (const item of c.data.items) {
         const age = now - Date.parse(item.date);
-        if (age < -5 * MIN || (c.source.kind !== "status" && age > 3 * DAY))
+        if (!Number.isFinite(age) || age < -5 * MIN || (c.source.kind !== "status" && age > 3 * DAY))
           continue;
         const candidates = directory.filter(
           (p) =>
@@ -271,13 +273,14 @@ export async function collect(db, env, options = {}) {
             source = owner ? c.source : { ...c.source, kind: "news" };
           const prev = entry.contexts.get(p.id);
           if (!prev || prev.source.kind === "news")
-            entry.contexts.set(p.id, { p, source, success: c.success });
+            entry.contexts.set(p.id, { p, source, success: c.success, independentNews: c.source.kind === "news" });
         }
         items.set(key, entry);
       }
     }
     const signals = [],
-      pending = new Set();
+      pending = new Set(),
+      pendingNews = new Map();
     let calls = 0;
     for (const [identity, entry] of items) {
       const contexts = [...entry.contexts.values()],
@@ -310,7 +313,15 @@ export async function collect(db, env, options = {}) {
           );
         }
       } catch {
-        for (const c of contexts) pending.add(c.p.id);
+        for (const c of contexts) {
+          pending.add(c.p.id);
+          // Source-level evidence only. Do not publish new article metadata
+          // or infer service impact from an unclassified match.
+          if (c.independentNews) {
+            if (!pendingNews.has(c.p.id)) pendingNews.set(c.p.id, new Set());
+            pendingNews.get(c.p.id).add(c.source.id);
+          }
+        }
         continue;
       }
       for (const report of result.reports) {
@@ -326,6 +337,7 @@ export async function collect(db, env, options = {}) {
       checks,
       signals,
       pending,
+      pendingNews,
       now,
     });
     const priorById = new Map(

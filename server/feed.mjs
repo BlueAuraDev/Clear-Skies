@@ -5,6 +5,7 @@ import { publishedPage } from "./status-pages.mjs";
 import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
 
 import { actIncidents } from "./act-incidents.mjs";
+import { parseFsa } from "./useful-today.mjs";
 import { publisherPage } from "./publisher-pages.mjs";
 const publisherPages = new Set([
   "ausgrid-news",
@@ -544,24 +545,18 @@ export function parseFeed(s, body, now = Date.now()) {
     }
     if (!Array.isArray(data.items)) throw Error("Invalid advisory feed");
     if (s.owners.includes("GB:fsa")) {
-      if (data.meta?.publisher !== "Food Standards Agency" ||
-          !/^https?:\/\/www\.nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3\/$/.test(data.meta?.license || ""))
-        throw Error("Unexpected food alerts publisher or licence");
+      // Use precisely the same validated, deduplicated official alert facts
+      // as Useful today. Neither surface treats a recall as provider health.
+      const alerts = parseFsa(data, now);
       return {
         indicator: "advisory",
         advisory: "The Food Standards Agency publishes dated allergy and recall notices. Check the exact product, area and official advice; these notices are not a retailer availability check.",
-        items: data.items
-          .filter(i => i.status?.label === "Published")
-          .map((i) => ({
-            title: clean(i.title),
-            date: i.modified || i.created,
-            url: i.alertURL,
-            excerpt: "",
-          }))
-          .filter(i => i.title && /^https:\/\/alerts\.food\.gov\.uk\/news-alerts\/alert\//i.test(i.url || "") &&
-              Number.isFinite(Date.parse(i.date)) && Date.parse(i.date) <= now)
-          .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
-          .filter((i,n,all)=>all.findIndex(a=>a.url===i.url)===n),
+        items: alerts.map(a => ({
+          title: a.title,
+          date: a.updated,
+          url: a.url,
+          excerpt: "",
+        })),
       };
     }
     if (data.items.some((i) => typeof i.severityLevel !== "number"))

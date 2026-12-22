@@ -6,6 +6,7 @@ import {
 import sectors from "../shared/sectors.json";
 import { listingScope } from "./provider-scope";
 import { useEffect, useState } from "react";
+import { SourceSummary } from "./SourceSummary";
 import { ListingStatus } from "./ListingStatus";
 import type { SharedIncident } from "./forecast-view";
 import type { Place, Row } from "./types";
@@ -245,6 +246,7 @@ export function FeedSettings({
                     {identity(p)}
                     <div className="saved-status">
                       <ListingStatus row={rows.get(p.id)} />
+                      <SourceSummary row={rows.get(p.id)} />
                       {incidents.some((i) => i.ids.includes(p.id)) && (
                         <small>Shared report</small>
                       )}
