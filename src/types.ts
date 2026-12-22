@@ -18,7 +18,7 @@ export type Source = {
   scope?: string;
   /** Verified incident impact, not the publisher's service footprint. */
   impactGeography?: { country: string; nationwide?: boolean; regions?: string[] };
-  bulletins?: Array<{ label: string; detail: string; url?: string }>;
+  bulletins?: Array<{ label: string; detail: string; url?: string; emergencyAlert?: {scope:string; broadcastDate:string; testNotice:boolean} }>;
   indicator?: string;
   updates?: Array<Omit<Story, "source">>;
   ok: boolean;

@@ -89,3 +89,10 @@ test("current list honours real publisher shared-cache lifetime instead of stale
  uncached.delete("date");assert.throws(()=>govukCacheValidity(uncached,now));
  for(const h of [headers(1800),headers(1900),headers("bad"),headers(0,{warning:"110 - Response is stale"}),headers(0,{date:new Date(now-1800001).toUTCString()})])assert.throws(()=>govukCacheValidity(h,now));
 });
+test("explicit publisher public test wording is carried separately from emergency advice",()=>{
+ const parsed=parseFeed(feed,active.replace("Synthetic warning. Do not use as actual advice.","This is a test of Emergency Alerts. You do not need to take any action."),now);
+ assert.equal(parsed.bulletins[0].emergencyAlert.testNotice,true);
+ const row=snapshot({places:[place],checks:[{source:feed,data:parsed,ok:true,success:now}],now}).rows[0];
+ assert.equal(row.sources[0].bulletins[0].emergencyAlert.testNotice,true);
+ assert.equal(parseFeed(feed,active.replace("Synthetic warning. Do not use as actual advice.","This is not a test."),now).bulletins[0].emergencyAlert.testNotice,false);
+});

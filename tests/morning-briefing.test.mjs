@@ -106,3 +106,33 @@ test("London and Cape Town scope uses known publisher remit, never a whole count
  const whole=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:""});
  assert.equal(get(whole,"local").length,2);
 });
+
+test("official current emergency phone alerts match only explicit selected regions and never infer national or address impact",()=>{
+ const p=place("GB:emergency-alerts","communications");
+ const url="https://www.gov.uk/alerts/current-alerts";
+ const bulletin=(scope,date="Sent 2026-12-22 22:15 UTC",testNotice=false,link=url)=>({
+   label:"Emergency phone alert",detail:scope+" · "+date+". Read the official alert and follow its instructions if relevant to your area.",
+   url:link,emergencyAlert:{scope,broadcastDate:date,testNotice}
+ });
+ const official={kind:"company",role:"service",name:"GOV.UK Emergency Alerts Service",url,feedUrl:url,pageRead:true,report:false,indicator:"advisory",freshForMinutes:20,
+   bulletins:[bulletin("London"),bulletin("Wales, Scotland","Alert date (UK): 22 December 2026",false,"https://www.gov.uk/alerts/22-dec-2026"),bulletin("Example Borough"),bulletin("London","Sent 2026-12-22 22:20 UTC",true)]};
+ const r=row(p,official,{level:-3,source:official.name,use:"unknown",summary:"GOV.UK lists 4 current public emergency phone alerts."});
+ const gb=run([p],[r],{country:"GB",selectedRegion:"LON",saved:[p]});
+ assert.equal(get(gb,"national").length,0);assert.equal(get(gb,"local").length,2);assert.equal(get(gb,"local")[0].group,"act");assert.equal(get(gb,"local")[0].priority,500);
+ assert.match(get(gb,"local")[0].action,/cannot confirm your address/);
+ assert.equal(get(gb,"local")[1].group,"watch");assert.match(get(gb,"local")[1].title,/test/);
+ assert.equal(get(gb,"other").length,2);assert.ok(get(gb,"other").every(i=>i.group==="watch"&&i.action.includes("Check whether this alert affects you")));
+ assert.deepEqual(get(gb,"other").find(i=>i.emergencyAlertArea==="Wales, Scotland").geography.regions,["WLS","SCT"]);
+ const scotland=run([p],[r],{country:"GB",selectedRegion:"SCT"});assert.equal(get(scotland,"local")[0].group,"act");assert.equal(get(scotland,"local")[0].sourceUrl,"https://www.gov.uk/alerts/22-dec-2026");
+ const noArea=run([p],[r],{country:"GB",selectedRegion:"",saved:[p]});assert.equal(noArea.relevantTotal,0);assert.equal(get(noArea,"other").length,4);
+ assert.equal(run([p],[r],{country:"AU"}).total,0);
+ for(const invalid of [
+ row(p,{...official,bulletins:[]},{level:-3,source:official.name}),
+ row(p,{...official,ok:false},{level:-3,source:official.name}),
+ row(p,{...official,readState:"stale"},{level:-3,source:official.name}),
+ row(p,{...official,checkedAt:new Date(now-1200001).toISOString()},{level:-3,source:official.name}),
+ row(p,{...official,bulletins:[{...bulletin("London"),emergencyAlert:undefined}]},{level:-3,source:official.name}),
+ row(p,{...official,bulletins:[bulletin("London","Sent 2026-12-22 22:15 UTC",false,"https://example.invalid/alert")]},{level:-3,source:official.name}),
+ ])assert.equal(run([p],[invalid],{country:"GB",selectedRegion:"LON"}).total,0);
+ for(const opts of [{online:false},{collectedAt:new Date(now-1200000).toISOString()}])assert.equal(run([p],[r],{country:"GB",selectedRegion:"LON",...opts}).total,0);
+});
