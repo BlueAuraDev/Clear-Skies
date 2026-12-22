@@ -4362,14 +4362,24 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.gov.uk/alerts",
-    "status": "",
+    "status": "https://www.gov.uk/alerts/current-alerts",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.gov.uk/alerts/current-alerts",
+      "scope": "Public current UK emergency phone-alert list; other hazards and local emergencies are not covered.",
+      "interval": 10,
+      "name": "GOV.UK Emergency Alerts Service",
+      "kind": "govuk-current-alerts",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.gov.uk/alerts/current-alerts",
+      "licence": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source: GOV.UK Emergency Alerts Service, https://www.gov.uk/alerts/current-alerts."
+    },
     "news_feed": null,
     "news_aliases": [
       "UK emergency alert"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [

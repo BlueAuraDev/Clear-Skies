@@ -576,5 +576,18 @@
     "licence": "CC BY 4.0. Attribute ACT Emergency Services Agency; https://www.esa.act.gov.au/be-emergency-ready/warnings-alerts applies to the Current Incidents feed.",
     "announcementsOnly": true,
     "name": "ACT ESA response incident list"
+  },
+  {
+    "uids": [
+      "GB:emergency-alerts"
+    ],
+    "page": "https://www.gov.uk/alerts/current-alerts",
+    "url": "https://www.gov.uk/alerts/current-alerts",
+    "format": "govuk-current-alerts",
+    "name": "GOV.UK Emergency Alerts Service",
+    "scope": "Public current UK emergency phone-alert list; other hazards and local emergencies are not covered.",
+    "interval": 10,
+    "checkedAt": "2026-12-22T12:19:10Z",
+    "licence": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source: GOV.UK Emergency Alerts Service, https://www.gov.uk/alerts/current-alerts."
   }
 ]
