@@ -1,0 +1,15 @@
+import type {Place} from "../src/types";
+export type Setup = {version:1;savedCountries:string[];byCountry:Record<string,{region:string;interests:string[]}>;skipped:boolean};
+export type Candidate={id:string;name:string;coverage:string;scope:string;why:string};
+export const COUNTRIES:string[];
+export const countryNames:Record<string,string>;
+export const regions:Record<string,Record<string,string>>;
+export const interests:Record<string,string>;
+export const storageKey:string;
+export function initialSetup(raw:unknown,legacy:unknown,active?:string):Setup;
+export function setupDefaults(active?:string):Setup;
+export function readSetup(raw:unknown,active?:string):Setup;
+export function saveSetup(prefs:Setup,input:{country:string;savedCountries:string[];region:string;selectedInterests:string[]}):Setup;
+export function postcodeCandidates(country:string,input:string,groups?:Record<string,string>):{state:string;regions:string[]};
+export function recommend(country:string,region:string,selectedInterests:string[],places:Place[],hidden?:string[]):Candidate[];
+export function addConfirmedPins(existing:string[],chosen:string[],candidates:Candidate[],country:string,places:Place[]):string[];

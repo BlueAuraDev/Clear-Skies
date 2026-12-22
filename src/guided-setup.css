@@ -1,0 +1,16 @@
+.guided-setup{padding:1rem;margin:.75rem 0 1rem;overflow-wrap:anywhere}
+.setup-intro h2{margin:.2rem 0}.setup-intro p{margin:.5rem 0}
+.setup-steps{display:grid;gap:.75rem;margin:1rem 0}
+.setup-steps fieldset{border:1px solid #c5d3d9;border-radius:10px;padding:.75rem;min-width:0;margin:0}
+.setup-steps legend{font-weight:700;padding:0 .25rem}
+.setup-steps label:not(.setup-check){display:block;margin:.5rem 0}
+.setup-steps select,.setup-steps input[type=text]{display:block;min-height:44px;width:100%;max-width:26rem;margin:.35rem 0}
+.setup-check{display:flex;align-items:flex-start;min-height:44px;padding:.45rem 0;gap:.55rem;cursor:pointer}
+.setup-check input{width:1.15rem;height:1.15rem;flex-shrink:0;margin:.2rem 0}
+.setup-check small{display:block;font-size:.82rem}
+.setup-suggestions{list-style:none;padding:0;margin:.5rem 0}.setup-suggestions li+li{border-top:1px solid #d4dee2}
+.setup-countries,.setup-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.setup-countries button,.guided-setup button,.setup-install summary{min-height:44px;cursor:pointer}
+.setup-countries button[aria-pressed=true],.setup-region[aria-pressed=true]{background:#d1e9ee;color:#185568;font-weight:700}
+.setup-region{margin:.25rem}.setup-note{font-size:.86rem}
+.setup-install{border-top:1px solid #c5d3d9;padding-top:.5rem}.setup-install li{margin:.6rem 0}.setup-install summary{font-weight:600}

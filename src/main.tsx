@@ -2,6 +2,8 @@ import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
 import { isServiceListing } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import { starterPins } from "./starter-pins";
+import { addConfirmedPins, type Setup, type Candidate } from "../shared/onboarding.mjs";
+import { GuidedSetup, CountrySwitch, loadSetup, putSetup } from "./GuidedSetup";
 import {
   FeedSettings,
   hiddenPreference,
@@ -561,7 +563,10 @@ const companyIds = new Set(
 function getPins(): string[] {
   try {
     const stored = localStorage.getItem(pinKey);
-    if (stored === null) return [...starterPins];
+    if (stored === null)
+      return localStorage.getItem("clear-skies.countries") === null
+        ? [] // New installation: never silently assume customer providers.
+        : [...starterPins]; // Preserve legacy defaults for established devices.
     const input: unknown = JSON.parse(stored);
     if (!Array.isArray(input)) return [];
     const pins = new Set<string>();
@@ -611,6 +616,7 @@ function App() {
     [online, setOnline] = useState(false),
     [now, setNow] = useState(Date.now),
     [selected, setSelected] = useState(getCountries),
+    [setup, setSetup] = useState(() => loadSetup(getCountries()[0])),
     [homeFilters, setHomeFilters] = useState(emptyDirectoryFilters),
     [area, setArea] = useState("all"),
     [sector, setSector] = useState("all"),
@@ -908,9 +914,23 @@ function App() {
     setHomeFilters(emptyDirectoryFilters);
     setSelected(next);
     try {
+      if (localStorage.getItem(pinKey) === null)
+        localStorage.setItem(pinKey, JSON.stringify(storedPins));
       localStorage.setItem("clear-skies.countries", JSON.stringify(next));
     } catch {}
     if (!next.includes(area)) setArea("all");
+  }
+  function applySetup(next: Setup, country: string, chosen: string[], candidates: Candidate[]) {
+    const nextPins=addConfirmedPins(storedPins,chosen,candidates,country,allPlaces);
+    setSetup(next);
+    setPins(nextPins);
+    changeCountry(country);
+    const stored=putSetup(next);
+    try {localStorage.setItem(pinKey,JSON.stringify(nextPins));return stored;} catch {return false;}
+  }
+  function skipSetup() {
+    const next={...setup,skipped:true};
+    setSetup(next);putSetup(next);
   }
   function drill(code: string, id: string) {
     if (!inlineDirectory) {
@@ -1125,6 +1145,7 @@ function App() {
           />
         ) : manage ? (
           <>
+            {!example && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} full />}
             <FeedSettings
               selectedCountries={selected}
               sector={
@@ -1220,11 +1241,13 @@ function App() {
               )}
               {!example && (
                 <>
+                  <CountrySwitch active={selected[0]} prefs={setup} change={changeCountry} />
                   <PersonalForecast
                     places={homeSaved}
                     rows={byId}
                     incidents={incidents}
                   />
+                  {!standalone && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} />}
                   {!standalone && (
                     <ServiceDirectory
                       key={selected[0]}
