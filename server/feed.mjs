@@ -6,6 +6,7 @@ import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
 
 import { actIncidents } from "./act-incidents.mjs";
 import { parseFsa } from "./useful-today.mjs";
+import { govukCurrentAlerts, govukCacheValidity } from "./govuk-alerts.mjs";
 import { publisherPage } from "./publisher-pages.mjs";
 const publisherPages = new Set([
   "ausgrid-news",
@@ -107,7 +108,7 @@ export async function readFeed(source, fetcher = fetch) {
         source.format === "pdf-report"
           ? "application/pdf"
           : publisherPages.has(source.format) ||
-              ["status-html", "availability-report", "uber-newsroom"].includes(
+              ["status-html", "availability-report", "uber-newsroom", "govuk-current-alerts"].includes(
                 source.format,
               )
             ? "text/html"
@@ -164,9 +165,16 @@ export async function readFeed(source, fetcher = fetch) {
       ],
     };
   }
+  if (source.format === "govuk-current-alerts") {
+    const now = Date.now();
+    const parsed = parseFeed(source, body, now);
+    parsed.validUntil = govukCacheValidity(r.headers, now);
+    return parsed;
+  }
   return parseFeed(source, body);
 }
 export function parseFeed(s, body, now = Date.now()) {
+  if (s.format === "govuk-current-alerts") return govukCurrentAlerts(body, now);
   if (s.format === "act-response-rss") return actIncidents(body, now);
   if (publisherPages.has(s.format)) return publisherPage(s, body);
   if (s.format === "catalogue-report") {

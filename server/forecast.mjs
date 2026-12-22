@@ -121,6 +121,7 @@ export function snapshot({
               feedUrl: c.source.url,
               ...([
                 "status-html",
+                "govuk-current-alerts",
                 "act-response-rss",
                 ...historicalFormats,
                 "scoped-statuspage",
@@ -160,7 +161,9 @@ export function snapshot({
             }
           : {}),
         checkedAt: c.success ? new Date(c.success).toISOString() : null,
-        attribution: c.source.licence?.includes("TfL")
+        attribution: c.source.format === "govuk-current-alerts"
+          ? "Source: GOV.UK Emergency Alerts Service. Contains public sector information licensed under the Open Government Licence v3.0."
+          : c.source.licence?.includes("TfL")
           ? "Powered by TfL Data"
           : c.source.licence?.includes("Open Government Licence")
             ? "Contains public sector information licensed under the Open Government Licence v3.0."

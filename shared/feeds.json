@@ -4288,6 +4288,30 @@
     "interval": 30
   },
   {
+    "id": "emergency-alerts-service",
+    "url": "https://www.gov.uk/alerts/current-alerts",
+    "home": "https://www.gov.uk/alerts/current-alerts",
+    "format": "govuk-current-alerts",
+    "role": "service",
+    "scope": "Public current UK emergency phone-alert list; other hazards and local emergencies are not covered.",
+    "kind": "company",
+    "name": "GOV.UK Emergency Alerts Service",
+    "verified": true,
+    "licence": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source: GOV.UK Emergency Alerts Service, https://www.gov.uk/alerts/current-alerts.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:emergency-alerts"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source: GOV.UK Emergency Alerts Service, https://www.gov.uk/alerts/current-alerts."
+    ],
+    "interval": 10
+  },
+  {
     "id": "emergency-alerts-fallback",
     "url": "https://news.google.com/rss/search?q=%22UK%20emergency%20alert%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
     "home": "https://news.google.com/rss/search?q=%22UK%20emergency%20alert%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
