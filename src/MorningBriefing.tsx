@@ -5,7 +5,7 @@ import { clockText, type Place, type Row } from "./types";
 const titles: Record<BriefingGroup, string> = {act:"Act now", prepare:"Prepare today", watch:"Keep watch"};
 function Item({item, country}: {item:MorningItem;country:string}) {
   const area = item.geography.kind === "national" ? "Nationwide impact reported" :
-    item.geography.kind === "regional" ? item.geography.regions.map(r => countryRegions[country]?.[r]).join(", ") + " · publisher covers this area, not necessarily your address" :
+    item.geography.kind === "regional" ? item.geography.regions.map(r => countryRegions[country]?.[r]).join(", ") + (item.geography.basis==="reported-impact" ? " · reported affected area, not necessarily your address" : " · publisher covers this area; affected locations vary") :
     "We cannot tell which local areas are affected";
   return <li className="briefing-item">
     <span className="briefing-area">{area}{item.saved ? " · Saved service" : ""}</span>
@@ -25,11 +25,11 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
   const selectionOptions=setupRegions[country];
   const region=options?.[confirmedRegion]?confirmedRegion:"";
   const briefing = morningBriefing({country,selectedRegion:region,region:places,saved,rows,now,collectedAt,online});
-  const headings: Record<string,string> = {national:countryName + "-wide",local:options ? (region ? options[region] + " and saved services" : "Saved services") : countryName + " and saved services", other:"Other " + countryName + " reports"};
+  const otherHeading = "Other " + countryName + " reports";
   return <section className="morning-briefing" aria-labelledby="briefing-heading">
     <p className="eyebrow">Your morning briefing · {countryName}{selectionOptions?.[confirmedRegion] ? " · " + selectionOptions[confirmedRegion] : ""}</p>
     <p className="briefing-time">Forecast collected {clockText(collectedAt,"UTC",true)} · <a href="#emergency">Emergency contacts and official warnings</a></p>
-    <h2 id="briefing-heading" tabIndex={-1}>{!briefing.fresh ? "A current briefing is not available" : briefing.relevantTotal ? "What you may need to act on today" : "No verified actionable report for your selected area and services"}</h2>
+    <h2 id="briefing-heading" tabIndex={-1}>{!briefing.fresh ? "A current briefing is not available" : briefing.relevantTotal ? "What you may need to act on today" : "No confirmed problem to act on in these checks"}</h2>
     <p>{!briefing.fresh ? "The forecast is delayed or offline. Check official publishers directly before relying on service availability." : "Reports and practical steps for today. No reports does not mean every service is working."}</p>
     {selectionOptions && <details className="briefing-location" open={!confirmedRegion || undefined}><summary>Change your area</summary><label className="briefing-region">My {country==="AU"?"state or territory":"region"}
       <select value={Object.hasOwn(selectionOptions,confirmedRegion)?confirmedRegion:""} onChange={e=>onRegionChange(e.target.value)}>
@@ -44,7 +44,7 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
           {briefing.relevantGroups.map(g=><span key={g.key} className={"briefing-indicator briefing-indicator-"+g.key}>
             <span aria-hidden="true">{g.key==="act"?"!":g.key==="prepare"?"◷":"◉"}</span><strong>{g.items.length}</strong> {titles[g.key]}
           </span>)}
-          <span className="briefing-indicator"><strong>{briefing.savedCount-briefing.incomplete}/{briefing.savedCount}</strong> saved services with current status checks</span>
+          <span className="briefing-indicator">{briefing.savedCount>0 ? <><strong>{briefing.savedCount-briefing.incomplete}/{briefing.savedCount}</strong> saved services with current status checks</> : "No saved services"}</span>
         </div>
         {briefing.relevantGroups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key} id={"briefing-"+g.key}>
           <h4>{titles[g.key]}</h4>
@@ -54,7 +54,7 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
         </div>)}
       </div>
       {briefing.sections.filter(s=>s.key==="other" && s.total>0).map(s=><details className="briefing-details briefing-other" key={s.key}>
-        <summary>{headings[s.key]} ({s.total})</summary>
+        <summary>{otherHeading} ({s.total}{s.groups[0].items.length>0?" · "+s.groups[0].items.length+" urgent":""})</summary>
         <p>These concern other areas, or we cannot tell from the report whether your area is affected.</p>
         {s.groups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key}>
           <h4>{titles[g.key]}</h4><ul>{g.items.map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul>
@@ -71,7 +71,7 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
       </details>}
     </>}
     <div className="briefing-coverage">
-      {briefing.savedCount>0 && <p>{briefing.incomplete} of {briefing.savedCount} saved services lack a current verified service-status check.</p>}
+      {briefing.savedCount>0 && <p>{briefing.incomplete} of {briefing.savedCount} saved services still need a current status check.</p>}
       {country==="AU" && <a href="https://www.nema.gov.au/about-us/media-centre/ausalert-now-operational" target="_blank" rel="noopener noreferrer">About AusAlert ↗</a>}
     </div>
   </section>;

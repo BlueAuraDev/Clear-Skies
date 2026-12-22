@@ -91,3 +91,18 @@ test("dashboard preserves every actionable report for expansion and counts separ
  assert.equal(b.references.length,1);
  assert.deepEqual(new Set(b.relevantGroups[0].items.map(i=>i.providerId)),new Set(ps.map(p=>p.id)));
 });
+
+test("London and Cape Town scope uses known publisher remit, never a whole country or affected address",()=>{
+ const tfl=place("GB:tfl"),scotrail=place("GB:scotrail"),capetown=place("ZA:cape-town-electricity","energy"),joburg=place("ZA:city-power","energy");
+ const gb=run([tfl,scotrail],[row(tfl),row(scotrail)],{country:"GB",selectedRegion:"LON"});
+ assert.deepEqual(get(gb,"local").map(i=>i.providerId),[tfl.id]);
+ assert.deepEqual(get(gb,"other").map(i=>i.providerId),[scotrail.id]);
+ assert.equal(get(gb,"national").length,0);assert.equal(get(gb,"local")[0].geography.basis,"publisher-remit");
+ const za=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:"WCCT"});
+ assert.deepEqual(get(za,"local").map(i=>i.providerId),[capetown.id]);assert.deepEqual(get(za,"other").map(i=>i.providerId),[joburg.id]);
+ assert.equal(get(za,"national").length,0);assert.equal(get(za,"local")[0].geography.basis,"publisher-remit");
+ const wc=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:"WC"});
+ assert.deepEqual(get(wc,"local").map(i=>i.providerId),[capetown.id]);
+ const whole=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:""});
+ assert.equal(get(whole,"local").length,2);
+});

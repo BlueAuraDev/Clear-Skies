@@ -32,6 +32,10 @@ function forecast(mode){
   set("AU:energex",[source("Synthetic Energex official source","energex",at)],{summary:"Synthetic SE Queensland outage."});
   set("AU:translink",[source("Synthetic TransLink source","translink",at,{kind:"company",indicator:"maintenance"})],{summary:"Synthetic Queensland planned maintenance."});
   set("AU:ptv",[source("Synthetic Victorian rail source","ptv",at,{indicator:"minor"})],{summary:"Synthetic Victorian regional disruption."});
+  set("GB:tfl",[source("Synthetic London publisher","london",at)],{summary:"Synthetic London transport disruption."});
+  set("GB:scotrail",[source("Synthetic Scotland publisher","scotland",at)],{summary:"Synthetic Scotland rail disruption."});
+  set("ZA:cape-town-electricity",[source("Synthetic Cape Town publisher","cape-town",at)],{summary:"Synthetic Cape Town service disruption."});
+  set("ZA:city-power",[source("Synthetic Johannesburg publisher","joburg",at)],{summary:"Synthetic Johannesburg service disruption."});
   set("AU:nsw-rfs",[source("Synthetic official local map","local-map",at,{kind:"company",indicator:"advisory"})],{level:-3,summary:"NSW RFS lists local notices. Synthetic map-only item.",use:"unknown"});
   const actText="The ACT Emergency Services Agency response incident list was read. It is not a public warning feed or an all-clear; use the official map and alerts for your area.";
   set("AU:act-esa",[source("Synthetic ACT response list","act-response",at,{kind:"company",role:"publisher",indicator:"advisory",freshForMinutes:12,pageRead:true,advisoryText:actText,bulletins:[{label:"ACT response incident · GRASS FIRE",detail:"Synthetic locality · listed "+at+" · not a public warning."}]})],{level:-3,summary:actText,use:"unknown",confidence:"Official local notices"});
@@ -58,6 +62,10 @@ function useful(country,mode){
 async function isolateApi(context,getMode,requests=[]){
  await context.route("**/api/**",async route=>{const u=new URL(route.request().url());if(u.origin!==base)return route.abort();requests.push(u.pathname+u.search);if(u.pathname==="/api/forecast")return route.fulfill({json:forecast(getMode())});if(u.pathname==="/api/useful-today")return route.fulfill({json:useful(u.searchParams.get("country"),getMode())});return route.fulfill({status:404,json:{}});});
 }
+async function openDisclosure(details) {
+ await details.waitFor({state:"attached"});
+ if(await details.getAttribute("open")===null)await details.locator(":scope > summary").click();
+}
 async function verify(browser,viewport){
  const context=await browser.newContext({viewport,serviceWorkers:"block",reducedMotion:"reduce"});
  // Established-user fixture explicitly chooses pins; true first-run/skip are tested separately below.
@@ -75,8 +83,8 @@ async function verify(browser,viewport){
   const local=briefing.locator(".briefing-section").first();
   assert.equal(await local.locator(".briefing-group > ul > .briefing-item:visible").count(),1);
   assert.equal(await local.locator(".briefing-prepare .briefing-first").getAttribute("open"),null);
-  await local.locator(".briefing-prepare .briefing-first > summary").click();
-  await local.locator(".briefing-prepare .briefing-more > summary").click();
+  await openDisclosure(local.locator(".briefing-prepare .briefing-first"));
+  await openDisclosure(local.locator(".briefing-prepare .briefing-more"));
   await local.getByText("Synthetic nationwide postal disruption.",{exact:true}).waitFor();await local.getByText("Synthetic SE Queensland outage.",{exact:true}).waitFor();
   assert.match(await local.locator(".briefing-item").filter({hasText:"Synthetic nationwide postal disruption."}).locator(".briefing-area").textContent(),/Nationwide impact/);
   assert.match(await local.locator(".briefing-item").filter({hasText:"Synthetic SE Queensland outage."}).locator(".briefing-area").textContent(),/Queensland/);assert.equal(await local.getByText("Synthetic Victorian regional disruption.",{exact:true}).count(),0);
@@ -88,15 +96,15 @@ async function verify(browser,viewport){
   assert.equal(await mapNotes.getAttribute("open"),null);assert.equal(await local.getByText(/Synthetic map-only item/).count(),0);
   await mapNotes.locator("summary").click();await mapNotes.getByRole("link",{name:/official notices/}).waitFor();await mapNotes.locator("summary").click();
   assert.equal(await briefing.locator(".emergency-notice").count(),0);
-  await local.locator(".briefing-watch .briefing-first > summary").click();await local.getByText(/Synthetic official Telstra status lists no current problems/).waitFor();await local.locator(".briefing-watch .briefing-source summary").click();assert.equal(await local.getByRole("link",{name:/Synthetic official Telstra status/}).count(),1);assert.equal(await local.getByText(/Synthetic bank news/).count(),0);
+  await openDisclosure(local.locator(".briefing-watch .briefing-first"));await local.getByText(/Synthetic official Telstra status lists no current problems/).waitFor();await openDisclosure(local.locator(".briefing-watch .briefing-source"));assert.equal(await local.getByRole("link",{name:/Synthetic official Telstra status/}).count(),1);assert.equal(await local.getByText(/Synthetic bank news/).count(),0);
   await page.reload();await local.getByText("Synthetic SE Queensland outage.",{exact:true}).waitFor();assert.equal(await selector.inputValue(),"QLD");
-  await page.locator(".useful-home-disclosure summary").click();await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.getByText("Synthetic food recall (fixture)",{exact:true}).count(),1);
+  await openDisclosure(page.locator(".useful-home-disclosure"));await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.getByText("Synthetic food recall (fixture)",{exact:true}).count(),1);
   await page.getByRole("link",{name:"All useful updates"}).click();await page.locator("#useful-title").waitFor();await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.locator(".morning-briefing").count(),0);assert.equal(await page.locator(".useful-today").count(),1);
   await page.goto(base+"/#place/AU:commbank");await page.getByText(/Matching independent news is awaiting verification/).waitFor();
   await page.goto(base+"/#");assert.equal(await briefing.locator(".briefing-item").filter({hasText:"ACT response incident"}).count(),0);
   await page.goto(base+"/#place/AU:act-esa");const actDetail=page.locator("dialog[open]");
   await actDetail.getByText(/not a public warning feed or an all-clear/).first().waitFor();await actDetail.getByText(/not a public warning\./).first().waitFor();
-  await page.goto(base+"/#");await page.locator(".forecast-country select").selectOption("GB");await briefing.locator(".briefing-prepare .briefing-first > summary").click();await briefing.getByText("Synthetic current route notice",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-location select option[value=QLD]").count(),0);assert.equal(await briefing.getByText("Synthetic SE Queensland outage.",{exact:true}).count(),0);
+  await page.goto(base+"/#");await page.locator(".forecast-country select").selectOption("GB");await openDisclosure(briefing.locator(".briefing-prepare .briefing-first"));await briefing.getByText("Synthetic current route notice",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-location select option[value=QLD]").count(),0);assert.equal(await briefing.getByText("Synthetic SE Queensland outage.",{exact:true}).count(),0);
   const gbRegion=briefing.locator(".briefing-location select");await gbRegion.waitFor({state:"attached"});assert.equal(await gbRegion.inputValue(),"");
   async function checkFsaCards(){
    for(const e of fsaExamples){
@@ -108,7 +116,7 @@ async function verify(browser,viewport){
     await card.getByText(new RegExp("Published 17 Dec 2026.*Updated 18 Dec.*"+e.time+" (?:UTC|GMT)")).waitFor();
    }
   }
-  await page.locator(".useful-home-disclosure summary").click();await checkFsaCards();
+  await openDisclosure(page.locator(".useful-home-disclosure"));await checkFsaCards();
   await page.getByRole("link",{name:"All useful updates"}).click();await page.locator("#useful-title").waitFor();
   await checkFsaCards();
   await page.goto(base+"/#place/GB:fsa");
@@ -156,7 +164,7 @@ async function verify(browser,viewport){
   assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),originalPins);
   await page.locator(".forecast-country select").selectOption("AU");assert.equal(await selector.inputValue(),"QLD");
   assert.equal(await page.locator(".transport-references").count(),0);
-  mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No verified actionable report for your selected area and services",{exact:true}).waitFor();await briefing.getByText(/saved services lack a current verified service-status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
+  mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No confirmed problem to act on in these checks",{exact:true}).waitFor();await briefing.getByText(/saved services still need a current status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   mode="stale";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("A current briefing is not available",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   // Regression: only CommBank saved. All three incomplete cases must be
   // visibly neutral even though the API's original row says clear.
@@ -263,6 +271,10 @@ async function verifyOnboarding(browser,viewport){
   await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("NW1");await setup.getByRole("button",{name:"London",exact:true}).click();
   await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
+  await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
+  assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Scotland rail disruption.",{exact:true}).count(),0);
+  await morning.locator(".briefing-other > summary").filter({hasText:/Other United Kingdom reports.*urgent/}).waitFor();
+
   await page.goto(base+"/#places");const browse=page.locator(".browse-page"), countryFilter=browse.getByRole("combobox",{name:"Country or coverage"});
   await browse.getByText(/Your saved area: London/).waitFor();assert.equal(await countryFilter.inputValue(),"GB");
   await browse.getByText("Suggested for your country or area",{exact:true}).first().waitFor();
@@ -270,7 +282,11 @@ async function verifyOnboarding(browser,viewport){
   await countryFilter.selectOption("AU");await browse.getByText(/Your saved area: Queensland/).waitFor();
   await countryFilter.selectOption("all");assert.equal(await countryFilter.inputValue(),"all");
   await browse.getByRole("button",{name:"Clear filters"}).click();assert.equal(await countryFilter.inputValue(),"GB");
-  assert.equal((await getPrefs()).byCountry.GB.region,"LON");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
+  assert.equal((await getPrefs()).byCountry.GB.region,"LON");
+  await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
+  assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Scotland rail disruption.",{exact:true}).count(),0);
+  await morning.locator(".briefing-other > summary").filter({hasText:/Other United Kingdom reports.*urgent/}).waitFor();
+assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   await page.goto(base+"/#");await nav.getByRole("button",{name:"United Kingdom"}).waitFor();
 
   await nav.getByRole("button",{name:"South Africa"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
@@ -280,6 +296,10 @@ async function verifyOnboarding(browser,viewport){
   await page.goto(base+"/#places");await browse.getByText(/Your saved area: .*Cape Town/).waitFor();assert.equal(await countryFilter.inputValue(),"ZA");
   await browse.getByText("Suggested for your country or area",{exact:true}).first().waitFor();await page.goto(base+"/#");
   await morning.waitFor();assert.match(await morning.locator(".eyebrow").textContent(),/South Africa.*Cape Town/);
+  await morning.locator(".briefing-section").getByText("Synthetic Cape Town service disruption.",{exact:true}).waitFor();
+  assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Johannesburg service disruption.",{exact:true}).count(),0);
+  await morning.locator(".briefing-other > summary").filter({hasText:/Other South Africa reports.*urgent/}).waitFor();
+
   assert(!JSON.stringify(prefs).includes("0872"));assert(!JSON.stringify(prefs).includes("NW1"));assert(!requests.some(r=>/0872|NW1|postcode/i.test(r)));
   const pins=await page.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned")));
   for(const id of ["AU:bom","AU:commbank","GB:tfl","ZA:cape-town-electricity"])assert(pins.includes(id),id);
