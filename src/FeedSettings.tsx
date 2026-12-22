@@ -224,7 +224,7 @@ export function FeedSettings({
         )}
         <p>
           Pin a provider to your forecast, hide it from your feed, or restore
-          it.
+          it. Open a provider report to request a monitoring review when an operational feed is not configured. Pinning does not request monitoring.
         </p>
       </div>
       <div className="places-columns">

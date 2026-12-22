@@ -71,7 +71,7 @@ export function ServiceDirectory({
         Find a service in {country === "United Kingdom" ? "the " : ""}
         {country}
       </h2>
-      <p>Tick a service to save it. Select its name to open its report.</p>
+      <p>Tick a service to save it on this device. Select its name to open its report, including a separate monitoring review request if no operational feed is configured.</p>
       <div className="service-filters">
         <label>
           Search services
