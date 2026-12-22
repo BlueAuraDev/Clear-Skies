@@ -198,6 +198,6 @@ export function savedPlacesStatus(places, rows, incidents) {
   if (levels.includes(-3))
     return { tone: "amber", label: "Local notice reported" };
   if (levels.every((level) => level === 0))
-    return { tone: "green", label: "All selected places checked clear" };
+    return { tone: "green", label: "Official feeds list no current problems for selected services" };
   return { tone: "neutral", label: "Overall status unconfirmed" };
 }

@@ -28,7 +28,7 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
   return <section className="morning-briefing" aria-labelledby="briefing-heading">
     <p className="eyebrow">Your morning briefing</p>
     <p className="emergency-notice"><a href="#emergency">Emergency contacts and official warnings</a> · In immediate danger, contact your local emergency services directly.</p>
-    <h2 id="briefing-heading">{!briefing.fresh ? "A current briefing is not available" : briefing.total ? "What you may need to act on today" : "No actionable report verified in current checks"}</h2>
+    <h2 id="briefing-heading" tabIndex={-1}>{!briefing.fresh ? "A current briefing is not available" : briefing.relevantTotal ? "What you may need to act on today" : "No verified actionable report for your selected area and services"}</h2>
     <p>{!briefing.fresh ? "The forecast is delayed or offline. Check official publishers directly before relying on service availability." : "Current reported impacts and practical next steps. Absence of a report is not confirmation that all services are working."}</p>
     {selectionOptions && <div><label className="briefing-region">My {country==="AU"?"state or territory":"region"}
       <select value={Object.hasOwn(selectionOptions,confirmedRegion)?confirmedRegion:""} onChange={e=>onRegionChange(e.target.value)}>
@@ -36,20 +36,25 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
         {Object.entries(selectionOptions).map(([id,name])=><option key={id} value={id}>{name}</option>)}
       </select>
     </label>{confirmedRegion&&!region&&<p>Region saved for suggested places. Regional incident matching is not yet verified for this selection; the briefing remains based on country and saved services.</p>}</div>}
-    {briefing.fresh && briefing.sections.filter(s => options || s.key==="local").map(section => {
-      if(section.key==="other" && !section.total) return null;
-      const content = <><h3>{headings[section.key]}</h3>
-        {section.key==="national" && <p>Only impacts explicitly confirmed across the country appear here.</p>}
-        {section.key==="other" && <p>These may concern other regions or services whose impact location is not yet confirmed.</p>}
-        {!section.total && <p>{section.key==="national" ? "No nationwide impact confirmed in these checks." : "No actionable report verified in this selection."}</p>}
-        {section.groups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key}>
+    {briefing.fresh && <>
+      <div className="briefing-section">
+        <h3>For your country and selected places</h3>
+        {briefing.sections.filter(s=>s.key!=="other" && (options||s.key==="local")).map(s=><p key={s.key} className="briefing-scope-count"><strong>{headings[s.key]}:</strong> {s.total ? s.total+" actionable report"+(s.total===1?"":"s") : "No actionable report verified"}</p>)}
+        {briefing.relevantGroups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key}>
           <h4>{titles[g.key]}</h4>
           <ul>{g.items.map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul>
           {g.additional>0 && <p>{g.additional} more reports. See service and source checks below.</p>}
         </div>)}
-      </>;
-      return section.key==="other" ? <details className="briefing-details briefing-other" key={section.key}><summary>{headings[section.key]} ({section.total})</summary><div className="briefing-section">{content}</div></details> : <div className="briefing-section" key={section.key}>{content}</div>;
-    })}
+      </div>
+      {briefing.sections.filter(s=>s.key==="other" && s.total>0).map(s=><details className="briefing-details briefing-other" key={s.key}>
+        <summary>{headings[s.key]} ({s.total})</summary>
+        <p>These may concern other regions or services whose impact location is not yet confirmed.</p>
+        {s.groups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key}>
+          <h4>{titles[g.key]}</h4><ul>{g.items.map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul>
+          {g.additional>0 && <p>{g.additional} more reports. See service and source checks below.</p>}
+        </div>)}
+      </details>)}
+    </>}
     <div className="briefing-coverage">
       <p>Forecast collected {clockText(collectedAt,"UTC",true)}.</p>
       {briefing.savedCount>0 && <p>{briefing.incomplete} of {briefing.savedCount} saved services lack a current verified service-status check.</p>}

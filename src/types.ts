@@ -89,7 +89,7 @@ export type Place = {
   newsroom: string;
   alternative?: { label: string; url: string };
 };
-export const levels = ["Clear", "Cloudy", "Rain", "Storm", "Worth checking"];
+export const levels = ["No problems listed", "Possible issue reported", "Provider-reported service change", "Possible security issue", "Customer data may be affected"];
 export const explanations = [
   "Nothing reported in the sources checked. A small or local problem may take time to show up.",
   "People or news outlets are reporting a problem. The service has yet to confirm it.",
@@ -101,10 +101,10 @@ export const statusName = (n: number) =>
   n === -4
     ? "Information only"
     : n === -2
-      ? "No recent news reports"
+      ? "No matching news · status unconfirmed"
       : n === -3
-        ? "Local notices"
-        : (levels[n] ?? "Awaiting a check");
+        ? "Official local notices"
+        : (levels[n] ?? "Coverage unconfirmed");
 export const when = (s: string, options: Intl.DateTimeFormatOptions) =>
   new Date(s).toLocaleString("en-GB", {
     timeZone: "Europe/London",

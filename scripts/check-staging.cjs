@@ -23,10 +23,10 @@ function forecast(mode){
   set("AU:commbank",[source("Synthetic official bank status","bank-status",at,{indicator:"none"}),source("Synthetic bank news","bank-news",at,{kind:"news",role:"fallback",indicator:undefined,matchingNewsPending:true})],{level:0,summary:"Official status has no current problems listed.",use:"yes",reviewPending:true});
   set("GB:national-rail",[source("Synthetic National Rail notices","rail",at,{kind:"company",pageRead:true,url:"https://www.nationalrail.co.uk/service-disruptions/",indicator:undefined,bulletins:[{label:"Synthetic Railway · disruption notice",detail:"Synthetic current route notice",url:"https://www.nationalrail.co.uk/disruptions/synthetic-route/"}]})],{level:-4,summary:"Published railway notices.",use:"unknown",confidence:"Official service page"});
  }
- if(["pendingClear","staleClear","expiredClear","freshClear","expiredPositive","freshPositive"].includes(mode)){
-  const stamp=["expiredClear","expiredPositive"].includes(mode)?new Date(Date.now()-45*60000).toISOString():at;
+ if(["pendingClear","staleClear","expiredClear","freshClear","expiredPositive","freshPositive","failedCheck"].includes(mode)){
+  const stamp=["expiredClear","expiredPositive"].includes(mode)?new Date(Date.now()-45*60000).toISOString():mode==="failedCheck"?new Date(Date.now()-20*60000).toISOString():at;
   const positive=["expiredPositive","freshPositive"].includes(mode);
-  const bank=source("Synthetic bank status "+mode,"bank-status",stamp,{indicator:positive?"major":"none",freshForMinutes:40});
+  const bank=source("Synthetic bank status "+mode,"bank-status",stamp,{indicator:positive?"major":"none",freshForMinutes:40,...(mode==="failedCheck"?{ok:false,readState:"unavailable",attemptedAt:at}:{})});
   set("AU:commbank",[bank],{level:positive?2:0,summary:positive?"Synthetic confirmed interruption.":"Official status has no current problems listed.",use:positive?"partly":"yes",reviewPending:mode==="pendingClear",partial:false});
  }
  return {version:3,at,day:at.slice(0,10),daily:{clear:0,quiet:0,updates:0,pending:0,advisories:0},rows,groups:[],sectorNews:{}};
@@ -54,9 +54,10 @@ async function verify(browser,viewport){
   await page.goto(base);await page.locator("#home-title").waitFor();await page.locator(".forecast-country select").selectOption("AU");
   const briefing=page.locator(".morning-briefing"), selector=page.getByLabel("My state or territory");
   await briefing.getByText("What you may need to act on today",{exact:true}).waitFor();await selector.selectOption("QLD");
-  const national=briefing.locator(".briefing-section").filter({has:page.getByRole("heading",{name:"Australia-wide",exact:true})}),local=briefing.locator(".briefing-section").filter({has:page.getByRole("heading",{name:"Queensland and saved services",exact:true})});
-  await national.getByText("Synthetic nationwide postal disruption.",{exact:true}).waitFor();await local.getByText("Synthetic SE Queensland outage.",{exact:true}).waitFor();
-  assert.equal(await national.getByText("Synthetic SE Queensland outage.",{exact:true}).count(),0);assert.equal(await local.getByText("Synthetic Victorian regional disruption.",{exact:true}).count(),0);
+  const local=briefing.locator(".briefing-section").first();
+  await local.getByText("Synthetic nationwide postal disruption.",{exact:true}).waitFor();await local.getByText("Synthetic SE Queensland outage.",{exact:true}).waitFor();
+  assert.match(await local.locator(".briefing-item").filter({hasText:"Synthetic nationwide postal disruption."}).locator(".briefing-area").textContent(),/Nationwide impact/);
+  assert.match(await local.locator(".briefing-item").filter({hasText:"Synthetic SE Queensland outage."}).locator(".briefing-area").textContent(),/Queensland/);assert.equal(await local.getByText("Synthetic Victorian regional disruption.",{exact:true}).count(),0);
   for(const title of ["Act now","Prepare today","Keep watch"])await local.getByRole("heading",{name:title,exact:true}).waitFor();
   assert.deepEqual(await local.locator(".briefing-group > h4").allTextContents(),["Act now","Prepare today","Keep watch"]);
   await local.getByText(/Synthetic official Telstra status lists no current problems/).waitFor();assert.equal(await local.getByRole("link",{name:/Synthetic official Telstra status/}).count(),1);assert.equal(await local.getByText(/Synthetic bank news/).count(),0);
@@ -72,18 +73,18 @@ async function verify(browser,viewport){
   await page.getByText(fsaTitle,{exact:true}).waitFor();assert.equal(await page.getByText(fsaTitle,{exact:true}).count(),1);
   await page.goto(base+"/#place/GB:fsa");await page.locator("dialog[open]").getByRole("link",{name:fsaTitle,exact:true}).waitFor();
   await page.goto(base+"/#");await page.locator(".forecast-country select").selectOption("AU");assert.equal(await selector.inputValue(),"QLD");
-  mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No actionable report verified in current checks",{exact:true}).waitFor();await briefing.getByText(/saved services lack a current verified service-status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
+  mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No verified actionable report for your selected area and services",{exact:true}).waitFor();await briefing.getByText(/saved services lack a current verified service-status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   mode="stale";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("A current briefing is not available",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   // Regression: only CommBank saved. All three incomplete cases must be
   // visibly neutral even though the API's original row says clear.
-  for(const fixture of ["pendingClear","staleClear","expiredClear","freshClear","expiredPositive","freshPositive"]){
+  for(const fixture of ["pendingClear","staleClear","expiredClear","freshClear","expiredPositive","freshPositive","failedCheck"]){
    mode=fixture;
    await page.evaluate(()=>localStorage.setItem("clear-skies.pinned",JSON.stringify(["AU:commbank"])));
    await page.reload();
    const saved=page.locator("#home-saved");await saved.locator("summary").click();
    await saved.getByText(new RegExp("Synthetic bank status "+fixture)).waitFor();
    if(fixture==="freshClear"){
-    await saved.getByText("All selected places checked clear",{exact:true}).waitFor();
+    await saved.getByText("Official feeds list no current problems for selected services",{exact:true}).waitFor();
     assert.equal(await saved.locator(".overall-dot.green").count(),1);
    }else if(fixture==="freshPositive"){
     await saved.getByText("Service issue reported",{exact:true}).waitFor();
@@ -94,10 +95,14 @@ async function verify(browser,viewport){
     assert.equal(await saved.locator(".overall-dot.neutral").count(),1);
     assert.equal(await page.locator('.country-card[data-country="AU"] .pill.p0').count(),0);
    }
-   if(["expiredPositive","freshPositive"].includes(fixture)){
+   if(["expiredPositive","freshPositive","failedCheck"].includes(fixture)){
     await page.goto(base+"/#place/AU:commbank");
     const detail=page.locator("dialog[open]");
-    if(fixture==="expiredPositive"){
+    if(fixture==="failedCheck"){
+     const latest=detail.getByRole("region",{name:"Latest source checks"});
+     await latest.getByText(/Latest attempt:/).waitFor();await latest.getByText(/Last successful check:/).waitFor();
+     await latest.getByText(/Unsuccessful or unavailable/).waitFor();
+    }else if(fixture==="expiredPositive"){
      await detail.getByText(/Last reported evidence:/).waitFor();
      await detail.getByText(/Last reported: Synthetic confirmed interruption/).waitFor();
      assert.equal(await detail.getByText(/Current report evidence:/).count(),0);
@@ -163,6 +168,7 @@ async function verifyOnboarding(browser,viewport){
   await setup.getByLabel("Set up and show this country").selectOption("AU");await setup.getByLabel("Australian postcode (optional)").fill("0872");
   for(const region of ["Northern Territory","South Australia","Western Australia"])assert.equal(await setup.getByRole("button",{name:region,exact:true}).count(),1);
   await setup.getByRole("button",{name:"Northern Territory",exact:true}).click();await setup.getByRole("checkbox",{name:/Bureau of Meteorology warnings/}).check();
+  await setup.getByLabel("Find a provider").fill("Commonwealth");await setup.getByRole("checkbox",{name:/Commonwealth Bank/}).check();
   await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   const nav=page.getByRole("navigation",{name:"Saved forecast countries"});
   const getPrefs=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.setup.v1")));
@@ -171,16 +177,17 @@ async function verifyOnboarding(browser,viewport){
   const morning=page.locator(".morning-briefing");
   await morning.getByLabel("My state or territory").selectOption("QLD");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   await nav.getByRole("button",{name:"United Kingdom"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
-  await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("SW2");await setup.getByRole("button",{name:"London",exact:true}).click();
+  await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("NW1");await setup.getByRole("button",{name:"London",exact:true}).click();
   await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
   await nav.getByRole("button",{name:"South Africa"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
   await setup.getByLabel("Confirm your region").selectOption("WCCT");await setup.getByRole("checkbox",{name:/City of Cape Town electricity/}).check();
   await setup.getByRole("button",{name:"Save setup and selected places"}).click();await page.reload();
   prefs=await getPrefs();assert.equal(prefs.byCountry.AU.region,"QLD");assert.equal(prefs.byCountry.GB.region,"LON");assert.equal(prefs.byCountry.ZA.region,"WCCT");
-  assert(!JSON.stringify(prefs).includes("0872"));assert(!JSON.stringify(prefs).includes("SW2"));assert(!requests.some(r=>/0872|SW2|postcode/i.test(r)));
+  assert(!JSON.stringify(prefs).includes("0872"));assert(!JSON.stringify(prefs).includes("NW1"));assert(!requests.some(r=>/0872|NW1|postcode/i.test(r)));
   const pins=await page.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned")));
-  for(const id of ["AU:bom","GB:tfl","ZA:cape-town-electricity"])assert(pins.includes(id),id);
+  for(const id of ["AU:bom","AU:commbank","GB:tfl","ZA:cape-town-electricity"])assert(pins.includes(id),id);
+  assert.equal(pins.length,4,"Only explicitly selected services should be saved");
   await nav.getByRole("button",{name:"Australia"}).click();assert.equal(await morning.getByLabel("My state or territory").inputValue(),"QLD");
   await morning.getByRole("link",{name:"Emergency contacts and official warnings"}).click();
   const currentCountry=page.getByLabel("Current country",{exact:true});assert.equal(await currentCountry.inputValue(),"");assert.equal(await page.locator('.emergency-page a[href^="tel:"]').count(),0);

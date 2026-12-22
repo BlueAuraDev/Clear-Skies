@@ -1,5 +1,5 @@
 import {useState,useEffect} from "react";
-import {COUNTRIES,countryNames,regions,interests,storageKey,readSetup,initialSetup,saveSetup,postcodeCandidates,recommend,type Setup,type Candidate} from "../shared/onboarding.mjs";
+import {COUNTRIES,countryNames,regions,interests,storageKey,readSetup,initialSetup,saveSetup,postcodeCandidates,recommend,personalProviderCandidates,type Setup,type Candidate} from "../shared/onboarding.mjs";
 import postalAreas from "../shared/au-postal-areas.json";
 import gbDistricts from "../shared/gb-postcode-districts.json";
 import type {Place} from "./types";
@@ -7,7 +7,7 @@ import "./guided-setup.css";
 export function loadSetup(active:string):Setup {try{return initialSetup(localStorage.getItem(storageKey),localStorage.getItem("clear-skies.countries"),active,localStorage.getItem("clear-skies.briefing-regions.v1"));}catch{return readSetup(null,active);}}
 export function putSetup(value:Setup){try{localStorage.setItem(storageKey,JSON.stringify(value));return true;}catch{return false;}}
 function InstallGuide(){
- return <details className="setup-install"><summary>Install Clear Skies on your device (optional)</summary>
+ return <details className="setup-install"><summary>Install on iPhone, Android or desktop (optional)</summary>
   <p>Open this link in your browser. You can keep using it there; no app store, account or notification permission is needed.</p>
   <ul>
    <li><strong>iPhone or iPad · Safari:</strong> Open the page menu or Share, choose Add to Home Screen, turn on Open as Web App if shown, then Add. <a href="https://support.apple.com/en-gb/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Apple instructions</a>.</li>
@@ -37,22 +37,36 @@ export function GuidedSetup({active,prefs,allPlaces,hidden,pins,onSave,onSkip,fu
  const [postcode,setPostcode]=useState("");
  const [chosen,setChosen]=useState<string[]>([]);
  const [message,setMessage]=useState("");
- useEffect(()=>{setCountry(active);setRegion(prefs.byCountry[active]?.region??"");setInterests(prefs.byCountry[active]?.interests??[]);setPostcode("");setChosen([]);setSaved([...prefs.savedCountries]);},[active,prefs]);
- function selectCountry(c:string){setCountry(c);setRegion(prefs.byCountry[c]?.region??"");setInterests(prefs.byCountry[c]?.interests??[]);setPostcode("");setChosen([]);setMessage("");}
+ const [personalChosen,setPersonalChosen]=useState<string[]>([]);
+ const [personalQuery,setPersonalQuery]=useState("");
+ const [personalType,setPersonalType]=useState("");
+ useEffect(()=>{setCountry(active);setRegion(prefs.byCountry[active]?.region??"");setInterests(prefs.byCountry[active]?.interests??[]);setPostcode("");setChosen([]);setPersonalChosen([]);setPersonalQuery("");setPersonalType("");setSaved([...prefs.savedCountries]);},[active,prefs]);
+ function selectCountry(c:string){setCountry(c);setRegion(prefs.byCountry[c]?.region??"");setInterests(prefs.byCountry[c]?.interests??[]);setPostcode("");setChosen([]);setPersonalChosen([]);setPersonalQuery("");setPersonalType("");setMessage("");}
  const lookup=postcodeCandidates(country,postcode,country==="GB"?gbDistricts.groups:postalAreas.groups);
- const candidates=recommend(country,region,chosenInterests,allPlaces,hidden);
+ const allEssentials=recommend(country,region,[],allPlaces,hidden);
+ const recommended=recommend(country,region,chosenInterests,allPlaces,hidden);
+ const candidates=allEssentials.filter(c=>recommended.some(r=>r.id===c.id)||chosen.includes(c.id));
  const chosenSet=new Set(chosen);
- const unpinned=candidates.filter(c=>!pins.includes(c.id));
+ const personal=personalProviderCandidates(country,allPlaces,hidden).filter(c=>!allEssentials.some(r=>r.id===c.id));
+ const categories=[...new Set(personal.map(c=>c.category))].sort();
+ const filteredPersonal=personalQuery.trim()||personalType ? personal.filter(c=>(!personalType||c.category===personalType)&&(!personalQuery.trim()||(c.name+" "+c.category).toLowerCase().includes(personalQuery.trim().toLowerCase()))) : [];
+ const personalResults=filteredPersonal.slice(0,12);
+ function toggleChoice(id:string,checked:boolean){setChosen(old=>checked?[...new Set([...old,id])]:old.filter(x=>x!==id));}
+ function togglePersonal(id:string,checked:boolean){setPersonalChosen(old=>checked?[...new Set([...old,id])]:old.filter(x=>x!==id));}
+ function chooseRegion(r:string){setRegion(r);setChosen(old=>old.filter(id=>allEssentials.some(c=>c.id===id&&c.scope!=="Regional candidate")));}
  function save(){
   const updated=saveSetup(prefs,{country,savedCountries:saved,region,selectedInterests:chosenInterests});
-  const success=onSave(updated,country,chosen,candidates);
-  setPostcode("");setChosen([]);setMessage(success?"Setup saved on this device. Your other saved countries and places are unchanged.":"Setup applies for this session; the browser could not save all preferences.");setOpen(full);
+  const success=onSave(updated,country,[...chosen,...personalChosen],[...allEssentials,...personal]);
+  setPostcode("");setChosen([]);setPersonalChosen([]);setPersonalQuery("");setPersonalType("");setMessage(success?"Setup saved on this device. Your other saved countries and places are unchanged.":"Setup applies for this session; the browser could not save all preferences.");setOpen(full);
  }
  return <section className="guided-setup card" aria-labelledby={full?"settings-setup-title":"home-setup-title"}>
   <div className="setup-intro">
    <h2 id={full?"settings-setup-title":"home-setup-title"}>{prefs.skipped?"Edit your places and countries":"Make Clear Skies yours"}</h2>
-   <p>Pick a country and optional region, choose what matters, then review suggested places. You can skip and use the forecast immediately.</p>
-   <button type="button" aria-expanded={open} onClick={()=>setOpen(x=>!x)}>{open?"Hide setup":prefs.skipped?"Edit setup":"Get started"}</button>
+   <p>Choose a country and optional region, select recommended essentials, then add services you actually use. Nothing is added unless you choose it and save.</p>
+   {!open || prefs.skipped ? <button type="button" aria-expanded={open} onClick={()=>setOpen(x=>!x)}>{open?"Hide setup":prefs.skipped?"Edit setup":"Get started"}</button> : null}
+   {open&&<button type="button" className="setup-skip" onClick={()=>{setPostcode("");setChosen([]);setPersonalChosen([]);onSkip();setOpen(false);setMessage("Setup skipped. Your forecast and current places are unchanged.");}}>Skip for now</button>}
+   <p><a href="#emergency">Emergency contacts and official warnings</a> · In immediate danger, contact local emergency services.</p>
+   <InstallGuide/>
   </div>
   {open&&<div className="setup-steps">
    <fieldset><legend>1. Countries you follow</legend>
@@ -64,37 +78,52 @@ export function GuidedSetup({active,prefs,allPlaces,hidden,pins,onSave,onSkip,fu
    </fieldset>
    <fieldset><legend>2. Your region (optional)</legend>
     {(country==="AU"||country==="GB")?<>
-     <label>{country==="AU"?"Australian postcode (optional)":"Great Britain postcode district (optional, first part only)"}<input type="text" inputMode={country==="AU"?"numeric":"text"} autoComplete="off" maxLength={country==="AU"?4:8} value={postcode} onChange={e=>setPostcode(e.target.value)} placeholder={country==="AU"?"e.g. 4000":"e.g. SW2"} /></label>
+     <label>{country==="AU"?"Australian postcode (optional)":"Great Britain postcode district (optional, first part only)"}<input type="text" inputMode={country==="AU"?"numeric":"text"} autoComplete="off" maxLength={country==="AU"?4:8} value={postcode} onChange={e=>setPostcode(e.target.value)} placeholder={country==="AU"?"e.g. 4000":"e.g. NW1"} /></label>
      <div aria-live="polite" role="status">
-      {lookup.state==="unsupported"?"Northern Ireland postcode lookup is not licensed in this build. Choose Northern Ireland manually.":lookup.state==="invalid"?(country==="AU"?"Enter four digits, or select a region manually.":"Enter a valid postcode district such as SW2, or select a region manually."):lookup.state==="unknown"?"No reliably mapped statistical postcode area or district; select a region yourself.":lookup.state==="matched"?<>
+      {lookup.state==="unsupported"?"Northern Ireland postcode lookup is not licensed in this build. Choose Northern Ireland manually.":lookup.state==="invalid"?(country==="AU"?"Enter four digits, or select a region manually.":"Enter a valid postcode district such as NW1, or select a region manually."):lookup.state==="unknown"?"No reliably mapped statistical postcode area or district; select a region yourself.":lookup.state==="matched"?<>
        <p>{lookup.regions.length>1?"This approximate area crosses regional borders. Choose your region:":"Suggested region. Confirm it before saving:"}</p>
-       {lookup.regions.map(r=><button key={r} type="button" className="setup-region" aria-pressed={region===r} onClick={()=>{setRegion(r);setChosen([]);}}>{regions[country][r]}</button>)}
+       {lookup.regions.map(r=><button key={r} type="button" className="setup-region" aria-pressed={region===r} onClick={()=>chooseRegion(r)}>{regions[country][r]}</button>)}
       </>:null}
      </div>
      {country==="AU"?<p className="setup-note">{postalAreas.attribution} {postalAreas.edition}. <a href={postalAreas.source} target="_blank" rel="noopener noreferrer">Data</a> · <a href={postalAreas.license} target="_blank" rel="noopener noreferrer">Licence</a>. Statistical Postal Areas are approximate, may exclude postcodes and cannot identify a supplier or address.</p>:
      <p className="setup-note">{gbDistricts.attribution.join(" ")} {gbDistricts.edition}. <a href={gbDistricts.source} target="_blank" rel="noopener noreferrer">OS data</a> · <a href={gbDistricts.regionLookup} target="_blank" rel="noopener noreferrer">ONS lookup</a> · <a href={gbDistricts.license} target="_blank" rel="noopener noreferrer">Licence</a>. This uses only the outward district; it does not validate your full postcode or address. Northern Ireland and uncertain districts use manual selection.</p>}
     </>:<p>Local postcode lookup is not available for {countryNames[country]} in this build. Choose a region manually; no postcode or address is requested.</p>}
-    <label>Confirm your region<select value={region} onChange={e=>{setRegion(e.target.value);setChosen([]);}}><option value="">Whole country / not sure</option>{Object.entries(regions[country]).map(([code,name])=><option key={code} value={code}>{name}</option>)}</select></label>
+    <label>Confirm your region<select value={region} onChange={e=>chooseRegion(e.target.value)}><option value="">Whole country / not sure</option>{Object.entries(regions[country]).map(([code,name])=><option key={code} value={code}>{name}</option>)}</select></label>
     <p className="setup-note">Postcode checks stay entirely in this browser; only your confirmed region is saved. For exact address coverage use the provider's own checker.</p>
    </fieldset>
    <fieldset><legend>3. What matters to you? (optional)</legend>
-    {Object.entries(interests).map(([code,label])=><label className="setup-check" key={code}><input type="checkbox" checked={chosenInterests.includes(code)} onChange={e=>{setInterests(old=>e.target.checked?[...old,code]:old.filter(x=>x!==code));setChosen([]);}}/> {label}</label>)}
+    {Object.entries(interests).map(([code,label])=><label className="setup-check" key={code}><input type="checkbox" checked={chosenInterests.includes(code)} onChange={e=>setInterests(old=>e.target.checked?[...old,code]:old.filter(x=>x!==code))}/> {label}</label>)}
    </fieldset>
-   <fieldset><legend>4. Choose suggested places</legend>
-    <p>Recommendations are based on known broad listing geography, not confirmed service availability at your address. The listed coverage describes our current sources, not an all-clear.</p>
-    {candidates.length===0?<p>No matching recommendations are available. You can still use My places.</p>:<>
-     {unpinned.length>0&&<button type="button" onClick={()=>setChosen(unpinned.map(c=>c.id))}>Select all {unpinned.length} suggestions</button>}
-     <ul className="setup-suggestions">{candidates.map(c=><li key={c.id}><label className="setup-check">
-      <input type="checkbox" checked={pins.includes(c.id)||chosenSet.has(c.id)} disabled={pins.includes(c.id)} onChange={e=>setChosen(old=>e.target.checked?[...old,c.id]:old.filter(x=>x!==c.id))}/>
-      <span><strong>{c.name}</strong>{pins.includes(c.id)?" · Already in My places":""}<small>{c.scope} · {c.why}<br/>{c.coverage}</small></span>
-     </label></li>)}</ul>
+   <fieldset><legend>4. Choose recommended essentials (optional)</legend>
+    <p>Choose helpful official information and local services. Suggestions reflect broad coverage, not confirmed availability at your address.</p>
+    {candidates.length===0?<p>No matching recommendations are available; you can still choose personal services below.</p>:<>
+     {["National and broader-area essentials","Regional essentials"].map((name,i)=>{
+      const list=candidates.filter(c=>i===1?c.scope==="Regional candidate":c.scope!=="Regional candidate");
+      return list.length?<div key={name} className="setup-essential-group"><h3>{name}</h3><ul className="setup-suggestions">{list.map(c=><li key={c.id}><label className="setup-check">
+       <input type="checkbox" checked={pins.includes(c.id)||chosenSet.has(c.id)} disabled={pins.includes(c.id)} onChange={e=>toggleChoice(c.id,e.target.checked)}/>
+       <span><strong>{c.name}</strong>{pins.includes(c.id)?" · Already in My places":""}<small>{c.scope} · {c.why}<br/>{c.coverage}</small></span>
+      </label></li>)}</ul></div>:null;
+     })}
     </>}
     {region&&!candidates.some(c=>c.scope==="Regional candidate")&&<p>No verified regional recommendation is ready for this region. Country-wide information remains available.</p>}
-    <p><a href="#providers">Add or remove your own providers in My places</a>. We do not guess your bank, broadband, retailer or utility supplier.</p>
+    <p>Leave these unselected if you wish. Your existing saved places stay unchanged.</p>
    </fieldset>
-   <div className="setup-actions"><button className="primary" type="button" onClick={save}>Save setup and selected places</button><button type="button" onClick={()=>{setPostcode("");setChosen([]);onSkip();setOpen(false);setMessage("Setup skipped. Your forecast and current places are unchanged.");}}>Skip for now</button></div>
+   <fieldset><legend>5. Add services you use (optional)</legend>
+    <p>Choose just your own bank, energy, water, mobile, broadband, travel or shopping services. We do not guess your providers.</p>
+    <label>Service type<select value={personalType} onChange={e=>setPersonalType(e.target.value)}><option value="">All types</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+    <label>Find a provider<input type="search" value={personalQuery} onChange={e=>setPersonalQuery(e.target.value)} placeholder="Search by provider name"/></label>
+    {!personalQuery.trim()&&!personalType?<p>Choose a service type or search by name to see available providers.</p>:<>
+     {personalResults.length?<ul className="setup-suggestions">{personalResults.map(c=><li key={c.id}><label className="setup-check">
+       <input type="checkbox" checked={pins.includes(c.id)||personalChosen.includes(c.id)} disabled={pins.includes(c.id)} onChange={e=>togglePersonal(c.id,e.target.checked)}/>
+       <span><strong>{c.name}</strong>{pins.includes(c.id)?" · Already in My places":""}<small>{c.category} · {c.coverage}</small></span>
+      </label></li>)}</ul>:<p>No matching providers in this country's directory.</p>}
+     {filteredPersonal.length>12&&<p>Showing 12 of {filteredPersonal.length}; narrow your search to find another provider.</p>}
+    </>}
+    {personalChosen.length>0&&<div><p aria-live="polite">{personalChosen.length} additional service{personalChosen.length===1?"":"s"} selected.</p><ul className="setup-selected">{personal.filter(c=>personalChosen.includes(c.id)).map(c=><li key={c.id}>{c.name} <button type="button" onClick={()=>togglePersonal(c.id,false)} aria-label={"Remove "+c.name}>Remove</button></li>)}</ul></div>}
+    <p><a href="#providers">Manage your providers in My places later</a>. This step can be left blank.</p>
+   </fieldset>
+   <div className="setup-actions"><button className="primary" type="button" onClick={save}>Save setup and selected places</button></div>
   </div>}
   <p role="status" aria-live="polite">{message}</p>
-  <InstallGuide/>
  </section>;
 }
