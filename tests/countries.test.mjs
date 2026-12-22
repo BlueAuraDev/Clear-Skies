@@ -428,7 +428,7 @@ test("the status-page review accounts for both lists and deduplicates shared sub
     "../shared/feed-verification.json",
     { with: { type: "json" } }
   );
-  assert.equal(new Set(review.entries.map((r) => r.uid)).size, 64);
+  assert.equal(new Set(review.entries.map((r) => r.uid)).size, 66);
   assert.equal(
     review.entries.filter((r) => r.group === "Candidate").length,
     20,

@@ -164,7 +164,7 @@ export async function readFeed(source, fetcher = fetch) {
   }
   return parseFeed(source, body);
 }
-export function parseFeed(s, body) {
+export function parseFeed(s, body, now = Date.now()) {
   if (publisherPages.has(s.format)) return publisherPage(s, body);
   if (s.format === "catalogue-report") {
     const {
@@ -284,7 +284,7 @@ export function parseFeed(s, body) {
           ],
     };
   }
-  if (s.format === "status-html") return publishedPage(s, body);
+  if (s.format === "status-html") return publishedPage(s, body, now);
   if (s.format === "json-api") {
     const data = JSON.parse(body);
     if (s.owners.includes("AU:energex")) {

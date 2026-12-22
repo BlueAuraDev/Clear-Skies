@@ -1,4 +1,5 @@
 import { parseHTML } from "linkedom/worker";
+import { royalMailPage } from "./royal-mail.mjs";
 
 // Only extract the publisher's named service fields. Surrounding navigation,
 // help text and page availability do not describe an operational state.
@@ -54,7 +55,8 @@ const layouts = {
   },
 };
 const text = (node) => node?.textContent.replace(/\s+/g, " ").trim() || "";
-export function publishedPage(source, html) {
+export function publishedPage(source, html, now = Date.now()) {
+  if (source.owners.includes("GB:royal-mail")) return royalMailPage(html, now);
   const doc = parseHTML(html).document;
   const uid = source.owners[0].includes(":")
     ? source.owners[0]

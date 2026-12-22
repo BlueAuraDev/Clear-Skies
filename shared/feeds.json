@@ -4764,6 +4764,31 @@
     "interval": 30
   },
   {
+    "id": "royal-mail-service",
+    "url": "https://www.royalmail.com/service-update",
+    "home": "https://www.royalmail.com/service-update",
+    "format": "status-html",
+    "role": "service",
+    "scope": "Royal Mail dated UK logistics notices. A reported route or mail centre delay is not a general UK outage; use Service Checker for address-level deliveries.",
+    "kind": "company",
+    "name": "Royal Mail service feed",
+    "verified": true,
+    "licence": "Official public status updates. Show attribution and link to the publisher.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:royal-mail"
+    ],
+    "sectors": [],
+    "licences": [
+      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "Official public status updates. Show attribution and link to the publisher."
+    ],
+    "interval": 10
+  },
+  {
     "id": "royal-mail-publisher",
     "url": "https://www.royalmail.com/rss.xml",
     "home": "https://www.royalmail.com/",
