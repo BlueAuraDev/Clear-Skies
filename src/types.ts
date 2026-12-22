@@ -18,6 +18,7 @@ export type Source = {
   scope?: string;
   /** Verified incident impact, not the publisher's service footprint. */
   impactGeography?: { country: string; nationwide?: boolean; regions?: string[] };
+  cfsSchedule?: {localDate:string; localExpiryDate:string; expiresAt:string; issuedAt:string; districts:Array<{name:string; rating:string; ban:boolean}>};
   bulletins?: Array<{ label: string; detail: string; url?: string }>;
   indicator?: string;
   updates?: Array<Omit<Story, "source">>;

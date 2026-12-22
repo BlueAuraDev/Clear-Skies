@@ -88,6 +88,9 @@ export function snapshot({
         ...(c.ok && c.data.indicator === "advisory" && c.data.advisory
           ? { advisoryText: c.data.advisory } : {}),
         ...(c.source.scope ? { scope: c.source.scope } : {}),
+        ...(c.ok && c.source.format === "cfs-fire-ban" && c.data.cfsSchedule ? {
+          cfsSchedule: {localDate:c.data.cfsSchedule.localDate,localExpiryDate:c.data.cfsSchedule.localExpiryDate,expiresAt:c.data.cfsSchedule.expiresAt,issuedAt:c.data.cfsSchedule.issuedAt,districts:c.data.cfsSchedule.districts.map(d=>({name:d.name,rating:d.rating,ban:d.ban}))},
+        } : {}),
         ...(c.source.announcementsOnly && c.source.scope
           ? { scope: c.source.scope }
           : {}),

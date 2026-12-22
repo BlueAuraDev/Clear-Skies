@@ -51,7 +51,7 @@ export function cfsCurrentBanSchedule(body,now=Date.now()){
   if(issued.length!==1)fail();
   const issue=paired(issued[0],"start");
   if(paired(issued[0],"end")!==issue||issue>now+60000||now-issue>=26*3600000)fail();
-  const seen=new Set(), bulletins=[];
+  const seen=new Set(), bulletins=[], positiveDistricts=[];
   let dayStart,dayEnd,activeCount=0,bans=0;
   for(const d of districts){
     const id=Number(d["@_districtID"]), district=districtNames[id-1];
@@ -84,6 +84,7 @@ export function cfsCurrentBanSchedule(body,now=Date.now()){
     if(ban==="true")bans++;
     if(["High","Extreme","Catastrophic"].includes(rating))activeCount++;
     if(ban==="true"||["High","Extreme","Catastrophic"].includes(rating)){
+      positiveDistricts.push({name:district,rating,ban:ban==="true"});
       bulletins.push({
         label:district+" · "+rating+" fire danger"+(ban==="true"?" · Total Fire Ban":""),
         detail:"Current-day CFS schedule · "+localTime(start).slice(0,10)+" (South Australia local date) · until local midnight "+localTime(end).slice(0,10)+" ("+new Date(end).toISOString()+"). Follow CFS restrictions and check live CFS warnings. A rating describes potential danger if a fire starts; not an active bushfire warning.",
@@ -97,6 +98,7 @@ export function cfsCurrentBanSchedule(body,now=Date.now()){
   const validUntil=new Date(Math.min(dayEnd,issue+26*3600000,now+20*60000)).toISOString();
   if(Date.parse(validUntil)<=now)fail();
   return {items:[],indicator:"advisory",validUntil,bulletins,
+    cfsSchedule:{localDate:localTime(dayStart).slice(0,10),localExpiryDate:localTime(dayEnd).slice(0,10),expiresAt:new Date(dayEnd).toISOString(),issuedAt:new Date(issue).toISOString(),districts:positiveDistricts},
     advisory:"CFS published current-day fire danger information for 15 South Australian fire-ban districts ("+localTime(dayStart).slice(0,10)+", South Australia local date). "+activeCount+" districts with High, Extreme or Catastrophic ratings; "+bans+" districts with declared Total Fire Bans. Check your district and live CFS warnings directly. This is a dated preparation schedule, not live emergency warnings or a safety clearance.",
   };
 }
