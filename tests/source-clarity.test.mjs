@@ -20,7 +20,7 @@ function view(id, checks, extra={}) {
 
 test("E.ON Next names BBC general news and failed specific search, never an all-clear", () => {
   const row = view("GB:eon-next", [read(bbc), unavailable(source("GB:eon-next","fallback"))]);
-  assert.equal(row.level,-2);
+  assert.equal(row.level,-1);
   const summary=sourceSummary(row,now);
   assert.match(summary,/No verified live service-status feed/);
   assert.match(summary,/General news feed: BBC Business \(read; last read 22 Dec, 09:30 UTC\)/);

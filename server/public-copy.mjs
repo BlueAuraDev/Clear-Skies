@@ -28,11 +28,13 @@ export function quiet(p, source) {
     level: clear ? 0 : -2,
     summary: clear
       ? source.name + " lists no current problems."
-      : "No recent news reports in the sources checked.",
+      : source.role === "publisher"
+        ? "The provider's publications were read; no matching current report identified."
+        : "No matching recent reports in the provider-specific source checked.",
     unknown: clear
       ? "This check covers the services listed by the source."
-      : "News coverage may miss small or local problems.",
-    action: "Nothing to do from these reports.",
+      : "This does not establish current service availability, and coverage may miss problems.",
+    action: clear ? "Nothing to do from this status source." : "Check the official provider page if you need to use the service.",
     use: "unknown",
     confidence: clear ? "Service source checked" : "News checked",
     source: source.name,

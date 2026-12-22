@@ -44,6 +44,21 @@ export function currentServiceRow(row, now, forecastCurrent = true) {
     (s.indicator === "none" || s.indicator === undefined) &&
     (s.name === row.source || s.url === row.evidence));
   const evidence = row.level === 0 ? direct : row.sources.find((s) => s.name === row.source);
+  // Older v3 snapshots could use a broad national/sector feed as the
+  // sole basis for a quiet verdict. Preserve its source metadata, but do not
+  // show a provider check or a "nothing to do" instruction from that evidence.
+  if (row.level === -2 && (evidence?.role === "national" ||
+    !row.sources.some(s => ["service","publisher","fallback"].includes(s.role) && freshSource(s, now)))) {
+    return {
+      ...row, level: -1, partial: true, checkedAt: null,
+      source: "Clear Skies", evidence: undefined, use: "unknown",
+      confidence: "Provider-specific coverage incomplete",
+      currentIndependentOutageReport: false,
+      summary: "No current successful provider-specific source check.",
+      unknown: "General or sector news is not a check of this service.",
+      action: "Check the official provider page before relying on this service.",
+    };
+  }
   const stamp = row.level <= 0 && evidence ? evidence.checkedAt : row.checkedAt;
   const checked = Date.parse(stamp);
   const rowFresh = Number.isFinite(checked) && now >= checked - MINUTE && now - checked <= 60 * MINUTE;
