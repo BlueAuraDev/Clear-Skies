@@ -1628,7 +1628,7 @@ dialog:has(.provider-sheet) {
   color: #7c321d;
 }
 @media (max-width: 760px) {
-  .mobile-tabs:has(a[href="#feedback"]) {
+  .mobile-tabs:has(a[href="#help"]) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .mobile-tabs a {
@@ -1818,3 +1818,11 @@ dialog:has(.provider-sheet) {
 .company-entry .listing-status { white-space: normal; max-width: 15rem; }
 .watch-source + .watch-source { border-top: 1px solid var(--edge); }
 .watch-source p { margin: 5px 0; }
+
+/* One accessible Help & feedback entry, with no duplicated forms. */
+.help-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 14px; list-style: none; padding: 0; }
+.help-choices li { margin: 0; }
+.help-choices h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.help-choices h2 a { text-decoration: underline; }
+.help-choices p { margin: .4rem 0; }
+.help-choices a { display: inline-block; padding: .25rem 0; }

@@ -44,6 +44,8 @@ import replay from "../shared/replay.json";
 import { Support } from "./Support";
 import { UsefulToday } from "./UsefulToday";
 import { Feedback } from "./Feedback";
+import { HelpEntry } from "./HelpEntry";
+import { helpRoute } from "./help-navigation";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
 import {
@@ -668,9 +670,10 @@ function App() {
     );
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
-  const support = !standalone && /^#support(?:\/|$)/.test(pageHash);
-  const feedback =
-    !standalone && ["#feedback", "#feedback/management"].includes(pageHash);
+  const helpSection = helpRoute(pageHash, standalone);
+  const help = helpSection === "help";
+  const support = helpSection === "support";
+  const feedback = helpSection === "feedback";
   const localArea =
     !standalone && reportAreas.find((a) => pageHash === "#local/" + a.id);
   const admin = !standalone && pageHash === "#admin";
@@ -728,6 +731,7 @@ function App() {
         detailOrigin.current = "";
       else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
+          from === "#help" ||
           from === "#feedback" ||
           from === "#feedback/management" ||
           from === "#admin" ||
@@ -833,6 +837,8 @@ function App() {
       !about &&
       !admin &&
       !feedback &&
+      !support &&
+      !help &&
       !localArea
     )
       return;
@@ -842,7 +848,11 @@ function App() {
           ? "companies-title"
           : localArea
             ? "local-title"
-            : feedback
+            : help
+              ? "help-title"
+              : support
+                ? "support-title"
+                : feedback
               ? "feedback-title"
               : browse
                 ? "browse-title"
@@ -852,7 +862,7 @@ function App() {
       )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [companiesView, browse, about, admin, feedback, localArea]);
+  }, [companiesView, browse, about, admin, feedback, support, help, localArea]);
   useEffect(() => {
     if (hash === "#my-places") {
       const saved = document.getElementById("home-saved");
@@ -980,6 +990,8 @@ function App() {
   }
   const pageTitle = useful
     ? "useful-title"
+    : help
+    ? "help-title"
     : support
     ? "support-title"
     : localArea
@@ -1015,7 +1027,11 @@ function App() {
           ? "Skip to Useful today"
           : localArea
           ? "Skip to local reports"
-          : feedback
+          : help
+            ? "Skip to help and feedback"
+            : support
+              ? "Skip to support"
+              : feedback
             ? "Skip to feedback"
             : admin
               ? "Skip to provider requests"
@@ -1052,6 +1068,7 @@ function App() {
                 !personal &&
                 !support &&
                 !feedback &&
+                !help &&
                 !isGuide
                   ? "current"
                   : ""
@@ -1089,17 +1106,9 @@ function App() {
               About
             </a>
             {!standalone && (
-              <a
-                href="#feedback"
-                aria-current={feedback ? "page" : undefined}
-                className={feedback ? "current" : ""}
-              >
-                Feedback
-              </a>
-            )}
-            {!standalone && (
-              <a href="#support" aria-current={support ? "page" : undefined}>
-                Ask support
+              <a href="#help" className={helpSection ? "current" : ""}
+                aria-current={help ? "page" : support || feedback ? "location" : undefined}>
+                Help &amp; feedback
               </a>
             )}
           </nav>
@@ -1110,6 +1119,8 @@ function App() {
           <UsefulToday country={selected[0]} onCountryChange={changeCountry} />
         ) : localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
+        ) : help ? (
+          <HelpEntry />
         ) : support ? (
           <Support route={pageHash} />
         ) : feedback ? (
@@ -1509,7 +1520,7 @@ function App() {
           ["#providers", "pin", "My places"],
           ["#places", "book", "Browse"],
           ["#personal", "info", "Am I affected?"],
-          ...(!standalone ? [["#feedback", "message", "Feedback"]] : []),
+          ...(!standalone ? [["#help", "message", "Help & feedback"]] : []),
         ].map(([url, icon, label]) => (
           <a
             key={url}
@@ -1520,6 +1531,7 @@ function App() {
               (browse && url === "#places") ||
               (personal && url === "#personal")
                 ? "page"
+                : helpSection && url === "#help" ? "location"
                 : undefined
             }
           >
@@ -1533,7 +1545,7 @@ function App() {
           <span>
             <Mark /> Clear Skies
           </span>
-          {!standalone && <a href="#support">Ask support</a>}
+          {!standalone && <a href="#help">Help &amp; feedback</a>}
           {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
           <a href="#guide">Weather guide</a>
@@ -1562,7 +1574,9 @@ function App() {
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
-              {feedback
+              {help
+                ? "Back to Help & feedback"
+                : feedback
                 ? "Back to Feedback"
                 : admin
                   ? "Back to Provider admin"
@@ -1579,8 +1593,8 @@ function App() {
                             : "Back to forecast"}
             </button>
             {!standalone && (
-              <a className="dialog-feedback" href="#feedback">
-                Feedback
+              <a className="dialog-feedback" href="#help">
+                Help &amp; feedback
               </a>
             )}
             <button className="close" aria-label="Close" onClick={close}>
