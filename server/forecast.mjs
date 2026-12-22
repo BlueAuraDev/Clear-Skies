@@ -137,6 +137,9 @@ export function snapshot({
                             label: titleFor({ title: b.label }),
                             detail: titleFor({ title: b.detail }),
                             ...(b.url ? { url: b.url } : {}),
+                            ...(c.source.format === "govuk-current-alerts" && b.emergencyAlert ? {
+                              emergencyAlert: {scope:b.emergencyAlert.scope,broadcastDate:b.emergencyAlert.broadcastDate,testNotice:b.emergencyAlert.testNotice === true},
+                            } : {}),
                           })),
                         }
                       : {}),

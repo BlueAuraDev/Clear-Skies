@@ -4,7 +4,7 @@ import { clockText, type Place, type Row } from "./types";
 
 const titles: Record<BriefingGroup, string> = {act:"Act now", prepare:"Prepare today", watch:"Keep watch"};
 function Item({item, country}: {item:MorningItem;country:string}) {
-  const area = item.geography.kind === "national" ? "Nationwide impact reported" :
+  const area = item.emergencyAlertArea ? "Official alert area: "+item.emergencyAlertArea+" · check whether your location is affected" : item.geography.kind === "national" ? "Nationwide impact reported" :
     item.geography.kind === "regional" ? item.geography.regions.map(r => countryRegions[country]?.[r]).join(", ") + (item.geography.basis==="reported-impact" ? " · reported affected area, not necessarily your address" : " · publisher covers this area; affected locations vary") :
     "We cannot tell which local areas are affected";
   return <li className="briefing-item">
@@ -54,7 +54,7 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
         </div>)}
       </div>
       {briefing.sections.filter(s=>s.key==="other" && s.total>0).map(s=><details className="briefing-details briefing-other" key={s.key}>
-        <summary>{otherHeading} ({s.total}{s.groups[0].items.length>0?" · "+s.groups[0].items.length+" urgent":""})</summary>
+        <summary>{otherHeading} ({s.total}{s.groups[0].items.length>0?" · "+s.groups[0].items.length+" urgent":""}{s.groups.some(g=>g.items.some(i=>i.emergencyAlertArea))?" · official phone alert":""})</summary>
         <p>These concern other areas, or we cannot tell from the report whether your area is affected.</p>
         {s.groups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key}>
           <h4>{titles[g.key]}</h4><ul>{g.items.map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul>

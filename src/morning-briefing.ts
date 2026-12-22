@@ -18,6 +18,7 @@ export type MorningItem = {
   relatedSource?: {name:string; url:string; checkedAt:string};
   priority: number;
   referenceOnly?: boolean;
+  emergencyAlertArea?: string;
   geography: { kind: "national" | "regional" | "unknown"; regions: string[]; basis?: "reported-impact" | "publisher-remit" };
 };
 type BriefingInput = {
@@ -209,6 +210,50 @@ function railNotices(p: Place, row: Row, now: number, saved: boolean): MorningIt
   return notices;
 }
 
+// Match only explicit publisher region labels. A county/borough/postcode
+// or unknown area is not converted into a region without verified mapping.
+function alertRegions(scope:string):string[] {
+  const names = countryRegions.GB;
+  const england = Object.keys(names).filter(r=>!["SCT","WLS","NIR"].includes(r));
+  const known = scope.toLowerCase().split(/,\s*|\s+and\s+/).flatMap(part=>{
+    const name=part.trim();
+    if(name==="england") return england;
+    if(name==="greater london") return ["LON"];
+    const exact=Object.entries(names).find(([,label])=>label.toLowerCase()===name);
+    return exact?[exact[0]]:[];
+  });
+  return [...new Set(known)];
+}
+function emergencyPhoneAlerts(p:Place,row:Row,now:number,saved:boolean,selectedRegion?:string):MorningItem[] {
+  if(p.id!=="GB:emergency-alerts"||p.country!=="GB")return [];
+  const page="https://www.gov.uk/alerts/current-alerts";
+  const source=row.sources.find(s=>s.name==="GOV.UK Emergency Alerts Service" &&
+    s.url===page && s.feedUrl===page && s.role==="service" && s.kind==="company" &&
+    s.pageRead===true && !s.report && s.indicator==="advisory" && recent(s,now));
+  if(!source)return [];
+  const results:MorningItem[]=[];
+  for(const b of source.bulletins??[]){
+    const meta=b.emergencyAlert, url=https(b.url);
+    if(b.label!=="Emergency phone alert"||!meta||typeof meta.scope!=="string"||
+      !meta.scope.trim()||typeof meta.broadcastDate!=="string"||typeof meta.testNotice!=="boolean"||
+      !/^(?:Sent 20\d{2}-\d{2}-\d{2} \d{2}:\d{2} UTC|Alert date \(UK\): \d{1,2} [A-Za-z]+ 20\d{2})$/.test(meta.broadcastDate)||
+      !b.detail.startsWith(meta.scope+" · "+meta.broadcastDate+".")||
+      !url||(url!==page&&!/^https:\/\/www\.gov\.uk\/alerts\/\d{1,2}-[a-z]{3}-20\d{2}(?:-\d+)?$/.test(url)))continue;
+    const regions=alertRegions(meta.scope);
+    const matches=Boolean(selectedRegion&&regions.includes(selectedRegion));
+    const item=record(p,source,saved,{
+      group:matches&&!meta.testNotice?"act":"watch",
+      title:(meta.testNotice?"Official emergency phone alert test":"Official emergency phone alert")+" · "+meta.scope,
+      detail:b.detail,
+      action:meta.testNotice?"The publisher describes this alert as a test. Read the official notice for details.":matches?"The publisher’s named alert area includes your selected region. Read and follow the official alert instructions if they apply to you. Check the affected location; we cannot confirm your address is affected.":"Check whether this alert affects you. Read the official instructions for the named area; do not assume your location is affected.",
+      sourceUrl:url,priority:matches&&!meta.testNotice?500:160,emergencyAlertArea:meta.scope,
+      geography:regions.length?{kind:"regional",regions,basis:"reported-impact"}:{kind:"unknown",regions:[]},
+    });
+    if(item)results.push(item);
+  }
+  return results;
+}
+
 export function morningBriefing(input: BriefingInput) {
   const {country, selectedRegion, region, saved, rows, now, collectedAt, online} = input;
   const fresh = forecastIsCurrent(collectedAt, now, online);
@@ -224,7 +269,7 @@ export function morningBriefing(input: BriefingInput) {
       const rail = railNotices(p, row, now, pinIds.has(p.id));
       const item = itemForRow(p, row, now, pinIds.has(p.id));
       if (item && !rail.length) items.push(item);
-      items.push(...rail);
+      items.push(...rail,...emergencyPhoneAlerts(p,row,now,pinIds.has(p.id),selectedRegion));
     }
   const order: BriefingGroup[] = ["act", "prepare", "watch"];
   items.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) ||
@@ -243,8 +288,8 @@ export function morningBriefing(input: BriefingInput) {
   const matchingArea = (i: MorningItem) => i.geography.regions.some(r=> r === area || parentRegion[r]===area || parentRegion[area]===r);
   const scopes = countryRegions[country] ? {
     national: actionable.filter(i => i.geography.kind === "national"),
-    local: actionable.filter(i => i.geography.kind !== "national" && (i.saved || !area || matchingArea(i))),
-    other: actionable.filter(i => i.geography.kind !== "national" && !i.saved && Boolean(area) && !matchingArea(i)),
+    local: actionable.filter(i => i.geography.kind !== "national" && (i.emergencyAlertArea ? Boolean(area)&&matchingArea(i) : (i.saved || !area || matchingArea(i)))),
+    other: actionable.filter(i => i.geography.kind !== "national" && (i.emergencyAlertArea ? !area||!matchingArea(i) : !i.saved && Boolean(area) && !matchingArea(i))),
   } : {national:[],local:actionable,other:[]};
   const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list, list.length), total:list.length}));
   const groups = groupBy(actionable);

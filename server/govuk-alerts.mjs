@@ -91,6 +91,7 @@ export function govukCurrentAlerts(html, now = Date.now()) {
     urls.add(url);
     bulletins.push({
       label:"Emergency phone alert",
+      emergencyAlert:{scope, broadcastDate:date, testNotice: [...body.querySelectorAll("p")].some(p=>/\b(?:this is a test|the UK government is testing Emergency Alerts|Prawf o wasanaeth Rhybuddion Argyfwng)\b/i.test(text(p)))},
       detail:scope+" · "+date+". Read the official alert and follow its instructions if relevant to your area.",
       url,
     });
