@@ -8,12 +8,18 @@ export const regions={
 export const interests={home:"Home",commute:"Commute",work:"Work",travel:"Travel",family:"Family and essentials"};
 export const storageKey="clear-skies.setup.v1";
 export function setupDefaults(active="GB") {return {version:1,savedCountries:[COUNTRIES.includes(active)?active:"GB"],byCountry:{},skipped:false};}
-export function initialSetup(raw,legacy,active="GB") {
+export function initialSetup(raw,legacy,active="GB",legacyRegions=null) {
  if(raw!==null&&raw!==undefined)return readSetup(raw,active);
  let old;
  try{old=typeof legacy==="string"?JSON.parse(legacy):legacy;}catch{}
  const saved=Array.isArray(old)?COUNTRIES.filter(c=>old.includes(c)):[];
- return {...setupDefaults(active),savedCountries:saved.length?saved:setupDefaults(active).savedCountries};
+ let oldRegions;
+ try{oldRegions=typeof legacyRegions==="string"?JSON.parse(legacyRegions):legacyRegions;}catch{}
+ const byCountry={};
+ if(oldRegions&&typeof oldRegions==="object")for(const c of COUNTRIES){
+  if(typeof oldRegions[c]==="string"&&Object.hasOwn(regions[c],oldRegions[c]))byCountry[c]={region:oldRegions[c],interests:[]};
+ }
+ return {...setupDefaults(active),savedCountries:saved.length?saved:setupDefaults(active).savedCountries,byCountry};
 }
 export function readSetup(raw,active="GB") {
  const def=setupDefaults(active);
@@ -34,13 +40,27 @@ export function saveSetup(prefs,{country,savedCountries,region,selectedInterests
  const saved=COUNTRIES.filter(c=>savedCountries.includes(c)||c===country);
  return {version:1,savedCountries:saved,byCountry:{...p.byCountry,[country]:{region:Object.hasOwn(regions[country],region)?region:"",interests:Object.keys(interests).filter(i=>selectedInterests.includes(i))}},skipped:true};
 }
+export function updateConfirmedRegion(prefs,country,region) {
+ const p=readSetup(prefs,country);
+ if(!COUNTRIES.includes(country)||region!==""&&!Object.hasOwn(regions[country],region))return p;
+ return {...p,byCountry:{...p.byCountry,[country]:{region,interests:p.byCountry[country]?.interests??[]}}};
+}
 export function postcodeCandidates(country,input,groups={}) {
- if(country!=="AU")return {state:"unsupported",regions:[]};
- const value=input.trim();
+ if(!["AU","GB"].includes(country))return {state:"unsupported",regions:[]};
+ let value=input.trim().toUpperCase();
  if(!value)return {state:"empty",regions:[]};
- if(!/^\d{4}$/.test(value))return {state:"invalid",regions:[]};
+ if(country==="AU"){
+  if(!/^\d{4}$/.test(value))return {state:"invalid",regions:[]};
+ }else{
+  if(/^BT\d/i.test(value))return {state:"unsupported",regions:[]}; // Northern Ireland has separate licensing.
+  // Accept outward district or a properly formed full postcode; only use its
+  // first part in the local table, never assume a particular address or unit.
+  const full=/^([A-Z]{1,2}\d[A-Z\d]?)\s?\d[A-Z]{2}$/.exec(value);
+  if(full)value=full[1];
+  if(!/^[A-Z]{1,2}\d[A-Z\d]?$/.test(value))return {state:"invalid",regions:[]};
+ }
  const match=Object.entries(groups).find(([,codes])=>typeof codes==="string"&&codes.split(" ").includes(value));
- const candidates=match?.[0].split(",").filter(c=>Object.hasOwn(regions.AU,c))??[];
+ const candidates=match?.[0].split(",").filter(c=>Object.hasOwn(regions[country],c))??[];
  return {state:candidates.length?"matched":"unknown",regions:candidates};
 }
 // Existing directory IDs, narrowly scoped; recommendation is not a live

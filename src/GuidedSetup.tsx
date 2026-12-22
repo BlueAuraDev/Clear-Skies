@@ -1,9 +1,10 @@
 import {useState,useEffect} from "react";
 import {COUNTRIES,countryNames,regions,interests,storageKey,readSetup,initialSetup,saveSetup,postcodeCandidates,recommend,type Setup,type Candidate} from "../shared/onboarding.mjs";
 import postalAreas from "../shared/au-postal-areas.json";
+import gbDistricts from "../shared/gb-postcode-districts.json";
 import type {Place} from "./types";
 import "./guided-setup.css";
-export function loadSetup(active:string):Setup {try{return initialSetup(localStorage.getItem(storageKey),localStorage.getItem("clear-skies.countries"),active);}catch{return readSetup(null,active);}}
+export function loadSetup(active:string):Setup {try{return initialSetup(localStorage.getItem(storageKey),localStorage.getItem("clear-skies.countries"),active,localStorage.getItem("clear-skies.briefing-regions.v1"));}catch{return readSetup(null,active);}}
 export function putSetup(value:Setup){try{localStorage.setItem(storageKey,JSON.stringify(value));return true;}catch{return false;}}
 function InstallGuide(){
  return <details className="setup-install"><summary>Install Clear Skies on your device (optional)</summary>
@@ -38,7 +39,7 @@ export function GuidedSetup({active,prefs,allPlaces,hidden,pins,onSave,onSkip,fu
  const [message,setMessage]=useState("");
  useEffect(()=>{setCountry(active);setRegion(prefs.byCountry[active]?.region??"");setInterests(prefs.byCountry[active]?.interests??[]);setPostcode("");setChosen([]);setSaved([...prefs.savedCountries]);},[active,prefs]);
  function selectCountry(c:string){setCountry(c);setRegion(prefs.byCountry[c]?.region??"");setInterests(prefs.byCountry[c]?.interests??[]);setPostcode("");setChosen([]);setMessage("");}
- const lookup=postcodeCandidates(country,postcode,postalAreas.groups);
+ const lookup=postcodeCandidates(country,postcode,country==="GB"?gbDistricts.groups:postalAreas.groups);
  const candidates=recommend(country,region,chosenInterests,allPlaces,hidden);
  const chosenSet=new Set(chosen);
  const unpinned=candidates.filter(c=>!pins.includes(c.id));
@@ -62,15 +63,16 @@ export function GuidedSetup({active,prefs,allPlaces,hidden,pins,onSave,onSkip,fu
     </label>
    </fieldset>
    <fieldset><legend>2. Your region (optional)</legend>
-    {country==="AU"?<>
-     <label>Australian postcode (optional)<input type="text" inputMode="numeric" autoComplete="off" maxLength={4} value={postcode} onChange={e=>setPostcode(e.target.value)} placeholder="e.g. 4000" /></label>
+    {(country==="AU"||country==="GB")?<>
+     <label>{country==="AU"?"Australian postcode (optional)":"Great Britain postcode district (optional, first part only)"}<input type="text" inputMode={country==="AU"?"numeric":"text"} autoComplete="off" maxLength={country==="AU"?4:8} value={postcode} onChange={e=>setPostcode(e.target.value)} placeholder={country==="AU"?"e.g. 4000":"e.g. SW2"} /></label>
      <div aria-live="polite" role="status">
-      {lookup.state==="invalid"?"Enter four digits, or select a region manually.":lookup.state==="unknown"?"No matching ABS Postal Area; select a region yourself.":lookup.state==="matched"?<>
-       <p>{lookup.regions.length>1?"This approximate area crosses borders. Choose your state or territory:":"Suggested region. Confirm it before saving:"}</p>
-       {lookup.regions.map(r=><button key={r} type="button" className="setup-region" aria-pressed={region===r} onClick={()=>{setRegion(r);setChosen([]);}}>{regions.AU[r]}</button>)}
+      {lookup.state==="unsupported"?"Northern Ireland postcode lookup is not licensed in this build. Choose Northern Ireland manually.":lookup.state==="invalid"?(country==="AU"?"Enter four digits, or select a region manually.":"Enter a valid postcode district such as SW2, or select a region manually."):lookup.state==="unknown"?"No reliably mapped statistical postcode area or district; select a region yourself.":lookup.state==="matched"?<>
+       <p>{lookup.regions.length>1?"This approximate area crosses regional borders. Choose your region:":"Suggested region. Confirm it before saving:"}</p>
+       {lookup.regions.map(r=><button key={r} type="button" className="setup-region" aria-pressed={region===r} onClick={()=>{setRegion(r);setChosen([]);}}>{regions[country][r]}</button>)}
       </>:null}
      </div>
-     <p className="setup-note">{postalAreas.attribution} {postalAreas.edition}. <a href={postalAreas.source} target="_blank" rel="noopener noreferrer">Data</a> · <a href={postalAreas.license} target="_blank" rel="noopener noreferrer">Licence</a>. Statistical Postal Areas are approximate, may exclude postcodes and cannot identify a supplier or address.</p>
+     {country==="AU"?<p className="setup-note">{postalAreas.attribution} {postalAreas.edition}. <a href={postalAreas.source} target="_blank" rel="noopener noreferrer">Data</a> · <a href={postalAreas.license} target="_blank" rel="noopener noreferrer">Licence</a>. Statistical Postal Areas are approximate, may exclude postcodes and cannot identify a supplier or address.</p>:
+     <p className="setup-note">{gbDistricts.attribution.join(" ")} {gbDistricts.edition}. <a href={gbDistricts.source} target="_blank" rel="noopener noreferrer">OS data</a> · <a href={gbDistricts.regionLookup} target="_blank" rel="noopener noreferrer">ONS lookup</a> · <a href={gbDistricts.license} target="_blank" rel="noopener noreferrer">Licence</a>. This uses only the outward district; it does not validate your full postcode or address. Northern Ireland and uncertain districts use manual selection.</p>}
     </>:<p>Local postcode lookup is not available for {countryNames[country]} in this build. Choose a region manually; no postcode or address is requested.</p>}
     <label>Confirm your region<select value={region} onChange={e=>{setRegion(e.target.value);setChosen([]);}}><option value="">Whole country / not sure</option>{Object.entries(regions[country]).map(([code,name])=><option key={code} value={code}>{name}</option>)}</select></label>
     <p className="setup-note">Postcode checks stay entirely in this browser; only your confirmed region is saved. For exact address coverage use the provider's own checker.</p>

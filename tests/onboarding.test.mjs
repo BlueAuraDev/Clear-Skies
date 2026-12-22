@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {COUNTRIES,regions,initialSetup,readSetup,saveSetup,postcodeCandidates,recommend,addConfirmedPins} from "../shared/onboarding.mjs";
+import {COUNTRIES,regions,initialSetup,readSetup,saveSetup,updateConfirmedRegion,postcodeCandidates,recommend,addConfirmedPins} from "../shared/onboarding.mjs";
 import postalAreas from "../shared/au-postal-areas.json" with {type:"json"};
+import gbDistricts from "../shared/gb-postcode-districts.json" with {type:"json"};
 import places from "../shared/places.json" with {type:"json"};
 
 test("new setup is optional and legacy country persists without auto-pinning",()=>{
@@ -34,7 +35,7 @@ test("postcodes only local approximate Australia; preserves zeroes, ambiguities,
  assert.equal(c("AU","9999").state,"unknown");
  assert.equal(c("AU","4000 Brisbane").state,"invalid");
  assert.equal(c("AU","").state,"empty");
- assert.equal(c("GB","SW2 3AB").state,"unsupported");
+ assert.equal(postcodeCandidates("GB","BT1 1AA",gbDistricts.groups).state,"unsupported");
  assert.equal(c("ZA","8001").state,"unsupported");
  const total=Object.values(postalAreas.groups).reduce((n,group)=>n+group.split(" ").length,0);
  assert.equal(total,2642);
@@ -66,4 +67,32 @@ test("recommend is pure and saving adds only explicitly confirmed, visible candi
  assert.deepEqual(existing,original);
  assert.deepEqual(addConfirmedPins(existing,[],options,"AU",places),existing);
  assert.deepEqual(addConfirmedPins(existing,["AU:qld-disaster","GB:tfl","AU:telstra"],options,"AU",places),[...existing,"AU:qld-disaster"]);
+});
+
+test("GB verified outward districts retain cross-border regions; unknown and Northern Ireland fail closed",()=>{
+ const c=(postcode)=>postcodeCandidates("GB",postcode,gbDistricts.groups);
+ assert.deepEqual(c("SW2"),{state:"matched",regions:["LON"]});
+ assert.deepEqual(c("sw2 3ab"),c("SW2"));
+ assert.deepEqual(c("SW23AB"),c("SW2"));
+ assert.deepEqual(c("CH1"),{state:"matched",regions:["NW","WLS"]});
+ assert.deepEqual(c("TD15"),{state:"matched",regions:["NE","SCT"]});
+ assert.deepEqual(c("AB10"),{state:"matched",regions:["SCT"]});
+ assert.equal(c("BT1").state,"unsupported");
+ assert.equal(c("ZZ99").state,"unknown");
+ assert.equal(c("some address").state,"invalid");
+ const districts=Object.values(gbDistricts.groups).flatMap(group=>group.split(" "));
+ assert.equal(new Set(districts).size,gbDistricts.districts);
+ assert(!districts.some(d=>d.startsWith("BT")));
+ assert(gbDistricts.units>1700000);assert(gbDistricts.excludedDistricts>0);
+});
+
+test("legacy morning region migrates once and controlled region edits preserve other countries and interests",()=>{
+ const p=initialSetup(null,JSON.stringify(["GB","AU"]),"GB",JSON.stringify({AU:"QLD",GB:"bogus"}));
+ assert.equal(p.byCountry.AU.region,"QLD");assert(!p.byCountry.GB);
+ const chosen=saveSetup(p,{country:"AU",savedCountries:COUNTRIES,region:"QLD",selectedInterests:["home"]});
+ const changed=updateConfirmedRegion(chosen,"AU","VIC");
+ assert.deepEqual(changed.byCountry.AU,{region:"VIC",interests:["home"]});
+ const cleared=updateConfirmedRegion(changed,"AU","");
+ assert.equal(initialSetup(JSON.stringify(cleared),null,"AU",JSON.stringify({AU:"QLD"})).byCountry.AU.region,"");
+ assert.deepEqual(updateConfirmedRegion(cleared,"ZA","QLD"),cleared);
 });

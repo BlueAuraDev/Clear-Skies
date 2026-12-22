@@ -56,7 +56,7 @@ const dest =
       .filter({ hasText: "OpenAI" })
       .click();
     await page
-      .getByRole("link", { name: "Official status feed", exact: true })
+      .getByRole("link", { name: "OpenAI service feed", exact: true })
       .waitFor();
     await page.getByRole("link", { name: "Forecast", exact: true }).click();
     const regionSearch = page.getByRole("searchbox", {

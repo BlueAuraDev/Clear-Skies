@@ -19,8 +19,74 @@ const fpsMembers = new Set([
 ]);
 const participantList =
   "https://www.wearepay.uk/what-we-do/payment-systems/faster-payment-system/payment-system-participant-list/";
+const MINUTE = 60000;
+const MAX_FORECAST_AGE = 20 * MINUTE;
+// A successful old collection is not a current forecast, even if a publisher
+// had previously been checked. Honour the same window in all live views.
+export function forecastIsCurrent(collectedAt, now, online = true) {
+  const t = Date.parse(collectedAt);
+  return online && Number.isFinite(t) && now >= t - MINUTE && now - t < MAX_FORECAST_AGE;
+}
+function freshSource(source, now) {
+  const t = Date.parse(source?.checkedAt);
+  return !!source?.ok && (!source.readState || source.readState === "read") &&
+    Number.isFinite(t) && now >= t - MINUTE &&
+    now - t <= (source.freshForMinutes ?? 60) * MINUTE;
+}
+function pendingEvidence(row) {
+  return !!row.reviewPending || !!row.sources?.some((s) => s.matchingNewsPending);
+}
+// Normalise a row before any weather icon, saved verdict or country/sector
+// aggregation. Keep the original source states, links and timestamps: a
+// neutral overall verdict does not erase independently checked evidence.
+export function currentServiceRow(row, now, forecastCurrent = true) {
+  const direct = row.sources.find((s) => s.kind === "status" && !s.report && !s.pageRead &&
+    (s.indicator === "none" || s.indicator === undefined) &&
+    (s.name === row.source || s.url === row.evidence));
+  const evidence = row.level === 0 ? direct : row.sources.find((s) => s.name === row.source);
+  const stamp = row.level <= 0 && evidence ? evidence.checkedAt : row.checkedAt;
+  const checked = Date.parse(stamp);
+  const rowFresh = Number.isFinite(checked) && now >= checked - MINUTE && now - checked <= 60 * MINUTE;
+  const candidate = row.level >= 0 || row.level === -2 || row.level === -3;
+  const clear = row.level === 0;
+  const pending = pendingEvidence(row);
+  const stale = candidate && (!rowFresh || (evidence && !freshSource(evidence, now)) || (clear && !freshSource(direct, now)));
+  if (stale || (clear && (!forecastCurrent || row.partial || pending))) {
+    const summary = clear
+      ? pending
+        ? "Matching news is awaiting verification. Overall service status is unconfirmed."
+        : !forecastCurrent
+          ? "The forecast collection is delayed or unavailable. Current service status is unconfirmed."
+          : "A fresh and complete source check is needed to confirm the current status."
+      : row.level > 0
+        ? "Last reported: " + row.summary + " A fresh check is needed to confirm whether this still applies."
+        : "A fresh source check is needed to confirm the current status.";
+    return {
+      ...row, level: -1, partial: true, checkedAt: stamp ?? row.checkedAt,
+      source: row.level > 0 ? row.source : "Clear Skies",
+      evidence: row.level > 0 ? row.evidence : undefined,
+      currentIndependentOutageReport: false,
+      confidence: "Awaiting a check", summary, use: "unknown",
+      action: "Check the provider’s latest notice before relying on this service.",
+    };
+  }
+  // A delayed collection must not erase a still-recent confirmed report. Mark
+  // the collection incomplete, preserve the published evidence and its date.
+  if (!forecastCurrent && row.level > 0) return {
+    ...row, partial: true,
+    summary: row.summary + " The forecast collection is delayed or unavailable; check the publisher for the latest information.",
+  };
+  return stamp && stamp !== row.checkedAt ? { ...row, checkedAt: stamp } : row;
+}
+// A retained, expired incident is evidence of the last report, not proof
+// that the interruption is current. Unconfirmed status checks are dated too.
+export function reportEvidenceLabel(row) {
+  if (row.level === -1) return row.evidence ? "Last reported evidence" : "Last completed source check";
+  return "Current report evidence";
+}
 // Older saved forecasts identify the same multi-country status in their summary.
 export function countryLevel(row) {
+  if (row.level === 0 && (row.partial || pendingEvidence(row))) return -1;
   if (
     row.level > 0 &&
     (row.worldwideStatus ||
@@ -131,7 +197,7 @@ export function savedPlacesStatus(places, rows, incidents) {
     return { tone: "amber", label: "Related service report" };
   if (levels.includes(-3))
     return { tone: "amber", label: "Local notice reported" };
-  if (selected.every((row) => row?.level === 0 && !row.partial))
+  if (levels.every((level) => level === 0))
     return { tone: "green", label: "All selected places checked clear" };
   return { tone: "neutral", label: "Overall status unconfirmed" };
 }

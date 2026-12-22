@@ -2,13 +2,22 @@ export type Source = {
   name: string;
   url: string;
   kind: string;
+  role?: string;
+  readState?: "read" | "stale" | "unavailable" | "not_checked" | "unconfirmed";
+  attemptedAt?: string | null;
+  matchingNewsPending?: boolean;
+  advisoryText?: string;
+  freshForMinutes?: number;
+  sourceUrl?: string;
   attribution?: string;
   feedUrl?: string;
   pageRead?: boolean;
   report?: boolean;
   announcements?: Array<Omit<Story, "source">>;
   scope?: string;
-  bulletins?: Array<{ label: string; detail: string }>;
+  /** Verified incident impact, not the publisher's service footprint. */
+  impactGeography?: { country: string; nationwide?: boolean; regions?: string[] };
+  bulletins?: Array<{ label: string; detail: string; url?: string }>;
   indicator?: string;
   updates?: Array<Omit<Story, "source">>;
   ok: boolean;
@@ -33,6 +42,8 @@ export type Row = {
   news: Story[];
   sources: Source[];
   partial: boolean;
+  reviewPending?: boolean;
+  currentIndependentOutageReport?: boolean;
   worldwideStatus?: boolean;
   evidence?: string;
 };
