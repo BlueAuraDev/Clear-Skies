@@ -24829,5 +24829,80 @@
     ],
     "interval": 10,
     "announcementsOnly": true
+  },
+  {
+    "id": "ofgem-fit-portal",
+    "url": "https://www.ofgem.gov.uk/environmental-and-social-schemes/feed-tariffs-fit/electricity-suppliers",
+    "home": "https://www.ofgem.gov.uk/environmental-and-social-schemes/feed-tariffs-fit/electricity-suppliers",
+    "format": "ofgem-portal-notice",
+    "role": "service",
+    "kind": "company",
+    "name": "Ofgem Central FIT Register notice",
+    "verified": true,
+    "licence": "Ofgem Crown copyright, Open Government Licence v3.0, https://www.ofgem.gov.uk/c-ofgem-2026; attribute Ofgem. No third-party content.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:ofgem"
+    ],
+    "sectors": [],
+    "licences": [
+      "Ofgem Crown copyright, Open Government Licence v3.0, https://www.ofgem.gov.uk/c-ofgem-2026; attribute Ofgem. No third-party content.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 60,
+    "announcementsOnly": true,
+    "scope": "Ofgem scheme portal: Central FIT Register only; dated administrative portal notice, not electricity supply or all Ofgem services."
+  },
+  {
+    "id": "ofgem-domestic-rhi-portal",
+    "url": "https://www.ofgem.gov.uk/environmental-and-social-schemes/domestic-renewable-heat-incentive-domestic-rhi/apply-or-login",
+    "home": "https://www.ofgem.gov.uk/environmental-and-social-schemes/domestic-renewable-heat-incentive-domestic-rhi/apply-or-login",
+    "format": "ofgem-portal-notice",
+    "role": "service",
+    "kind": "company",
+    "name": "Ofgem Domestic RHI portal notice",
+    "verified": true,
+    "licence": "Ofgem Crown copyright, Open Government Licence v3.0, https://www.ofgem.gov.uk/c-ofgem-2026; attribute Ofgem. No third-party content.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:ofgem"
+    ],
+    "sectors": [],
+    "licences": [
+      "Ofgem Crown copyright, Open Government Licence v3.0, https://www.ofgem.gov.uk/c-ofgem-2026; attribute Ofgem. No third-party content.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 60,
+    "announcementsOnly": true,
+    "scope": "Ofgem scheme portal: Domestic RHI portal only; dated administrative portal notice, not electricity supply or all Ofgem services."
+  },
+  {
+    "id": "ofgem-nondomestic-rhi-portal",
+    "url": "https://www.ofgem.gov.uk/environmental-and-social-schemes/non-domestic-renewable-heat-incentive-rhi/apply-and-login",
+    "home": "https://www.ofgem.gov.uk/environmental-and-social-schemes/non-domestic-renewable-heat-incentive-rhi/apply-and-login",
+    "format": "ofgem-portal-notice",
+    "role": "service",
+    "kind": "company",
+    "name": "Ofgem Non-Domestic RHI portal notice",
+    "verified": true,
+    "licence": "Ofgem Crown copyright, Open Government Licence v3.0, https://www.ofgem.gov.uk/c-ofgem-2026; attribute Ofgem. No third-party content.",
+    "countries": [
+      "GB"
+    ],
+    "owners": [
+      "GB:ofgem"
+    ],
+    "sectors": [],
+    "licences": [
+      "Ofgem Crown copyright, Open Government Licence v3.0, https://www.ofgem.gov.uk/c-ofgem-2026; attribute Ofgem. No third-party content.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 60,
+    "announcementsOnly": true,
+    "scope": "Ofgem scheme portal: Non-Domestic RHI portal only; dated administrative portal notice, not electricity supply or all Ofgem services."
   }
 ]

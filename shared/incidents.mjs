@@ -65,7 +65,9 @@ export function currentServiceRow(row, now, forecastCurrent = true) {
   const candidate = row.level >= 0 || row.level === -2 || row.level === -3;
   const clear = row.level === 0;
   const pending = pendingEvidence(row);
-  const stale = candidate && (!rowFresh || (evidence && !freshSource(evidence, now)) || (clear && !freshSource(direct, now)));
+  const portalStale = row.level === -3 && row.confidence === "Official scheme portal notices" &&
+    row.sources.some(s=>s.ok && s.scope?.startsWith("Ofgem scheme portal:") && s.indicator==="advisory" && !freshSource(s,now));
+  const stale = candidate && (!rowFresh || portalStale || (evidence && !freshSource(evidence, now)) || (clear && !freshSource(direct, now)));
   if (stale || (clear && (!forecastCurrent || row.partial || pending))) {
     const summary = clear
       ? pending
