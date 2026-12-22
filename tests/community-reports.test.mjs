@@ -118,7 +118,25 @@ test("Energex counts only in-progress categories when describing local outages",
     parse([["PLANNED", "Completed"]]).advisory,
     /no outage areas marked in progress/,
   );
-  assert.equal(parse([]).indicator, "advisory");
+  const mixed = parse([
+    ["PLANNED", "Cancelled"],
+    ["PLANNED", "Completed"],
+    ["PLANNED", "Scheduled"],
+    ["UNPLANNED", "Awaiting"],
+    ["UNPLANNED", "In Progress"],
+  ]);
+  assert.equal(mixed.indicator, "advisory");
+  assert.match(mixed.advisory, /lists unplanned outages in progress/);
+  assert.doesNotMatch(mixed.advisory, /lists planned|unplanned and planned/);
+  assert.match(mixed.advisory, /Awaiting have unconfirmed current impact/);
+  const awaiting = parse([["UNPLANNED", "Awaiting"]]);
+  assert.equal(awaiting.indicator, "advisory");
+  assert.match(awaiting.advisory, /none are marked in progress/);
+  assert.match(awaiting.advisory, /unconfirmed current impact/);
+  for (const state of ["Scheduled", "Completed", "Cancelled"])
+    assert.match(parse([["PLANNED", state]]).advisory, /no outage areas marked in progress/);
+  assert.throws(() => parse([["OTHER", "Awaiting"]]));
+    assert.equal(parse([]).indicator, "advisory");
   assert.throws(() => parse([], { fields: [] }));
   assert.throws(() => parse([], { exceededTransferLimit: true }));
   assert.throws(() => parse([["UNPLANNED", "Unknown"]]));

@@ -298,6 +298,7 @@ export function parseFeed(s, body) {
                 TYPE: z.enum(["PLANNED", "UNPLANNED"]),
                 STATUS: z.enum([
                   "Scheduled",
+                  "Awaiting",
                   "In Progress",
                   "Completed",
                   "Cancelled",
@@ -322,13 +323,21 @@ export function parseFeed(s, body) {
         .filter((t) => active.has(t))
         .map((t) => t.toLowerCase())
         .join(" and ");
+      const awaiting = page.features.some(
+        (f) => f.attributes.STATUS === "Awaiting",
+      );
+      const current = types
+        ? "Energex lists " + types + " outages in progress in South East Queensland."
+        : awaiting
+          ? "Energex lists outage-area records, but none are marked in progress."
+          : "Energex lists no outage areas marked in progress.";
+      // The publisher's field has no documented coded-value domain. Awaiting
+      // records are neither confirmed active interruptions nor an all-clear.
       return {
         indicator: "advisory",
-        advisory: types
-          ? "Energex lists " +
-            types +
-            " outages in progress in South East Queensland. Check Outage Finder for your address."
-          : "Energex lists no outage areas marked in progress. Check Outage Finder for your address.",
+        advisory: current +
+          (awaiting ? " Local records marked Awaiting have unconfirmed current impact." : "") +
+          " Check Outage Finder for your address.",
         items: [],
       };
     }
