@@ -73,6 +73,10 @@ test("actual provider timestamp component renders failed attempt and previous su
  assert.match(html,/Latest attempt:/);assert.match(html,/Unsuccessful or unavailable/);assert.match(html,/Last successful check:/);assert.match(html,/Official fixture/);
  const advisory=source({indicator:"advisory",name:"Local official notices"});
  assert.equal(primaryEvidenceSources(row(p("AU:commbank"),advisory,{level:-3}))[0].name,"Local official notices");
+ const news=source({name:"Independent fixture news",kind:"news",role:"fallback",indicator:undefined,url:"https://example.invalid/news"});
+ const disagreement=row(p("AU:commbank"),news,{level:1,currentIndependentOutageReport:true,news:[{source:news.name,url:news.url}],sources:[news,source()]});
+ const conflictHtml=renderToStaticMarkup(createElement(mod.exports.ProviderCheckSummary,{row:disagreement,place:p("AU:commbank"),now}));
+ assert.match(conflictHtml,/Sources disagree/);assert.match(conflictHtml,/has not confirmed/);
 });
 test("actual semantic palette pairs have readable text contrast",async()=>{
  const css=await readFile(new URL("../src/redesign.css",import.meta.url),"utf8");
