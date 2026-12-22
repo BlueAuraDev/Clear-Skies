@@ -118,6 +118,65 @@ test("competing collector cannot enter a live lease", async () => {
   assert.equal(await readSnapshot(db), null);
   db.close();
 });
+test("a scheduled retry skips a completed slot and recovers a missed one", async (t) => {
+  const db = localDB(":memory:");
+  t.after(() => db.close());
+  const scheduled = (minutes) => {
+    const time = now + minutes * 60000;
+    return run(
+      db,
+      {},
+      { now: time, scheduledTime: time, read, classify: fake },
+    );
+  };
+  const first = await scheduled(0);
+  assert.equal((await scheduled(5)).at, first.at);
+  assert.equal(
+    db.get(
+      "SELECT count(*) AS n FROM operations_log WHERE action='Forecast refreshed'",
+    ).n,
+    1,
+  );
+  const recovered = await scheduled(15);
+  assert.equal(Date.parse(recovered.at), now + 15 * 60000);
+  assert.equal(Date.parse((await scheduled(20)).at), now + 20 * 60000);
+});
+test("a stalled scheduled run cannot overwrite its successful retry", async (t) => {
+  const db = localDB(":memory:");
+  t.after(() => db.close());
+  const retryTime = now + 5 * 60000;
+  let retry;
+  const stalled = await run(
+    db,
+    {},
+    {
+      now,
+      scheduledTime: now,
+      read: async () => {
+        retry ??= run(
+          db,
+          {},
+          { now: retryTime, scheduledTime: retryTime, read, classify: fake },
+        );
+        await retry;
+        return { items: [], indicator: "none" };
+      },
+    },
+  );
+  assert.equal(stalled, null);
+  assert.equal(Date.parse((await readSnapshot(db)).at), retryTime);
+  assert.equal(
+    db.get("SELECT min(attempted) AS oldest FROM feed_checks").oldest,
+    retryTime,
+  );
+  assert.equal(
+    db.get(
+      "SELECT count(*) AS n FROM events WHERE observed=?",
+      new Date(now).toISOString(),
+    ).n,
+    0,
+  );
+});
 test("stale and unrelated stories do not become reports", async () => {
   const db = localDB(":memory:");
   let calls = 0;

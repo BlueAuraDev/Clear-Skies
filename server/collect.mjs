@@ -144,13 +144,15 @@ export async function poll(db, registry, now, read, limit) {
         }
       }
       await db.run(
-        "INSERT OR REPLACE INTO feed_checks VALUES(?,?,?,?,?,?)",
+        "INSERT OR REPLACE INTO feed_checks SELECT ?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM feed_checks WHERE id=? AND attempted>?)",
         source.id,
         now,
         success,
         dueAt,
         ok,
         data,
+        source.id,
+        now,
       );
       saved.set(source.id, { success, ok, data });
     }
@@ -174,16 +176,28 @@ export async function collect(db, env, options = {}) {
     token = crypto.randomUUID(),
     registry = options.feeds ?? feeds,
     directory = options.places ?? places;
+  // A terminated Worker must release its slot before the five-minute retry.
+  // Local collectors can poll a larger batch and retain their longer lease.
+  const scheduled = Number.isFinite(options.scheduledTime);
   const lock = await db.run(
     "INSERT INTO lease VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token,expires=excluded.expires WHERE lease.expires < ?",
     token,
-    now + 10 * MIN,
+    now + (scheduled ? 4 : 10) * MIN,
     now,
   );
   if (!lock.changes) return null;
   try {
-    await register(db, registry, directory);
     const prior = await readSnapshot(db);
+    if (scheduled) {
+      const slot = Math.floor(options.scheduledTime / (10 * MIN)) * 10 * MIN;
+      if (
+        prior?.version === 3 &&
+        prior.rows?.length &&
+        Date.parse(prior.at) >= slot
+      )
+        return prior;
+    }
+    await register(db, registry, directory);
     const checks = await poll(
       db,
       registry,
@@ -293,17 +307,19 @@ export async function collect(db, env, options = {}) {
       }));
     for (let i = 0; i < changes.length; i += 30)
       await db.run(
-        "INSERT OR IGNORE INTO events SELECT json_extract(value,'$.id'),json_extract(value,'$.org'),json_extract(value,'$.observed'),json_extract(value,'$.level'),value,json_extract(value,'$.country') FROM json_each(?)",
+        "INSERT OR IGNORE INTO events SELECT json_extract(value,'$.id'),json_extract(value,'$.org'),json_extract(value,'$.observed'),json_extract(value,'$.level'),value,json_extract(value,'$.country') FROM json_each(?) WHERE EXISTS (SELECT 1 FROM lease WHERE token=?)",
         JSON.stringify(changes.slice(i, i + 30)),
+        token,
       );
     const json = JSON.stringify(view);
-    await db.run(
-      "INSERT OR REPLACE INTO snapshots VALUES(?,?),(?,?)",
-      "latest",
+    // Publish both snapshots only while this run still owns the lease.
+    const published = await db.run(
+      "INSERT OR REPLACE INTO snapshots SELECT id,? FROM (SELECT 'latest' AS id UNION ALL SELECT ?) WHERE EXISTS (SELECT 1 FROM lease WHERE token=?)",
       json,
       view.day,
-      json,
+      token,
     );
+    if (!published.changes) return null;
     await db.run(
       "DELETE FROM community_reports WHERE created<=?",
       now - historyMs,
