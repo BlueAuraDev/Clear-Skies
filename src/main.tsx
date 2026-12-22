@@ -433,7 +433,7 @@ function Detail({
                 <ul>
                   {s.bulletins.map((b, i) => (
                     <li key={i}>
-                      <strong>{b.label}</strong> · {b.detail}
+                      <strong>{b.label}</strong> · {b.detail}{b.url && <> · <Outside url={b.url}>Publisher notice</Outside></>}
                     </li>
                   ))}
                 </ul>

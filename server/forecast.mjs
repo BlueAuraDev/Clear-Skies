@@ -92,6 +92,7 @@ export function snapshot({
                           bulletins: (c.data.bulletins || []).map((b) => ({
                             label: titleFor({ title: b.label }),
                             detail: titleFor({ title: b.detail }),
+                            ...(b.url ? { url: b.url } : {}),
                           })),
                         }
                       : {}),

@@ -8,7 +8,7 @@ export type Source = {
   report?: boolean;
   announcements?: Array<Omit<Story, "source">>;
   scope?: string;
-  bulletins?: Array<{ label: string; detail: string }>;
+  bulletins?: Array<{ label: string; detail: string; url?: string }>;
   indicator?: string;
   updates?: Array<Omit<Story, "source">>;
   ok: boolean;
