@@ -181,14 +181,21 @@ export async function poll(db, registry, now, read, limit, onStage) {
     .filter((s) => s.verified)
     .map((source) => {
       const s = saved.get(source.id);
+      const data = s?.data ? JSON.parse(s.data) : { items: [] };
+      const withinDates =
+        !data.validThroughDay ||
+        (data.validFromDay <= londonDay(now) &&
+          londonDay(now) <= data.validThroughDay);
       return {
         source,
-        data: s?.data ? JSON.parse(s.data) : { items: [] },
+        data,
         success: s?.success || null,
         attempted: s?.attempted || null,
         lastAttemptOk: s?.attempted ? !!s.ok : undefined,
         ok:
-          !!s?.ok && now - s.success <= Math.max(3 * source.interval, 40) * MIN,
+          !!s?.ok &&
+          withinDates &&
+          now - s.success <= Math.max(3 * source.interval, 40) * MIN,
       };
     });
 }
