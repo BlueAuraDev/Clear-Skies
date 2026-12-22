@@ -1230,7 +1230,7 @@ function App() {
           />
         ) : manage ? (
           <>
-            {!example && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} full />}
+            {!example && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} rows={byId} now={times} onSave={applySetup} onSkip={skipSetup} full />}
             <FeedSettings
               selectedCountries={selected}
               sector={
@@ -1326,14 +1326,14 @@ function App() {
               )}
               {!example && (
                 <>
-                  {!standalone && !setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} />}
+                  {!standalone && !setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} rows={byId} now={times} onSave={applySetup} onSkip={skipSetup} />}
                   {setupNotice && <p role="status">{setupNotice}</p>}
                   <CountrySwitch active={selected[0]} prefs={setup} change={changeCountry} />
                   <MorningBriefing country={selected[0]} countryName={countries.find(c=>c.code===selected[0])!.name}
                     places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online}
                     confirmedRegion={setup.byCountry[selected[0]]?.region??""} onRegionChange={changeRegion} />
                   {!standalone && <UsefulToday country={selected[0]} compact />}
-                  {!standalone && setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} />}
+                  {!standalone && setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} rows={byId} now={times} onSave={applySetup} onSkip={skipSetup} />}
                   <details className="briefing-details" id="home-saved">
                     <summary>My saved services and source checks ({homeSaved.length})</summary>
                   <PersonalForecast
