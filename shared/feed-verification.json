@@ -2245,5 +2245,23 @@
       "GB:royal-mail"
     ],
     "bulletins": 4
+  },
+  "https://esa.act.gov.au/feeds/currentincidents.xml": {
+    "ok": true,
+    "at": "2026-12-22T10:52:08.781Z",
+    "items": 0,
+    "owners": [
+      "AU:act-esa"
+    ],
+    "note": "Licensed ACT response list parsed successfully; no qualifying nonmedical broad incident notice on sample. Not a public warning feed."
+  },
+  "https://data.food.gov.uk/food-alerts/id?_limit=30&_sort=-modified": {
+    "ok": true,
+    "at": "2026-12-22T10:52:08.279Z",
+    "items": 30,
+    "owners": [
+      "GB:fsa"
+    ],
+    "note": "Live API metadata explicitly OGL3, published notices ordered by modified date."
   }
 }

@@ -193,6 +193,7 @@ export async function poll(db, registry, now, read, limit, onStage) {
         ok:
           !!s?.ok &&
           withinDates &&
+          (!data.validUntil || (Number.isFinite(Date.parse(data.validUntil)) && now < Date.parse(data.validUntil))) &&
           now - s.success <= Math.max(3 * source.interval, 40) * MIN,
       };
     });

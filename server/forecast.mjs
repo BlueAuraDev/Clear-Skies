@@ -79,6 +79,7 @@ export function snapshot({
               feedUrl: c.source.url,
               ...([
                 "status-html",
+                "act-response-rss",
                 ...historicalFormats,
                 "scoped-statuspage",
                 "adyen-incidents",

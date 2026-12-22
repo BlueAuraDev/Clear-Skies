@@ -4,6 +4,7 @@ import { publishedPage } from "./status-pages.mjs";
 
 import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
 
+import { actIncidents } from "./act-incidents.mjs";
 import { publisherPage } from "./publisher-pages.mjs";
 const publisherPages = new Set([
   "ausgrid-news",
@@ -165,6 +166,7 @@ export async function readFeed(source, fetcher = fetch) {
   return parseFeed(source, body);
 }
 export function parseFeed(s, body, now = Date.now()) {
+  if (s.format === "act-response-rss") return actIncidents(body, now);
   if (publisherPages.has(s.format)) return publisherPage(s, body);
   if (s.format === "catalogue-report") {
     const {
@@ -542,18 +544,24 @@ export function parseFeed(s, body, now = Date.now()) {
     }
     if (!Array.isArray(data.items)) throw Error("Invalid advisory feed");
     if (s.owners.includes("GB:fsa")) {
+      if (data.meta?.publisher !== "Food Standards Agency" ||
+          !/^https?:\/\/www\.nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/3\/$/.test(data.meta?.license || ""))
+        throw Error("Unexpected food alerts publisher or licence");
       return {
+        indicator: "advisory",
+        advisory: "The Food Standards Agency publishes dated allergy and recall notices. Check the exact product, area and official advice; these notices are not a retailer availability check.",
         items: data.items
+          .filter(i => i.status?.label === "Published")
           .map((i) => ({
             title: clean(i.title),
             date: i.modified || i.created,
-            url: i["@id"]?.replace(/^http:/, "https:"),
+            url: i.alertURL,
             excerpt: "",
           }))
-          .filter(
-            (i) =>
-              i.title && secure(i.url) && Number.isFinite(Date.parse(i.date)),
-          ),
+          .filter(i => i.title && /^https:\/\/alerts\.food\.gov\.uk\/news-alerts\/alert\//i.test(i.url || "") &&
+              Number.isFinite(Date.parse(i.date)) && Date.parse(i.date) <= now)
+          .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+          .filter((i,n,all)=>all.findIndex(a=>a.url===i.url)===n),
       };
     }
     if (data.items.some((i) => typeof i.severityLevel !== "number"))

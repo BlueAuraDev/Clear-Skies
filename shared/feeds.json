@@ -5921,28 +5921,29 @@
   },
   {
     "id": "fsa-publisher",
-    "url": "https://data.food.gov.uk/food-alerts/id",
+    "url": "https://data.food.gov.uk/food-alerts/id?_limit=30&_sort=-modified",
     "home": "https://www.food.gov.uk/",
     "format": "json-api",
     "role": "publisher",
-    "kind": "news",
-    "name": "Food Standards Agency updates",
+    "kind": "company",
+    "name": "Food Standards Agency food alerts",
     "verified": true,
-    "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+    "licence": "Open Government Licence v3.0, verified in FSA Food Alerts API metadata. Attribute Food Standards Agency.",
     "countries": [
       "GB"
     ],
     "owners": [
       "GB:fsa"
     ],
-    "sectors": [
-      "food"
-    ],
+    "sectors": [],
     "licences": [
-      "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+      "Open Government Licence v3.0, verified in FSA Food Alerts API metadata. Attribute Food Standards Agency.",
       "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
     ],
-    "interval": 30
+    "interval": 30,
+    "scope": "Official FSA food allergy/recall alerts for England, Wales and Northern Ireland; some notices also cover Scotland. Check each notice for actual product and geography; Food Standards Scotland is a separate authority. Published notices, not retailer availability.",
+    "announcementsOnly": true,
+    "keepAnnouncements": true
   },
   {
     "id": "iceland-fallback",
@@ -8906,7 +8907,7 @@
     "home": "https://www.afrihost.com/status",
     "format": "status-html",
     "role": "service",
-    "scope": "Outage counts on the public Afrihost list.",
+    "scope": "Public Afrihost outage notices by service and publisher-listed locality. Local notices are not nationwide or address-level availability.",
     "kind": "company",
     "name": "Afrihost service feed",
     "verified": true,
@@ -24803,5 +24804,30 @@
     "sectors": [],
     "licences": [],
     "interval": 30
+  },
+  {
+    "id": "AU:act-esa-service",
+    "url": "https://esa.act.gov.au/feeds/currentincidents.xml",
+    "home": "https://esa.act.gov.au/",
+    "format": "act-response-rss",
+    "role": "service",
+    "scope": "ACT ESA current response incidents, not public warnings or a safety clearance. Routine medical and precise location data are excluded.",
+    "kind": "company",
+    "name": "ACT ESA response incident list",
+    "verified": true,
+    "licence": "CC BY 4.0. Attribute ACT Emergency Services Agency; https://www.esa.act.gov.au/be-emergency-ready/warnings-alerts applies to the Current Incidents feed.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:act-esa"
+    ],
+    "sectors": [],
+    "licences": [
+      "CC BY 4.0. Attribute ACT Emergency Services Agency; https://www.esa.act.gov.au/be-emergency-ready/warnings-alerts applies to the Current Incidents feed.",
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
+    ],
+    "interval": 10,
+    "announcementsOnly": true
   }
 ]
