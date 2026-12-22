@@ -45,6 +45,29 @@ function forecast(mode){
   set("AU:commbank",[source("Synthetic official bank status","bank-status",at,{indicator:"none"}),source("Synthetic bank news","bank-news",at,{kind:"news",role:"fallback",indicator:undefined,matchingNewsPending:true})],{level:0,summary:"Official status has no current problems listed.",use:"yes",reviewPending:true});
   set("GB:national-rail",[source("Synthetic National Rail notices","rail",at,{kind:"company",pageRead:true,url:"https://www.nationalrail.co.uk/service-disruptions/",indicator:undefined,bulletins:[{label:"Synthetic Railway · disruption notice",detail:"Synthetic current route notice",url:"https://www.nationalrail.co.uk/disruptions/synthetic-route/"}]})],{level:-4,summary:"Published railway notices.",use:"unknown",confidence:"Official service page"});
  }
+ if(["hazardsActive","hazardsZero","hazardsExpired"].includes(mode)){
+  const active=mode==="hazardsActive",expired=mode==="hazardsExpired";
+  const checked=expired?new Date(Date.now()-21*60000).toISOString():at;
+  const govPage="https://www.gov.uk/alerts/current-alerts";
+  const stamp="Sent "+at.slice(0,10)+" "+at.slice(11,16)+" UTC";
+  const bullet=(scope,testNotice=false)=>({label:"Emergency phone alert",detail:scope+" · "+stamp+". Synthetic fixture only.",url:govPage,emergencyAlert:{scope,broadcastDate:stamp,testNotice}});
+  const gov=source("GOV.UK Emergency Alerts Service","gov-fixture",checked,{url:govPage,feedUrl:govPage,kind:"company",role:"service",indicator:"advisory",pageRead:true,freshForMinutes:20,bulletins:active||expired?[bullet("London"),bullet("Wales"),bullet("Example Borough")]:[]});
+  set("GB:emergency-alerts",[gov],{level:-3,use:"unknown",summary:active?"Synthetic current phone-alert list.":"Synthetic checked list or expired evidence.",confidence:"Official notices"});
+  const cfsPage="https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/",cfsFeed="https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml";
+  const date=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Adelaide",year:"numeric",month:"2-digit",day:"2-digit"}).format(Date.parse(at));
+  const next=new Date(Date.parse(date+"T00:00:00Z")+86400000).toISOString().slice(0,10);
+  let midnight=Date.parse(next+"T00:00:00Z");
+  const adelaideOffset=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Adelaide",timeZoneName:"longOffset"});
+  for(let i=0;i<2;i++){const offset=adelaideOffset.formatToParts(midnight).find(p=>p.type==="timeZoneName").value.slice(3);midnight=Date.parse(next+"T00:00:00"+offset);}
+  const districts=["Mount Lofty Ranges","Kangaroo Island","Mid North","Yorke Peninsula","Murraylands","Riverland","Upper South East","Lower South East","Flinders","North East Pastoral","Eastern Eyre Peninsula","North West Pastoral","Lower Eyre Peninsula","West Coast"].map(name=>({name,rating:["Yorke Peninsula","Eastern Eyre Peninsula","Lower Eyre Peninsula"].includes(name)?"Catastrophic":"Extreme",ban:true}));
+  const cfs=source("SA CFS fire danger and total fire ban schedule","cfs-fixture",checked,{kind:"company",role:"service",indicator:"advisory",url:cfsPage,feedUrl:cfsFeed,pageRead:true,freshForMinutes:20,cfsSchedule:{localDate:date,localExpiryDate:next,expiresAt:expired?new Date(Date.now()-60000).toISOString():new Date(midnight).toISOString(),issuedAt:checked,districts:active||expired?districts:[]}});
+  set("AU:sa-cfs",[cfs],{level:-3,use:"unknown",summary:"Synthetic dated district schedule.",confidence:"Official notices"});
+  const portal=source("Synthetic Ofgem FIT portal","ofgem-fixture",checked,{kind:"company",role:"service",indicator:active?"advisory":"none",pageRead:true,scope:"Ofgem scheme portal: Feed-in Tariffs",url:"https://www.ofgem.gov.uk/environmental-and-social-schemes/feed-tariffs-fit/electricity-suppliers"});
+  set("GB:ofgem",[portal],{level:active?-3:-1,use:"unknown",summary:"Synthetic named FIT portal notice, not electricity supply.",action:"Check the named scheme only.",confidence:active?"Official scheme portal notices":"Awaiting a check"});
+  const news=source("Synthetic general news","general-news",at,{kind:"news",role:"national",indicator:undefined});
+  const failed=source("Synthetic Thames Water search","water-search",null,{kind:"news",role:"fallback",indicator:undefined,ok:false,readState:"unavailable",attemptedAt:at});
+  set("GB:thames-water",[news,failed],{level:-2,use:"unknown",summary:"Legacy quiet news fixture.",action:"Nothing to do from these reports.",partial:false});
+ }
  if(["pendingClear","staleClear","expiredClear","freshClear","expiredPositive","freshPositive","failedCheck"].includes(mode)){
   const stamp=["expiredClear","expiredPositive"].includes(mode)?new Date(Date.now()-45*60000).toISOString():mode==="failedCheck"?new Date(Date.now()-20*60000).toISOString():at;
   const positive=["expiredPositive","freshPositive"].includes(mode);
@@ -319,6 +342,62 @@ async function verify(browser,viewport){
   console.log("Combined Home + Useful Today fixture browser passed",viewport);
  }finally{await context.close();}
 }
+async function verifyIntegratedSources(browser,viewport){
+ const context=await browser.newContext({viewport,serviceWorkers:"block",reducedMotion:"reduce"});
+ await context.addInitScript(()=>{
+  if(localStorage.getItem("clear-skies.pinned")===null)localStorage.setItem("clear-skies.pinned",JSON.stringify(["GB:emergency-alerts","GB:ofgem","GB:thames-water","AU:sa-cfs"]));
+  if(localStorage.getItem("clear-skies.setup.v1")===null)localStorage.setItem("clear-skies.setup.v1",JSON.stringify({version:1,savedCountries:["GB","ZA","AU"],byCountry:{GB:{region:"LON",interests:[]},AU:{region:"SA",interests:[]},ZA:{region:"WCCT",interests:[]}},skipped:true}));
+ });
+ let mode="hazardsActive";await isolateApi(context,()=>mode);
+ const page=await context.newPage();page.setDefaultTimeout(15000);
+ try{
+  await page.goto(base);const morning=page.locator(".morning-briefing");
+  const main=morning.locator(".briefing-section");
+  await main.getByRole("heading",{name:"Official emergency phone alert · London",exact:true}).waitFor();
+  assert.equal(await main.getByText("Official emergency phone alert · Wales",{exact:true}).count(),0);
+  const others=morning.locator("details.briefing-other").filter({has:page.getByText(/Other United Kingdom reports/)});await openDisclosure(others);
+  await others.getByRole("heading",{name:"Official emergency phone alert · Wales",exact:true}).waitFor();
+  await others.getByRole("heading",{name:"Official emergency phone alert · Example Borough",exact:true}).waitFor();
+  await openDisclosure(main.locator(".briefing-prepare .briefing-first"));
+  await main.getByText("Synthetic named FIT portal notice, not electricity supply.",{exact:true}).waitFor();
+  assert.equal(await main.getByText(/SA CFS fire danger/).count(),0);
+  await page.goto(base+"/#place/GB:thames-water");const water=page.locator("dialog[open]");
+  await water.getByText("No current successful provider-specific source check.",{exact:true}).waitFor();
+  assert.equal(await water.getByText("Nothing to do from these reports.",{exact:true}).count(),0);
+  await page.goto(base+"/#");
+  await page.evaluate(()=>{const pins=JSON.parse(localStorage.getItem("clear-skies.pinned"));localStorage.setItem("clear-skies.pinned",JSON.stringify(pins.filter(id=>id!=="GB:ofgem")));});
+  await page.reload();await main.getByRole("heading",{name:"Official emergency phone alert · London",exact:true}).waitFor();
+  assert.equal(await morning.getByText("Ofgem · named scheme portal notices",{exact:true}).count(),0);
+  const nav=page.getByRole("navigation",{name:"Saved forecast countries"});await nav.getByRole("button",{name:"Australia",exact:true}).click();
+  await main.getByRole("heading",{name:"SA CFS fire danger · 3 Catastrophic, 11 Extreme, 14 fire bans",exact:true}).waitFor();
+  await main.getByText(/This is a preparation schedule, not a live fire warning/).waitFor();
+  const districtDetails=main.locator("details.briefing-source").filter({has:page.getByText("Listed CFS districts (14)",{exact:true})});await openDisclosure(districtDetails);
+  await districtDetails.getByText("Yorke Peninsula · Catastrophic fire danger · Total Fire Ban",{exact:true}).waitFor();
+  assert.equal(await morning.getByText(/Official emergency phone alert · London/).count(),0);
+  await openDisclosure(morning.locator(".briefing-location"));await morning.locator(".briefing-location select").selectOption("VIC");
+  await morning.getByText("No confirmed problem to act on in these checks",{exact:true}).waitFor();
+  assert.equal(await main.getByText(/SA CFS fire danger/).count(),0);
+  const otherAU=morning.locator("details.briefing-other").filter({has:page.getByText(/Other Australia reports/)});await openDisclosure(otherAU);
+  await otherAU.getByText(/SA CFS fire danger · 3 Catastrophic/).waitFor();
+  await nav.getByRole("button",{name:"South Africa",exact:true}).click();assert.equal(await morning.getByText(/SA CFS fire danger|Official emergency phone alert · London/).count(),0);
+  await nav.getByRole("button",{name:"Australia",exact:true}).click();await openDisclosure(morning.locator(".briefing-location"));await morning.locator(".briefing-location select").selectOption("SA");
+  for(const fixture of ["hazardsZero","hazardsExpired"]){
+   // Reestablish current evidence before each negative fixture, so an old
+   // empty result cannot accidentally pass the separate expiry check.
+   mode="hazardsActive";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));
+   await main.getByRole("heading",{name:"SA CFS fire danger · 3 Catastrophic, 11 Extreme, 14 fire bans",exact:true}).waitFor();
+   await nav.getByRole("button",{name:"United Kingdom",exact:true}).click();
+   await main.getByRole("heading",{name:"Official emergency phone alert · London",exact:true}).waitFor();
+   mode=fixture;await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));
+   await morning.getByText("No confirmed problem to act on in these checks",{exact:true}).waitFor();
+   assert.equal(await morning.getByText(/Official emergency phone alert · London/).count(),0);
+   await nav.getByRole("button",{name:"Australia",exact:true}).click();
+   await morning.getByText("No confirmed problem to act on in these checks",{exact:true}).waitFor();
+   assert.equal(await morning.getByText(/SA CFS fire danger/).count(),0);
+  }
+  console.log("Scoped synthetic GOV/CFS/Ofgem and false-calm browser passed",viewport);
+ }finally{await context.close();}
+}
 async function verifyOnboarding(browser,viewport){
  const context=await browser.newContext({viewport,serviceWorkers:"block",reducedMotion:"reduce"});
  const requests=[];await isolateApi(context,()=>"active",requests);
@@ -329,6 +408,12 @@ async function verifyOnboarding(browser,viewport){
   const setup=page.locator(".guided-setup");
   await setup.getByRole("heading",{name:"Make Clear Skies yours"}).waitFor();
   assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await setup.getByRole("button",{name:/Select recommended essentials/}).click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await setup.getByRole("checkbox",{name:/Emergency Alerts \(phone alerts\)/}).waitFor();
+  assert(await setup.getByRole("checkbox",{name:/Emergency Alerts \(phone alerts\)/}).isChecked());
+  await setup.getByText(/does not receive alerts sent to your device/).first().waitFor();
+
   await setup.getByRole("checkbox",{name:"Australia",exact:true}).check();await setup.getByRole("checkbox",{name:"South Africa",exact:true}).check();
   await setup.getByRole("combobox",{name:/Set up and show this country/i}).selectOption("AU");await setup.getByLabel("Australian postcode (optional)").fill("0872");
   for(const region of ["Northern Territory","South Australia","Western Australia"])assert.equal(await setup.getByRole("button",{name:region,exact:true}).count(),1);
@@ -343,6 +428,10 @@ async function verifyOnboarding(browser,viewport){
   if(await morning.locator(".briefing-location").getAttribute("open")===null)await morning.locator(".briefing-location summary").click();await morning.getByRole("combobox",{name:/My state or territory/i}).selectOption("QLD");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   await nav.getByRole("button",{name:"United Kingdom"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
   await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("NW1");await setup.getByRole("button",{name:"London",exact:true}).click();
+  const thames=setup.getByRole("checkbox",{name:/Thames Water/});await thames.waitFor();assert.equal(await thames.isChecked(),false);
+  await setup.getByText(/Possible water supplier in London; supply areas vary/).waitFor();
+  assert.match(await setup.locator("li").filter({has:page.getByRole("checkbox",{name:/Thames Water/})}).textContent(),/News coverage only/);
+
   await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
   await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
@@ -398,7 +487,27 @@ assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
  const skipped=await browser.newContext({viewport,serviceWorkers:"block"});await isolateApi(skipped,()=>"active");
- try{const other=await skipped.newPage();await other.goto(base);await other.locator(".guided-setup").getByRole("button",{name:"Skip for now"}).click();assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.setup.v1")).skipped),true);assert.equal(await other.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);}finally{await skipped.close();}
+ try{
+  const other=await skipped.newPage();await other.goto(base);
+  const guided=other.locator(".guided-setup");
+  await guided.getByRole("button",{name:/Select recommended essentials/}).click();
+  await guided.getByRole("button",{name:"Skip for now"}).click();
+  assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.setup.v1")).skipped),true);
+  assert.equal(await other.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await other.reload();await guided.getByRole("button",{name:"Edit setup"}).click();
+  await guided.getByRole("combobox",{name:/Confirm your region/i}).selectOption("LON");
+  const emergency=guided.getByRole("checkbox",{name:/Emergency Alerts \(phone alerts\)/});
+  assert.equal(await emergency.isChecked(),false);
+  await guided.getByRole("button",{name:/Select recommended essentials/}).click();
+  assert.equal(await emergency.isChecked(),true);
+  assert.equal(await guided.getByRole("checkbox",{name:/Thames Water/}).isChecked(),false);
+  assert.equal(await other.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await guided.getByRole("button",{name:"Save setup and selected places"}).click();
+  const confirmed=await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned")));
+  for(const id of ["GB:emergency-alerts","GB:met-weather","GB:ea-floods","GB:tfl"])assert(confirmed.includes(id),id);
+  assert(!confirmed.includes("GB:thames-water"));assert.equal(confirmed.length,new Set(confirmed).size);
+  await other.reload();assert.deepEqual(await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned"))),confirmed);
+ }finally{await skipped.close();}
  console.log("Fresh install/onboarding fixture browser passed",viewport);
 }
 (async()=>{
@@ -406,6 +515,6 @@ assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
  const server=spawn(process.execPath,[path.join(root,"node_modules/vite/bin/vite.js"),"preview","--host","127.0.0.1","--port","4173","--strictPort"],{cwd:root,stdio:"inherit"});let browser;
  try{
   let ready=false;for(let i=0;i<60;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,500));}assert.ok(ready,"Local built application did not start");
-  browser=await chromium.launch({headless:true,executablePath:process.env.REVIEW_CHROMIUM||undefined});for(const viewport of [{width:1440,height:900},{width:390,height:844}]){await verifyOnboarding(browser,viewport);await verify(browser,viewport);}
+  browser=await chromium.launch({headless:true,executablePath:process.env.REVIEW_CHROMIUM||undefined});for(const viewport of [{width:1440,height:900},{width:390,height:844}]){await verifyOnboarding(browser,viewport);await verify(browser,viewport);await verifyIntegratedSources(browser,viewport);}
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

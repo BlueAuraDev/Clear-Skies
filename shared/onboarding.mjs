@@ -66,49 +66,59 @@ export function postcodeCandidates(country,input,groups={}) {
 // Existing directory IDs, narrowly scoped; recommendation is not a live
 // service check. Region means the authority's geographic remit, never customer.
 const national={
- GB:[["GB:met-weather","UK weather warnings",[]],["GB:royal-mail","UK postal notices",["home","work","family"]]],
- ZA:[["ZA:saws","South African weather notices",[]],["ZA:eskom","National generation and load-shedding information",["home","work","family"]],["ZA:sanral","National roads information",["commute","travel"]]],
- AU:[["AU:bom","Australian weather warnings",[]],["AU:auspost","Australian postal notices",["home","work","family"]],["AU:nema","National emergency management information",["family","travel"]]]
+ GB:[["GB:emergency-alerts","Government emergency phone-alert information; does not receive alerts sent to your device",[]],["GB:met-weather","Met Office weather warnings",[]],["GB:fsa","Food recall notices for England, Wales and Northern Ireland; check the named product",[]],["GB:royal-mail","Postal notices, if you use Royal Mail",["home","work","family"],true]],
+ ZA:[["ZA:ndmc","National disaster management information; not a live local warning feed",[]],["ZA:saws","South African weather warnings and notices",[]],["ZA:gov-za","Government announcements",[]],["ZA:eskom","National generation and load-shedding information, not local electricity supply",[]],["ZA:sanral","National roads information",[]],["ZA:dalrrd","Agriculture department announcements, not a verified food recall feed",[]]],
+ AU:[["AU:bom","Bureau of Meteorology weather and warnings information",[]],["AU:nema","National emergency management information",[]],["AU:emergency-alert","Government phone-alert information; does not receive alerts sent to your device",[]],["AU:fsanz","Published food recalls; check the named product and affected area",[]],["AU:aemo","Electricity-market information, not a household supply check",[]],["AU:auspost","Postal notices, if you use Australia Post",["home","work","family"],true]]
 };
 const regional={
  GB:{
-  LON:[["GB:tfl","London transport",["commute","travel"]],["GB:lfb","London fire service",["home","family"]]],
-  SCT:[["GB:scotrail","ScotRail routes, not all Scottish transport",["commute","travel"]]],
-  NIR:[["GB:nie","Northern Ireland electricity network; check your address",["home","work"]]],
+  LON:[["GB:tfl","London public transport",[]],["GB:lfb","London Fire Brigade information",[]],["GB:thames-water","Possible water supplier in London; supply areas vary. Only add if you use Thames Water",["home","work"],true],["GB:ukpn","Possible local electricity network; check which network covers your address",["home","work"],true]],
+  SCT:[["GB:scot-gov","Scottish Government information",[]],["GB:scotrail","ScotRail routes, not all Scottish transport",[]]],
+  WLS:[["GB:welsh-gov","Welsh Government information",[]]],
+  NIR:[["GB:nidirect","Northern Ireland government information",[]],["GB:nie","Northern Ireland electricity network; only add if it covers your address",["home","work"],true]],
  },
  ZA:{
-  GPJ:[["ZA:city-power","City Power supply area only",["home","work"]],["ZA:johannesburg-water","Johannesburg municipal water information",["home","family"]]],
-  GPT:[["ZA:tshwane-electricity","Tshwane municipal electricity supply area only",["home","work"]]],
-  KZNE:[["ZA:ethekwini-electricity","eThekwini municipal electricity supply area only",["home","work"]]],
-  WCCT:[["ZA:cape-town-electricity","City of Cape Town municipal supply area only",["home","work"]],["ZA:cape-town-water","City of Cape Town water information",["home","family"]]],
+  GPJ:[["ZA:za-council-johannesburg","City of Johannesburg municipal updates",[]],["ZA:city-power","City Power supply area only; add if it covers your address",["home","work"],true],["ZA:johannesburg-water","Johannesburg Water supply area only",["home","family"],true]],
+  GPT:[["ZA:za-council-tshwane","City of Tshwane municipal updates",[]],["ZA:tshwane-electricity","Tshwane municipal electricity supply area only",["home","work"],true]],
+  KZNE:[["ZA:za-council-ethekwini","eThekwini municipal updates",[]],["ZA:ethekwini-electricity","eThekwini municipal electricity supply area only",["home","work"],true]],
+  WCCT:[["ZA:za-council-cape-town","City of Cape Town municipal updates",[]],["ZA:cape-town-electricity","City of Cape Town municipal supply area only",["home","work"],true],["ZA:cape-town-water","City of Cape Town water supply area only",["home","family"],true]],
  },
  AU:{
-  ACT:[["AU:act-esa","ACT Emergency Services Agency",[]],["AU:canberra-transport","Canberra transport",["commute","travel"]]],
-  NSW:[["AU:nsw-ses","NSW storm and flood information",[]],["AU:nsw-rfs","NSW rural fire information",[]],["AU:transport-nsw","NSW transport",["commute","travel"]]],
-  NT:[["AU:power-water-nt","NT utility provider; supply area varies",["home","work"]]],
-  QLD:[["AU:qld-disaster","Queensland disaster information",[]],["AU:qfes","Queensland fire information",[]]],
-  SA:[["AU:sa-cfs","South Australia country fire information",[]],["AU:sa-power-networks","SA electricity network; check your address",["home","work"]]],
-  TAS:[["AU:tas-fire","Tasmania fire information",[]],["AU:taswater","TasWater service area; check your address",["home","family"]]],
-  VIC:[["AU:vic-emergency","Victoria emergency information",[]],["AU:ptv","Victoria public transport; routes and feed coverage vary",["commute","travel"]]],
-  WA:[["AU:dfes-wa","WA emergency information",[]],["AU:main-roads-wa","WA main roads information",["commute","travel"]]]
+  ACT:[["AU:act-esa","ACT emergency service response information, not a warning feed",[]],["AU:act-gov","ACT Government information",[]],["AU:canberra-transport","Canberra transport",[]]],
+  NSW:[["AU:nsw-ses","NSW storm and flood information",[]],["AU:nsw-rfs","NSW rural fire information",[]],["AU:transport-nsw","NSW transport",[]]],
+  NT:[["AU:nt-gov","Northern Territory Government information",[]],["AU:power-water-nt","Possible NT utility provider; supply area varies",["home","work"],true]],
+  QLD:[["AU:qld-disaster","Queensland disaster information",[]],["AU:qfes","Queensland fire information",[]],["AU:qld-traffic","Queensland road information",[]]],
+  SA:[["AU:sa-cfs","South Australia country fire information",[]],["AU:sa-gov","South Australian Government information",[]],["AU:sa-power-networks","Possible electricity network; check your address",["home","work"],true]],
+  TAS:[["AU:tas-fire","Tasmania fire information",[]],["AU:tas-gov","Tasmanian Government information",[]],["AU:taswater","Possible TasWater service area; check your address",["home","family"],true]],
+  VIC:[["AU:vic-emergency","Victoria emergency information",[]],["AU:ptv","Victoria public transport; routes and feed coverage vary",[]]],
+  WA:[["AU:dfes-wa","WA emergency information",[]],["AU:main-roads-wa","WA main roads information",[]]]
  }
 };
 export function recommend(country,region,selectedInterests,places,hidden=[]) {
  if(!COUNTRIES.includes(country))return [];
  const available=new Map(places.filter(p=>p.country===country&&!p.local&&!hidden.includes(p.id)).map(p=>[p.uid||p.id,p]));
  const result=[];
- const add=(items,scope)=>{for(const [id,why,tags] of items??[]){
+ const add=(items,scope)=>{for(const [id,why,tags,optionalProvider=false] of items??[]){
   const p=available.get(id);
   if(!p||result.some(x=>x.id===p.id)||selectedInterests.length&&tags.length&&!tags.some(t=>selectedInterests.includes(t)))continue;
-  result.push({id:p.id,name:p.name,coverage:p.coverage,scope,why});
+  result.push({id:p.id,name:p.name,coverage:p.coverage,scope,why,optionalProvider});
  }};
- add(national[country],"Country-wide listing");
+ add(national[country].filter(([id])=>!(country==="GB"&&region==="SCT"&&id==="GB:fsa")),"Country-wide listing");
+ if(country==="GB"&&!region) {
+  add([["GB:national-rail","Great Britain rail routes, not Northern Ireland",[]],["GB:neso","Great Britain electricity system, not household supply",[]]],"Great Britain");
+  add([["GB:ea-floods","Environment Agency flood warnings in England",[]]],"England");
+ }
  if(country==="GB"&&region&&region!=="NIR"){
-  add([["GB:national-rail","Great Britain rail routes, not Northern Ireland",["commute","travel"]],["GB:neso","Great Britain electricity system, not household supply",["home","work"]]],"Great Britain");
-  if(!["SCT","WLS"].includes(region))add([["GB:ea-floods","Environment Agency flood warnings in England",[]]],"England");
+  add([["GB:national-rail","Great Britain rail routes, not Northern Ireland",[]],["GB:neso","Great Britain electricity system, not household supply",[]]],"Great Britain");
+  if(!["SCT","WLS"].includes(region))add([["GB:ea-floods","Environment Agency flood warnings in England",[]],["GB:national-highways","Strategic roads in England, not local streets",[]]],"England");
  }
  if(Object.hasOwn(regions[country],region))add(regional[country][region],"Regional candidate");
  return result;
+}
+// One-button review selects only information essentials. Suppliers remain
+// individual choices; nothing persists until addConfirmedPins is called on Save.
+export function recommendedEssentialIds(candidates,existing=[]) {
+ return [...new Set(candidates.filter(c=>!c.optionalProvider&&!existing.includes(c.id)).map(c=>c.id))];
 }
 // Optional personal services are country-matched directory listings only, never guessed from postcode or interest.
 export function personalProviderCandidates(country,places,hidden=[]) {

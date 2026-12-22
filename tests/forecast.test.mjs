@@ -48,7 +48,8 @@ test("expanded directory, dated daily summary, per-item cache, news-only ceiling
   };
   const v = await run(db, {}, options);
   assert.equal(v.rows.length, 2);
-  assert.equal(v.daily.quiet, 1);
+  assert.equal(v.daily.quiet, 0);
+  assert.equal(row(v, "tesco").level, -1);
   assert.equal(v.daily.updates, 1);
   assert.equal(row(v, "monzo").level, 1);
   assert.equal(row(v, "monzo").news[0].title, story.title);
