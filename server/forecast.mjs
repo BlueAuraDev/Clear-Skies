@@ -1,5 +1,6 @@
 import { matches } from "./match.mjs";
 import { blank, quiet, describe, commonNotes, banned } from "./public-copy.mjs";
+import { cfsTitle, cfsFeed } from "./cfs-fire-ban.mjs";
 import { historicalFormats } from "./feed.mjs";
 const DAY = 86400000;
 export const londonDay = (ms) =>
@@ -121,6 +122,7 @@ export function snapshot({
               feedUrl: c.source.url,
               ...([
                 "status-html",
+                "cfs-fire-ban",
                 "act-response-rss",
                 ...historicalFormats,
                 "scoped-statuspage",
@@ -160,7 +162,9 @@ export function snapshot({
             }
           : {}),
         checkedAt: c.success ? new Date(c.success).toISOString() : null,
-        attribution: c.source.licence?.includes("TfL")
+        attribution: c.source.format === "cfs-fire-ban" && c.success
+          ? "The Government of South Australia, "+cfsTitle+", sourced on "+new Intl.DateTimeFormat("en-GB",{timeZone:"Australia/Adelaide",day:"numeric",month:"long",year:"numeric"}).format(c.success)+", "+cfsFeed+". CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); selected current-day facts only."
+          : c.source.licence?.includes("TfL")
           ? "Powered by TfL Data"
           : c.source.licence?.includes("Open Government Licence")
             ? "Contains public sector information licensed under the Open Government Licence v3.0."

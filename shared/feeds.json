@@ -15566,6 +15566,30 @@
     "interval": 30
   },
   {
+    "id": "AU:sa-cfs-service",
+    "url": "https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml",
+    "home": "https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/",
+    "format": "cfs-fire-ban",
+    "role": "service",
+    "scope": "Dated current-day CFS district risk ratings and declared total fire bans; not live emergency warnings, not an address or route check.",
+    "kind": "company",
+    "name": "SA CFS fire danger and total fire ban schedule",
+    "verified": true,
+    "licence": "CFS own public product linked at https://cfs.sa.gov.au/warnings-restrictions/warnings/rss-feeds.jsp; CC BY 4.0 per CFS copyright https://www.cfs.sa.gov.au/home/copyright/. Government of South Australia title, sourced date, source URL. No third-party forecasts, images or FBI.",
+    "countries": [
+      "AU"
+    ],
+    "owners": [
+      "AU:sa-cfs"
+    ],
+    "sectors": [],
+    "licences": [
+      "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version.",
+      "CFS own public product linked at https://cfs.sa.gov.au/warnings-restrictions/warnings/rss-feeds.jsp; CC BY 4.0 per CFS copyright https://www.cfs.sa.gov.au/home/copyright/. Government of South Australia title, sourced date, source URL. No third-party forecasts, images or FBI."
+    ],
+    "interval": 10
+  },
+  {
     "id": "AU:sa-cfs-fallback",
     "url": "https://news.google.com/rss/search?q=%22Country%20Fire%20Service%20SA%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
     "home": "https://news.google.com/rss/search?q=%22Country%20Fire%20Service%20SA%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",

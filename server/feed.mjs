@@ -1,5 +1,6 @@
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { z } from "zod";
+import { cfsCurrentBanSchedule } from "./cfs-fire-ban.mjs";
 import { publishedPage } from "./status-pages.mjs";
 
 import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
@@ -167,6 +168,7 @@ export async function readFeed(source, fetcher = fetch) {
   return parseFeed(source, body);
 }
 export function parseFeed(s, body, now = Date.now()) {
+  if (s.format === "cfs-fire-ban") return cfsCurrentBanSchedule(body, now);
   if (s.format === "act-response-rss") return actIncidents(body, now);
   if (publisherPages.has(s.format)) return publisherPage(s, body);
   if (s.format === "catalogue-report") {
