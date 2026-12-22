@@ -29,7 +29,7 @@ test("CFS current day only: exact named district rating and positive declared ba
  assert.ok(!data.bulletins.some(b=>b.label.includes("false")));
  const row=snapshot({now,places:[place],checks:[{source:feed,data,success:now,attempted:now,ok:true}]}).rows[0];
  assert.equal(row.level,-3);assert.equal(row.use,"unknown");
- assert.deepEqual(row.sources[0].bulletins,data.bulletins);assert.equal(row.sources[0].feedUrl,cfsFeed);
+ assert.deepEqual(row.sources[0].bulletins,data.bulletins);assert.deepEqual(row.sources[0].cfsSchedule,data.cfsSchedule);assert.equal(row.sources[0].cfsSchedule.districts.length,14);assert.equal(row.sources[0].feedUrl,cfsFeed);
  assert.match(row.sources[0].attribution,/The Government of South Australia, SA Country Fire Service Fire Danger and Total Fire Ban Information, sourced on 22 December 2026, https:\/\/data.eso.sa.gov.au\/.*CC BY 4.0/);
 });
 test("all district moderate/no ban stays a neutral dated schedule, never all-clear",()=>{
@@ -69,7 +69,7 @@ test("validity is bounded by local midnight; failures, expiry, source state and 
   assert.equal(sourceState(first.rows[0].sources[0],Date.parse(data.validUntil)),"stale");
   const [stale]=await poll(db,[feed],Date.parse(data.validUntil),async()=>{throw Error("not due");},0);assert.equal(stale.ok,false);
   const after=await collect(db,{}, {now:nearMidnight+30*60000,places:[place],feeds:[feed],read:async()=>{throw Error("unavailable");}});
-  assert.notEqual(after.rows[0].level,0);assert.equal(after.rows[0].sources[0].ok,false);assert.ok(!after.rows[0].sources[0].bulletins?.length);
+  assert.notEqual(after.rows[0].level,0);assert.equal(after.rows[0].sources[0].ok,false);assert.ok(!after.rows[0].sources[0].bulletins?.length);assert.equal(after.rows[0].sources[0].cfsSchedule,undefined);
  }finally{db.close();}
  await assert.rejects(()=>readFeed(feed,async()=>new Response("not available",{status:503})),/503/);
 });

@@ -106,3 +106,34 @@ test("London and Cape Town scope uses known publisher remit, never a whole count
  const whole=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:""});
  assert.equal(get(whole,"local").length,2);
 });
+
+test("current official CFS fire bans and ratings form one named-district preparation item, not an active warning",()=>{
+ const p=place("AU:sa-cfs","emergency"), cfsNow=Date.parse("2026-12-22T12:31:57Z"), cfsAt=new Date(cfsNow-60000).toISOString();
+ const page="https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/";
+ const districts=["Mount Lofty Ranges","Kangaroo Island","Mid North","Yorke Peninsula","Murraylands","Riverland","Upper South East","Lower South East","Flinders","North East Pastoral","Eastern Eyre Peninsula","North West Pastoral","Lower Eyre Peninsula","West Coast"].map(name=>({name,rating:["Yorke Peninsula","Eastern Eyre Peninsula","Lower Eyre Peninsula"].includes(name)?"Catastrophic":"Extreme",ban:true}));
+ const schedule={localDate:"2026-12-22",localExpiryDate:"2026-12-23",expiresAt:"2026-12-22T13:30:00Z",issuedAt:"2026-12-22T05:35:11Z",districts};
+ const official={kind:"company",role:"service",name:"SA CFS fire danger and total fire ban schedule",url:page,feedUrl:"https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml",pageRead:true,report:false,indicator:"advisory",freshForMinutes:20,checkedAt:cfsAt,cfsSchedule:schedule};
+ const r=row(p,official,{level:-3,source:official.name,use:"unknown",summary:"CFS published current-day fire danger information",checkedAt:cfsAt});
+ const opt={now:cfsNow,collectedAt:cfsAt,selectedRegion:"SA"};
+ const b=run([p],[r],opt);
+ assert.equal(b.total,1);assert.equal(b.relevantTotal,1);assert.equal(get(b,"national").length,0);assert.equal(get(b,"local")[0].group,"prepare");
+ const item=get(b,"local")[0];assert.equal(item.sourceUrl,page);assert.equal(item.checkedAt,cfsAt);
+ assert.match(item.detail,/2026-12-22.*3 Catastrophic, 11 Extreme, 0 High.*14 districts.*midnight 2026-12-23.*not a live fire warning/);
+ assert.match(item.action,/Only if you are in or travelling through a listed district/);
+ assert.equal(item.fireDistricts.length,14);assert.ok(item.fireDistricts.some(x=>x==="Yorke Peninsula · Catastrophic fire danger · Total Fire Ban"));
+ const other=run([p],[r],{...opt,selectedRegion:"VIC",saved:[p]});assert.equal(other.relevantTotal,0);assert.equal(get(other,"other").length,1);assert.equal(get(other,"other")[0].group,"watch");
+ const noArea=run([p],[r],{...opt,selectedRegion:""});assert.equal(noArea.relevantTotal,0);assert.equal(get(noArea,"other").length,1);
+ assert.equal(run([p],[r],{...opt,country:"GB"}).total,0);assert.equal(run([p],[r],{...opt,country:"ZA"}).total,0);
+ for(const s of [
+  {...official,cfsSchedule:{...schedule,districts:[]}},
+  {...official,cfsSchedule:{...schedule,districts:[{name:"PRIVATE_ADDRESS",rating:"Extreme",ban:true}]}},
+  {...official,cfsSchedule:{...schedule,expiresAt:new Date(cfsNow-1).toISOString()}},
+  {...official,cfsSchedule:{...schedule,localDate:"2026-12-21"}},
+  {...official,cfsSchedule:{...schedule,localExpiryDate:"2026-12-24",expiresAt:"2026-12-23T13:30:00Z"}},
+  {...official,readState:"stale"},{...official,ok:false},
+  {...official,checkedAt:new Date(cfsNow-1200001).toISOString()},
+  {...official,url:"https://example.invalid/"},
+ ])assert.equal(run([p],[{...r,sources:[source(s)]}],opt).total,0);
+ assert.equal(run([p],[r],{...opt,online:false}).total,0);
+ assert.equal(run([p],[r],{...opt,collectedAt:new Date(cfsNow-1200000).toISOString()}).total,0);
+});
