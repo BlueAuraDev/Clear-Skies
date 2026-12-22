@@ -224,11 +224,11 @@ const dest =
       for (let i = 0; i < frames.length; i++) {
         await page.goto(base + "/#replay/" + i);
         const expected = [
-          "Clear in checked services",
-          "Cloudy",
-          "Rain",
-          "Storm",
-          "Worth checking",
+          "Official feeds list no current problems",
+          "Possible issue reported",
+          "Provider-reported service change",
+          "Possible security issue",
+          "Customer data may be affected",
         ][i];
         await page.waitForFunction(
           (text) =>

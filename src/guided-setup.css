@@ -14,3 +14,7 @@
 .setup-countries button[aria-pressed=true],.setup-region[aria-pressed=true]{background:#d1e9ee;color:#185568;font-weight:700}
 .setup-region{margin:.25rem}.setup-note{font-size:.86rem}
 .setup-install{border-top:1px solid #c5d3d9;padding-top:.5rem}.setup-install li{margin:.6rem 0}.setup-install summary{font-weight:600}
+
+.setup-steps input[type=text],.setup-steps input[type=search],.setup-steps select{font:inherit;font-size:1rem;min-height:44px;width:100%;max-width:26rem;margin:.35rem 0;padding:.5rem}
+.guided-setup a{text-decoration:underline;color:#185568}.setup-install{margin:.75rem 0}.setup-skip{margin:.4rem .5rem .5rem 0}.setup-essential-group h3{margin:.65rem 0 .3rem;font-size:1.05rem}.setup-steps fieldset{border-color:#6b8089}
+.setup-selected{list-style:none;padding:0}.setup-selected li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.25rem 0}

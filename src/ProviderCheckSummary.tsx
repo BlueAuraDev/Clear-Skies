@@ -1,0 +1,20 @@
+import type {Place,Row,Source} from "./types";
+import {clockText} from "./types";
+import {primaryEvidenceSources,sourceCheckTimes,sourceResult,sourceType} from "./source-clarity";
+function Check({source,row,now,zone}:{source:Source;row:Row;now:number;zone:string}) {
+ const t=sourceCheckTimes(source);
+ return <li className="provider-check"><strong>{sourceType(source)} · {source.name}</strong><p>{sourceResult(source,row,now)}</p>
+ {t.same && t.lastSuccess ? <p><strong>Last checked successfully:</strong> {clockText(t.lastSuccess,zone,true)}</p> : <>
+ <p><strong>Latest attempt:</strong> {t.latestAttempt?clockText(t.latestAttempt,zone,true)+" · "+t.outcome:"Not recorded"}</p>
+ <p><strong>Last successful check:</strong> {t.lastSuccess?clockText(t.lastSuccess,zone,true):"No successful check recorded"}</p>
+ </>}
+ </li>;
+}
+export function ProviderCheckSummary({row,place,now}:{row:Row;place:Place;now:number}) {
+ const selected=primaryEvidenceSources(row);
+ const official=selected.some(s=>sourceType(s)==="Official service-status feed");
+ return <section className="provider-check-summary" aria-label="Latest source checks"><h3>Latest source checks</h3>
+ {!official && <p><strong>Availability unconfirmed.</strong> No verified official live status feed is connected for this listing.</p>}
+ {selected.length?<ul>{selected.map(s=><Check key={s.name+s.url} source={s} row={row} now={now} zone={place.timezone}/>)}</ul>:<p>No completed source check recorded.</p>}
+ <p>Times above belong to the named source, not the service as a whole. More source details below.</p></section>;
+}

@@ -87,51 +87,16 @@ export function Weather({
   level: number;
   size?: number;
 }) {
-  const cloud = (
-    <path d="M12 33a7.5 7.5 0 0 1-.6-15 10.1 10.1 0 0 1 19.2-1.2A8.2 8.2 0 0 1 34 33Z" />
-  );
-  return (
-    <span
-      className={"weather w" + level}
-      style={{ "--wx": size + "px" } as CSSProperties}
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 48 48"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {level === 0 ? (
-          <g>
-            <circle cx="24" cy="24" r="9" fill="#f9d584" />
-            <path d="M24 5v5m0 28v5M5 24h5m28 0h5M10.5 10.5l3.5 3.5m20 20 3.5 3.5m0-27L34 14M14 34l-3.5 3.5" />
-          </g>
-        ) : level === 4 ? (
-          <>
-            <path
-              d="M5 26a19 19 0 0 1 38 0q-5-5-10 0-4-5-9 0-5-5-10 0-4-5-9 0Z"
-              fill="#e8b4a6"
-            />
-            <path d="M24 6v-3m0 23v12a4 4 0 0 0 8 0" />
-          </>
-        ) : level < 0 ? (
-          <>
-            <circle cx="24" cy="24" r="15" strokeDasharray="3 4" />
-            <path d="M24 14v11l6 3" />
-          </>
-        ) : (
-          <>
-            <g fill={level === 3 ? "#c5c4d7" : "#d4e3e4"}>{cloud}</g>
-            {level === 2 && <path d="m16 37-2 4m11-4-2 4m11-4-2 4" />}
-            {level === 3 && (
-              <path d="m26 27-7 10h6l-2 7 10-12h-7Z" fill="#edd191" />
-            )}
-          </>
-        )}
-      </svg>
-    </span>
-  );
+  // Status shapes complement explicit text labels; never encode urgency only through colour.
+  return <span className={"weather w"+level} style={{"--wx":size+"px"} as CSSProperties}>
+    <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+      {level===0 ? <><circle cx="24" cy="24" r="17"/><path d="m15 24 6 6 12-13"/></> :
+       level===1 ? <><circle cx="24" cy="24" r="17"/><path d="M19 18a5 5 0 1 1 8 4c-2 2-3 3-3 6m0 6h.1"/></> :
+       level===2 ? <><path d="M24 6 43 39H5Z"/><path d="M24 17v10m0 6h.1"/></> :
+       level===3 ? <><path d="M24 5 40 12v13c0 9-8 15-16 18-8-3-16-9-16-18V12Z"/><path d="M24 15v11m0 6h.1"/></> :
+       level===4 ? <><rect x="9" y="20" width="30" height="22" rx="5"/><path d="M15 20v-6a9 9 0 0 1 18 0v6M24 27v6m0 4h.1"/></> :
+       level===-3 ? <><circle cx="24" cy="24" r="17"/><path d="M24 15h.1M24 22v12"/></> :
+       <><circle cx="24" cy="24" r="17" strokeDasharray="3 4"/><path d="M24 13v12l7 4"/></>}
+    </svg>
+  </span>;
 }

@@ -225,9 +225,9 @@ export function morningBriefing(input: BriefingInput) {
     a.provider.localeCompare(b.provider));
   const unique = items.filter((i, n, all) =>
     all.findIndex((x) => x.sourceUrl === i.sourceUrl && x.providerId === i.providerId && x.detail === i.detail) === n);
-  const groupBy = (list: MorningItem[]) => order.map((key) => {
+  const groupBy = (list: MorningItem[], limit=4) => order.map((key) => {
     const all = list.filter((i) => i.group === key);
-    return {key, items: all.slice(0, 4), additional: Math.max(0, all.length - 4)};
+    return {key, items: all.slice(0, limit), additional: Math.max(0, all.length - limit)};
   });
   const scopes = countryRegions[country] ? {
     national: unique.filter(i => i.geography.kind === "national"),
@@ -238,13 +238,15 @@ export function morningBriefing(input: BriefingInput) {
   } : {national:[],local:unique,other:[]};
   const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list), total:list.length}));
   const groups = groupBy(unique);
+  const relevant = unique.filter(i=>scopes.national.includes(i)||scopes.local.includes(i));
+  const relevantGroups=groupBy(relevant,8);
   const pins = saved.filter((p) => p.country === country || p.country === "WW");
   const incomplete = pins.filter((p) => {
     const r = rows.get(p.id);
     // General news or background company information is not verified
     // availability coverage even when a successful read exists.
-    return !r || r.partial || r.level < 0 || !rowFresh(r, now) ||
+    return !fresh || !r || r.partial || r.level < 0 || !rowFresh(r, now) ||
       !r.sources.some((s) => s.kind === "status" && recent(s, now) && s.indicator !== "advisory");
   }).length;
-  return {fresh, groups, sections, total: unique.length, savedCount: pins.length, incomplete};
+  return {fresh, groups, sections, relevantGroups, relevantTotal:relevant.length, total: unique.length, savedCount: pins.length, incomplete};
 }

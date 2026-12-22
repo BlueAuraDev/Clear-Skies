@@ -21,6 +21,7 @@ import { MorningBriefing } from "./MorningBriefing";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { SourceSummary } from "./SourceSummary";
+import { ProviderCheckSummary } from "./ProviderCheckSummary";
 import { sourceResult, sourceStatusLabel, sourceType, sourceState } from "./source-clarity";
 import { SourceTimeline } from "./SourceTimeline";
 import { LocalReports, areas as reportAreas } from "./LocalReports";
@@ -306,7 +307,7 @@ function Detail({
           </p>
         )}
         <p className="detail-lead">{r.summary}</p>
-        <SourceSummary row={r} />
+        <ProviderCheckSummary row={r} place={p} now={now} />
         <p className="checked">
           <Icon name="clock" />
           {r.checkedAt ? reportEvidenceLabel(r) + ": " + clockText(r.checkedAt, p.timezone, true) : "No completed report check"}
@@ -641,6 +642,7 @@ function App() {
     [now, setNow] = useState(Date.now),
     [selected, setSelected] = useState(getCountries),
     [setup, setSetup] = useState(() => loadSetup(getCountries()[0])),
+    [setupNotice, setSetupNotice] = useState(""),
     [homeFilters, setHomeFilters] = useState(emptyDirectoryFilters),
     [area, setArea] = useState("all"),
     [sector, setSector] = useState("all"),
@@ -969,7 +971,8 @@ function App() {
     setPins(nextPins);
     changeCountry(country);
     const stored=putSetup(next);
-    try {localStorage.setItem(pinKey,JSON.stringify(nextPins));return stored;} catch {return false;}
+    if(!setup.skipped)requestAnimationFrame(()=>document.getElementById("briefing-heading")?.focus());
+    try {localStorage.setItem(pinKey,JSON.stringify(nextPins));if(!setup.skipped)setSetupNotice(stored?"Setup saved. Your chosen places are ready.":"Setup applies for this session; the browser could not save all preferences.");return stored;} catch {if(!setup.skipped)setSetupNotice("Setup applies for this session; the browser could not save all preferences.");return false;}
   }
   function changeRegion(region: string) {
     const next=updateConfirmedRegion(setup,selected[0],region);
@@ -977,7 +980,9 @@ function App() {
   }
   function skipSetup() {
     const next={...setup,skipped:true};
-    setSetup(next);putSetup(next);
+    setSetup(next);const stored=putSetup(next);
+    if(!setup.skipped)setSetupNotice(stored?"Setup skipped. Use the forecast or edit setup later.":"Setup skipped for this session; the browser could not save the preference.");
+    if(!setup.skipped)requestAnimationFrame(()=>document.getElementById("briefing-heading")?.focus());
   }
   function drill(code: string, id: string) {
     if (!inlineDirectory) {
@@ -1306,12 +1311,14 @@ function App() {
               )}
               {!example && (
                 <>
+                  {!standalone && !setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} />}
+                  {setupNotice && <p role="status">{setupNotice}</p>}
                   <CountrySwitch active={selected[0]} prefs={setup} change={changeCountry} />
                   <MorningBriefing country={selected[0]} countryName={countries.find(c=>c.code===selected[0])!.name}
                     places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online}
                     confirmedRegion={setup.byCountry[selected[0]]?.region??""} onRegionChange={changeRegion} />
                   {!standalone && <UsefulToday country={selected[0]} compact />}
-                  {!standalone && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} />}
+                  {!standalone && setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} />}
                   <details className="briefing-details" id="home-saved">
                     <summary>My saved services and source checks ({homeSaved.length})</summary>
                   <PersonalForecast
