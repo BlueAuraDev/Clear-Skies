@@ -32,6 +32,11 @@ function forecast(mode){
   set("AU:energex",[source("Synthetic Energex official source","energex",at)],{summary:"Synthetic SE Queensland outage."});
   set("AU:translink",[source("Synthetic TransLink source","translink",at,{kind:"company",indicator:"maintenance"})],{summary:"Synthetic Queensland planned maintenance."});
   set("AU:ptv",[source("Synthetic Victorian rail source","ptv",at,{indicator:"minor"})],{summary:"Synthetic Victorian regional disruption."});
+  set("GB:tfl",[source("Synthetic London publisher","london",at)],{summary:"Synthetic London transport disruption."});
+  set("GB:scotrail",[source("Synthetic Scotland publisher","scotland",at)],{summary:"Synthetic Scotland rail disruption."});
+  set("ZA:cape-town-electricity",[source("Synthetic Cape Town publisher","cape-town",at)],{summary:"Synthetic Cape Town service disruption."});
+  set("ZA:city-power",[source("Synthetic Johannesburg publisher","joburg",at)],{summary:"Synthetic Johannesburg service disruption."});
+  set("AU:nsw-rfs",[source("Synthetic official local map","local-map",at,{kind:"company",indicator:"advisory"})],{level:-3,summary:"NSW RFS lists local notices. Synthetic map-only item.",use:"unknown"});
   const actText="The ACT Emergency Services Agency response incident list was read. It is not a public warning feed or an all-clear; use the official map and alerts for your area.";
   set("AU:act-esa",[source("Synthetic ACT response list","act-response",at,{kind:"company",role:"publisher",indicator:"advisory",freshForMinutes:12,pageRead:true,advisoryText:actText,bulletins:[{label:"ACT response incident · GRASS FIRE",detail:"Synthetic locality · listed "+at+" · not a public warning."}]})],{level:-3,summary:actText,use:"unknown",confidence:"Official local notices"});
   set("GB:fsa",[{...fsaPublisher,checkedAt:at,attemptedAt:at,readState:"read",ok:true,announcements:fsaAnnouncements}],{level:-3,summary:"Official published food recall notices, not service availability.",use:"unknown",confidence:"Official local notices"});
@@ -57,6 +62,74 @@ function useful(country,mode){
 async function isolateApi(context,getMode,requests=[]){
  await context.route("**/api/**",async route=>{const u=new URL(route.request().url());if(u.origin!==base)return route.abort();requests.push(u.pathname+u.search);if(u.pathname==="/api/forecast")return route.fulfill({json:forecast(getMode())});if(u.pathname==="/api/useful-today")return route.fulfill({json:useful(u.searchParams.get("country"),getMode())});return route.fulfill({status:404,json:{}});});
 }
+async function openDisclosure(details) {
+ await details.waitFor({state:"attached"});
+ if(await details.getAttribute("open")===null)await details.locator(":scope > summary").click();
+}
+// Explicit enlarged user text, not a screenshot-only approximation. Keep
+// natural vertical scrolling and verify each label remains within its control.
+async function verifyKeyboardFocus(page,width,scale) {
+ await page.locator("a.skip").focus();
+ const seen=new Set();let emergency=false,telstra=false;
+ for(let i=0;i<90;i++){
+  await page.keyboard.press("Tab");
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const focus=await page.evaluate(()=>{
+   const e=document.activeElement,nav=document.querySelector(".mobile-tabs");
+   if(!e||e===document.body||e.classList.contains("skip"))return null;
+   const box=e.getBoundingClientRect(),bar=nav.getBoundingClientRect(),inNav=nav.contains(e);
+   const top=inNav?bar.top:0,bottom=inNav?bar.bottom:bar.top;
+   const available=bottom-top,visible=Math.max(0,Math.min(box.bottom,bottom)-Math.max(box.top,top));
+   const text=(e.getAttribute("aria-label")||e.textContent||"").trim().slice(0,100);
+   const key=Array.from(document.querySelectorAll("*")).indexOf(e)+"|"+e.tagName+"|"+text;
+   return {key,text,tag:e.tagName,safe:box.width>0&&box.height>0&&visible>0&&(box.height>available?visible>=Math.min(44,available)-2:box.top>=top-2&&box.bottom<=bottom+2),emergency:e.matches('a[href="#emergency"]'),telstra:e.tagName==="SUMMARY"&&/Telstra/i.test(text),box:{top:box.top,bottom:box.bottom},top,bottom,visible};
+  });
+  if(!focus||seen.has(focus.key))break;
+  seen.add(focus.key);
+  assert(focus.safe,"keyboard focus obscured "+width+" at "+scale+" Tab "+i+": "+JSON.stringify(focus));
+  emergency=emergency||focus.emergency;telstra=telstra||focus.telstra;
+ }
+ assert(emergency&&telstra,"Keyboard sequence must reach emergency link and Telstra disclosure at "+width+" / "+scale);
+ // User scrolling remains in their control; the focus handler must not
+ // continuously reposition the document after a wheel gesture.
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.mouse.move(5,150);await page.mouse.wheel(0,450);
+ await page.waitForFunction(()=>window.scrollY>0);
+}
+async function verifyTextScaling(page,viewport){
+ const standard=await page.evaluate(()=>getComputedStyle(document.documentElement).fontSize);
+ const baseSize=parseFloat(standard);
+ for(const width of [390,320])for(const scale of [1,1.25,1.5,2]){
+  await page.setViewportSize({width,height:844});
+  await page.evaluate(size=>{document.documentElement.style.fontSize=size+"px";window.scrollTo(0,0);},baseSize*scale);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const geometry=await page.evaluate(()=>{
+   const rect=e=>e.getBoundingClientRect(), root=document.documentElement;
+   const inside=(inner,outer)=>inner.left>=outer.left-2&&inner.right<=outer.right+2&&inner.top>=outer.top-2&&inner.bottom<=outer.bottom+2;
+   const select=document.querySelector(".forecast-country select"), css=getComputedStyle(select),ctx=document.createElement("canvas").getContext("2d");
+   ctx.font=css.fontWeight+" "+css.fontSize+" "+css.fontFamily;
+   const maxText=Math.max(...Array.from(select.options,o=>ctx.measureText(o.textContent.trim()).width));
+   const available=select.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)-24;
+   const nav=document.querySelector(".mobile-tabs");
+   const labels=[...nav.querySelectorAll(".mobile-tab-label")];
+   const labelRects=labels.map(rect);
+   const overlap=labelRects.some((r,i)=>labelRects.some((s,j)=>j>i&&r.left<s.right-1&&r.right>s.left+1&&r.top<s.bottom-1&&r.bottom>s.top+1));
+   const indicators=[...document.querySelectorAll(".briefing-indicator")];
+   const indicatorOverflow=indicators.some(e=>e.scrollWidth>e.clientWidth+2||!inside(rect(e.querySelector(".briefing-indicator-label")),rect(e)));
+   const navFits=labels.every(e=>inside(rect(e),rect(e.closest("a")))&&e.scrollWidth<=e.clientWidth+2);
+   const reserved=parseFloat(getComputedStyle(document.body).paddingBottom);
+   return {maxText,available,overlap,navFits,indicatorOverflow,reserved,navHeight:rect(nav).height,pageWidth:root.scrollWidth,viewport:innerWidth};
+  });
+  assert(geometry.maxText<=geometry.available+2,"country option text clipped "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(geometry.navFits&&!geometry.overlap,"navigation labels overlap "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(!geometry.indicatorOverflow,"indicator overflow "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(geometry.pageWidth<=geometry.viewport+2,"horizontal page overflow "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(geometry.reserved>=geometry.navHeight-2,"fixed navigation obscures document bottom "+width+" at "+scale+": "+JSON.stringify(geometry));
+  if(scale===1||scale===2)await verifyKeyboardFocus(page,width,scale);
+ }
+ await page.setViewportSize(viewport);await page.evaluate(()=>{document.documentElement.style.fontSize="";window.scrollTo(0,0);});
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+}
 async function verify(browser,viewport){
  const context=await browser.newContext({viewport,serviceWorkers:"block",reducedMotion:"reduce"});
  // Established-user fixture explicitly chooses pins; true first-run/skip are tested separately below.
@@ -69,24 +142,44 @@ async function verify(browser,viewport){
  const page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on("pageerror",e=>errors.push(e.message));
  try{
   await page.goto(base);await page.locator("#home-title").waitFor();await page.locator(".forecast-country select").selectOption("AU");
-  const briefing=page.locator(".morning-briefing"), selector=briefing.getByRole("combobox",{name:/My state or territory/i});
-  await briefing.getByText("What you may need to act on today",{exact:true}).waitFor();await selector.selectOption("QLD");
+  const briefing=page.locator(".morning-briefing"), selector=briefing.locator(".briefing-location select");
+  await briefing.getByText("Today's actions",{exact:true}).waitFor();await selector.selectOption("QLD");
   const local=briefing.locator(".briefing-section").first();
+  assert.equal(await local.locator(".briefing-group > ul > .briefing-item:visible").count(),1);
+  if(viewport.width===390){
+    const urgent=local.locator(".briefing-act .briefing-item h4").first();
+    await urgent.waitFor();await page.evaluate(()=>window.scrollTo(0,0));
+    const box=await urgent.boundingBox();const bottom=await page.locator(".mobile-tabs").boundingBox();
+    assert(box&&bottom&&box.y+box.height<=bottom.y+2,"First urgent headline must fit above bottom navigation at 390px");
+    await verifyTextScaling(page,viewport);
+    const restored=await urgent.boundingBox(),restoredNav=await page.locator(".mobile-tabs").boundingBox();
+    assert(restored&&restoredNav&&restored.y+restored.height<=restoredNav.y+2,"Standard urgent headline must remain visible after scaling");
+  }
+
+  assert.equal(await local.locator(".briefing-prepare .briefing-first").getAttribute("open"),null);
+  await openDisclosure(local.locator(".briefing-prepare .briefing-first"));
+  await openDisclosure(local.locator(".briefing-prepare .briefing-more"));
   await local.getByText("Synthetic nationwide postal disruption.",{exact:true}).waitFor();await local.getByText("Synthetic SE Queensland outage.",{exact:true}).waitFor();
   assert.match(await local.locator(".briefing-item").filter({hasText:"Synthetic nationwide postal disruption."}).locator(".briefing-area").textContent(),/Nationwide impact/);
   assert.match(await local.locator(".briefing-item").filter({hasText:"Synthetic SE Queensland outage."}).locator(".briefing-area").textContent(),/Queensland/);assert.equal(await local.getByText("Synthetic Victorian regional disruption.",{exact:true}).count(),0);
   for(const title of ["Act now","Prepare today","Keep watch"])await local.getByRole("heading",{name:title,exact:true}).waitFor();
-  assert.deepEqual(await local.locator(".briefing-group > h4").allTextContents(),["Act now","Prepare today","Keep watch"]);
-  await local.getByText(/Synthetic official Telstra status lists no current problems/).waitFor();assert.equal(await local.getByRole("link",{name:/Synthetic official Telstra status/}).count(),1);assert.equal(await local.getByText(/Synthetic bank news/).count(),0);
+  assert.deepEqual(await local.locator(".briefing-group:not([hidden]) > h4").allTextContents(),["Act now","Prepare today","Keep watch"]);
+  assert.equal(await local.locator(".briefing-indicators .briefing-indicator").count(),4);
+  assert((await local.locator(".briefing-group > ul > .briefing-item").count())<=3);
+  const mapNotes=briefing.locator("details").filter({has:page.getByText("Local notices and maps (1)",{exact:true})});
+  assert.equal(await mapNotes.getAttribute("open"),null);assert.equal(await local.getByText(/Synthetic map-only item/).count(),0);
+  await mapNotes.locator("summary").click();await mapNotes.getByRole("link",{name:/official notices/}).waitFor();await mapNotes.locator("summary").click();
+  assert.equal(await briefing.locator(".emergency-notice").count(),0);
+  await openDisclosure(local.locator(".briefing-watch .briefing-first"));await local.getByText(/Synthetic official Telstra status lists no current problems/).waitFor();await openDisclosure(local.locator(".briefing-watch .briefing-source"));assert.equal(await local.getByRole("link",{name:/Synthetic official Telstra status/}).count(),1);assert.equal(await local.getByText(/Synthetic bank news/).count(),0);
   await page.reload();await local.getByText("Synthetic SE Queensland outage.",{exact:true}).waitFor();assert.equal(await selector.inputValue(),"QLD");
-  await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.getByText("Synthetic food recall (fixture)",{exact:true}).count(),1);
+  await openDisclosure(page.locator(".useful-home-disclosure"));await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.getByText("Synthetic food recall (fixture)",{exact:true}).count(),1);
   await page.getByRole("link",{name:"All useful updates"}).click();await page.locator("#useful-title").waitFor();await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.locator(".morning-briefing").count(),0);assert.equal(await page.locator(".useful-today").count(),1);
   await page.goto(base+"/#place/AU:commbank");await page.getByText(/Matching independent news is awaiting verification/).waitFor();
   await page.goto(base+"/#");assert.equal(await briefing.locator(".briefing-item").filter({hasText:"ACT response incident"}).count(),0);
   await page.goto(base+"/#place/AU:act-esa");const actDetail=page.locator("dialog[open]");
   await actDetail.getByText(/not a public warning feed or an all-clear/).first().waitFor();await actDetail.getByText(/not a public warning\./).first().waitFor();
-  await page.goto(base+"/#");await page.locator(".forecast-country select").selectOption("GB");await briefing.getByText("Synthetic current route notice",{exact:true}).waitFor();assert.equal(await selector.count(),0);assert.equal(await briefing.getByText("Synthetic SE Queensland outage.",{exact:true}).count(),0);
-  const gbRegion=briefing.getByRole("combobox",{name:/My region/i});await gbRegion.waitFor();assert.equal(await gbRegion.inputValue(),"");
+  await page.goto(base+"/#");await page.locator(".forecast-country select").selectOption("GB");await openDisclosure(briefing.locator(".briefing-prepare .briefing-first"));await briefing.getByText("Synthetic current route notice",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-location select option[value=QLD]").count(),0);assert.equal(await briefing.getByText("Synthetic SE Queensland outage.",{exact:true}).count(),0);
+  const gbRegion=briefing.locator(".briefing-location select");await gbRegion.waitFor({state:"attached"});assert.equal(await gbRegion.inputValue(),"");
   async function checkFsaCards(){
    for(const e of fsaExamples){
     const card=page.locator(".useful-card").filter({has:page.getByRole("heading",{name:e.title,exact:true})});
@@ -97,7 +190,7 @@ async function verify(browser,viewport){
     await card.getByText(new RegExp("Published 17 Dec 2026.*Updated 18 Dec.*"+e.time+" (?:UTC|GMT)")).waitFor();
    }
   }
-  await checkFsaCards();
+  await openDisclosure(page.locator(".useful-home-disclosure"));await checkFsaCards();
   await page.getByRole("link",{name:"All useful updates"}).click();await page.locator("#useful-title").waitFor();
   await checkFsaCards();
   await page.goto(base+"/#place/GB:fsa");
@@ -145,7 +238,7 @@ async function verify(browser,viewport){
   assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),originalPins);
   await page.locator(".forecast-country select").selectOption("AU");assert.equal(await selector.inputValue(),"QLD");
   assert.equal(await page.locator(".transport-references").count(),0);
-  mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No verified actionable report for your selected area and services",{exact:true}).waitFor();await briefing.getByText(/saved services lack a current verified service-status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
+  mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No confirmed problem to act on in these checks",{exact:true}).waitFor();await briefing.getByText(/saved services still need a current status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   mode="stale";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("A current briefing is not available",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   // Regression: only CommBank saved. All three incomplete cases must be
   // visibly neutral even though the API's original row says clear.
@@ -247,23 +340,60 @@ async function verifyOnboarding(browser,viewport){
   let prefs=await getPrefs();assert.deepEqual(new Set(prefs.savedCountries),new Set(["GB","ZA","AU"]));
   assert.equal(prefs.byCountry.AU.region,"NT");assert.equal(await nav.getByRole("button",{name:"Australia"}).getAttribute("aria-pressed"),"true");
   const morning=page.locator(".morning-briefing");
-  await morning.getByRole("combobox",{name:/My state or territory/i}).selectOption("QLD");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
+  if(await morning.locator(".briefing-location").getAttribute("open")===null)await morning.locator(".briefing-location summary").click();await morning.getByRole("combobox",{name:/My state or territory/i}).selectOption("QLD");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   await nav.getByRole("button",{name:"United Kingdom"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
   await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("NW1");await setup.getByRole("button",{name:"London",exact:true}).click();
   await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
+  await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
+  assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Scotland rail disruption.",{exact:true}).count(),0);
+  await morning.locator(".briefing-other > summary").filter({hasText:/Other United Kingdom reports.*urgent/}).waitFor();
+
+  await page.goto(base+"/#places");const browse=page.locator(".browse-page"), countryFilter=browse.getByRole("combobox",{name:"Country or coverage"});
+  await browse.getByText(/Your saved area: London/).waitFor();assert.equal(await countryFilter.inputValue(),"GB");
+  await browse.getByText("Suggested for your country or area",{exact:true}).first().waitFor();
+  assert.equal(await browse.getByRole("option",{name:"Banking",exact:true}).count(),1);
+  await countryFilter.selectOption("AU");await browse.getByText(/Your saved area: Queensland/).waitFor();
+  await countryFilter.selectOption("all");assert.equal(await countryFilter.inputValue(),"all");
+  await browse.getByRole("heading",{name:places.length+" providers",exact:true}).waitFor();
+  await browse.getByRole("combobox",{name:"Sector",exact:true}).selectOption("companies");
+  const allCompanies=places.filter(p=>p.sector==="companies");
+  await browse.getByRole("heading",{name:allCompanies.length+" providers",exact:true}).waitFor();
+  const firstCompany=browse.locator(".browse-results > li").first();
+  const pinSelector=firstCompany.locator(".browse-company-list select");const pinBox=firstCompany.locator(".browse-pin input");
+  assert.equal(await pinSelector.inputValue(),"");assert.equal(await pinBox.isDisabled(),true);
+  const beforePreview=await page.evaluate(()=>localStorage.getItem("clear-skies.pinned"));
+  await pinSelector.selectOption("WW");assert.equal(await pinBox.isEnabled(),true);
+  assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),beforePreview);
+
+  await browse.getByRole("button",{name:"Clear filters"}).click();assert.equal(await countryFilter.inputValue(),"GB");
+  assert.equal((await getPrefs()).byCountry.GB.region,"LON");
+  await page.goto(base+"/#");await morning.waitFor();
+  await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
+  assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Scotland rail disruption.",{exact:true}).count(),0);
+  await morning.locator(".briefing-other > summary").filter({hasText:/Other United Kingdom reports.*urgent/}).waitFor();
+assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
+  await page.goto(base+"/#");await nav.getByRole("button",{name:"United Kingdom"}).waitFor();
+
   await nav.getByRole("button",{name:"South Africa"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
   await setup.getByRole("combobox",{name:/Confirm your region/i}).selectOption("WCCT");await setup.getByRole("checkbox",{name:/City of Cape Town electricity/}).check();
   await setup.getByRole("button",{name:"Save setup and selected places"}).click();await page.reload();
   prefs=await getPrefs();assert.equal(prefs.byCountry.AU.region,"QLD");assert.equal(prefs.byCountry.GB.region,"LON");assert.equal(prefs.byCountry.ZA.region,"WCCT");
+  await page.goto(base+"/#places");await browse.getByText(/Your saved area: .*Cape Town/).waitFor();assert.equal(await countryFilter.inputValue(),"ZA");
+  await browse.getByText("Suggested for your country or area",{exact:true}).first().waitFor();await page.goto(base+"/#");
+  await morning.waitFor();assert.match(await morning.locator(".eyebrow").textContent(),/South Africa.*Cape Town/);
+  await morning.locator(".briefing-section").getByText("Synthetic Cape Town service disruption.",{exact:true}).waitFor();
+  assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Johannesburg service disruption.",{exact:true}).count(),0);
+  await morning.locator(".briefing-other > summary").filter({hasText:/Other South Africa reports.*urgent/}).waitFor();
+
   assert(!JSON.stringify(prefs).includes("0872"));assert(!JSON.stringify(prefs).includes("NW1"));assert(!requests.some(r=>/0872|NW1|postcode/i.test(r)));
   const pins=await page.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned")));
   for(const id of ["AU:bom","AU:commbank","GB:tfl","ZA:cape-town-electricity"])assert(pins.includes(id),id);
   assert.equal(pins.length,4,"Only explicitly selected services should be saved");
-  await nav.getByRole("button",{name:"Australia"}).click();assert.equal(await morning.getByRole("combobox",{name:/My state or territory/i}).inputValue(),"QLD");
+  await nav.getByRole("button",{name:"Australia"}).click();assert.equal(await morning.locator(".briefing-location select").inputValue(),"QLD");
   await morning.getByRole("link",{name:"Emergency contacts and official warnings"}).click();
   const currentCountry=page.locator(".emergency-page").getByRole("combobox").nth(0);assert.equal(await currentCountry.inputValue(),"");assert.equal(await page.locator('.emergency-page a[href^="tel:"]').count(),0);
-  await page.goto(base+"/#");assert.equal(await morning.getByRole("combobox",{name:/My state or territory/i}).inputValue(),"QLD");
+  await page.goto(base+"/#");assert.equal(await morning.locator(".briefing-location select").inputValue(),"QLD");
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"unexpected horizontal overflow");
   assert.deepEqual(errors,[]);
  }finally{await context.close();}

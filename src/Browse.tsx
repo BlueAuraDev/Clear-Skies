@@ -1,3 +1,6 @@
+import { browseSelection, browseListingMatches, browseCompanyLists } from "./browse-selection";
+import type { Setup } from "../shared/onboarding.mjs";
+import { displayCategory } from "./service-directory";
 import { companyMatchesCountries, pinsForLists } from "./company-regions";
 import { listingScope } from "./provider-scope";
 import { useState } from "react";
@@ -35,6 +38,7 @@ export function Browse({
   storedPins,
   togglePin,
   selectedCountries,
+  setup,
   places,
   upcoming,
   rows,
@@ -46,6 +50,7 @@ export function Browse({
   storedPins: string[];
   togglePin: (id: string, lists: string[]) => void;
   selectedCountries: string[];
+  setup: Setup;
   places: Place[];
   upcoming: Place[];
   rows: Map<string, Row>;
@@ -57,13 +62,13 @@ export function Browse({
   const filters = new URLSearchParams(hash.split("?")[1]);
   const query = filters.get("q") || "",
     term = query.trim().toLowerCase();
-  const country = filters.get("country") || "",
+  const selection = browseSelection(filters.get("country"), selectedCountries[0], setup, places);
+  const country = selection.country,
     sector = filters.get("sector") || "",
     level = filters.get("level") || "";
-  const lists = country ? [country] : selectedCountries;
-  const pins = pinsForLists(storedPins, lists);
+  const [companyPinList,setCompanyPinList]=useState<Record<string,string>>({});
   const [limit, setLimit] = useState(pageSize);
-  const filtered = Boolean(query || country || sector || level);
+  const filtered = Boolean(query || filters.has("country") || sector || level);
   const issuers = new Set(
     term ? findCompanies(term).map((c) => "WW:" + c.id) : [],
   );
@@ -71,13 +76,7 @@ export function Browse({
   const matches = places
     .filter(
       (p) =>
-        (p.sector === "companies"
-          ? country === "WW" ||
-            companyMatchesCountries(
-              p.id,
-              country ? [country] : selectedCountries,
-            )
-          : !country || p.country === country) &&
+        browseListingMatches(p,country,companyMatchesCountries) &&
         (!sector || p.sector === sector) &&
         (!level || level === String(rows.get(p.id)?.level)) &&
         (!term ||
@@ -88,7 +87,7 @@ export function Browse({
     )
     .sort(
       (a, b) =>
-        a.name.localeCompare(b.name) || a.country.localeCompare(b.country),
+        Number(selection.essentials.has(b.id)) - Number(selection.essentials.has(a.id)) || a.name.localeCompare(b.name) || a.country.localeCompare(b.country),
     );
   const upcomingMatches = level
     ? []
@@ -118,10 +117,10 @@ export function Browse({
           Browse
         </h1>
         <p>
-          Tick providers to show them in My places on Home. Tap a name to read
-          its report.
+          Save providers to a country or Worldwide list. Tap a name to read its report.
         </p>
       </div>
+        <p className="setup-note">{selection.regionName ? "Your saved area: " + selection.regionName + ". Suggested national and regional essentials appear first; other services are still listed." : "Browse does not change your saved forecast location."}</p>
       <div className="directory-tools browse-filters">
         <label>
           Find a place
@@ -135,12 +134,10 @@ export function Browse({
         <label>
           Country or coverage
           <select
-            value={country}
+            value={selection.value}
             onChange={(e) => update("country", e.target.value)}
           >
-            <option value="">
-              {sector === "companies" ? "Forecast countries" : "All regions"}
-            </option>
+            <option value="all">All countries (browse only)</option>
             {regions.map((r) => (
               <option key={r.code} value={r.code}>
                 {r.name}
@@ -172,7 +169,7 @@ export function Browse({
             {[0, 1, 2, 3, 4, -1, -2, -3, -4].map((l) => (
               <option key={l} value={l}>
                 {l === 0
-                  ? "Checked clear"
+                  ? "Official status lists no current problems"
                   : l === -2
                     ? "No matching news shown"
                     : statusName(l)}
@@ -213,6 +210,13 @@ export function Browse({
         <ul className="browse-results">
           {matches.slice(0, limit).map((p) => {
             const row = rows.get(p.id);
+            const company=p.sector==="companies";
+            const allowedLists=company?browseCompanyLists(p,companyMatchesCountries):[];
+            const explicitList=company && !country ? companyPinList[p.id] : country || p.country;
+            const lists=company ? (explicitList&&allowedLists.includes(explicitList)?[explicitList]:[]) : [p.country];
+            const canPin=!company||lists.length>0;
+            const pinName=regions.find(r=>r.code===lists[0])?.name||"selected list";
+            const pins=pinsForLists(storedPins,lists);
             return (
               <li key={p.id}>
                 <a href={"#place/" + p.id} data-place={p.id}>
@@ -220,8 +224,9 @@ export function Browse({
                     <h3>{p.name}</h3>
                     <p>
                       {regions.find((r) => r.code === p.country)?.name} ·{" "}
-                      {p.category}
+                      {displayCategory(p.category)}
                     </p>
+                    {selection.essentials.has(p.id) && <small>Suggested for your country or area</small>}
                     <small>{listingScope(p)}</small>
                     <SourceSummary row={row} />
                   </div>
@@ -234,14 +239,22 @@ export function Browse({
                     {checked(row?.checkedAt ?? null, now, p.timezone)}
                   </small>
                 </a>
+                {company&&!country&&<label className="browse-company-list">
+                  Choose a list for {p.name}
+                  <select aria-label={"Choose a list for "+p.name} value={explicitList||""} onChange={e=>setCompanyPinList(old=>({...old,[p.id]:e.target.value}))}>
+                    <option value="">Choose a country or Worldwide</option>
+                    {allowedLists.map(code=><option key={code} value={code}>{regions.find(r=>r.code===code)?.name}</option>)}
+                  </select>
+                </label>}
                 <label className="browse-pin">
                   <input
                     type="checkbox"
-                    aria-label={"Show " + p.name + " on Home"}
-                    checked={pins.includes(p.id)}
-                    onChange={() => togglePin(p.id, lists)}
+                    aria-label={"Save " + p.name + " to " + pinName}
+                    checked={canPin&&pins.includes(p.id)}
+                    disabled={!canPin}
+                    onChange={() => {if(canPin)togglePin(p.id, lists);}}
                   />
-                  Show on Home
+                  {canPin?"Save to "+pinName:"Choose a list first"}
                 </label>
               </li>
             );

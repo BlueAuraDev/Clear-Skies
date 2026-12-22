@@ -39,10 +39,13 @@ test("planned notice and reported developing news stay distinct from confirmed u
  assert.equal(get(b,"other")[0].geography.kind,"unknown");
  assert.equal(get(b,"other")[0].relatedSource.name,"Other official");
 });
-test("only actual local notices enter watch, not empty or routine source checks",()=>{
+test("actual local map-only notices remain available outside the actionable briefing",()=>{
  const p=place("AU:nsw-rfs","emergency");
  const advisory=row(p,{kind:"company",indicator:"advisory"},{level:-3,summary:"NSW RFS lists local notices. Check its official map for your area."});
- assert.equal(get(run([p],[advisory],{selectedRegion:"NSW"}),"local")[0].group,"watch");
+ const brief=run([p],[advisory],{selectedRegion:"NSW"});
+ assert.equal(brief.relevantTotal,0);assert.equal(brief.references[0].providerId,p.id);
+ assert.equal(brief.references[0].referenceOnly,true);
+ assert.match(brief.references[0].action,/cannot tell/);
  assert.equal(run([p],[{...advisory,summary:"NSW RFS lists no current notices."}]).total,0);
  assert.equal(run([p],[{...advisory,level:-1,summary:"Pending classified news."}],{saved:[p]}).total,0);
 });
@@ -75,4 +78,31 @@ test("unclassified or retained news is not promoted to Keep watch",()=>{
  const r=row(p,{kind:"news",indicator:undefined},{level:1,reviewPending:true,currentIndependentOutageReport:false,evidence:"https://example.org/report",news:[{source:"Official test source",url:"https://example.org/report"}]});
  assert.equal(run([p],[r],{saved:[p]}).total,0);
  assert.equal(run([p],[{...r,currentIndependentOutageReport:true,news:[]}],{saved:[p]}).total,0);
+});
+
+test("dashboard preserves every actionable report for expansion and counts separate map-only references",()=>{
+ const ps=Array.from({length:12},(_,i)=>place("AU:urgent-"+i,"emergency"));
+ const rs=ps.map(p=>row(p,{impactGeography:{country:"AU",regions:["QLD"]}}));
+ const map=place("AU:nsw-rfs","emergency");
+ const b=run([...ps,map],[...rs,row(map,{kind:"company",indicator:"advisory"},{level:-3,summary:"NSW RFS lists local notices."})]);
+ assert.equal(b.relevantTotal,12);
+ assert.equal(b.relevantGroups[0].items.length,12);
+ assert.equal(b.relevantGroups[0].additional,0);
+ assert.equal(b.references.length,1);
+ assert.deepEqual(new Set(b.relevantGroups[0].items.map(i=>i.providerId)),new Set(ps.map(p=>p.id)));
+});
+
+test("London and Cape Town scope uses known publisher remit, never a whole country or affected address",()=>{
+ const tfl=place("GB:tfl"),scotrail=place("GB:scotrail"),capetown=place("ZA:cape-town-electricity","energy"),joburg=place("ZA:city-power","energy");
+ const gb=run([tfl,scotrail],[row(tfl),row(scotrail)],{country:"GB",selectedRegion:"LON"});
+ assert.deepEqual(get(gb,"local").map(i=>i.providerId),[tfl.id]);
+ assert.deepEqual(get(gb,"other").map(i=>i.providerId),[scotrail.id]);
+ assert.equal(get(gb,"national").length,0);assert.equal(get(gb,"local")[0].geography.basis,"publisher-remit");
+ const za=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:"WCCT"});
+ assert.deepEqual(get(za,"local").map(i=>i.providerId),[capetown.id]);assert.deepEqual(get(za,"other").map(i=>i.providerId),[joburg.id]);
+ assert.equal(get(za,"national").length,0);assert.equal(get(za,"local")[0].geography.basis,"publisher-remit");
+ const wc=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:"WC"});
+ assert.deepEqual(get(wc,"local").map(i=>i.providerId),[capetown.id]);
+ const whole=run([capetown,joburg],[row(capetown),row(joburg)],{country:"ZA",selectedRegion:""});
+ assert.equal(get(whole,"local").length,2);
 });

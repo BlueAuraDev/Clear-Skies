@@ -1,4 +1,5 @@
 import type { Place, Row, Source } from "./types";
+import { regions as setupRegions } from "../shared/onboarding.mjs";
 import { forecastIsCurrent } from "../shared/incidents.mjs";
 
 export type BriefingGroup = "act" | "prepare" | "watch";
@@ -16,7 +17,8 @@ export type MorningItem = {
   checkedAt: string;
   relatedSource?: {name:string; url:string; checkedAt:string};
   priority: number;
-  geography: { kind: "national" | "regional" | "unknown"; regions: string[] };
+  referenceOnly?: boolean;
+  geography: { kind: "national" | "regional" | "unknown"; regions: string[]; basis?: "reported-impact" | "publisher-remit" };
 };
 type BriefingInput = {
   country: string;
@@ -30,12 +32,16 @@ type BriefingInput = {
 };
 type Bulletin = { label: string; detail: string; url?: string };
 export const countryRegions: Record<string, Record<string, string>> = {
+  GB: setupRegions.GB, ZA: setupRegions.ZA,
   AU: {ACT:"Australian Capital Territory", NSW:"New South Wales", NT:"Northern Territory",
     QLD:"Queensland", SA:"South Australia", TAS:"Tasmania", VIC:"Victoria", WA:"Western Australia"},
 };
 // Known first-party jurisdiction, not inferred from the provider's address.
 // A state-specific feed does not imply the entire state is affected.
-const auPublisherAreas: Record<string, string> = {
+const publisherAreas: Record<string, string> = {
+  "GB:tfl":"LON", "GB:lfb":"LON", "GB:scotrail":"SCT", "GB:nie":"NIR",
+  "ZA:city-power":"GPJ", "ZA:johannesburg-water":"GPJ", "ZA:tshwane-electricity":"GPT",
+  "ZA:ethekwini-electricity":"KZNE", "ZA:cape-town-electricity":"WCCT", "ZA:cape-town-water":"WCCT",
   "AU:act-esa":"ACT", "AU:nsw-rfs":"NSW", "AU:nsw-ses":"NSW",
   "AU:dfes-wa":"WA", "AU:qld-disaster":"QLD", "AU:qfes":"QLD",
   "AU:sa-cfs":"SA", "AU:tas-fire":"TAS", "AU:vic-emergency":"VIC",
@@ -47,11 +53,11 @@ function geography(p: Place, source: Source): MorningItem["geography"] {
   // indicate whole-country impact. A nationally scoped feed does not.
   if (official && source.impactGeography?.country === p.country) {
     const g = source.impactGeography;
-    if (g.nationwide === true) return {kind:"national",regions:[]};
+    if (g.nationwide === true) return {kind:"national",regions:[],basis:"reported-impact"};
     const regions = [...new Set(g.regions || [])].filter(r => countryRegions[p.country]?.[r]);
-    if (regions.length) return {kind:"regional", regions};
+    if (regions.length) return {kind:"regional", regions,basis:"reported-impact"};
   }
-  if (official && auPublisherAreas[p.id]) return {kind:"regional",regions:[auPublisherAreas[p.id]]};
+  if (official && publisherAreas[p.id]) return {kind:"regional",regions:[publisherAreas[p.id]],basis:"publisher-remit"};
   return {kind:"unknown",regions:[]};
 }
 const MIN = 60000;
@@ -164,9 +170,10 @@ function itemForRow(p: Place, row: Row, now: number, saved: boolean): MorningIte
       / lists (?:local (?:flood )?notices|service notices|local power-cut records|(?:unplanned|planned)(?: and planned)? outages in progress)\b/i.test(row.summary)) {
     return record(p, source, saved, {
       group: "watch",
-      title: p.name + " · check local notices",
+      referenceOnly: true,
+      title: p.name + " · local notices",
       detail: row.summary,
-      action: "Check the official notices or map for your area before making plans. The forecast does not establish that your address or route is affected.",
+      action: "The publisher lists local notices. We cannot tell from this report whether your address or route is affected.",
       sourceUrl: row.evidence,
       priority: 110 + (saved ? 30 : 0) + (p.sector === "emergency" ? 10 : 0),
     });
@@ -229,17 +236,20 @@ export function morningBriefing(input: BriefingInput) {
     const all = list.filter((i) => i.group === key);
     return {key, items: all.slice(0, limit), additional: Math.max(0, all.length - limit)};
   });
+  const references = unique.filter(i => i.referenceOnly);
+  const actionable = unique.filter(i => !i.referenceOnly);
+  const area = selectedRegion && countryRegions[country]?.[selectedRegion] ? selectedRegion : "";
+  const parentRegion: Record<string,string> = {GPJ:"GP",GPT:"GP",KZNE:"KZN",WCCT:"WC"};
+  const matchingArea = (i: MorningItem) => i.geography.regions.some(r=> r === area || parentRegion[r]===area || parentRegion[area]===r);
   const scopes = countryRegions[country] ? {
-    national: unique.filter(i => i.geography.kind === "national"),
-    local: unique.filter(i => i.geography.kind !== "national" && (i.saved ||
-      (selectedRegion && i.geography.regions.includes(selectedRegion)))),
-    other: unique.filter(i => i.geography.kind !== "national" && !i.saved &&
-      !(selectedRegion && i.geography.regions.includes(selectedRegion))),
-  } : {national:[],local:unique,other:[]};
-  const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list), total:list.length}));
-  const groups = groupBy(unique);
+    national: actionable.filter(i => i.geography.kind === "national"),
+    local: actionable.filter(i => i.geography.kind !== "national" && (i.saved || !area || matchingArea(i))),
+    other: actionable.filter(i => i.geography.kind !== "national" && !i.saved && Boolean(area) && !matchingArea(i)),
+  } : {national:[],local:actionable,other:[]};
+  const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list, list.length), total:list.length}));
+  const groups = groupBy(actionable);
   const relevant = unique.filter(i=>scopes.national.includes(i)||scopes.local.includes(i));
-  const relevantGroups=groupBy(relevant,8);
+  const relevantGroups=groupBy(relevant,relevant.length);
   const pins = saved.filter((p) => p.country === country || p.country === "WW");
   const incomplete = pins.filter((p) => {
     const r = rows.get(p.id);
@@ -248,5 +258,5 @@ export function morningBriefing(input: BriefingInput) {
     return !fresh || !r || r.partial || r.level < 0 || !rowFresh(r, now) ||
       !r.sources.some((s) => s.kind === "status" && recent(s, now) && s.indicator !== "advisory");
   }).length;
-  return {fresh, groups, sections, relevantGroups, relevantTotal:relevant.length, total: unique.length, savedCount: pins.length, incomplete};
+  return {fresh, groups, sections, references, relevantGroups, relevantTotal:relevant.length, total: unique.length, savedCount: pins.length, incomplete};
 }

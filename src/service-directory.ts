@@ -52,11 +52,12 @@ const sectorNames: Record<string, string> = Object.fromEntries(
 );
 Object.assign(sectorNames, {
   banking: "Banking",
-  finance: "Finance & payments",
+  finance: "Banking & payments",
   retail: "Shopping",
   ai: "AI tools",
   delivery: "Post & delivery",
 });
+export function displayCategory(category: string) { return category === "Finance" ? "Banking" : category; }
 export function searchKey(s: string) {
   return s
     .normalize("NFKD")
@@ -84,7 +85,7 @@ export function serviceInfo(p: Place) {
           ? "communications"
           : "health";
   }
-  const category = sectorNames[sector] || p.category;
+  const category = sectorNames[sector] || displayCategory(p.category);
   return {
     name,
     sector,

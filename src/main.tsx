@@ -1,5 +1,5 @@
 import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
-import { isServiceListing } from "./service-directory";
+import { isServiceListing, displayCategory } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import { starterPins } from "./starter-pins";
 import { addConfirmedPins, updateConfirmedRegion, type Setup, type Candidate } from "../shared/onboarding.mjs";
@@ -161,7 +161,7 @@ function Card({
         <Weather level={r.level} />
         <div>
           <span className="type">
-            {p.country} · {p.category}
+            {p.country} · {displayCategory(p.category)}
           </span>
           <h3>{p.name}</h3>
         </div>
@@ -283,7 +283,7 @@ function Detail({
           <Weather level={r.level} size={54} />
           <div>
             <div className="type">
-              {p.country} · {p.category}
+              {p.country} · {displayCategory(p.category)}
             </div>
             <h2 id="dialog-title">{p.name}</h2>
           </div>
@@ -666,6 +666,40 @@ function App() {
     [storedPins, setPins] = useState(getPins),
     [hidden, setHidden] = useState(readHidden),
     [preferenceError, setPreferenceError] = useState("");
+  // The fixed mobile navigation may wrap to more rows at enlarged text sizes.
+  // Reserve its measured height so the final content remains reachable.
+  useEffect(()=>{
+    const nav=document.querySelector<HTMLElement>(".mobile-tabs");
+    if(!nav)return;
+    const update=()=>document.documentElement.style.setProperty("--mobile-nav-height",nav.getBoundingClientRect().height+"px");
+    update();
+    const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(update):null;
+    observer?.observe(nav);
+    // Some browsers do not fully honour scroll-padding when advancing keyboard
+    // focus. After native scrolling settles, reveal only an obscured focused
+    // control. Never change focus or keep scrolling after a pointer scroll.
+    let pendingFrame=0;
+    const reveal=(event:FocusEvent)=>{
+      const target=event.target;
+      if(!(target instanceof HTMLElement)||nav.contains(target)||target.closest("dialog[open]"))return;
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame=requestAnimationFrame(()=>{
+        if(document.activeElement!==target||!target.matches(":focus-visible"))return;
+        const bar=nav.getBoundingClientRect();
+        if(bar.height<=0||getComputedStyle(nav).position!=="fixed")return;
+        const top=8,bottom=bar.top-8,box=target.getBoundingClientRect();
+        if(bottom<=top||box.width<=0||box.height<=0)return;
+        // Align an oversized control by its start; otherwise reveal it fully.
+        if(box.height>bottom-top){
+          if(box.top<top||box.top>=bottom)window.scrollBy({top:box.top-top,behavior:"instant"});
+        }else if(box.bottom>bottom)window.scrollBy({top:box.bottom-bottom,behavior:"instant"});
+        else if(box.top<top)window.scrollBy({top:box.top-top,behavior:"instant"});
+      });
+    };
+    document.addEventListener("focusin",reveal);
+    window.addEventListener("resize",update);
+    return ()=>{cancelAnimationFrame(pendingFrame);document.removeEventListener("focusin",reveal);observer?.disconnect();window.removeEventListener("resize",update);document.documentElement.style.removeProperty("--mobile-nav-height");};
+  },[]);
   const dialog = useRef<HTMLDialogElement>(null),
     opener = useRef<HTMLElement | null>(null),
     detailOrigin = useRef("");
@@ -1206,6 +1240,7 @@ function App() {
             storedPins={storedPins}
             togglePin={toggle}
             selectedCountries={selected}
+            setup={setup}
             upcoming={localPlaces}
             places={visible}
             rows={byId}
@@ -1266,7 +1301,7 @@ function App() {
         ) : (
           <>
             <div className="forecast-board">
-              <section className="atlas-title">
+              <section className={"atlas-title"+(!example&&!standalone&&setup.skipped?" daily-dashboard-title":"")}>
                 <div>
                   <p className="dateline">
                     {example
@@ -1360,6 +1395,8 @@ function App() {
                   )}
                 </>
               )}
+              <details className="briefing-details" open={example || standalone || undefined}>
+                <summary>Country overview and all sector checks</summary>
               <div className="country-summaries">
                 {countries
                   .filter((c) => selected.includes(c.code))
@@ -1401,6 +1438,7 @@ function App() {
                     );
                   })}
               </div>
+              </details>
             </div>
             <span className="sr-only" role="status" aria-live="polite">
               Forecast updated {view.at}.{" "}
@@ -1599,7 +1637,7 @@ function App() {
             }
           >
             <Icon name={icon} size={21} />
-            {label}
+            <span className="mobile-tab-label">{label}</span>
           </a>
         ))}
       </nav>

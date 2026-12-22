@@ -1,3 +1,4 @@
+import { displayCategory } from "./service-directory";
 import {useState,useEffect} from "react";
 import {COUNTRIES,countryNames,regions,interests,storageKey,readSetup,initialSetup,saveSetup,postcodeCandidates,recommend,personalProviderCandidates,type Setup,type Candidate} from "../shared/onboarding.mjs";
 import postalAreas from "../shared/au-postal-areas.json";
@@ -115,7 +116,7 @@ export function GuidedSetup({active,prefs,allPlaces,hidden,pins,onSave,onSkip,fu
     {!personalQuery.trim()&&!personalType?<p>Choose a service type or search by name to see available providers.</p>:<>
      {personalResults.length?<ul className="setup-suggestions">{personalResults.map(c=><li key={c.id}><label className="setup-check">
        <input type="checkbox" checked={pins.includes(c.id)||personalChosen.includes(c.id)} disabled={pins.includes(c.id)} onChange={e=>togglePersonal(c.id,e.target.checked)}/>
-       <span><strong>{c.name}</strong>{pins.includes(c.id)?" · Already in My places":""}<small>{c.category} · {c.coverage}</small></span>
+       <span><strong>{c.name}</strong>{pins.includes(c.id)?" · Already in My places":""}<small>{displayCategory(c.category)} · {c.coverage}</small></span>
       </label></li>)}</ul>:<p>No matching providers in this country's directory.</p>}
      {filteredPersonal.length>12&&<p>Showing 12 of {filteredPersonal.length}; narrow your search to find another provider.</p>}
     </>}

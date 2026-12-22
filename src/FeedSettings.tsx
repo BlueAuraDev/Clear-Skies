@@ -1,3 +1,4 @@
+import { displayCategory } from "./service-directory";
 import {
   companyMatchesCountries,
   companyLists,
@@ -109,7 +110,7 @@ export function FeedSettings({
         )}
         <small>
           {regions[p.country as keyof typeof regions] || p.country} ·{" "}
-          {p.category}
+          {displayCategory(p.category)}
         </small>
         <small>{listingScope(p)}</small>
       </div>
