@@ -675,8 +675,30 @@ function App() {
     update();
     const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(update):null;
     observer?.observe(nav);
+    // Some browsers do not fully honour scroll-padding when advancing keyboard
+    // focus. After native scrolling settles, reveal only an obscured focused
+    // control. Never change focus or keep scrolling after a pointer scroll.
+    let pendingFrame=0;
+    const reveal=(event:FocusEvent)=>{
+      const target=event.target;
+      if(!(target instanceof HTMLElement)||nav.contains(target)||target.closest("dialog[open]"))return;
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame=requestAnimationFrame(()=>{
+        if(document.activeElement!==target||!target.matches(":focus-visible"))return;
+        const bar=nav.getBoundingClientRect();
+        if(bar.height<=0||getComputedStyle(nav).position!=="fixed")return;
+        const top=8,bottom=bar.top-8,box=target.getBoundingClientRect();
+        if(bottom<=top||box.width<=0||box.height<=0)return;
+        // Align an oversized control by its start; otherwise reveal it fully.
+        if(box.height>bottom-top){
+          if(box.top<top||box.top>=bottom)window.scrollBy({top:box.top-top,behavior:"instant"});
+        }else if(box.bottom>bottom)window.scrollBy({top:box.bottom-bottom,behavior:"instant"});
+        else if(box.top<top)window.scrollBy({top:box.top-top,behavior:"instant"});
+      });
+    };
+    document.addEventListener("focusin",reveal);
     window.addEventListener("resize",update);
-    return ()=>{observer?.disconnect();window.removeEventListener("resize",update);document.documentElement.style.removeProperty("--mobile-nav-height");};
+    return ()=>{cancelAnimationFrame(pendingFrame);document.removeEventListener("focusin",reveal);observer?.disconnect();window.removeEventListener("resize",update);document.documentElement.style.removeProperty("--mobile-nav-height");};
   },[]);
   const dialog = useRef<HTMLDialogElement>(null),
     opener = useRef<HTMLElement | null>(null),

@@ -1898,3 +1898,9 @@ dialog:has(.provider-sheet) {
   .mobile-tab-label {display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .mobile-tabs a svg {flex-shrink:0}
 }
+/* Native scroll-to-focus and anchor navigation must also keep clear of the
+   measured fixed bottom bar, including at enlarged text sizes. */
+@media(max-width:760px) {
+  html {scroll-padding-block-end:calc(var(--mobile-nav-height,4.25rem) + .5rem);scroll-padding-block-start:.5rem}
+  :focus-visible {scroll-margin-block:.35rem}
+}

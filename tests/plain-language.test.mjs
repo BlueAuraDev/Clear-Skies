@@ -63,6 +63,9 @@ test("mobile controls reflow enlarged text and reserve fixed navigation height w
  assert.match(css,/grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,9rem\),1fr\)\)/);
  assert.match(css,/grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,10\.5rem\),1fr\)\)/);
  assert.match(css,/padding-bottom:var\(--mobile-nav-height/);
+ assert.match(css,/scroll-padding-block-end:calc\(var\(--mobile-nav-height/);
+ assert.match(main,/addEventListener\("focusin",reveal\)/);
+ assert.match(main,/document.activeElement!==target/);
  assert.match(main,/ResizeObserver\(update\)/);
  assert.match(main,/className="mobile-tab-label"/);
  assert.match(dashboard,/className="briefing-indicator-label"/);

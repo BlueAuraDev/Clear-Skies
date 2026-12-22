@@ -68,10 +68,38 @@ async function openDisclosure(details) {
 }
 // Explicit enlarged user text, not a screenshot-only approximation. Keep
 // natural vertical scrolling and verify each label remains within its control.
+async function verifyKeyboardFocus(page,width,scale) {
+ await page.locator("a.skip").focus();
+ const seen=new Set();let emergency=false,telstra=false;
+ for(let i=0;i<90;i++){
+  await page.keyboard.press("Tab");
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const focus=await page.evaluate(()=>{
+   const e=document.activeElement,nav=document.querySelector(".mobile-tabs");
+   if(!e||e===document.body||e.classList.contains("skip"))return null;
+   const box=e.getBoundingClientRect(),bar=nav.getBoundingClientRect(),inNav=nav.contains(e);
+   const top=inNav?bar.top:0,bottom=inNav?bar.bottom:bar.top;
+   const available=bottom-top,visible=Math.max(0,Math.min(box.bottom,bottom)-Math.max(box.top,top));
+   const text=(e.getAttribute("aria-label")||e.textContent||"").trim().slice(0,100);
+   const key=Array.from(document.querySelectorAll("*")).indexOf(e)+"|"+e.tagName+"|"+text;
+   return {key,text,tag:e.tagName,safe:box.width>0&&box.height>0&&visible>0&&(box.height>available?visible>=Math.min(44,available)-2:box.top>=top-2&&box.bottom<=bottom+2),emergency:e.matches('a[href="#emergency"]'),telstra:e.tagName==="SUMMARY"&&/Telstra/i.test(text),box:{top:box.top,bottom:box.bottom},top,bottom,visible};
+  });
+  if(!focus||seen.has(focus.key))break;
+  seen.add(focus.key);
+  assert(focus.safe,"keyboard focus obscured "+width+" at "+scale+" Tab "+i+": "+JSON.stringify(focus));
+  emergency=emergency||focus.emergency;telstra=telstra||focus.telstra;
+ }
+ assert(emergency&&telstra,"Keyboard sequence must reach emergency link and Telstra disclosure at "+width+" / "+scale);
+ // User scrolling remains in their control; the focus handler must not
+ // continuously reposition the document after a wheel gesture.
+ await page.evaluate(()=>window.scrollTo(0,0));
+ await page.mouse.move(5,150);await page.mouse.wheel(0,450);
+ await page.waitForFunction(()=>window.scrollY>0);
+}
 async function verifyTextScaling(page,viewport){
  const standard=await page.evaluate(()=>getComputedStyle(document.documentElement).fontSize);
  const baseSize=parseFloat(standard);
- for(const width of [390,320])for(const scale of [1.25,1.5,2]){
+ for(const width of [390,320])for(const scale of [1,1.25,1.5,2]){
   await page.setViewportSize({width,height:844});
   await page.evaluate(size=>{document.documentElement.style.fontSize=size+"px";window.scrollTo(0,0);},baseSize*scale);
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -97,6 +125,7 @@ async function verifyTextScaling(page,viewport){
   assert(!geometry.indicatorOverflow,"indicator overflow "+width+" at "+scale+": "+JSON.stringify(geometry));
   assert(geometry.pageWidth<=geometry.viewport+2,"horizontal page overflow "+width+" at "+scale+": "+JSON.stringify(geometry));
   assert(geometry.reserved>=geometry.navHeight-2,"fixed navigation obscures document bottom "+width+" at "+scale+": "+JSON.stringify(geometry));
+  if(scale===1||scale===2)await verifyKeyboardFocus(page,width,scale);
  }
  await page.setViewportSize(viewport);await page.evaluate(()=>{document.documentElement.style.fontSize="";window.scrollTo(0,0);});
  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
