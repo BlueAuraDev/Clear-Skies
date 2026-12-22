@@ -47,7 +47,7 @@ test("watchdog rechecks the API when a collection rolls over during browser rend
   const title = { waitFor: async () => {} };
   const status = {
     filter: () => status,
-    textContent: async () => "Forecast updated " + current + ". 0 places",
+    textContent: async () => "  Forecast updated  " + current + " .  0 places",
   };
   const label = { waitFor: async () => {}, textContent: async () => "SERVICE FORECAST · PUBLIC BETA" };
   const page = {
