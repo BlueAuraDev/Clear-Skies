@@ -255,6 +255,12 @@ async function verifyOnboarding(browser,viewport){
   const setup=page.locator(".guided-setup");
   await setup.getByRole("heading",{name:"Make Clear Skies yours"}).waitFor();
   assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await setup.getByRole("button",{name:/Select recommended essentials/}).click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await setup.getByRole("checkbox",{name:/Emergency Alerts \(phone alerts\)/}).waitFor();
+  assert(await setup.getByRole("checkbox",{name:/Emergency Alerts \(phone alerts\)/}).isChecked());
+  await setup.getByText(/does not receive alerts sent to your device/).first().waitFor();
+
   await setup.getByRole("checkbox",{name:"Australia",exact:true}).check();await setup.getByRole("checkbox",{name:"South Africa",exact:true}).check();
   await setup.getByRole("combobox",{name:/Set up and show this country/i}).selectOption("AU");await setup.getByLabel("Australian postcode (optional)").fill("0872");
   for(const region of ["Northern Territory","South Australia","Western Australia"])assert.equal(await setup.getByRole("button",{name:region,exact:true}).count(),1);
@@ -269,6 +275,10 @@ async function verifyOnboarding(browser,viewport){
   if(await morning.locator(".briefing-location").getAttribute("open")===null)await morning.locator(".briefing-location summary").click();await morning.getByRole("combobox",{name:/My state or territory/i}).selectOption("QLD");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   await nav.getByRole("button",{name:"United Kingdom"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
   await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("NW1");await setup.getByRole("button",{name:"London",exact:true}).click();
+  const thames=setup.getByRole("checkbox",{name:/Thames Water/});await thames.waitFor();assert.equal(await thames.isChecked(),false);
+  await setup.getByText(/Possible water supplier in London; supply areas vary/).waitFor();
+  assert.match(await setup.locator("li").filter({has:thames}).textContent(),/News coverage only/);
+
   await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
   assert.equal((await getPrefs()).byCountry.GB.region,"LON");
   await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
@@ -282,11 +292,7 @@ async function verifyOnboarding(browser,viewport){
   await countryFilter.selectOption("AU");await browse.getByText(/Your saved area: Queensland/).waitFor();
   await countryFilter.selectOption("all");assert.equal(await countryFilter.inputValue(),"all");
   await browse.getByRole("button",{name:"Clear filters"}).click();assert.equal(await countryFilter.inputValue(),"GB");
-  assert.equal((await getPrefs()).byCountry.GB.region,"LON");
-  await morning.locator(".briefing-section").getByText("Synthetic London transport disruption.",{exact:true}).waitFor();
-  assert.equal(await morning.locator(".briefing-section").getByText("Synthetic Scotland rail disruption.",{exact:true}).count(),0);
-  await morning.locator(".briefing-other > summary").filter({hasText:/Other United Kingdom reports.*urgent/}).waitFor();
-assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
+  assert.equal((await getPrefs()).byCountry.GB.region,"LON");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   await page.goto(base+"/#");await nav.getByRole("button",{name:"United Kingdom"}).waitFor();
 
   await nav.getByRole("button",{name:"South Africa"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
@@ -312,7 +318,27 @@ assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
   assert.deepEqual(errors,[]);
  }finally{await context.close();}
  const skipped=await browser.newContext({viewport,serviceWorkers:"block"});await isolateApi(skipped,()=>"active");
- try{const other=await skipped.newPage();await other.goto(base);await other.locator(".guided-setup").getByRole("button",{name:"Skip for now"}).click();assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.setup.v1")).skipped),true);assert.equal(await other.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);}finally{await skipped.close();}
+ try{
+  const other=await skipped.newPage();await other.goto(base);
+  const guided=other.locator(".guided-setup");
+  await guided.getByRole("button",{name:/Select recommended essentials/}).click();
+  await guided.getByRole("button",{name:"Skip for now"}).click();
+  assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.setup.v1")).skipped),true);
+  assert.equal(await other.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await other.reload();await guided.getByRole("button",{name:"Edit setup"}).click();
+  await guided.getByRole("combobox",{name:/Confirm your region/i}).selectOption("LON");
+  const emergency=guided.getByRole("checkbox",{name:/Emergency Alerts \(phone alerts\)/});
+  assert.equal(await emergency.isChecked(),false);
+  await guided.getByRole("button",{name:/Select recommended essentials/}).click();
+  assert.equal(await emergency.isChecked(),true);
+  assert.equal(await guided.getByRole("checkbox",{name:/Thames Water/}).isChecked(),false);
+  assert.equal(await other.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await guided.getByRole("button",{name:"Save setup and selected places"}).click();
+  const confirmed=await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned")));
+  for(const id of ["GB:emergency-alerts","GB:met-weather","GB:ea-floods","GB:tfl"])assert(confirmed.includes(id),id);
+  assert(!confirmed.includes("GB:thames-water"));assert.equal(confirmed.length,new Set(confirmed).size);
+  await other.reload();assert.deepEqual(await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned"))),confirmed);
+ }finally{await skipped.close();}
  console.log("Fresh install/onboarding fixture browser passed",viewport);
 }
 (async()=>{
