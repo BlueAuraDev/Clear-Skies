@@ -66,7 +66,12 @@ export function snapshot({
         role: c.source.role,
         ok: c.ok,
         attemptedAt: c.attempted ? new Date(c.attempted).toISOString() : null,
-        freshForMinutes: Math.max(3 * (c.source.interval || 0), 40),
+        // A publisher's explicit response-list expiry can be shorter than
+        // ordinary poll freshness. Clients must not present a cached read as
+        // current past this time even if no new forecast has arrived yet.
+        freshForMinutes: c.data.validUntil && c.success && Number.isFinite(Date.parse(c.data.validUntil))
+          ? Math.max(0, Math.min(Math.max(3 * (c.source.interval || 0), 40), (Date.parse(c.data.validUntil) - c.success - 1) / 60000))
+          : Math.max(3 * (c.source.interval || 0), 40),
         readState: c.ok
           ? "read"
           : c.lastAttemptOk === true
@@ -105,6 +110,7 @@ export function snapshot({
               feedUrl: c.source.url,
               ...([
                 "status-html",
+                "act-response-rss",
                 ...historicalFormats,
                 "scoped-statuspage",
                 "adyen-incidents",

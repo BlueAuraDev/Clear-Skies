@@ -1,8 +1,10 @@
 // Run after pnpm build with an already available Playwright/Chrome.
 // Built app, isolated synthetic API, no requests to production.
+// Composite next release review: #11 safety, new install/setup, Help, emergency and sources.
 const {chromium}=require("playwright"), assert=require("node:assert/strict"), {spawn}=require("node:child_process"), path=require("node:path");
 const root=path.resolve(__dirname,".."), base="http://127.0.0.1:4173", places=require("../shared/places.json").filter(p=>!p.local);
 const now=()=>new Date().toISOString(), link=id=>"https://example.invalid/"+id;
+const fsaTitle="Synthetic FSA official food recall (fixture)", fsaUrl="https://alerts.food.gov.uk/news-alerts/alert/FSA-AA-TEST-2026";
 const source=(name,id,at,extra={})=>({name,url:link(id),kind:"status",role:"service",ok:true,checkedAt:at,attemptedAt:at,readState:"read",indicator:"major",...extra});
 function forecast(mode){
  const at=mode==="stale"?new Date(Date.now()-3600000).toISOString():mode==="staleClear"?new Date(Date.now()-25*60000).toISOString():["expiredClear","expiredPositive"].includes(mode)?new Date(Date.now()-8*60000).toISOString():now();
@@ -13,6 +15,9 @@ function forecast(mode){
   set("AU:energex",[source("Synthetic Energex official source","energex",at)],{summary:"Synthetic SE Queensland outage."});
   set("AU:translink",[source("Synthetic TransLink source","translink",at,{kind:"company",indicator:"maintenance"})],{summary:"Synthetic Queensland planned maintenance."});
   set("AU:ptv",[source("Synthetic Victorian rail source","ptv",at,{indicator:"minor"})],{summary:"Synthetic Victorian regional disruption."});
+  const actText="The ACT Emergency Services Agency response incident list was read. It is not a public warning feed or an all-clear; use the official map and alerts for your area.";
+  set("AU:act-esa",[source("Synthetic ACT response list","act-response",at,{kind:"company",role:"publisher",indicator:"advisory",freshForMinutes:12,pageRead:true,advisoryText:actText,bulletins:[{label:"ACT response incident · GRASS FIRE",detail:"Synthetic locality · listed "+at+" · not a public warning."}]})],{level:-3,summary:actText,use:"unknown",confidence:"Official local notices"});
+  set("GB:fsa",[source("Synthetic FSA official notices","fsa",at,{kind:"company",role:"publisher",indicator:"advisory",announcements:[{title:fsaTitle,url:fsaUrl,date:at}],scope:"England, Wales and Northern Ireland; Scotland has separate authority."})],{level:-3,summary:"Official published food recall notices, not service availability.",use:"unknown",confidence:"Official local notices"});
   const article=link("telstra-report");
   set("AU:telstra",[source("Synthetic independent news","telstra-news",at,{kind:"news",role:"fallback",indicator:undefined}),source("Synthetic official Telstra status","telstra-status",at,{indicator:"none"})],{level:1,summary:"Synthetic possible report.",use:"unknown",currentIndependentOutageReport:true,news:[{source:"Synthetic independent news",title:"Synthetic classified report",url:article,date:at}],evidence:article});
   set("AU:commbank",[source("Synthetic official bank status","bank-status",at,{indicator:"none"}),source("Synthetic bank news","bank-news",at,{kind:"news",role:"fallback",indicator:undefined,matchingNewsPending:true})],{level:0,summary:"Official status has no current problems listed.",use:"yes",reviewPending:true});
@@ -28,13 +33,22 @@ function forecast(mode){
 }
 function useful(country,mode){
  const at=now();
+ if(mode==="active"&&country==="GB")return {version:1,country,checkedAt:at,cards:[{category:"food",id:"fsa-synthetic",title:fsaTitle,kind:"Food recall",scope:"England, Wales and Northern Ireland",collected:at,published:at.slice(0,10),action:"Check the named product and official notice.",source:"fsa-synthetic",url:fsaUrl}],sources:[{id:"fsa-synthetic",name:"Synthetic FSA official notices",url:"https://alerts.food.gov.uk/",scope:"England, Wales and Northern Ireland",license:"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",attribution:"Synthetic fixture, not current advice",state:"checked",checkedAt:at}],references:[]};
  if(country!=="AU"||mode!=="active")return {version:1,country,checkedAt:at,cards:[],sources:[],references:[]};
  return {version:1,country,checkedAt:at,cards:[{category:"food",id:"synthetic-recall",title:"Synthetic food recall (fixture)",kind:"Food recall",scope:"Queensland and NSW only",collected:at,published:at.slice(0,10),action:"Check the named product and official notice.",source:"synthetic-source",url:link("synthetic-recall")}],sources:[{id:"synthetic-source",name:"Synthetic food publisher",url:link("food-source"),scope:"Australia recalls, affected locations vary",license:link("licence"),attribution:"Synthetic fixture, not current advice",state:"checked",checkedAt:at}],references:[]};
 }
+async function isolateApi(context,getMode,requests=[]){
+ await context.route("**/api/**",async route=>{const u=new URL(route.request().url());if(u.origin!==base)return route.abort();requests.push(u.pathname+u.search);if(u.pathname==="/api/forecast")return route.fulfill({json:forecast(getMode())});if(u.pathname==="/api/useful-today")return route.fulfill({json:useful(u.searchParams.get("country"),getMode())});return route.fulfill({status:404,json:{}});});
+}
 async function verify(browser,viewport){
  const context=await browser.newContext({viewport,serviceWorkers:"block",reducedMotion:"reduce"});
+ // Established-user fixture explicitly chooses pins; true first-run/skip are tested separately below.
+ await context.addInitScript(()=>{
+  if(localStorage.getItem("clear-skies.pinned")===null)localStorage.setItem("clear-skies.pinned",JSON.stringify(["AU:telstra","AU:commbank"]));
+  if(localStorage.getItem("clear-skies.setup.v1")===null)localStorage.setItem("clear-skies.setup.v1",JSON.stringify({version:1,savedCountries:["GB","ZA","AU"],byCountry:{},skipped:true}));
+ });
  let mode="active";
- await context.route("**/api/**",async route=>{const u=new URL(route.request().url());if(u.origin!==base)return route.abort();if(u.pathname==="/api/forecast")return route.fulfill({json:forecast(mode)});if(u.pathname==="/api/useful-today")return route.fulfill({json:useful(u.searchParams.get("country"),mode)});return route.fulfill({status:404,json:{}});});
+ await isolateApi(context,()=>mode);
  const page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on("pageerror",e=>errors.push(e.message));
  try{
   await page.goto(base);await page.locator("#home-title").waitFor();await page.locator(".forecast-country select").selectOption("AU");
@@ -50,8 +64,14 @@ async function verify(browser,viewport){
   await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.getByText("Synthetic food recall (fixture)",{exact:true}).count(),1);
   await page.getByRole("link",{name:"All useful updates"}).click();await page.locator("#useful-title").waitFor();await page.getByText("Synthetic food recall (fixture)",{exact:true}).waitFor();assert.equal(await page.locator(".morning-briefing").count(),0);assert.equal(await page.locator(".useful-today").count(),1);
   await page.goto(base+"/#place/AU:commbank");await page.getByText(/Matching independent news is awaiting verification/).waitFor();
+  await page.goto(base+"/#");assert.equal(await briefing.locator(".briefing-item").filter({hasText:"ACT response incident"}).count(),0);
+  await page.goto(base+"/#place/AU:act-esa");const actDetail=page.locator("dialog[open]");
+  await actDetail.getByText(/not a public warning feed or an all-clear/).first().waitFor();await actDetail.getByText(/not a public warning\./).first().waitFor();
   await page.goto(base+"/#");await page.locator(".forecast-country select").selectOption("GB");await briefing.getByText("Synthetic current route notice",{exact:true}).waitFor();assert.equal(await selector.count(),0);assert.equal(await briefing.getByText("Synthetic SE Queensland outage.",{exact:true}).count(),0);
-  await page.locator(".forecast-country select").selectOption("AU");assert.equal(await selector.inputValue(),"QLD");
+  const gbRegion=page.getByLabel("My region",{exact:true});await gbRegion.waitFor();assert.equal(await gbRegion.inputValue(),"");
+  await page.getByText(fsaTitle,{exact:true}).waitFor();assert.equal(await page.getByText(fsaTitle,{exact:true}).count(),1);
+  await page.goto(base+"/#place/GB:fsa");await page.locator("dialog[open]").getByRole("link",{name:fsaTitle,exact:true}).waitFor();
+  await page.goto(base+"/#");await page.locator(".forecast-country select").selectOption("AU");assert.equal(await selector.inputValue(),"QLD");
   mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No actionable report verified in current checks",{exact:true}).waitFor();await briefing.getByText(/saved services lack a current verified service-status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   mode="stale";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("A current briefing is not available",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   // Regression: only CommBank saved. All three incomplete cases must be
@@ -88,14 +108,94 @@ async function verify(browser,viewport){
     await page.goto(base+"/#");
    }
   }
+
+  // Unified Help routes and static contacts are available with a stale/unavailable forecast.
+  mode="stale";
+  await page.goto(base+"/#help");
+  await page.getByRole("heading",{name:"Help & feedback",exact:true}).waitFor();
+  await page.getByRole("link",{name:"Ask a question or clarify an update"}).click();
+  await page.getByRole("heading",{name:"Ask support",exact:true}).waitFor();
+  await page.goto(base+"/#help");
+  await page.getByRole("link",{name:"Report an issue or suggest an improvement"}).click();
+  await page.getByRole("heading",{name:"Feedback",exact:true}).waitFor();
+  await page.goto(base+"/#help");
+  await page.getByRole("link",{name:"Request a provider"}).click();
+  await page.locator("#my-places-title").waitFor();
+  await page.goto(base+"/#help");
+  await page.getByRole("link",{name:"Emergency contacts and official warnings",exact:true}).click();
+  await page.locator("#emergency-title").waitFor();
+  const countryChoice=page.getByLabel("Current country",{exact:true});
+  assert.equal(await countryChoice.inputValue(),"");
+  assert.equal(await page.locator('.emergency-page a[href^="tel:"]').count(),0);
+  await countryChoice.selectOption("AU");
+  await page.locator('.emergency-page a[href="tel:000"]').waitFor();
+  assert.equal(await page.locator('.emergency-page a[href="tel:106"]').count(),0);
+  const regionChoice=page.getByLabel("Current region (optional)",{exact:true});
+  await regionChoice.selectOption("VIC");
+  await page.locator('.emergency-page a[href="tel:132500"]').waitFor();
+  await countryChoice.selectOption("GB");
+  assert.equal(await regionChoice.inputValue(),"");
+  await page.locator('.emergency-page a[href="tel:999"]').waitFor();
+  await regionChoice.selectOption("NIR");
+  assert.equal(await page.locator('.emergency-page a[href="tel:111"]').count(),0);
+  await countryChoice.selectOption("ZA");
+  assert.equal(await regionChoice.inputValue(),"");
+  await page.locator('.emergency-page a[href="tel:10111"]').waitFor();
+  await regionChoice.selectOption("WC");
+  await page.getByRole("link",{name:/City of Cape Town contacts/}).waitFor();
+  assert.equal(await page.locator('.emergency-page a[href="tel:107"]').count(),0);
+  await page.goto(base+"/#");
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Home overflow at "+viewport.width);assert.deepEqual(errors,[],"No page errors");
   console.log("Combined Home + Useful Today fixture browser passed",viewport);
  }finally{await context.close();}
+}
+async function verifyOnboarding(browser,viewport){
+ const context=await browser.newContext({viewport,serviceWorkers:"block",reducedMotion:"reduce"});
+ const requests=[];await isolateApi(context,()=>"active",requests);
+ const page=await context.newPage();page.setDefaultTimeout(15000);
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ try{
+  await page.goto(base);
+  const setup=page.locator(".guided-setup");
+  await setup.getByRole("heading",{name:"Make Clear Skies yours"}).waitFor();
+  assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);
+  await setup.getByRole("checkbox",{name:"Australia",exact:true}).check();await setup.getByRole("checkbox",{name:"South Africa",exact:true}).check();
+  await setup.getByLabel("Set up and show this country").selectOption("AU");await setup.getByLabel("Australian postcode (optional)").fill("0872");
+  for(const region of ["Northern Territory","South Australia","Western Australia"])assert.equal(await setup.getByRole("button",{name:region,exact:true}).count(),1);
+  await setup.getByRole("button",{name:"Northern Territory",exact:true}).click();await setup.getByRole("checkbox",{name:/Bureau of Meteorology warnings/}).check();
+  await setup.getByRole("button",{name:"Save setup and selected places"}).click();
+  const nav=page.getByRole("navigation",{name:"Saved forecast countries"});
+  const getPrefs=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.setup.v1")));
+  let prefs=await getPrefs();assert.deepEqual(new Set(prefs.savedCountries),new Set(["GB","ZA","AU"]));
+  assert.equal(prefs.byCountry.AU.region,"NT");assert.equal(await nav.getByRole("button",{name:"Australia"}).getAttribute("aria-pressed"),"true");
+  const morning=page.locator(".morning-briefing");
+  await morning.getByLabel("My state or territory").selectOption("QLD");assert.equal((await getPrefs()).byCountry.AU.region,"QLD");
+  await nav.getByRole("button",{name:"United Kingdom"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
+  await setup.getByLabel("Great Britain postcode district (optional, first part only)").fill("SW2");await setup.getByRole("button",{name:"London",exact:true}).click();
+  await setup.getByRole("checkbox",{name:/Transport for London/}).check();await setup.getByRole("button",{name:"Save setup and selected places"}).click();
+  assert.equal((await getPrefs()).byCountry.GB.region,"LON");
+  await nav.getByRole("button",{name:"South Africa"}).click();await setup.getByRole("button",{name:"Edit setup"}).click();
+  await setup.getByLabel("Confirm your region").selectOption("WCCT");await setup.getByRole("checkbox",{name:/City of Cape Town electricity/}).check();
+  await setup.getByRole("button",{name:"Save setup and selected places"}).click();await page.reload();
+  prefs=await getPrefs();assert.equal(prefs.byCountry.AU.region,"QLD");assert.equal(prefs.byCountry.GB.region,"LON");assert.equal(prefs.byCountry.ZA.region,"WCCT");
+  assert(!JSON.stringify(prefs).includes("0872"));assert(!JSON.stringify(prefs).includes("SW2"));assert(!requests.some(r=>/0872|SW2|postcode/i.test(r)));
+  const pins=await page.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned")));
+  for(const id of ["AU:bom","GB:tfl","ZA:cape-town-electricity"])assert(pins.includes(id),id);
+  await nav.getByRole("button",{name:"Australia"}).click();assert.equal(await morning.getByLabel("My state or territory").inputValue(),"QLD");
+  await morning.getByRole("link",{name:"Emergency contacts and official warnings"}).click();
+  const currentCountry=page.getByLabel("Current country",{exact:true});assert.equal(await currentCountry.inputValue(),"");assert.equal(await page.locator('.emergency-page a[href^="tel:"]').count(),0);
+  await page.goto(base+"/#");assert.equal(await morning.getByLabel("My state or territory").inputValue(),"QLD");
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"unexpected horizontal overflow");
+  assert.deepEqual(errors,[]);
+ }finally{await context.close();}
+ const skipped=await browser.newContext({viewport,serviceWorkers:"block"});await isolateApi(skipped,()=>"active");
+ try{const other=await skipped.newPage();await other.goto(base);await other.locator(".guided-setup").getByRole("button",{name:"Skip for now"}).click();assert.equal(await other.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.setup.v1")).skipped),true);assert.equal(await other.evaluate(()=>localStorage.getItem("clear-skies.pinned")),null);}finally{await skipped.close();}
+ console.log("Fresh install/onboarding fixture browser passed",viewport);
 }
 (async()=>{
  const server=spawn(process.execPath,[path.join(root,"node_modules/vite/bin/vite.js"),"preview","--host","127.0.0.1","--port","4173","--strictPort"],{cwd:root,stdio:"inherit"});let browser;
  try{
   let ready=false;for(let i=0;i<60;i++){try{if((await fetch(base)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,500));}assert.ok(ready,"Local built application did not start");
-  browser=await chromium.launch({headless:true,executablePath:process.env.REVIEW_CHROMIUM||undefined});await verify(browser,{width:1440,height:900});await verify(browser,{width:390,height:844});
+  browser=await chromium.launch({headless:true,executablePath:process.env.REVIEW_CHROMIUM||undefined});for(const viewport of [{width:1440,height:900},{width:390,height:844}]){await verifyOnboarding(browser,viewport);await verify(browser,viewport);}
  }finally{await browser?.close();server.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

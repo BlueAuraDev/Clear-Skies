@@ -1628,7 +1628,7 @@ dialog:has(.provider-sheet) {
   color: #7c321d;
 }
 @media (max-width: 760px) {
-  .mobile-tabs:has(a[href="#feedback"]) {
+  .mobile-tabs:has(a[href="#help"]) {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .mobile-tabs a {
@@ -1818,3 +1818,23 @@ dialog:has(.provider-sheet) {
 .company-entry .listing-status { white-space: normal; max-width: 15rem; }
 .watch-source + .watch-source { border-top: 1px solid var(--edge); }
 .watch-source p { margin: 5px 0; }
+
+/* One accessible Help & feedback entry, with no duplicated forms. */
+.help-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 14px; list-style: none; padding: 0; }
+.help-choices li { margin: 0; }
+.help-choices h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.help-choices h2 a { text-decoration: underline; }
+.help-choices p { margin: .4rem 0; }
+.help-choices a { display: inline-block; padding: .25rem 0; }
+
+/* Static emergency directory: explicit traveller choice, scoped contact links. */
+.emergency-notice { border-left: 4px solid #b45309; padding: .5rem .75rem; margin: .75rem 0; }
+.emergency-notice a, .emergency-list a { text-decoration: underline; }
+.emergency-selectors { display: flex; flex-wrap: wrap; gap: 1rem; }
+.emergency-selectors label { display: grid; gap: .25rem; max-width: 100%; font-weight: 650; }
+.emergency-selectors select { padding: .5rem; max-width: 100%; font: inherit; }
+.emergency-panel { margin-top: 1rem; }
+.emergency-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .8rem; }
+.emergency-list li { border: 1px solid currentColor; border-radius: .5rem; padding: .8rem; overflow-wrap: anywhere; }
+.emergency-list p { margin: .4rem 0; }
+.emergency-number { font-size: 1.25rem; font-weight: 700; }

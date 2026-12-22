@@ -6058,15 +6058,19 @@
     "sector": "food",
     "website": "https://www.food.gov.uk/",
     "status": "",
-    "newsroom": "https://data.food.gov.uk/food-alerts/id",
+    "newsroom": "https://data.food.gov.uk/food-alerts/id?_limit=10&_sort=-modified",
     "status_page": null,
     "news_feed": {
-      "url": "https://data.food.gov.uk/food-alerts/id",
+      "url": "https://data.food.gov.uk/food-alerts/id?_limit=10&_sort=-modified",
       "kind": "json-api",
       "found_by": "official open API (food alerts)",
       "verified": true,
       "machine_readable": true,
-      "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+      "licence": "Open Government Licence v3.0, verified in FSA Food Alerts API metadata. Attribute Food Standards Agency.",
+      "scope": "Official FSA food allergy/recall alerts for England, Wales and Northern Ireland; some notices also cover Scotland. Check each notice for actual product and geography; Food Standards Scotland is a separate authority. Published notices, not retailer availability.",
+      "announcementsOnly": true,
+      "keepAnnouncements": true,
+      "name": "Food Standards Agency food alerts"
     },
     "news_aliases": [
       "Food Standards Agency"
@@ -7376,15 +7380,21 @@
     "category": "Energy",
     "sector": "energy",
     "website": "https://www.capetown.gov.za/Family%20and%20home/Residential-utility-services/Residential-electricity-services",
-    "status": "",
+    "status": "https://www.capetown.gov.za/family-and-home/residential-utility-services/residential-electricity-services/load-shedding-and-outages/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.capetown.gov.za/family-and-home/residential-utility-services/residential-electricity-services/load-shedding-and-outages/",
+      "scope": "City of Cape Town municipal electricity/load-shedding and outage guidance only; manual reference, not address-level availability.",
+      "kind": "html",
+      "machine_readable": false,
+      "verified": false
+    },
     "news_feed": null,
     "news_aliases": [
       "City of Cape Town load-shedding",
       "Cape Town electricity"
     ],
-    "coverage": "News only",
+    "coverage": "Official page and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -9512,7 +9522,7 @@
     "newsroom": "",
     "status_page": {
       "url": "https://www.afrihost.com/status",
-      "scope": "Outage counts on the public Afrihost list.",
+      "scope": "Public Afrihost outage notices by service and publisher-listed locality. Local notices are not nationwide or address-level availability.",
       "kind": "status-html",
       "machine_readable": true,
       "verified": true,
@@ -10310,14 +10320,20 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.webafrica.co.za/",
-    "status": "",
+    "status": "https://knowledge.webafrica.co.za/outages/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://knowledge.webafrica.co.za/outages/",
+      "scope": "Webafrica publishes network outage notices by affected service/local area. Manual reference; no automated use rights confirmed.",
+      "kind": "html",
+      "machine_readable": false,
+      "verified": false
+    },
     "news_feed": null,
     "news_aliases": [
       "Webafrica"
     ],
-    "coverage": "News only",
+    "coverage": "Official page and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -10522,14 +10538,20 @@
     "category": "Transport",
     "sector": "transport",
     "website": "https://www.gautrain.co.za/",
-    "status": "",
+    "status": "https://www.gautrain.co.za/commuter/linestatus",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://www.gautrain.co.za/commuter/linestatus",
+      "scope": "Official Gautrain line status page; Gauteng network only. Manual reference; no automated current reading verified.",
+      "kind": "html",
+      "machine_readable": false,
+      "verified": false
+    },
     "news_feed": null,
     "news_aliases": [
       "Gautrain"
     ],
-    "coverage": "News only",
+    "coverage": "Official page and news",
     "watch": false,
     "local": false,
     "groups": [
@@ -16807,14 +16829,24 @@
     "category": "Emergency services",
     "sector": "emergency",
     "website": "https://esa.act.gov.au/",
-    "status": "",
+    "status": "https://esa.act.gov.au/",
     "newsroom": "",
-    "status_page": null,
+    "status_page": {
+      "url": "https://esa.act.gov.au/",
+      "scope": "ACT ESA current response incidents, not public warnings or a safety clearance. Routine medical and precise location data are excluded.",
+      "kind": "act-response-rss",
+      "verified": true,
+      "machine_readable": true,
+      "machine_url": "https://esa.act.gov.au/feeds/currentincidents.xml",
+      "licence": "CC BY 4.0. Attribute ACT Emergency Services Agency; https://www.esa.act.gov.au/be-emergency-ready/warnings-alerts applies to the Current Incidents feed.",
+      "announcementsOnly": true,
+      "name": "ACT ESA response incident list"
+    },
     "news_feed": null,
     "news_aliases": [
       "ACT Emergency Services Agency"
     ],
-    "coverage": "News only",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [

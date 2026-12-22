@@ -12,13 +12,14 @@
   "time": "Show last-checked times in the place timezone field (Europe/London, Africa/Johannesburg, Australia/Sydney and the other Australian zones), with the zone name.",
   "totals": {
    "organisations": 644,
-   "verified_status_page": 58,
-   "machine_readable_status": 28,
+   "verified_status_page": 59,
+   "machine_readable_status": 29,
    "verified_news_feed": 155,
-   "any_machine_readable": 168,
-   "news_only": 451,
+   "any_machine_readable": 169,
+   "news_only": 447,
    "regulators": 56
-  }
+  },
+  "last_source_revision": "2026-12-22 (source catalogue only; not the live Worker coverage result)"
  },
  "countries": [
   {
@@ -8332,12 +8333,16 @@
    "website_check": "ok",
    "status_page": null,
    "news_feed": {
-    "url": "https://data.food.gov.uk/food-alerts/id",
+    "url": "https://data.food.gov.uk/food-alerts/id?_limit=10&_sort=-modified",
     "kind": "json-api",
     "found_by": "official open API (food alerts)",
     "verified": true,
     "machine_readable": true,
-    "licence": "Publisher copyright. Show headline, source and link only. No stated reuse licence."
+    "licence": "Open Government Licence v3.0, verified in FSA Food Alerts API metadata. Attribute Food Standards Agency.",
+    "scope": "Official FSA food allergy/recall alerts for England, Wales and Northern Ireland; some notices also cover Scotland. Check each notice for actual product and geography; Food Standards Scotland is a separate authority. Published notices, not retailer availability.",
+    "announcementsOnly": true,
+    "keepAnnouncements": true,
+    "name": "Food Standards Agency food alerts"
    },
    "news_search_feed": "https://news.google.com/rss/search?q=%22Food%20Standards%20Agency%22%20when%3A3d&hl=en-GB&gl=GB&ceid=GB:en",
    "news_aliases": [
@@ -8346,7 +8351,7 @@
    "machine_readable": true,
    "suggested_coverage_label": "Company news",
    "licence_notes": [
-    "Publisher copyright. Show headline, source and link only. No stated reuse licence.",
+    "Open Government Licence v3.0, verified in FSA Food Alerts API metadata. Attribute Food Standards Agency.",
     "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
    ],
    "note": "Recall alerts have an open API.",
@@ -9841,7 +9846,13 @@
    ],
    "website": "https://www.capetown.gov.za/Family%20and%20home/Residential-utility-services/Residential-electricity-services",
    "website_check": "ok",
-   "status_page": null,
+   "status_page": {
+    "url": "https://www.capetown.gov.za/family-and-home/residential-utility-services/residential-electricity-services/load-shedding-and-outages/",
+    "scope": "City of Cape Town municipal electricity/load-shedding and outage guidance only; manual reference, not address-level availability.",
+    "kind": "html",
+    "machine_readable": false,
+    "verified": false
+   },
    "news_feed": null,
    "news_search_feed": "https://news.google.com/rss/search?q=%22City%20of%20Cape%20Town%20load-shedding%22%20OR%20%22Cape%20Town%20electricity%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
    "news_aliases": [
@@ -9849,7 +9860,7 @@
     "Cape Town electricity"
    ],
    "machine_readable": false,
-   "suggested_coverage_label": "News only",
+   "suggested_coverage_label": "Official page and news",
    "licence_notes": [
     "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
    ],
@@ -13079,14 +13090,20 @@
    ],
    "website": "https://www.webafrica.co.za/",
    "website_check": "blocked or unconfirmed (HTTP 403)",
-   "status_page": null,
+   "status_page": {
+    "url": "https://knowledge.webafrica.co.za/outages/",
+    "scope": "Webafrica publishes network outage notices by affected service/local area. Manual reference; no automated use rights confirmed.",
+    "kind": "html",
+    "machine_readable": false,
+    "verified": false
+   },
    "news_feed": null,
    "news_search_feed": "https://news.google.com/rss/search?q=%22Webafrica%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
    "news_aliases": [
     "Webafrica"
    ],
    "machine_readable": false,
-   "suggested_coverage_label": "News only",
+   "suggested_coverage_label": "Official page and news",
    "licence_notes": [
     "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
    ],
@@ -13309,14 +13326,20 @@
    ],
    "website": "https://www.gautrain.co.za/",
    "website_check": "ok",
-   "status_page": null,
+   "status_page": {
+    "url": "https://www.gautrain.co.za/commuter/linestatus",
+    "scope": "Official Gautrain line status page; Gauteng network only. Manual reference; no automated current reading verified.",
+    "kind": "html",
+    "machine_readable": false,
+    "verified": false
+   },
    "news_feed": null,
    "news_search_feed": "https://news.google.com/rss/search?q=%22Gautrain%22%20when%3A3d&hl=en-ZA&gl=ZA&ceid=ZA:en",
    "news_aliases": [
     "Gautrain"
    ],
    "machine_readable": false,
-   "suggested_coverage_label": "News only",
+   "suggested_coverage_label": "Official page and news",
    "licence_notes": [
     "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
    ],
@@ -20253,14 +20276,24 @@
    ],
    "website": "https://esa.act.gov.au/",
    "website_check": "ok",
-   "status_page": null,
+   "status_page": {
+    "url": "https://esa.act.gov.au/",
+    "scope": "ACT ESA current response incidents, not public warnings or a safety clearance. Routine medical and precise location data are excluded.",
+    "kind": "act-response-rss",
+    "verified": true,
+    "machine_readable": true,
+    "machine_url": "https://esa.act.gov.au/feeds/currentincidents.xml",
+    "licence": "CC BY 4.0. Attribute ACT Emergency Services Agency; https://www.esa.act.gov.au/be-emergency-ready/warnings-alerts applies to the Current Incidents feed.",
+    "announcementsOnly": true,
+    "name": "ACT ESA response incident list"
+   },
    "news_feed": null,
    "news_search_feed": "https://news.google.com/rss/search?q=%22ACT%20Emergency%20Services%20Agency%22%20when%3A3d&hl=en-AU&gl=AU&ceid=AU:en",
    "news_aliases": [
     "ACT Emergency Services Agency"
    ],
    "machine_readable": false,
-   "suggested_coverage_label": "News only",
+   "suggested_coverage_label": "Service feed and news",
    "licence_notes": [
     "Google News search feed is a fallback only. Google restricts its use, so prototype only and check its terms before any paid version."
    ],
