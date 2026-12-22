@@ -55,19 +55,21 @@ export default {
     ctx.waitUntil(notifyDelayedChats(db));
     ctx.waitUntil(
       collect(db, env, {
-        limit: 40,
+        scheduledTime: event.scheduledTime,
         onStage: (stage, counts) => {
           lastStage = stage;
           diagnostic(stage, counts);
         },
+        limit:
+          new Date(event.scheduledTime).getUTCMinutes() % 10 === 0 ? 40 : 12,
         read: (source) => readFeed(source, fetchFeed),
       })
         .then(async (view) => {
-          if (view) diagnostic("completed");
+          if (view) diagnostic(lastStage === "slot-already-current" ? "already-current" : "completed");
           else diagnostic("skipped", { lastStage });
           if (!view)
             await db.run(
-              "INSERT INTO operations_log(created,actor,action,reference,detail) VALUES(?, 'Collector','Collection skipped',?,'Previous run still holds the collection lease.')",
+              "INSERT INTO operations_log(created,actor,action,reference,detail) VALUES(?, 'Collector','Collection skipped',?,'Another run acquired the collection lease.')",
               Date.now(),
               new Date(event.scheduledTime).toISOString(),
             );

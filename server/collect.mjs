@@ -111,7 +111,7 @@ export async function poll(db, registry, now, read, limit, onStage) {
   let cursor = 0,
     exhausted = false,
     attempted = 0,
-    completed = 0;
+    settled = 0;
   emitStage(onStage, "poll-selected", { selected: selection.length });
   async function worker() {
     while (!exhausted && cursor < selection.length) {
@@ -156,23 +156,25 @@ export async function poll(db, registry, now, read, limit, onStage) {
         }
       }
       await db.run(
-        "INSERT OR REPLACE INTO feed_checks VALUES(?,?,?,?,?,?)",
+        "INSERT OR REPLACE INTO feed_checks SELECT ?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM feed_checks WHERE id=? AND attempted>?)",
         source.id,
         now,
         success,
         dueAt,
         ok,
         data,
+        source.id,
+        now,
       );
       saved.set(source.id, { success, ok, data });
-      completed++;
+      settled++;
     }
   }
   await Promise.all(Array.from({ length: 4 }, worker));
   emitStage(onStage, "poll-finished", {
     selected: selection.length,
     attempted,
-    completed,
+    settled,
     budgetReached: exhausted,
   });
   return registry
@@ -195,21 +197,36 @@ export async function collect(db, env, options = {}) {
     directory = options.places ?? places;
   const stage = (name, counts) => emitStage(options.onStage, name, counts);
   stage("lease-acquiring");
+  // A terminated Worker must release its slot before the five-minute retry.
+  // Local collectors can poll a larger batch and retain their longer lease.
+  const scheduled = Number.isFinite(options.scheduledTime);
   const lock = await db.run(
     "INSERT INTO lease VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token,expires=excluded.expires WHERE lease.expires < ?",
     token,
-    now + 10 * MIN,
+    now + (scheduled ? 4 : 10) * MIN,
     now,
   );
   if (!lock.changes) {
     stage("lease-skipped");
     return null;
   }
-  stage("register-start");
+  stage("slot-check");
   try {
+    const prior = await readSnapshot(db);
+    if (scheduled) {
+      const slot = Math.floor(options.scheduledTime / (10 * MIN)) * 10 * MIN;
+      if (
+        prior?.version === 3 &&
+        prior.rows?.length &&
+        Date.parse(prior.at) >= slot
+      ) {
+        stage("slot-already-current", { collectedAt: prior.at });
+        return prior;
+      }
+    }
+    stage("register-start");
     await register(db, registry, directory);
     stage("register-finished");
-    const prior = await readSnapshot(db);
     stage("poll-start");
     const checks = await poll(
       db,
@@ -324,18 +341,23 @@ export async function collect(db, env, options = {}) {
       }));
     for (let i = 0; i < changes.length; i += 30)
       await db.run(
-        "INSERT OR IGNORE INTO events SELECT json_extract(value,'$.id'),json_extract(value,'$.org'),json_extract(value,'$.observed'),json_extract(value,'$.level'),value,json_extract(value,'$.country') FROM json_each(?)",
+        "INSERT OR IGNORE INTO events SELECT json_extract(value,'$.id'),json_extract(value,'$.org'),json_extract(value,'$.observed'),json_extract(value,'$.level'),value,json_extract(value,'$.country') FROM json_each(?) WHERE EXISTS (SELECT 1 FROM lease WHERE token=?)",
         JSON.stringify(changes.slice(i, i + 30)),
+        token,
       );
     const json = JSON.stringify(view);
+    // Publish both snapshots only while this run still owns the lease.
     stage("publish-start");
-    await db.run(
-      "INSERT OR REPLACE INTO snapshots VALUES(?,?),(?,?)",
-      "latest",
+    const published = await db.run(
+      "INSERT OR REPLACE INTO snapshots SELECT id,? FROM (SELECT 'latest' AS id UNION ALL SELECT ?) WHERE EXISTS (SELECT 1 FROM lease WHERE token=?)",
       json,
       view.day,
-      json,
+      token,
     );
+    if (!published.changes) {
+      stage("publish-superseded");
+      return null;
+    }
     stage("published", { rows: view.rows.length, collectedAt: view.at });
     stage("cleanup-start");
     await db.run(
