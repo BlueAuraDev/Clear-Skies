@@ -556,6 +556,10 @@ export function parseFeed(s, body, now = Date.now()) {
           date: a.updated,
           url: a.url,
           excerpt: "",
+          foodAlert: {
+            scope: a.scope, published: a.published, updated: a.updated,
+            kind: a.kind, action: a.action,
+          },
         })),
       };
     }

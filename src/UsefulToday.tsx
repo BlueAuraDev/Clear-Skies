@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import "./useful-today.css";
+import { foodAlertEvidence, foodDateStamp as stamp } from "../shared/food-alert-evidence.mjs";
 
 type Source = { id:string; name:string; url:string; scope:string; license:string; attribution:string; state:"checked"|"unavailable"; checkedAt:string };
 type BaseCard = { id:string; title:string; kind:string; scope:string; collected:string; action:string; source:string; url:string };
@@ -18,14 +19,6 @@ const knownLink = (raw:string) => {
 function External({url,children}: {url:string; children:ReactNode}) {
   const href = knownLink(url);
   return href ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> : null;
-}
-function stamp(raw:string) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-    const date = new Date(raw+"T00:00:00Z");
-    return Number.isFinite(+date) ? new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"}).format(date) : raw;
-  }
-  const date = new Date(raw);
-  return Number.isFinite(+date) ? new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short"}).format(date) : raw;
 }
 const britishTime = (raw:string) => new Intl.DateTimeFormat("en-GB",{
   timeZone:"Europe/London",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short",
@@ -104,11 +97,10 @@ export function UsefulToday({country, compact=false, onCountryChange, example=fa
       return <li key={card.id} className="useful-card card">
         <p className="useful-kind">{card.kind}</p>
         <h3>{card.title}</h3>
-        <p className="useful-scope">{card.scope}</p>
+        <p className="useful-scope">{card.category==="food"?foodAlertEvidence(card).scope:card.scope}</p>
         <p className="useful-action">{card.action}</p>
         {card.category==="food" ?
-          <p className="useful-date">{card.published?"Published "+stamp(card.published):"Publisher listing date "+stamp(card.listedDate??"")}
-            {card.updated?" · Updated "+stamp(card.updated):""}</p> :
+          <p className="useful-date">{foodAlertEvidence(card).dates}</p> :
           <div className="useful-forecast">
             <p><strong>Forecast for {stamp(card.targetDate)}, not observed demand.</strong></p>
             {pointLine("Highest forecast peak window",card.peak)}

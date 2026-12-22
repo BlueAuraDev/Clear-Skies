@@ -45,6 +45,7 @@ import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
 import { Support } from "./Support";
 import { UsefulToday } from "./UsefulToday";
+import { foodAlertEvidence } from "../shared/food-alert-evidence.mjs";
 import { Feedback } from "./Feedback";
 import { HelpEntry } from "./HelpEntry";
 import { EmergencyContacts } from "./EmergencyContacts";
@@ -255,6 +256,7 @@ function Detail({
   p,
   r,
   now,
+  collectionCurrent,
   example = false,
   pinned,
   toggle,
@@ -265,6 +267,7 @@ function Detail({
   p: Place;
   r: Row;
   now: number;
+  collectionCurrent: boolean;
   example: boolean;
   pinned: boolean;
   toggle: () => void;
@@ -425,6 +428,7 @@ function Detail({
               )}
               {!example && (
                 <small>
+                  {p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" && "Publisher coverage (not an individual alert’s distribution): "}
                   {s.scope ||
                     (s.role === "national"
                       ? "General news coverage, not a service-specific status check."
@@ -435,19 +439,29 @@ function Detail({
               )}
               {!!s.announcements?.length && (
                 <>
-                  <strong>Official announcements</strong>
+                  <strong>{p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" ? "Official food alerts" : "Official announcements"}</strong>
+                  {p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" && (!collectionCurrent || sourceState(s, now)!=="read") &&
+                    <p>Last recorded alerts; check the official publisher for current information.</p>}
                   <ul className="stories">
-                    {s.announcements.map((n) => (
-                      <li key={n.url}>
-                        <small>
-                          {new Intl.DateTimeFormat("en-GB", {
+                    {s.announcements.map((n) => {
+                      const fsa=p.id==="GB:fsa" && s.name==="Food Standards Agency food alerts";
+                      const facts=fsa?foodAlertEvidence(n.foodAlert,n.date):null;
+                      return <li key={n.url}>
+                        {facts ? <>
+                          {n.foodAlert?.kind && <small>{n.foodAlert.kind}</small>}
+                          <Outside url={n.url}>{n.title}</Outside>
+                          <p>{facts.scope}</p>
+                          <small>{facts.dates}</small>
+                          {facts.action && <p>{facts.action}</p>}
+                        </> : <>
+                          <small>{new Intl.DateTimeFormat("en-GB", {
                             dateStyle: "long",
                             timeZone: "UTC",
-                          }).format(new Date(n.date))}
-                        </small>
-                        <Outside url={n.url}>{n.title}</Outside>
-                      </li>
-                    ))}
+                          }).format(new Date(n.date))}</small>
+                          <Outside url={n.url}>{n.title}</Outside>
+                        </>}
+                      </li>;
+                    })}
                   </ul>
                 </>
               )}
@@ -1651,6 +1665,7 @@ function App() {
               p={p}
               r={row}
               now={times}
+              collectionCurrent={collectionCurrent}
               example={example}
               pinned={
                 !pageHash
