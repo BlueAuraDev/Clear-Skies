@@ -36,9 +36,9 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
         <h3 className="sr-only">For your country and selected places</h3>
         <div className="briefing-indicators" role="group" aria-label="Today's reports">
           {briefing.relevantGroups.map(g=><span key={g.key} className={"briefing-indicator briefing-indicator-"+g.key}>
-            <span aria-hidden="true">{g.key==="act"?"!":g.key==="prepare"?"◷":"◉"}</span><strong>{g.items.length}</strong> {titles[g.key]}
+            <span aria-hidden="true">{g.key==="act"?"!":g.key==="prepare"?"◷":"◉"}</span><strong>{g.items.length}</strong><span className="briefing-indicator-label">{titles[g.key]}</span>
           </span>)}
-          <span className="briefing-indicator">{briefing.savedCount>0 ? <><strong>{briefing.savedCount-briefing.incomplete}/{briefing.savedCount}</strong> saved services with current status checks</> : "No saved services"}</span>
+          <span className="briefing-indicator">{briefing.savedCount>0 ? <><strong>{briefing.savedCount-briefing.incomplete}/{briefing.savedCount}</strong><span className="briefing-indicator-label">saved services with current status checks</span></> : <span className="briefing-indicator-label">No saved services</span>}</span>
         </div>
         {briefing.relevantGroups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key} id={"briefing-"+g.key}>
           <h4>{titles[g.key]}</h4>

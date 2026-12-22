@@ -54,3 +54,17 @@ test("all-country preview includes each visible entry and all deliberately world
  const visible=active.filter(p=>!hidden.has(p.id));
  assert(visible.filter(p=>browseListingMatches(p,"",matchesCompany)).every(p=>!hidden.has(p.id)));
 });
+
+test("mobile controls reflow enlarged text and reserve fixed navigation height without disabling zoom",async()=>{
+ const css=await readFile(new URL("../src/redesign.css",import.meta.url),"utf8");
+ const main=await readFile(new URL("../src/main.tsx",import.meta.url),"utf8");
+ const dashboard=await readFile(new URL("../src/MorningBriefing.tsx",import.meta.url),"utf8");
+ assert.match(css,/grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,4\.2rem\),1fr\)\)/);
+ assert.match(css,/grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,9rem\),1fr\)\)/);
+ assert.match(css,/grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,10\.5rem\),1fr\)\)/);
+ assert.match(css,/padding-bottom:var\(--mobile-nav-height/);
+ assert.match(main,/ResizeObserver\(update\)/);
+ assert.match(main,/className="mobile-tab-label"/);
+ assert.match(dashboard,/className="briefing-indicator-label"/);
+ assert.doesNotMatch(css,/text-size-adjust:\s*(none|0%)/i);
+});

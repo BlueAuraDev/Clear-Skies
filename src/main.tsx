@@ -666,6 +666,18 @@ function App() {
     [storedPins, setPins] = useState(getPins),
     [hidden, setHidden] = useState(readHidden),
     [preferenceError, setPreferenceError] = useState("");
+  // The fixed mobile navigation may wrap to more rows at enlarged text sizes.
+  // Reserve its measured height so the final content remains reachable.
+  useEffect(()=>{
+    const nav=document.querySelector<HTMLElement>(".mobile-tabs");
+    if(!nav)return;
+    const update=()=>document.documentElement.style.setProperty("--mobile-nav-height",nav.getBoundingClientRect().height+"px");
+    update();
+    const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(update):null;
+    observer?.observe(nav);
+    window.addEventListener("resize",update);
+    return ()=>{observer?.disconnect();window.removeEventListener("resize",update);document.documentElement.style.removeProperty("--mobile-nav-height");};
+  },[]);
   const dialog = useRef<HTMLDialogElement>(null),
     opener = useRef<HTMLElement | null>(null),
     detailOrigin = useRef("");
@@ -1603,7 +1615,7 @@ function App() {
             }
           >
             <Icon name={icon} size={21} />
-            {label}
+            <span className="mobile-tab-label">{label}</span>
           </a>
         ))}
       </nav>

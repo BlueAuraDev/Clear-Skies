@@ -66,6 +66,41 @@ async function openDisclosure(details) {
  await details.waitFor({state:"attached"});
  if(await details.getAttribute("open")===null)await details.locator(":scope > summary").click();
 }
+// Explicit enlarged user text, not a screenshot-only approximation. Keep
+// natural vertical scrolling and verify each label remains within its control.
+async function verifyTextScaling(page,viewport){
+ const standard=await page.evaluate(()=>getComputedStyle(document.documentElement).fontSize);
+ const baseSize=parseFloat(standard);
+ for(const width of [390,320])for(const scale of [1.25,1.5,2]){
+  await page.setViewportSize({width,height:844});
+  await page.evaluate(size=>{document.documentElement.style.fontSize=size+"px";window.scrollTo(0,0);},baseSize*scale);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const geometry=await page.evaluate(()=>{
+   const rect=e=>e.getBoundingClientRect(), root=document.documentElement;
+   const inside=(inner,outer)=>inner.left>=outer.left-2&&inner.right<=outer.right+2&&inner.top>=outer.top-2&&inner.bottom<=outer.bottom+2;
+   const select=document.querySelector(".forecast-country select"), css=getComputedStyle(select),ctx=document.createElement("canvas").getContext("2d");
+   ctx.font=css.fontWeight+" "+css.fontSize+" "+css.fontFamily;
+   const maxText=Math.max(...Array.from(select.options,o=>ctx.measureText(o.textContent.trim()).width));
+   const available=select.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)-24;
+   const nav=document.querySelector(".mobile-tabs");
+   const labels=[...nav.querySelectorAll(".mobile-tab-label")];
+   const labelRects=labels.map(rect);
+   const overlap=labelRects.some((r,i)=>labelRects.some((s,j)=>j>i&&r.left<s.right-1&&r.right>s.left+1&&r.top<s.bottom-1&&r.bottom>s.top+1));
+   const indicators=[...document.querySelectorAll(".briefing-indicator")];
+   const indicatorOverflow=indicators.some(e=>e.scrollWidth>e.clientWidth+2||!inside(rect(e.querySelector(".briefing-indicator-label")),rect(e)));
+   const navFits=labels.every(e=>inside(rect(e),rect(e.closest("a")))&&e.scrollWidth<=e.clientWidth+2);
+   const reserved=parseFloat(getComputedStyle(document.body).paddingBottom);
+   return {maxText,available,overlap,navFits,indicatorOverflow,reserved,navHeight:rect(nav).height,pageWidth:root.scrollWidth,viewport:innerWidth};
+  });
+  assert(geometry.maxText<=geometry.available+2,"country option text clipped "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(geometry.navFits&&!geometry.overlap,"navigation labels overlap "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(!geometry.indicatorOverflow,"indicator overflow "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(geometry.pageWidth<=geometry.viewport+2,"horizontal page overflow "+width+" at "+scale+": "+JSON.stringify(geometry));
+  assert(geometry.reserved>=geometry.navHeight-2,"fixed navigation obscures document bottom "+width+" at "+scale+": "+JSON.stringify(geometry));
+ }
+ await page.setViewportSize(viewport);await page.evaluate(()=>{document.documentElement.style.fontSize="";window.scrollTo(0,0);});
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+}
 async function verify(browser,viewport){
  const context=await browser.newContext({viewport,serviceWorkers:"block",reducedMotion:"reduce"});
  // Established-user fixture explicitly chooses pins; true first-run/skip are tested separately below.
@@ -87,6 +122,9 @@ async function verify(browser,viewport){
     await urgent.waitFor();await page.evaluate(()=>window.scrollTo(0,0));
     const box=await urgent.boundingBox();const bottom=await page.locator(".mobile-tabs").boundingBox();
     assert(box&&bottom&&box.y+box.height<=bottom.y+2,"First urgent headline must fit above bottom navigation at 390px");
+    await verifyTextScaling(page,viewport);
+    const restored=await urgent.boundingBox(),restoredNav=await page.locator(".mobile-tabs").boundingBox();
+    assert(restored&&restoredNav&&restored.y+restored.height<=restoredNav.y+2,"Standard urgent headline must remain visible after scaling");
   }
 
   assert.equal(await local.locator(".briefing-prepare .briefing-first").getAttribute("open"),null);
