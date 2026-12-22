@@ -14,6 +14,7 @@ import {
   type SharedIncident,
 } from "./forecast-view";
 import { countryLevel } from "../shared/incidents.mjs";
+import { MorningBriefing } from "./MorningBriefing";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { SourceSummary } from "./SourceSummary";
@@ -848,7 +849,11 @@ function App() {
     window.scrollTo(0, 0);
   }, [companiesView, browse, about, admin, feedback, localArea]);
   useEffect(() => {
-    if (hash === "#my-places") document.getElementById("my-places")?.focus();
+    if (hash === "#my-places") {
+      const saved = document.getElementById("home-saved");
+      if (saved instanceof HTMLDetailsElement) saved.open = true;
+      document.getElementById("my-places")?.focus();
+    }
   }, [hash]);
   function close() {
     const dest = example ? "#replay/" + frame : detailOrigin.current;
@@ -930,9 +935,11 @@ function App() {
   function drill(code: string, id: string) {
     if (!inlineDirectory) {
       setHomeFilters({ ...emptyDirectoryFilters, sector: id });
-      requestAnimationFrame(() =>
-        document.getElementById("services-title")?.focus(),
-      );
+      requestAnimationFrame(() => {
+        const directory = document.getElementById("home-directory");
+        if (directory instanceof HTMLDetailsElement) directory.open = true;
+        document.getElementById("services-title")?.focus();
+      });
       return;
     }
     setArea(code);
@@ -1235,12 +1242,19 @@ function App() {
               )}
               {!example && (
                 <>
+                  <MorningBriefing country={selected[0]} countryName={countries.find(c=>c.code===selected[0])!.name}
+                    places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online} />
+                  <details className="briefing-details" id="home-saved">
+                    <summary>My saved services and source checks ({homeSaved.length})</summary>
                   <PersonalForecast
                     places={homeSaved}
                     rows={byId}
                     incidents={incidents}
                   />
+                  </details>
                   {!standalone && (
+                    <details className="briefing-details" id="home-directory">
+                      <summary>Find or manage services and their sources</summary>
                     <ServiceDirectory
                       key={selected[0]}
                       country={
@@ -1253,6 +1267,7 @@ function App() {
                       filters={homeFilters}
                       change={setHomeFilters}
                     />
+                    </details>
                   )}
                 </>
               )}

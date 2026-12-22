@@ -13,6 +13,8 @@ export type Source = {
   report?: boolean;
   announcements?: Array<Omit<Story, "source">>;
   scope?: string;
+  /** Verified incident impact, not the publisher's service footprint. */
+  impactGeography?: { country: string; nationwide?: boolean; regions?: string[] };
   bulletins?: Array<{ label: string; detail: string }>;
   indicator?: string;
   updates?: Array<Omit<Story, "source">>;

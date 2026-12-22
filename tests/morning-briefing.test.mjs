@@ -1,0 +1,70 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {morningBriefing, hasUpcomingNoticeDate, countryRegions} from "../src/morning-briefing.ts";
+const now=Date.parse("2026-12-22T23:30:00Z");
+const at=new Date(now-60000).toISOString();
+const source=(o={})=>({name:"Official test source",kind:"status",ok:true,checkedAt:at,url:"https://example.org/status",indicator:"major",readState:"read",...o});
+const place=(id,sector="transport")=>({id,name:id,country:id.split(":")[0],sector,timezone:"Australia/Sydney"});
+const row=(p,sourceOverrides={},overrides={})=>({id:p.id,level:2,summary:"Example test disruption",action:"Check publisher before travel.",use:"partly",source:"Official test source",checkedAt:at,sources:[source(sourceOverrides)],partial:false,...overrides});
+const run=(ps,rs,opts={})=>morningBriefing({country:"AU",region:ps,saved:[],rows:new Map(rs.map(r=>[r.id,r])),now,collectedAt:at,online:true,selectedRegion:"QLD",...opts});
+const get=(b,k)=>b.sections.find(s=>s.key===k).groups.flatMap(g=>g.items);
+test("national actual impact and selected state are independent, no inferred nationwide outage",()=>{
+ const national=place("AU:national-example"),qld=place("AU:energex","energy"),vic=place("AU:vic-emergency","emergency"),world=place("WW:global"),unknown=place("AU:provider"),uk=place("GB:test");
+ const b=run([national,qld,vic,world,unknown,uk],[
+ row(national,{impactGeography:{country:"AU",nationwide:true}}),
+ row(qld),row(vic),row(world),row(unknown),row(uk)
+ ]);
+ assert.deepEqual(get(b,"national").map(i=>i.providerId),[national.id]);
+ assert.deepEqual(get(b,"local").map(i=>i.providerId),[qld.id]);
+ assert.equal(get(b,"local")[0].group,"act");
+ assert.deepEqual(new Set(get(b,"other").map(i=>i.providerId)),new Set([vic.id,unknown.id]));
+ assert.equal(get(b,"other").find(i=>i.providerId===unknown.id).geography.kind,"unknown");
+ assert.equal(Object.keys(countryRegions.AU).length,8);
+});
+test("saved services from another state remain explicitly scoped; multi-state impact isn't national",()=>{
+ const p=place("AU:ptv"),q=place("AU:two-state-provider"),r=place("AU:unknown");
+ const b=run([p,q,r],[row(p),row(q,{impactGeography:{country:"AU",regions:["NSW","QLD","INVALID"]}}),row(r)],{saved:[p,r]});
+ assert.equal(get(b,"national").length,0);
+ assert.equal(get(b,"local").length,3);
+ assert.deepEqual(get(b,"local").find(i=>i.providerId===q.id).geography.regions,["NSW","QLD"]);
+ assert.deepEqual(get(b,"local").find(i=>i.providerId===p.id).geography.regions,["VIC"]);
+ assert.equal(get(b,"local").find(i=>i.providerId===r.id).geography.kind,"unknown");
+});
+test("planned notice and reported developing news stay distinct from confirmed urgent change",()=>{
+ const p=place("AU:ptv"),q=place("AU:nsw-rfs","emergency");
+ const b=run([p,q],[row(p,{indicator:"maintenance"}),row(q,{kind:"news",indicator:undefined},{level:1,sources:[source({kind:"news",indicator:undefined}),source({name:"Other official",indicator:"none"})]})],{selectedRegion:"VIC"});
+ assert.equal(get(b,"local")[0].group,"prepare");
+ assert.equal(get(b,"other")[0].group,"watch");
+ assert.match(get(b,"other")[0].detail,/not confirmed this report/);
+ assert.equal(get(b,"other")[0].geography.kind,"unknown");
+});
+test("only actual local notices enter watch, not empty or routine source checks",()=>{
+ const p=place("AU:nsw-rfs","emergency");
+ const advisory=row(p,{kind:"company",indicator:"advisory"},{level:-3,summary:"NSW RFS lists local notices. Check its official map for your area."});
+ assert.equal(get(run([p],[advisory],{selectedRegion:"NSW"}),"local")[0].group,"watch");
+ assert.equal(run([p],[{...advisory,summary:"NSW RFS lists no current notices."}]).total,0);
+ assert.equal(run([p],[{...advisory,level:-1,summary:"Pending classified news."}],{saved:[p]}).total,0);
+});
+test("stale, unavailable and unconfirmed status do not produce current action or all-clear",()=>{
+ const p=place("AU:energex","energy");
+ for(const stale of [row(p,{ok:false}),row(p,{readState:"stale"}),row(p,{indicator:"none"}),row(p,{}, {checkedAt:new Date(now-3600001).toISOString()})]){
+   const b=run([p],[stale],{saved:[p]});
+   assert.equal(b.total,0);
+ }
+ for(const opts of [{online:false},{collectedAt:new Date(now-1200000).toISOString()}]){
+   const b=run([p],[row(p)],opts);assert.equal(b.fresh,false);assert.equal(b.total,0);
+ }
+ const b=run([p],[row(p,{kind:"news"},{level:-2})],{saved:[p]});
+ assert.equal(b.total,0); assert.equal(b.incomplete,1);
+});
+test("dated first-party UK rail plans only, no unsigned future inference",()=>{
+ assert.equal(hasUpcomingNoticeDate("Works on 24 and 27 December 2026",now,"Europe/London"),true);
+ assert.equal(hasUpcomingNoticeDate("Works on 1 December 2026",now,"Europe/London"),false);
+ const p={...place("GB:national-rail"),timezone:"Europe/London"};
+ const r=row(p,{kind:"company",pageRead:true,url:"https://www.nationalrail.co.uk/status",bulletins:[
+ {label:"Operator · published notice",detail:"Works on 24 December 2026",url:"https://www.nationalrail.co.uk/disruptions/example"},
+ {label:"Operator · published notice",detail:"Works on 1 December 2026",url:"https://www.nationalrail.co.uk/disruptions/old"},
+ {label:"Operator · disruption notice",detail:"Untrusted URL",url:"https://example.org/disruptions/false"}]},{level:0});
+ const b=run([p],[r],{country:"GB"});
+ assert.equal(b.total,1);assert.equal(b.groups[1].items[0].group,"prepare");
+});
