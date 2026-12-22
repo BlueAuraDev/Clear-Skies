@@ -20,38 +20,72 @@ function verify(snapshot, now = Date.now()) {
     rows: snapshot.rowCount,
   };
 }
-async function check() {
-  const base = "https://clear-skies-b24.pages.dev";
-  const { chromium } = require("playwright");
-  const b = await chromium.launch({
-    executablePath: process.env.REVIEW_CHROMIUM || undefined,
+const WORKER = "https://clear-skies.letter6coaching.workers.dev";
+const PAGES = "https://clear-skies-b24.pages.dev";
+
+async function readForecast(base, fetcher = fetch) {
+  const r = await fetcher(new URL("/api/forecast", base), {
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
   });
+  if (!r.ok) throw Error("Forecast HTTP " + r.status);
+  const j = await r.json();
+  const result = {
+    at: j.at,
+    version: j.version,
+    rowCount: Array.isArray(j.rows) ? j.rows.length : 0,
+  };
+  verify(result);
+  return result;
+}
+
+function verifyRendered(snapshot, rendered, now = Date.now()) {
+  if (rendered.label !== "SERVICE FORECAST · PUBLIC BETA")
+    throw Error("Home does not show a live public forecast.");
+  if (rendered.at !== snapshot.at)
+    throw Error("Rendered forecast timestamp does not match API: " + rendered.at);
+  return verify(snapshot, now);
+}
+
+async function checkHost(base, b, fetcher = fetch) {
+  // Read the actual endpoint in a separate HTTP client, not through the page
+  // or service worker. A fresh browser must also display the same live data.
+  let snapshot = await readForecast(base, fetcher);
+  const p = await b.newPage({ serviceWorkers: "block" });
   try {
-    const p = await b.newPage({ serviceWorkers: "block" });
     const home = await p.goto(base, {
       waitUntil: "domcontentloaded",
       timeout: 30000,
     });
     if (!home?.ok()) throw Error("Home HTTP " + home?.status());
-    await p
-      .getByRole("heading", { name: "Your daily forecast" })
-      .waitFor({ timeout: 20000 });
-    const snapshot = await p.evaluate(async () => {
-      const r = await fetch("/api/forecast", {
-        cache: "no-store",
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!r.ok) throw Error("Forecast HTTP " + r.status);
-      const j = await r.json();
-      return {
-        at: j.at,
-        version: j.version,
-        rowCount: Array.isArray(j.rows) ? j.rows.length : 0,
-      };
-    });
-    const result = verify(snapshot);
+    async function renderedForecast() {
+      await p
+        .getByRole("heading", { name: "Your daily forecast" })
+        .waitFor({ timeout: 20000 });
+      const label = p.getByText("SERVICE FORECAST · PUBLIC BETA", { exact: true });
+      await label.waitFor({ timeout: 20000 });
+      const status = await p
+        .getByRole("status")
+        .filter({ hasText: /^\s*Forecast updated\s+/ })
+        .textContent({ timeout: 20000 });
+      const match = status?.match(/^\s*Forecast updated\s+(\S+Z)\s*\./);
+      return { label: (await label.textContent())?.trim(), at: match?.[1] };
+    }
+    let rendered = await renderedForecast();
+    // Allow the collection to roll over between the independent checks.
+    if (rendered.at !== snapshot.at) {
+      snapshot = await readForecast(base, fetcher);
+      if (rendered.at !== snapshot.at) {
+        const reloaded = await p.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
+        if (!reloaded?.ok()) throw Error("Home HTTP " + reloaded?.status());
+        rendered = await renderedForecast();
+        snapshot = await readForecast(base, fetcher);
+      }
+    }
+    const result = verifyRendered(snapshot, rendered);
     console.log(
-      "Home rendered. Forecast",
+      base,
+      "Home rendered live. Forecast",
       result.collected,
       "age",
       result.ageSeconds,
@@ -60,10 +94,22 @@ async function check() {
       "rows.",
     );
   } finally {
+    await p.close();
+  }
+}
+async function check() {
+  const { chromium } = require("playwright");
+  const b = await chromium.launch({
+    executablePath: process.env.REVIEW_CHROMIUM || undefined,
+  });
+  try {
+    await checkHost(WORKER, b);
+    if (process.env.CHECK_PAGES !== "0") await checkHost(PAGES, b);
+  } finally {
     await b.close();
   }
 }
-module.exports = { verify };
+module.exports = { verify, verifyRendered, readForecast, checkHost };
 if (require.main === module)
   check().catch((e) => {
     console.error(e.message);

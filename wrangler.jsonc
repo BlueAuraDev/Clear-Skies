@@ -2,7 +2,7 @@
   "name": "clear-skies",
   "main": "server/worker.mjs",
   "compatibility_date": "2025-12-01",
-  "triggers": { "crons": ["*/10 * * * *"] },
+  "triggers": { "crons": ["*/10 * * * *", "5,15,25,35,45,55 * * * *"] },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

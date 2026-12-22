@@ -118,6 +118,17 @@ test("Energex counts only in-progress categories when describing local outages",
     parse([["PLANNED", "Completed"]]).advisory,
     /no outage areas marked in progress/,
   );
+  assert.match(
+    parse([["UNPLANNED", "Awaiting"]]).advisory,
+    /no outage areas marked in progress.*Awaiting/,
+  );
+  assert.match(
+    parse([
+      ["UNPLANNED", "Awaiting"],
+      ["UNPLANNED", "In Progress"],
+    ]).advisory,
+    /lists unplanned outages in progress.*Awaiting/,
+  );
   assert.equal(parse([]).indicator, "advisory");
   assert.throws(() => parse([], { fields: [] }));
   assert.throws(() => parse([], { exceededTransferLimit: true }));
