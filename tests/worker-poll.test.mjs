@@ -86,8 +86,10 @@ test("redirects share the outbound cap and an unfinished source keeps its cached
     (stage, counts) => stages.push([stage, counts]),
   );
   assert.deepEqual(stages, [
-    ["poll-selected", { selected: 1 }],
-    ["poll-finished", { selected: 1, attempted: 1, settled: 0, budgetReached: true }],
+    ["poll-selected", { selected:1, selectedOfficialService:1, selectedOtherPublisher:0,
+      selectedRegionalSearch:0, selectedWorldwideSearch:0, selectedCriticalRegional:0,
+      dueOfficialService:1, dueOtherPublisher:0, dueRegionalSearch:0, dueWorldwideSearch:0 }],
+    ["poll-finished", { selected: 1, attempted: 1, settled: 0, budgetReached: true, failed:0, backoffScheduled:0, hostSkipped:0 }],
   ]);
   assert.equal(old.success, 1);
   assert.equal(old.ok, true);
