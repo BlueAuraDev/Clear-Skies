@@ -113,3 +113,11 @@ Open **Useful today** for selected recent food recall notices and, where connect
 - South Africa: reference links only, no automated preparation source connected. Water restrictions, retail trends and stock are not automatically inferred in any country. Official links remain in the coverage disclosure, not the morning alerts.
 
 The automated food sample is intentionally limited to the previous seven calendar days and is not an exhaustive list of active recalls. Use the official notices for product, pack and batch details.
+
+### Request a monitoring review
+
+Pins in My places are local preferences and do not change the shared collector. On a current provider report that shows no configured first-party operational feed, a separate **Request monitoring review** action lets a person review and send fixed public provider ID, name, country and request wording as an Improvement in the existing private feedback inbox. No postcode, address, personal identity, account details, screenshots, or free-text context is collected by this action. A one-off existing feedback reference is retained locally so retries reuse the same request ID and users can check the contributor outcome. It does not add a new provider or source, automatically enrol monitoring, vote for scheduler priority, or imply service availability. Existing attempted/unavailable/stale operational feed states remain unchanged; use the existing source challenge or correction workflow for those.
+
+The operator should verify a lawful and suitable official source, scope and actual collection before promoting any provider; multiple requests may be triaged together using the public provider ID, not person-level tracking. Long-tail deliberate directory-only eligibility and any server-side priority/demand changes require separate approved design, tests and recovery planning.
+
+The optional `scripts/check-monitoring-request.cjs` browser smoke targets an isolated preview and mocks every feedback submission; it tests pin/cancel/confirm/retry/receipt and a configured feed without sending requests to production.

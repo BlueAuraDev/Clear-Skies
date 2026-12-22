@@ -18,6 +18,7 @@ import { countryLevel, reportEvidenceLabel } from "../shared/incidents.mjs";
 import { MorningBriefing } from "./MorningBriefing";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
+import { MonitoringRequest } from "./MonitoringRequest";
 import { SourceSummary } from "./SourceSummary";
 import { sourceResult, sourceStatusLabel, sourceType, sourceState } from "./source-clarity";
 import { SourceTimeline } from "./SourceTimeline";
@@ -250,6 +251,7 @@ function Detail({
   p,
   r,
   now,
+  collectionCurrent,
   example = false,
   pinned,
   toggle,
@@ -260,6 +262,7 @@ function Detail({
   p: Place;
   r: Row;
   now: number;
+  collectionCurrent: boolean;
   example: boolean;
   pinned: boolean;
   toggle: () => void;
@@ -318,6 +321,7 @@ function Detail({
         </button>
       )}
 
+      {!example && !standalone && <MonitoringRequest key={p.id} place={p} row={r} current={collectionCurrent} />}
       {incidents.map((i) => (
         <IncidentNote
           key={i.key}
@@ -1594,6 +1598,7 @@ function App() {
               p={p}
               r={row}
               now={times}
+              collectionCurrent={collectionCurrent}
               example={example}
               pinned={
                 !pageHash
