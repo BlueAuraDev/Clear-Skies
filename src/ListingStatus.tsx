@@ -4,7 +4,7 @@ import type { Row } from "./types";
 export function ListingStatus({ row }: { row?: Row }) {
   return (
     <span className={"listing-status pill p" + (row?.level ?? -1)}>
-      {row ? coverageLabel(row) : "awaiting a check"}
+      {row ? coverageLabel(row) : "Coverage unconfirmed"}
     </span>
   );
 }

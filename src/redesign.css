@@ -1838,3 +1838,27 @@ dialog:has(.provider-sheet) {
 .emergency-list li { border: 1px solid currentColor; border-radius: .5rem; padding: .8rem; overflow-wrap: anywhere; }
 .emergency-list p { margin: .4rem 0; }
 .emergency-number { font-size: 1.25rem; font-weight: 700; }
+
+/* Semantic status colours are secondary to visible labels and distinct shapes. */
+.p0,.w0 {background:#e1f4e7;color:#185c35;border-color:#287a47}
+.p1,.w1 {background:#fff0d5;color:#684000;border-color:#9a620c}
+.p2,.w2 {background:#fde5df;color:#861d17;border-color:#a12c22}
+.p3,.w3 {background:#fce7d8;color:#783309;border-color:#a24b17}
+.p4,.w4 {background:#fbe0e3;color:#7b1e2a;border-color:#a12736}
+.p-1,.w-1,.p-2,.w-2,.p-4,.w-4 {background:#f1f4f5;color:#3c505c;border-color:#697c87}
+.p-3,.w-3 {background:#e5f0f7;color:#204d68;border-color:#496f86}
+.provider-hero.tone2 {background:#fde5df;border-color:#a12c22}
+.provider-hero.tone3 {background:#fce7d8;border-color:#a24b17}
+.provider-hero.tone4 {background:#fbe0e3;border-color:#a12736}
+.sector-grid button {border-color:#6b8089}
+.sector-grid .sector-level-1 {background:#fff0d5;border-color:#9a620c}
+.sector-grid .sector-level-2,.sector-grid .sector-level-4 {background:#fde5df;border-color:#a12c22}
+.sector-grid .sector-level-3 {background:#fce7d8;border-color:#a24b17}
+.sector-grid .sector-level--3 {background:#e5f0f7;border-color:#496f86}
+.sector-grid button[aria-pressed=true] {outline:2px solid #185568;outline-offset:1px}
+.briefing-act .briefing-item {border-left:5px solid #a12c22}.briefing-prepare .briefing-item {border-left:5px solid #a24b17}.briefing-watch .briefing-item {border-left:5px solid #9a620c}
+.briefing-act>h4 {color:#861d17}.briefing-prepare>h4 {color:#783309}.briefing-watch>h4 {color:#684000}
+.briefing-scope-count {margin:.5rem 0}.briefing-region select{min-height:44px;font-size:1rem}
+.provider-check-summary {background:#fff;border:1px solid #6b8089;border-radius:10px;padding:.9rem;margin:.8rem 0;overflow-wrap:anywhere}
+.provider-check-summary h3 {margin:0 0 .5rem}.provider-check-summary ul {padding:0;list-style:none;margin:0}.provider-check p {margin:.35rem 0}.provider-check+.provider-check {border-top:1px solid #6b8089;padding-top:.75rem;margin-top:.75rem}
+.mobile-tabs a[aria-current="location"] {color:#07596d;background:#edf5f7;border-radius:8px;outline:2px solid #07596d;outline-offset:-2px}

@@ -13,4 +13,5 @@ export function saveSetup(prefs:Setup,input:{country:string;savedCountries:strin
 export function updateConfirmedRegion(prefs:Setup,country:string,region:string):Setup;
 export function postcodeCandidates(country:string,input:string,groups?:Record<string,string>):{state:string;regions:string[]};
 export function recommend(country:string,region:string,selectedInterests:string[],places:Place[],hidden?:string[]):Candidate[];
+export function personalProviderCandidates(country:string,places:Place[],hidden?:string[]):(Candidate & {category:string;sector:string})[];
 export function addConfirmedPins(existing:string[],chosen:string[],candidates:Candidate[],country:string,places:Place[]):string[];
