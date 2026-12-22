@@ -110,6 +110,14 @@ export function recommend(country,region,selectedInterests,places,hidden=[]) {
  if(Object.hasOwn(regions[country],region))add(regional[country][region],"Regional candidate");
  return result;
 }
+// Optional personal services are country-matched directory listings only, never guessed from postcode or interest.
+export function personalProviderCandidates(country,places,hidden=[]) {
+ if(!COUNTRIES.includes(country))return [];
+ const sectors=new Set(["energy","water","finance","communications","transport","retail","food","health"]);
+ return places.filter(p=>p.country===country&&!p.local&&!p.info&&!p.watch&&sectors.has(p.sector)&&!hidden.includes(p.id))
+  .map(p=>({id:p.id,name:p.name,coverage:p.coverage,scope:"Your chosen service",why:"Select only services you use",category:p.category||p.sector,sector:p.sector}))
+  .sort((a,b)=>a.name.localeCompare(b.name));
+}
 export function addConfirmedPins(existing,chosen,candidates,country,places) {
  const allowed=new Set(candidates.map(p=>p.id));
  const valid=new Set(places.filter(p=>p.country===country&&!p.local).map(p=>p.id));
