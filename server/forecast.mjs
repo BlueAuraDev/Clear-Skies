@@ -122,6 +122,7 @@ export function snapshot({
               ...([
                 "status-html",
                 "act-response-rss",
+                "ofgem-portal-notice",
                 ...historicalFormats,
                 "scoped-statuspage",
                 "adyen-incidents",
@@ -160,7 +161,9 @@ export function snapshot({
             }
           : {}),
         checkedAt: c.success ? new Date(c.success).toISOString() : null,
-        attribution: c.source.licence?.includes("TfL")
+        attribution: c.source.format === "ofgem-portal-notice"
+          ? "Ofgem · Crown copyright information under the Open Government Licence v3.0."
+          : c.source.licence?.includes("TfL")
           ? "Powered by TfL Data"
           : c.source.licence?.includes("Open Government Licence")
             ? "Contains public sector information licensed under the Open Government Licence v3.0."
@@ -340,6 +343,17 @@ export function snapshot({
       if (active.length) {
         const { seen, ...details } = active[0];
         return { ...row, ...details, checkedAt: new Date(seen).toISOString() };
+      }
+      if (notice && p.id === "GB:ofgem") {
+        const portals=successful.filter(c=>c.source.format==="ofgem-portal-notice" && c.data.portalNotice?.active);
+        if(portals.length) return {
+          ...row, level:-3, source:portals[0].source.name,evidence:portals[0].source.home,
+          summary:"Ofgem displays dated offline notices for: "+portals.map(c=>c.data.portalNotice.name+" ("+c.data.portalNotice.date.slice(0,10)+")").join("; ")+".",
+          unknown:"These are specific scheme portals, not electricity supply or all Ofgem services.",
+          action:"If you use a named scheme, read its official notice and check registered-user updates.",
+          confidence:"Official scheme portal notices",
+          checkedAt:new Date(Math.min(...portals.map(c=>c.success))).toISOString(),
+        };
       }
       if (notice)
         return {

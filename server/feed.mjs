@@ -7,6 +7,7 @@ import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
 import { actIncidents } from "./act-incidents.mjs";
 import { parseFsa } from "./useful-today.mjs";
 import { publisherPage } from "./publisher-pages.mjs";
+import { ofgemPortalNotice } from "./ofgem-portal-notices.mjs";
 const publisherPages = new Set([
   "ausgrid-news",
   "nie-news",
@@ -107,7 +108,7 @@ export async function readFeed(source, fetcher = fetch) {
         source.format === "pdf-report"
           ? "application/pdf"
           : publisherPages.has(source.format) ||
-              ["status-html", "availability-report", "uber-newsroom"].includes(
+              ["status-html", "availability-report", "uber-newsroom", "ofgem-portal-notice"].includes(
                 source.format,
               )
             ? "text/html"
@@ -168,6 +169,7 @@ export async function readFeed(source, fetcher = fetch) {
 }
 export function parseFeed(s, body, now = Date.now()) {
   if (s.format === "act-response-rss") return actIncidents(body, now);
+  if (s.format === "ofgem-portal-notice") return ofgemPortalNotice(s,body,now);
   if (publisherPages.has(s.format)) return publisherPage(s, body);
   if (s.format === "catalogue-report") {
     const {

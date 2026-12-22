@@ -163,6 +163,15 @@ function itemForRow(p: Place, row: Row, now: number, saved: boolean): MorningIte
       priority: 100 + (saved ? 30 : 0),
     });
   }
+  // Only selected Ofgem service users see dated administrative portal notices.
+  // Do not present them as nationwide power disruptions or infer account impact.
+  if (saved && p.id==="GB:ofgem" && row.level===-3 &&
+      row.confidence==="Official scheme portal notices" && official &&
+      source.scope?.startsWith("Ofgem scheme portal:") && source.indicator==="advisory") {
+    return record(p,source,saved,{group:"prepare",title:"Ofgem · named scheme portal notices",
+      detail:row.summary,action:row.action,sourceUrl:row.evidence,priority:215,
+      scope:"Named Ofgem scheme portals only; not electricity supply or account-specific impact."});
+  }
   // The existing advisory adapters use controlled copy to distinguish an
   // actual notice list from an empty feed. No parsing untrusted headline text.
   if (row.level === -3 && official && source.indicator === "advisory" &&
