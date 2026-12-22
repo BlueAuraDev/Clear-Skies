@@ -221,3 +221,38 @@ test("a source asking for more time is skipped until its retry time", async () =
   assert.equal(calls, 1);
   db.close();
 });
+
+test("collector diagnostics preserve normal results and are limited to stages/counts", async () => {
+  const plain = localDB(":memory:");
+  const instrumented = localDB(":memory:");
+  try {
+    const expected = await run(plain, {}, { now, read, classify: fake });
+    const stages = [];
+    const actual = await run(instrumented, {}, { now, read, classify: fake,
+      onStage(stage, counts) {
+        stages.push([stage, counts]);
+        if (stage === "register-finished") throw Error("diagnostic sink failure");
+      },
+    });
+    assert.deepEqual(actual, expected);
+    assert.deepEqual(await readSnapshot(instrumented), expected);
+    assert.deepEqual(stages.map(([stage]) => stage), [
+      "lease-acquiring", "register-start", "register-finished", "poll-start",
+      "poll-selected", "poll-finished", "classify-start", "classify-finished",
+      "render-start", "publish-start", "published", "cleanup-start", "cleanup-finished",
+    ]);
+    assert.deepEqual(stages.find(([stage]) => stage === "published")[1],
+      { rows: expected.rows.length, collectedAt: expected.at });
+    const counts = stages.find(([stage]) => stage === "poll-finished")[1];
+    assert.equal(counts.budgetReached, false);
+    assert.equal(counts.attempted, counts.completed);
+    assert.equal(JSON.stringify(stages).includes(story.url), false);
+    instrumented.run("INSERT INTO lease VALUES(1,?,?)", "another", now + 10000);
+    const skipped = [];
+    assert.equal(await run(instrumented, {}, { now, read, onStage: s => skipped.push(s) }), null);
+    assert.deepEqual(skipped, ["lease-acquiring", "lease-skipped"]);
+  } finally {
+    plain.close();
+    instrumented.close();
+  }
+});
