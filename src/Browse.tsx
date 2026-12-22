@@ -177,7 +177,7 @@ export function Browse({
             {[0, 1, 2, 3, 4, -1, -2, -3, -4].map((l) => (
               <option key={l} value={l}>
                 {l === 0
-                  ? "Checked clear"
+                  ? "Official status lists no current problems"
                   : l === -2
                     ? "No matching news shown"
                     : statusName(l)}

@@ -5,12 +5,13 @@ import {browseSelection} from "../src/browse-selection.ts";
 import {initialSetup,saveSetup} from "../shared/onboarding.mjs";
 import places from "../shared/places.json" with {type:"json"};
 import sectors from "../shared/sectors.json" with {type:"json"};
-const setup=saveSetup(saveSetup(initialSetup(null,null,"GB"),{country:"GB",savedCountries:["GB","AU"],region:"LON",selectedInterests:[]}),{country:"AU",savedCountries:["GB","AU"],region:"QLD",selectedInterests:[]});
+const setup=saveSetup(saveSetup(saveSetup(initialSetup(null,null,"GB"),{country:"GB",savedCountries:["GB","AU"],region:"LON",selectedInterests:[]}),{country:"AU",savedCountries:["GB","AU"],region:"QLD",selectedInterests:[]}),{country:"ZA",savedCountries:["GB","AU","ZA"],region:"WCCT",selectedInterests:[]});
 test("Browse inherits active country and saved region without mutating preferences",()=>{
  const before=JSON.stringify(setup);
  const london=browseSelection(null,"GB",setup,places);assert.equal(london.country,"GB");assert.equal(london.regionName,"London");
  assert(london.essentials.has("GB:tfl"));assert(!london.essentials.has("AU:qfes"));
  const qld=browseSelection("AU","GB",setup,places);assert.equal(qld.regionName,"Queensland");assert(qld.essentials.has("AU:qfes"));assert(!qld.essentials.has("GB:tfl"));
+ const cape=browseSelection(null,"ZA",setup,places);assert.equal(cape.country,"ZA");assert.match(cape.regionName,/Cape Town/);assert(cape.essentials.has("ZA:cape-town-electricity"));assert(!cape.essentials.has("GB:tfl"));
  const all=browseSelection("all","GB",setup,places);assert.equal(all.country,"");assert.equal(all.essentials.size,0);
  const world=browseSelection("WW","GB",setup,places);assert.equal(world.country,"WW");assert.equal(world.regionName,"");
  assert.equal(browseSelection("invalid","GB",setup,places).country,"GB");

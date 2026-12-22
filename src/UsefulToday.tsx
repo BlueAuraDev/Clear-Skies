@@ -73,7 +73,9 @@ export function UsefulToday({country, compact=false, onCountryChange, example=fa
   const Heading=compact?"h2":"h1";
   const checked=current?.sources.filter(s=>s.state==="checked").length??0;
   const unavailable=current?.sources.filter(s=>s.state==="unavailable").length??0;
-  return <section className={"useful-today"+(compact?" useful-compact":"")} aria-labelledby={titleId}>
+  const verifiedFood=food.filter(c=>current?.sources.some(s=>s.id===c.source&&s.state==="checked")).length;
+  const verifiedDemand=demand.filter(c=>current?.sources.some(s=>s.id===c.source&&s.state==="checked")).length;
+  const content=<section className={"useful-today"+(compact?" useful-compact":"")} aria-labelledby={titleId}>
     <div className="useful-heading">
       <div>
         <p className="eyebrow">Prepare · Food, shopping, energy &amp; water</p>
@@ -127,4 +129,8 @@ export function UsefulToday({country, compact=false, onCountryChange, example=fa
     </details>}
     {compact&&current&&<p className="useful-coverage-note">Limited sources only. Current stock and water rules are not automatically verified; <a href="#useful">see coverage and official links</a>.</p>}
   </section>;
+  return compact ? <details className="briefing-details useful-home-disclosure">
+    <summary>Useful today · {current ? verifiedFood+" sampled recall notices, "+verifiedDemand+" planning updates"+(unavailable?" · some checks unavailable":"") : state==="loading"?"checking sources":"checks unavailable"}</summary>
+    {content}
+  </details> : content;
 }

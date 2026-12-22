@@ -79,3 +79,15 @@ test("unclassified or retained news is not promoted to Keep watch",()=>{
  assert.equal(run([p],[r],{saved:[p]}).total,0);
  assert.equal(run([p],[{...r,currentIndependentOutageReport:true,news:[]}],{saved:[p]}).total,0);
 });
+
+test("dashboard preserves every actionable report for expansion and counts separate map-only references",()=>{
+ const ps=Array.from({length:12},(_,i)=>place("AU:urgent-"+i,"emergency"));
+ const rs=ps.map(p=>row(p,{impactGeography:{country:"AU",regions:["QLD"]}}));
+ const map=place("AU:nsw-rfs","emergency");
+ const b=run([...ps,map],[...rs,row(map,{kind:"company",indicator:"advisory"},{level:-3,summary:"NSW RFS lists local notices."})]);
+ assert.equal(b.relevantTotal,12);
+ assert.equal(b.relevantGroups[0].items.length,12);
+ assert.equal(b.relevantGroups[0].additional,0);
+ assert.equal(b.references.length,1);
+ assert.deepEqual(new Set(b.relevantGroups[0].items.map(i=>i.providerId)),new Set(ps.map(p=>p.id)));
+});

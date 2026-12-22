@@ -240,10 +240,10 @@ export function morningBriefing(input: BriefingInput) {
     other: actionable.filter(i => i.geography.kind !== "national" && !i.saved &&
       !(selectedRegion && i.geography.regions.includes(selectedRegion))),
   } : {national:[],local:actionable,other:[]};
-  const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list), total:list.length}));
+  const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list, list.length), total:list.length}));
   const groups = groupBy(actionable);
   const relevant = unique.filter(i=>scopes.national.includes(i)||scopes.local.includes(i));
-  const relevantGroups=groupBy(relevant,8);
+  const relevantGroups=groupBy(relevant,relevant.length);
   const pins = saved.filter((p) => p.country === country || p.country === "WW");
   const incomplete = pins.filter((p) => {
     const r = rows.get(p.id);

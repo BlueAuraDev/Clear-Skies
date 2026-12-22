@@ -1361,6 +1361,8 @@ function App() {
                   )}
                 </>
               )}
+              <details className="briefing-details" open={example || standalone || undefined}>
+                <summary>Country overview and all sector checks</summary>
               <div className="country-summaries">
                 {countries
                   .filter((c) => selected.includes(c.code))
@@ -1402,6 +1404,7 @@ function App() {
                     );
                   })}
               </div>
+              </details>
             </div>
             <span className="sr-only" role="status" aria-live="polite">
               Forecast updated {view.at}.{" "}
