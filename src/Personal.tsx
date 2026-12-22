@@ -3,6 +3,7 @@ import { appearsOnList } from "./password";
 import { checked, type Place, type Row } from "./types";
 import type { SharedIncident } from "./forecast-view";
 import { Icon } from "./icons";
+import { SourceSummary } from "./SourceSummary";
 import { ListingStatus } from "./ListingStatus";
 
 function PasswordCheck() {
@@ -114,6 +115,7 @@ function ImpactGuide({
           <ListingStatus row={row} />
         </div>
         <p>{row.summary}</p>
+        <SourceSummary row={row} />
         {task === "account" ? (
           <p>
             {row.level === 4

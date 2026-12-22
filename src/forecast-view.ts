@@ -1,4 +1,5 @@
-import { statusName, type Place, type Row } from "./types";
+import { type Place, type Row } from "./types";
+import { sourceStatusLabel } from "./source-clarity";
 
 export function currentRow(row: Row, now: number): Row {
   // Clear is supported by the service's own check, even when newer news exists.
@@ -34,11 +35,4 @@ export function currentRow(row: Row, now: number): Row {
   return stamp && stamp !== row.checkedAt ? { ...row, checkedAt: stamp } : row;
 }
 export { sharedIncidents, type SharedIncident } from "../shared/incidents.mjs";
-export const coverageLabel = (r: Row) =>
-  r.level === 0
-    ? "checked clear"
-    : r.level === -2
-      ? "quiet news coverage"
-      : r.level === -4
-        ? "information only"
-        : statusName(r.level).toLowerCase();
+export const coverageLabel = sourceStatusLabel;

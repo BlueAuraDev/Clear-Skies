@@ -57,12 +57,12 @@ export function CountryOverview({
           : levels.includes(-3)
             ? "Local notices"
             : pending
-              ? "Awaiting a check"
+              ? "Source check incomplete"
               : levels.includes(0)
-                ? "Checked clear"
+                ? "Official status checked"
                 : levels.includes(-2)
-                  ? "Quiet news coverage"
-                  : "Information only",
+                  ? "No matching news shown"
+                  : "Not a service status rating",
       };
     })
     .filter((s) => s.count);
@@ -147,27 +147,27 @@ export function CountryOverview({
 export function CoverageKey() {
   return (
     <dl className="source-key">
-      <dt>Checked clear</dt>
+      <dt>Official feed: no current problems listed</dt>
       <dd>
         A recent service check found no current problem in the services covered
         by that source.
       </dd>
-      <dt>Quiet news coverage</dt>
+      <dt>No matching news reports · status unconfirmed</dt>
       <dd>
-        No recent reports appeared in the news feeds checked. A local problem
-        can take time to appear.
+        No matching reports are shown from the news checked. News silence
+        does not confirm that the service is working.
       </dd>
-      <dt>Awaiting a check</dt>
+      <dt>Source check incomplete</dt>
       <dd>
-        Clear Skies needs a fresh source check before it can confirm the current
-        status.
+        One or more sources have not been read successfully or need a fresh
+        check. Each service report identifies the sources and their last successful reads.
       </dd>
       <dt>Local notices</dt>
       <dd>
         A source has published an advisory. Open the notice to see the areas it
         covers.
       </dd>
-      <dt>Information only</dt>
+      <dt>Not a live service availability rating</dt>
       <dd>
         The listing offers background, contacts or publisher updates. Service
         availability is unconfirmed.

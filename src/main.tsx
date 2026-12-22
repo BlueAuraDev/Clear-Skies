@@ -14,8 +14,11 @@ import {
   type SharedIncident,
 } from "./forecast-view";
 import { countryLevel } from "../shared/incidents.mjs";
+import { MorningBriefing } from "./MorningBriefing";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
+import { SourceSummary } from "./SourceSummary";
+import { sourceResult, sourceStatusLabel, sourceType, sourceState } from "./source-clarity";
 import { SourceTimeline } from "./SourceTimeline";
 import { LocalReports, areas as reportAreas } from "./LocalReports";
 import { AdminCoverage } from "./AdminCoverage";
@@ -38,6 +41,7 @@ import { Icon, Mark, Weather } from "./icons";
 import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
 import { Support } from "./Support";
+import { UsefulToday } from "./UsefulToday";
 import { Feedback } from "./Feedback";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
@@ -143,7 +147,7 @@ function Card({
       className="card"
       href={href}
       data-place={p.id}
-      aria-label={p.name + ", " + statusName(r.level) + ". View report"}
+      aria-label={p.name + ", " + sourceStatusLabel(r) + ". View report"}
     >
       <div className="card-head">
         <Weather level={r.level} />
@@ -157,9 +161,10 @@ function Card({
           <Icon name="arrow" size={15} />
         </span>
       </div>
-      <span className={"pill p" + r.level}>{statusName(r.level)}</span>
-      <span className="coverage-label">{p.coverage}</span>
+      <span className={"pill p" + r.level}>{sourceStatusLabel(r)}</span>
+      <span className="coverage-label">{p.country === "WW" ? "Worldwide company listing" : listingScope(p)}</span>
       <p className="card-summary">{r.summary}</p>
+      <SourceSummary row={r} />
       <p className="action">{r.action}</p>
       <div className="checked">
         <Icon name="clock" size={14} />
@@ -274,13 +279,12 @@ function Detail({
           </div>
         </div>
         <div className="inline-meta">
-          <span className={"pill p" + r.level}>{statusName(r.level)}</span>
-          <span className="coverage-label">{p.coverage}</span>
-          <span>{r.confidence}</span>
+          <span className={"pill p" + r.level}>{sourceStatusLabel(r)}</span>
+
         </div>
         {!example && (
           <p>
-            <strong>Listing scope</strong> · {listingScope(p)}.{" "}
+            <strong>Listing scope</strong> · {p.country === "WW" ? "Worldwide company listing; not a country-specific service" : listingScope(p)}.{" "}
             {p.coverage === "News only" &&
               "Clear Skies monitors news for this listing."}
           </p>
@@ -296,9 +300,11 @@ function Detail({
           </p>
         )}
         <p className="detail-lead">{r.summary}</p>
+        <SourceSummary row={r} />
         <p className="checked">
           <Icon name="clock" />
-          {checked(r.checkedAt, now, p.timezone)}
+          {r.checkedAt ? "Current report evidence: " + clockText(r.checkedAt, p.timezone, true) : "No completed report check"}
+          {" · See individual source checks below."}
         </p>
       </div>
       {example ? (
@@ -324,8 +330,8 @@ function Detail({
       ))}
       {r.partial && (
         <p className="notice">
-          The latest check is incomplete. See the sources below for their last
-          updates.
+          Some source checks are incomplete. The source list below shows which
+          publishers were read, which were unavailable, and when each last succeeded.
         </p>
       )}
       <section className="advice">
@@ -338,7 +344,7 @@ function Detail({
               : r.use === "no"
                 ? "The source says it is unavailable."
                 : r.level === 0
-                  ? "The sources checked have no recent report of a problem."
+                  ? "The official status source lists no current problems for the services it covers."
                   : "We do not have a full answer yet."}
         </p>
         <h3>What to do</h3>
@@ -368,6 +374,8 @@ function Detail({
       {!example && <CommunityReports id={p.id} timezone={p.timezone} />}
       <section>
         <h3>What’s being reported</h3>
+        {r.sources.some((s) => s.matchingNewsPending && sourceState(s, now) === "read") &&
+          <p>Matching independent news is awaiting verification. This is not a confirmed incident; see the named source and its check time below.</p>}
         {r.news.length ? (
           <>
             <ul className="stories">
@@ -383,32 +391,40 @@ function Detail({
             <small>Headlines are the publisher’s own words.</small>
           </>
         ) : (
-          <p>No matching headlines to show from the feeds checked.</p>
+          <p>No matching headlines are shown. News coverage cannot confirm whether a service is working.</p>
         )}
       </section>
       <section>
         <h3>Where this comes from</h3>
+        <p>Each source has its own check time. An official status feed covers only the services it lists; company announcements and news are not service availability checks.</p>
+        {!r.sources.length && <p>No monitored source result recorded yet.</p>}
+        {!r.sources.some((s) => sourceType(s) === "Official service-status feed") &&
+          <p>No verified live service-status feed is connected for this listing. Availability remains unconfirmed.</p>}
+        {!r.sources.some((s) => s.kind === "news") && <p>No news feed is configured for this listing. No independent news check is confirmed.</p>}
         <ul className="source-list">
           {r.sources.map((s) => (
             <li key={s.name}>
               <Outside url={s.url}>{s.name}</Outside>
+              <strong className="source-kind">{sourceType(s)}</strong>
+              <p>{sourceResult(s, r, now)}</p>
               {s.feedUrl && (
                 <div>
                   <Outside url={s.feedUrl}>
-                    {s.report
-                      ? "Official historical report"
-                      : s.pageRead
-                        ? "Official service page"
-                        : "Official status feed"}
+                    {sourceType(s)}
                   </Outside>
                 </div>
+              )}
+              {s.sourceUrl && !s.feedUrl && s.sourceUrl !== s.url && (
+                <div><Outside url={s.sourceUrl}>Exact feed checked</Outside></div>
               )}
               {!example && (
                 <small>
                   {s.scope ||
-                    (s.kind === "news"
-                      ? "News coverage. Check the location in each report."
-                      : "Geographic coverage of this source is unverified.")}
+                    (s.role === "national"
+                      ? "General news coverage, not a service-specific status check."
+                      : s.kind === "news"
+                        ? "News coverage. Check the location in each report."
+                        : "Geographic coverage of this source is unverified.")}
                 </small>
               )}
               {!!s.announcements?.length && (
@@ -433,7 +449,7 @@ function Detail({
                 <ul>
                   {s.bulletins.map((b, i) => (
                     <li key={i}>
-                      <strong>{b.label}</strong> · {b.detail}
+                      <strong>{b.label}</strong> · {b.detail}{b.url && <> · <Outside url={b.url}>Publisher notice</Outside></>}
                     </li>
                   ))}
                 </ul>
@@ -448,9 +464,10 @@ function Detail({
                   ))}
                 </ul>
               )}
-              <small>
-                {s.ok ? "" : "Latest check unavailable · "}
-                {checked(s.checkedAt, now, p.timezone)} {s.attribution}
+              <small className="source-time">
+                {s.attemptedAt && s.attemptedAt !== s.checkedAt && <>Last attempted: {clockText(s.attemptedAt, p.timezone, true)}<br /></>}
+                {s.checkedAt ? "Last successful read: " + clockText(s.checkedAt, p.timezone, true) : "No successful read recorded."}
+                {s.attribution && <> · {s.attribution}</>}
               </small>
             </li>
           ))}
@@ -460,8 +477,10 @@ function Detail({
             {p.status
               ? r.sources.some((s) => s.report)
                 ? "Official historical report"
-                : "Official service page"
-              : "Official website"}
+                : r.sources.some((s) => s.feedUrl)
+                  ? "Official publisher page"
+                  : "Official reference page (not a verified live feed)"
+              : "Official website (reference)"}
           </Outside>
         )}
         {p.alternative && p.alternative.url !== p.status && !example && (
@@ -655,6 +674,7 @@ function App() {
     !standalone && reportAreas.find((a) => pageHash === "#local/" + a.id);
   const admin = !standalone && pageHash === "#admin";
   const companiesView = /^#companies(?:\/|$)/.test(pageHash);
+  const useful = pageHash === "#useful";
   const browse = /^#places(?:\?|$)/.test(pageHash),
     personal = /^#personal(?:\/|$)/.test(pageHash),
     about = pageHash === "#about",
@@ -833,7 +853,11 @@ function App() {
     window.scrollTo(0, 0);
   }, [companiesView, browse, about, admin, feedback, localArea]);
   useEffect(() => {
-    if (hash === "#my-places") document.getElementById("my-places")?.focus();
+    if (hash === "#my-places") {
+      const saved = document.getElementById("home-saved");
+      if (saved instanceof HTMLDetailsElement) saved.open = true;
+      document.getElementById("my-places")?.focus();
+    }
   }, [hash]);
   function close() {
     const dest = example ? "#replay/" + frame : detailOrigin.current;
@@ -915,9 +939,11 @@ function App() {
   function drill(code: string, id: string) {
     if (!inlineDirectory) {
       setHomeFilters({ ...emptyDirectoryFilters, sector: id });
-      requestAnimationFrame(() =>
-        document.getElementById("services-title")?.focus(),
-      );
+      requestAnimationFrame(() => {
+        const directory = document.getElementById("home-directory");
+        if (directory instanceof HTMLDetailsElement) directory.open = true;
+        document.getElementById("services-title")?.focus();
+      });
       return;
     }
     setArea(code);
@@ -950,7 +976,9 @@ function App() {
     history.replaceState(null, "", next);
     setHash(next);
   }
-  const pageTitle = support
+  const pageTitle = useful
+    ? "useful-title"
+    : support
     ? "support-title"
     : localArea
       ? "local-title"
@@ -981,7 +1009,9 @@ function App() {
           document.getElementById(pageTitle || "list-heading")?.focus();
         }}
       >
-        {localArea
+        {useful
+          ? "Skip to Useful today"
+          : localArea
           ? "Skip to local reports"
           : feedback
             ? "Skip to feedback"
@@ -1010,6 +1040,7 @@ function App() {
               href="#"
               className={
                 !localArea &&
+                !useful &&
                 !browse &&
                 !companiesView &&
                 !manage &&
@@ -1026,6 +1057,7 @@ function App() {
             >
               Forecast
             </a>
+            <a href="#useful" className={useful ? "current" : ""} aria-current={useful ? "page" : undefined}>Useful today</a>
             <a
               href="#personal"
               aria-current={personal ? "page" : undefined}
@@ -1072,7 +1104,9 @@ function App() {
         </div>
       </header>
       <main className="wrap">
-        {localArea ? (
+        {useful ? (
+          <UsefulToday country={selected[0]} onCountryChange={changeCountry} />
+        ) : localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
         ) : support ? (
           <Support route={pageHash} />
@@ -1220,12 +1254,20 @@ function App() {
               )}
               {!example && (
                 <>
+                  <MorningBriefing country={selected[0]} countryName={countries.find(c=>c.code===selected[0])!.name}
+                    places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online} />
+                  {!standalone && <UsefulToday country={selected[0]} compact />}
+                  <details className="briefing-details" id="home-saved">
+                    <summary>My saved services and source checks ({homeSaved.length})</summary>
                   <PersonalForecast
                     places={homeSaved}
                     rows={byId}
                     incidents={incidents}
                   />
+                  </details>
                   {!standalone && (
+                    <details className="briefing-details" id="home-directory">
+                      <summary>Find or manage services and their sources</summary>
                     <ServiceDirectory
                       key={selected[0]}
                       country={
@@ -1238,6 +1280,7 @@ function App() {
                       filters={homeFilters}
                       change={setHomeFilters}
                     />
+                    </details>
                   )}
                 </>
               )}
@@ -1492,6 +1535,7 @@ function App() {
           {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
           <a href="#guide">Weather guide</a>
+          <a href="#useful">Useful today</a>
         </div>
       </footer>
       <dialog
