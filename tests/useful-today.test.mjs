@@ -69,7 +69,7 @@ test("NESO fails closed on stale publication, stale/future targets, missing poin
 test("reader caches and deduplicates, bounds GETs, rejects expired data on failure, isolates country coverage",async()=>{
  let time=now,calls=[],failed=false;
  const get=async(url,opts)=>{
-  calls.push(url);assert.equal(opts.redirect,"error");assert(opts.signal);
+  calls.push(url);assert.equal(opts.redirect,url.includes("dayahead_forecast.csv")?"manual":"error");assert(opts.signal);
   if(failed)return new Response("fail",{status:503});
   if(url.includes("food-alerts"))return Response.json(fsa(r()));
   if(url.includes("foodstandards.gov.au"))return new Response(auList());
@@ -96,4 +96,23 @@ test("public API route needs no DB/credentials and rejects unrecognised countrie
  assert.equal(a.status,200);assert.equal(a.headers.get("Cache-Control"),"no-store");
  const data=await a.json();assert.equal(data.country,"ZA");assert.equal(data.cards.length,0);
  assert.equal((await api(new Request("https://clear-skies.example/api/useful-today?country=XX"),null)).status,400);
+});
+
+test("NESO accepts only one matching publisher R2 redirect, fails closed otherwise",async()=>{
+ const correct="https://83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com/dx-national-grid/national-grid/resources/aec5601a-7f3e-4c4c-bf56-d8e4184d3c5b/202612220900_dayahead_forecast.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Signature=test";
+ for (const [redirect,valid,secondRedirect] of [[correct,true,false],["https://example.com/other.csv",false,false],[correct.replace("202612220900","202612210900"),false,false],[correct,false,true]]) {
+  let hops=0;
+  const read=makeUsefulTodayReader(async(url,opts)=>{
+   if(url.includes("food-alerts"))return Response.json(fsa());
+   if(url.includes("resource_show"))return Response.json(resource());
+   if(url.startsWith("https://api.neso.energy/dataset/")){assert.equal(opts.redirect,"manual");return new Response(null,{status:302,headers:{Location:redirect}});}
+   hops++;assert.equal(opts.redirect,"error");assert.equal(url,correct);
+   return secondRedirect?new Response(null,{status:302,headers:{Location:"https://example.com/"}}):new Response(csv());
+  },()=>now);
+  const result=await read("GB");
+  assert.equal(result.sources.find(s=>s.id==="neso").state,valid?"checked":"unavailable");
+  assert.equal(result.cards.length,valid?1:0);
+  assert.equal(hops,redirect===correct?1:0);
+  assert(!JSON.stringify(result).includes("Signature"));
+ }
 });

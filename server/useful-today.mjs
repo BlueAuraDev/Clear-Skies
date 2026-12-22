@@ -178,8 +178,29 @@ export function parseNesoCsv(csv,meta,now) {
     action:"If convenient, plan flexible appliance use around your own supplier’s tariff. National demand is not your price, emissions or local availability.", source:"neso", url:NESO_HOME }];
 }
 
-async function fetchText(fetcher,url,accept,limit=256_000) {
-  const r = await fetcher(url,{redirect:"error",signal:AbortSignal.timeout(15000),headers:{Accept:accept,"User-Agent":"ClearSkiesPrototype/0.3 (+https://github.com/BlueAuraDev/Clear-Skies)"}});
+// NESO's public download endpoint issues a short-lived signed storage redirect.
+function verifiedNesoRedirect(sourceUrl,location) {
+  const original = new URL(sourceUrl);
+  const target = new URL(location);
+  const file = original.pathname.slice(NESO_PATH.length);
+  if (original.origin !== "https://api.neso.energy" || !original.pathname.startsWith(NESO_PATH) ||
+      !/^\d{12}_dayahead_forecast\.csv$/.test(file) ||
+      target.origin !== "https://83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com" ||
+      target.username || target.password || target.hash ||
+      target.pathname !== "/dx-national-grid/national-grid/resources/"+NESO_ID+"/"+file ||
+      target.searchParams.get("X-Amz-Algorithm") !== "AWS4-HMAC-SHA256" ||
+      !target.searchParams.get("X-Amz-Signature")) throw Error("Unverified publisher redirect");
+  return target.href;
+}
+async function fetchText(fetcher,url,accept,limit=256_000,nesoDownload=false) {
+  const options={redirect:"error",signal:AbortSignal.timeout(15000),headers:{Accept:accept,"User-Agent":"ClearSkiesPrototype/0.3 (+https://github.com/BlueAuraDev/Clear-Skies)"}};
+  let r = await fetcher(url,nesoDownload?{...options,redirect:"manual"}:options);
+  if (nesoDownload && [301,302,303,307,308].includes(r.status)) {
+    const target=verifiedNesoRedirect(url,r.headers.get("Location"));
+    await r.body?.cancel().catch(()=>{});
+    // Do not retain, report or log the publisher-issued signed URL. Exactly one hop.
+    r=await fetcher(target,options);
+  }
   if (!r.ok || !r.body) throw Error("Publisher unavailable");
   const reader=r.body.getReader(), decoder=new TextDecoder();
   let count=0, body="";
@@ -202,7 +223,7 @@ export function makeUsefulTodayReader(fetcher=fetch, clock=Date.now) {
     fsanz: async () => parseFsanz(await fetchText(fetcher,FSANZ_HOME,"text/html"),clock()),
     neso: async () => {
       const meta=parseNesoResource(JSON.parse(await fetchText(fetcher,NESO_META,"application/json")),clock());
-      return parseNesoCsv(await fetchText(fetcher,meta.url,"text/csv,application/octet-stream",24_000),meta,clock());
+      return parseNesoCsv(await fetchText(fetcher,meta.url,"text/csv,application/octet-stream",24_000,true),meta,clock());
     },
   };
   async function read(id) {
