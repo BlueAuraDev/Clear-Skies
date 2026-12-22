@@ -100,7 +100,7 @@ export function sourceSummary(row?: Row, now = Date.now()): string {
 export function sourceStatusLabel(row: Row): string {
   if (row.level === 0) return "Official feed: no current problems listed";
   if (row.level === -2) return "No matching news reports · status unconfirmed";
-  if (row.level === -1) return "Source check incomplete";
+  if (row.level === -1) return row.confidence === "Provider-specific coverage incomplete" ? "Provider-specific check incomplete · status unconfirmed" : "Source check incomplete";
   if (row.level === -4)
     return row.confidence === "Official service page" ? "Publisher notices · status unconfirmed" :
       row.confidence === "Historical report" ? "Historical report · current status unknown" :

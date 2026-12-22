@@ -210,15 +210,20 @@ export function snapshot({
           confidence: "Information only",
         };
       }
+      // A broad national or sector feed can yield a positively matched report,
+      // but its successful read is not a provider-specific check. In particular,
+      // a food-safety publisher cannot clear a retailer's cyber or online service.
       const own = relevant.filter(
-        (c) => c.source.role !== "fallback" && c.source.role !== "national",
+        (c) => c.source.owners.includes(p.id) &&
+          c.source.role !== "fallback" && c.source.role !== "national",
       );
-      const news = relevant.filter((c) =>
-        ["national", "fallback"].includes(c.source.role),
+      const providerSearch = relevant.filter((c) =>
+        c.source.role === "fallback" && c.source.owners.includes(p.id),
       );
+      const providerChecked = [...own, ...providerSearch].filter((c) => c.ok);
       const complete =
         own.every((c) => c.ok) &&
-        [...own, ...news].some((c) => c.ok) &&
+        providerChecked.length > 0 &&
         !pending.has(p.id);
       const successful = relevant.filter((c) => c.ok);
       const status = successful.find(
@@ -374,13 +379,25 @@ export function snapshot({
             reviewPending: pending.has(p.id),
             currentIndependentOutageReport: false,
           };
+        if (!providerChecked.length && !pending.has(p.id)) {
+          const configured = [...own, ...providerSearch];
+          return {
+            ...row,
+            summary: configured.length
+              ? "No current successful provider-specific source check."
+              : "No provider-specific source is connected.",
+            unknown: "General or sector news is not a check of this service.",
+            action: "Check the official provider page before relying on this service.",
+            confidence: "Provider-specific coverage incomplete",
+          };
+        }
         return row;
       }
       const c =
         (status?.data.indicator === "none" ? status : undefined) ||
-        successful.find((c) => c.source.role === "publisher") ||
-        successful[0];
-      const times = [...own.filter((s) => s.ok), ...news.filter((s) => s.ok)];
+        providerChecked.find((c) => c.source.role === "publisher") ||
+        providerChecked[0];
+      const times = providerChecked;
       if (c.source.kind === "status" && c.data.indicator !== "none")
         return { ...row, partial: true };
       const value = {

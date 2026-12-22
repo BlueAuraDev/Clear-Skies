@@ -183,7 +183,7 @@ test("mocked JSON classifier clears pending, shares a story between places, and 
       },
     );
   const classified = await collect(db, {}, opts);
-  assert.ok(classified.rows.every((r) => r.level === 1 && !r.partial));
+  assert.ok(classified.rows.every((r) => r.level === 1 && r.partial));
   assert.equal(calls, 1);
   await collect(db, {}, opts);
   assert.equal(calls, 1);
