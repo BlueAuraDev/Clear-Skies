@@ -4,6 +4,7 @@ export function HelpEntry() {
       <h1 id="help-title" tabIndex={-1}>Help &amp; feedback</h1>
       <p>What would you like to do? Choose the option that best fits.</p>
       <p>Messages and feedback are queued for review. Replies or outcomes may take time.</p>
+      <p className="emergency-notice"><strong>In immediate danger, contact local emergency services.</strong> <a href="#emergency">Emergency contacts and official warnings</a></p>
     </div>
     <ul className="help-choices">
       <li className="places-panel">
