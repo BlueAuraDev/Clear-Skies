@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,".."), base="http://127.0.0.1:4173", places=re
 const now=()=>new Date().toISOString(), link=id=>"https://example.invalid/"+id;
 const source=(name,id,at,extra={})=>({name,url:link(id),kind:"status",role:"service",ok:true,checkedAt:at,attemptedAt:at,readState:"read",indicator:"major",...extra});
 function forecast(mode){
- const at=mode==="stale"?new Date(Date.now()-3600000).toISOString():now();
+ const at=mode==="stale"?new Date(Date.now()-3600000).toISOString():mode==="staleClear"?new Date(Date.now()-25*60000).toISOString():mode==="expiredClear"?new Date(Date.now()-8*60000).toISOString():now();
  const rows=places.map(p=>({id:p.id,level:-1,summary:"Synthetic unchecked listing",unknown:"Not verified",action:"Check the provider directly.",use:"unknown",confidence:"Awaiting a check",checkedAt:null,source:"Clear Skies",news:[],sources:[],partial:true}));
  function set(id,sources,extra={}){const r=rows.find(r=>r.id===id);assert.ok(r,id);Object.assign(r,{level:2,summary:"Synthetic test service change",action:"Check the official source before travel.",use:"partly",confidence:"Stated by the service",checkedAt:at,source:sources[0].name,sources,evidence:sources[0].url,partial:false},extra);}
  if(mode==="active"){
@@ -17,6 +17,11 @@ function forecast(mode){
   set("AU:telstra",[source("Synthetic independent news","telstra-news",at,{kind:"news",role:"fallback",indicator:undefined}),source("Synthetic official Telstra status","telstra-status",at,{indicator:"none"})],{level:1,summary:"Synthetic possible report.",use:"unknown",currentIndependentOutageReport:true,news:[{source:"Synthetic independent news",title:"Synthetic classified report",url:article,date:at}],evidence:article});
   set("AU:commbank",[source("Synthetic official bank status","bank-status",at,{indicator:"none"}),source("Synthetic bank news","bank-news",at,{kind:"news",role:"fallback",indicator:undefined,matchingNewsPending:true})],{level:0,summary:"Official status has no current problems listed.",use:"yes",reviewPending:true});
   set("GB:national-rail",[source("Synthetic National Rail notices","rail",at,{kind:"company",pageRead:true,url:"https://www.nationalrail.co.uk/service-disruptions/",indicator:undefined,bulletins:[{label:"Synthetic Railway · disruption notice",detail:"Synthetic current route notice",url:"https://www.nationalrail.co.uk/disruptions/synthetic-route/"}]})],{level:-4,summary:"Published railway notices.",use:"unknown",confidence:"Official service page"});
+ }
+ if(["pendingClear","staleClear","expiredClear","freshClear"].includes(mode)){
+  const stamp=mode==="expiredClear"?new Date(Date.now()-45*60000).toISOString():at;
+  const bank=source("Synthetic bank status "+mode,"bank-status",stamp,{indicator:"none",freshForMinutes:40});
+  set("AU:commbank",[bank],{level:0,summary:"Official status has no current problems listed.",use:"yes",reviewPending:mode==="pendingClear",partial:false});
  }
  return {version:3,at,day:at.slice(0,10),daily:{clear:0,quiet:0,updates:0,pending:0,advisories:0},rows,groups:[],sectorNews:{}};
 }
@@ -48,6 +53,24 @@ async function verify(browser,viewport){
   await page.locator(".forecast-country select").selectOption("AU");assert.equal(await selector.inputValue(),"QLD");
   mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No actionable report verified in current checks",{exact:true}).waitFor();await briefing.getByText(/saved services lack a current verified service-status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   mode="stale";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("A current briefing is not available",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
+  // Regression: only CommBank saved. All three incomplete cases must be
+  // visibly neutral even though the API's original row says clear.
+  for(const fixture of ["pendingClear","staleClear","expiredClear","freshClear"]){
+   mode=fixture;
+   await page.evaluate(()=>localStorage.setItem("clear-skies.pinned",JSON.stringify(["AU:commbank"])));
+   await page.reload();
+   const saved=page.locator("#home-saved");await saved.locator("summary").click();
+   await saved.getByText(new RegExp("Synthetic bank status "+fixture)).waitFor();
+   if(fixture==="freshClear"){
+    await saved.getByText("All selected places checked clear",{exact:true}).waitFor();
+    assert.equal(await saved.locator(".overall-dot.green").count(),1);
+   }else{
+    await saved.getByText("Overall status unconfirmed",{exact:true}).waitFor();
+    assert.equal(await saved.locator(".overall-dot.green").count(),0);
+    assert.equal(await saved.locator(".overall-dot.neutral").count(),1);
+    assert.equal(await page.locator('.country-card[data-country="AU"] .pill.p0').count(),0);
+   }
+  }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Home overflow at "+viewport.width);assert.deepEqual(errors,[],"No page errors");
   console.log("Combined Home + Useful Today fixture browser passed",viewport);
  }finally{await context.close();}

@@ -10,6 +10,7 @@ import {
 } from "./FeedSettings";
 import {
   currentRow,
+  forecastIsCurrent,
   sharedIncidents,
   type SharedIncident,
 } from "./forecast-view";
@@ -870,7 +871,8 @@ function App() {
     setLevel("all");
     setQuery("");
   }
-  const byId = new Map(view.rows.map((r) => [r.id, currentRow(r, times)]));
+  const collectionCurrent = example || forecastIsCurrent(view.at, times, online);
+  const byId = new Map(view.rows.map((r) => [r.id, currentRow(r, times, collectionCurrent)]));
   const visible = allPlaces.filter((p) => example || !hidden.includes(p.id));
   const incidents = sharedIncidents(visible, byId);
   const inlineDirectory = example || standalone;

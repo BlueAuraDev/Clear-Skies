@@ -46,6 +46,7 @@ export function CountryOverview({
       const reports = own.length + shared.length;
       const level = Math.max(-4, ...levels, ...shared.map((i) => i.level));
       const pending = levels.filter((n) => n === -1).length;
+      const mixedCoverage = levels.includes(0) && levels.some((n) => n < 0);
       return {
         id: s.id,
         name: s.name,
@@ -56,8 +57,8 @@ export function CountryOverview({
           ? reports + (reports === 1 ? " report" : " reports")
           : levels.includes(-3)
             ? "Local notices"
-            : pending
-              ? "Source check incomplete"
+            : pending || mixedCoverage
+              ? "Source coverage incomplete"
               : levels.includes(0)
                 ? "Official status checked"
                 : levels.includes(-2)
@@ -71,7 +72,7 @@ export function CountryOverview({
     maximum <= 0 && members.some((p) => rows.get(p.id)?.level === -3)
       ? -3
       : maximum === 0 &&
-          members.some((p) => countryLevel(rows.get(p.id)!) === -1)
+          members.some((p) => countryLevel(rows.get(p.id)!) < 0)
         ? -1
         : maximum;
   const active = tiles.filter((t) => t.active);
@@ -91,7 +92,7 @@ export function CountryOverview({
         <Weather level={highest} size={32} />
       </div>
       <div className={"pill p" + highest}>
-        {highest === 0 ? "Clear in checked services" : statusName(highest)}
+        {highest === 0 ? "Clear in checked services" : highest === -1 ? "Service coverage unconfirmed" : statusName(highest)}
       </div>
       {localReports &&
         members

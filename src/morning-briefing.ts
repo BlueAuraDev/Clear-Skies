@@ -1,4 +1,5 @@
 import type { Place, Row, Source } from "./types";
+import { forecastIsCurrent } from "../shared/incidents.mjs";
 
 export type BriefingGroup = "act" | "prepare" | "watch";
 export type MorningItem = {
@@ -203,8 +204,7 @@ function railNotices(p: Place, row: Row, now: number, saved: boolean): MorningIt
 
 export function morningBriefing(input: BriefingInput) {
   const {country, selectedRegion, region, saved, rows, now, collectedAt, online} = input;
-  const t = Date.parse(collectedAt);
-  const fresh = online && Number.isFinite(t) && now >= t - MIN && now - t < 20 * MIN;
+  const fresh = forecastIsCurrent(collectedAt, now, online);
   const selected = new Map<string, Place>();
   for (const p of region) if (p.country === country) selected.set(p.id, p);
   for (const p of saved) if (p.country === country || p.country === "WW") selected.set(p.id, p);
