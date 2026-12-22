@@ -17,7 +17,7 @@ import { countryLevel } from "../shared/incidents.mjs";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { SourceSummary } from "./SourceSummary";
-import { sourceResult, sourceStatusLabel, sourceType } from "./source-clarity";
+import { sourceResult, sourceStatusLabel, sourceType, sourceState } from "./source-clarity";
 import { SourceTimeline } from "./SourceTimeline";
 import { LocalReports, areas as reportAreas } from "./LocalReports";
 import { AdminCoverage } from "./AdminCoverage";
@@ -372,6 +372,8 @@ function Detail({
       {!example && <CommunityReports id={p.id} timezone={p.timezone} />}
       <section>
         <h3>What’s being reported</h3>
+        {r.sources.some((s) => s.matchingNewsPending && sourceState(s, now) === "read") &&
+          <p>Matching independent news is awaiting verification. This is not a confirmed incident; see the named source and its check time below.</p>}
         {r.news.length ? (
           <>
             <ul className="stories">

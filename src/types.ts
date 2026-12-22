@@ -5,6 +5,8 @@ export type Source = {
   role?: string;
   readState?: "read" | "stale" | "unavailable" | "not_checked" | "unconfirmed";
   attemptedAt?: string | null;
+  matchingNewsPending?: boolean;
+  advisoryText?: string;
   freshForMinutes?: number;
   sourceUrl?: string;
   attribution?: string;
@@ -39,6 +41,7 @@ export type Row = {
   sources: Source[];
   partial: boolean;
   reviewPending?: boolean;
+  currentIndependentOutageReport?: boolean;
   worldwideStatus?: boolean;
   evidence?: string;
 };

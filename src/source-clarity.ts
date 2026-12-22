@@ -46,9 +46,12 @@ export function sourceResult(s: Source, row?: Row, now = Date.now()): string {
     return "Source read successfully; see publisher for current service details";
   }
   if (type === "Official local notices")
-    return "Local notices read; not an all-clear for your address";
+    return (s.advisoryText ? s.advisoryText + " " : "") +
+      "Local notices read; not an all-clear for your address";
   if (s.kind === "company" || s.pageRead || s.report)
     return "Publisher read successfully; not a live availability check";
+  if (s.matchingNewsPending)
+    return "Read successfully; matching news found, awaiting verification. This is not a confirmed incident.";
   return row?.news.some((n) => n.source === s.name)
     ? "Read successfully; matching reports shown below"
     : "Read successfully; no matching headlines shown";
@@ -69,7 +72,7 @@ export function sourceSummary(row?: Row, now = Date.now()): string {
     const status = state === "read" ? (sourceType(s) === "Official service-status feed"
       ? (s.indicator === "none" || row?.level === 0 && row.source === s.name
         ? "no current problems listed" : s.indicator ? "service change listed" : "read")
-      : "read") :
+      : s.matchingNewsPending ? "matching news awaiting verification" : "read") :
       state === "not_checked" ? "not checked yet" :
         state === "unavailable" ? "unavailable" :
           state === "stale" ? "needs fresh check" : "check unconfirmed";
@@ -110,12 +113,15 @@ export function sourceStatusLabel(row: Row): string {
 // A classified active news report is not hidden by a publisher's quiet status
 // feed; do not raise a conflict from raw or pending headlines.
 export function sourceConflict(row?: Row, now = Date.now()): string | undefined {
-  if (row?.level !== 1) return;
-  const independent = row.sources.find((s) => s.kind === "news" && s.name === row.source);
+  if (row?.level !== 1 || !row.currentIndependentOutageReport) return;
+  const independent = row.sources.find((s) => s.kind === "news" && s.name === row.source &&
+    sourceState(s, now) === "read" &&
+    row.news.some((n) => n.source === s.name && n.url === row.evidence));
   const official = row.sources.find((s) =>
     sourceType(s) === "Official service-status feed" &&
     sourceState(s, now) === "read" && s.indicator === "none");
   if (independent && official)
     return official.name + " lists no current problems for the services it covers, but " +
-      independent.name + " reports a possible issue. The service feed has not confirmed it; check both sources.";
+      (independent.role === "fallback" ? "news found via " : "") + independent.name +
+      " reports a possible issue. The service feed has not confirmed it; the overlap and local impact are unconfirmed. Check both sources.";
 }

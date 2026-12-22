@@ -20,6 +20,7 @@ export function snapshot({
   checks,
   signals = [],
   pending = new Set(),
+  pendingNews = new Map(),
   now,
   prior,
 }) {
@@ -51,6 +52,13 @@ export function snapshot({
             .map((c) => ({ ...c, source: { ...c.source, role: "national" } })),
         );
       }
+      // A matching independent feed may have been used for review even if
+      // other coverage was available. Retain that source's existing identity
+      // and check timestamp, not its unlicensed headline or excerpt.
+      for (const c of checks)
+        if (c.ok && pendingNews.get(p.id)?.has(c.source.id) &&
+          !relevant.some((r) => r.source.id === c.source.id))
+          relevant.push(c);
       const summaries = relevant.map((c) => ({
         name: c.source.name,
         url: c.source.home,
@@ -69,6 +77,10 @@ export function snapshot({
                 ? "not_checked"
                 : "unconfirmed",
         ...(c.source.url && c.source.url !== c.source.home && c.source.role !== "service" ? { sourceUrl: c.source.url } : {}),
+        ...(c.ok && pendingNews.get(p.id)?.has(c.source.id)
+          ? { matchingNewsPending: true } : {}),
+        ...(c.ok && c.data.indicator === "advisory" && c.data.advisory
+          ? { advisoryText: c.data.advisory } : {}),
         ...(c.source.scope ? { scope: c.source.scope } : {}),
         ...(c.source.announcementsOnly && c.source.scope
           ? { scope: c.source.scope }
@@ -220,6 +232,9 @@ export function snapshot({
           ...describe(s.report, s.source),
           evidence: s.item.url,
           seen: s.success,
+          ...(s.report.kind === "outage" && s.source.kind === "news" &&
+            s.independentNews !== false
+            ? { currentIndependentOutageReport: true } : {}),
         }))
         .sort((a, b) => b.level - a.level);
       row.news = matching
@@ -277,19 +292,7 @@ export function snapshot({
         };
       }
       const notice = successful.find((c) => c.data.indicator === "advisory");
-      if (notice)
-        return {
-          ...row,
-          level: -3,
-          source: notice.source.name,
-          evidence: notice.source.home,
-          summary: notice.data.advisory,
-          unknown: "Conditions where you are may differ.",
-          action: "Check the official notices for your area.",
-          confidence: "Official notices",
-          checkedAt: new Date(notice.success).toISOString(),
-        };
-      if (status && !["none", "advisory"].includes(status.data.indicator)) {
+      if (status?.data.indicator && !["none", "advisory"].includes(status.data.indicator)) {
         active.push({
           level: 2,
           summary:
@@ -315,6 +318,18 @@ export function snapshot({
         const { seen, ...details } = active[0];
         return { ...row, ...details, checkedAt: new Date(seen).toISOString() };
       }
+      if (notice)
+        return {
+          ...row,
+          level: -3,
+          source: notice.source.name,
+          evidence: notice.source.home,
+          summary: notice.data.advisory,
+          unknown: "Conditions where you are may differ.",
+          action: "Check the official notices for your area.",
+          confidence: "Official notices",
+          checkedAt: new Date(notice.success).toISOString(),
+        };
       const bulletin = successful.find((c) => c.data.bulletins?.length);
       if (bulletin)
         return {
@@ -336,14 +351,20 @@ export function snapshot({
           previous?.level > 0 &&
           now - Date.parse(previous.checkedAt) < 3 * DAY
         )
-          return { ...previous, sources: summaries, partial: true };
+          return {
+            ...previous, sources: summaries, partial: true,
+            reviewPending: pending.has(p.id),
+            currentIndependentOutageReport: false,
+          };
         return row;
       }
       const c =
-        status ||
+        (status?.data.indicator === "none" ? status : undefined) ||
         successful.find((c) => c.source.role === "publisher") ||
         successful[0];
       const times = [...own.filter((s) => s.ok), ...news.filter((s) => s.ok)];
+      if (c.source.kind === "status" && c.data.indicator !== "none")
+        return { ...row, partial: true };
       const value = {
         ...row,
         ...quiet(p, c.source),
