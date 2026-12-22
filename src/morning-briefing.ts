@@ -18,6 +18,8 @@ export type MorningItem = {
   relatedSource?: {name:string; url:string; checkedAt:string};
   priority: number;
   referenceOnly?: boolean;
+  emergencyAlertArea?: string;
+  fireDistricts?: string[];
   geography: { kind: "national" | "regional" | "unknown"; regions: string[]; basis?: "reported-impact" | "publisher-remit" };
 };
 type BriefingInput = {
@@ -163,6 +165,15 @@ function itemForRow(p: Place, row: Row, now: number, saved: boolean): MorningIte
       priority: 100 + (saved ? 30 : 0),
     });
   }
+  // Only selected Ofgem service users see dated administrative portal notices.
+  // Do not present them as nationwide power disruptions or infer account impact.
+  if (saved && p.id==="GB:ofgem" && row.level===-3 &&
+      row.confidence==="Official scheme portal notices" && official &&
+      source.scope?.startsWith("Ofgem scheme portal:") && source.indicator==="advisory") {
+    return record(p,source,saved,{group:"prepare",title:"Ofgem · named scheme portal notices",
+      detail:row.summary,action:row.action,sourceUrl:row.evidence,priority:215,
+      scope:"Named Ofgem scheme portals only; not electricity supply or account-specific impact."});
+  }
   // The existing advisory adapters use controlled copy to distinguish an
   // actual notice list from an empty feed. No parsing untrusted headline text.
   if (row.level === -3 && official && source.indicator === "advisory" &&
@@ -209,6 +220,94 @@ function railNotices(p: Place, row: Row, now: number, saved: boolean): MorningIt
   return notices;
 }
 
+// Match only explicit publisher region labels. A county/borough/postcode
+// or unknown area is not converted into a region without verified mapping.
+function alertRegions(scope:string):string[] {
+  const names = countryRegions.GB;
+  const england = Object.keys(names).filter(r=>!["SCT","WLS","NIR"].includes(r));
+  const known = scope.toLowerCase().split(/,\s*|\s+and\s+/).flatMap(part=>{
+    const name=part.trim();
+    if(name==="england") return england;
+    if(name==="greater london") return ["LON"];
+    const exact=Object.entries(names).find(([,label])=>label.toLowerCase()===name);
+    return exact?[exact[0]]:[];
+  });
+  return [...new Set(known)];
+}
+function emergencyPhoneAlerts(p:Place,row:Row,now:number,saved:boolean,selectedRegion?:string):MorningItem[] {
+  if(p.id!=="GB:emergency-alerts"||p.country!=="GB")return [];
+  const page="https://www.gov.uk/alerts/current-alerts";
+  const source=row.sources.find(s=>s.name==="GOV.UK Emergency Alerts Service" &&
+    s.url===page && s.feedUrl===page && s.role==="service" && s.kind==="company" &&
+    s.pageRead===true && !s.report && s.indicator==="advisory" && recent(s,now));
+  if(!source)return [];
+  const results:MorningItem[]=[];
+  for(const b of source.bulletins??[]){
+    const meta=b.emergencyAlert, url=https(b.url);
+    if(b.label!=="Emergency phone alert"||!meta||typeof meta.scope!=="string"||
+      !meta.scope.trim()||typeof meta.broadcastDate!=="string"||typeof meta.testNotice!=="boolean"||
+      !/^(?:Sent 20\d{2}-\d{2}-\d{2} \d{2}:\d{2} UTC|Alert date \(UK\): \d{1,2} [A-Za-z]+ 20\d{2})$/.test(meta.broadcastDate)||
+      !b.detail.startsWith(meta.scope+" · "+meta.broadcastDate+".")||
+      !url||(url!==page&&!/^https:\/\/www\.gov\.uk\/alerts\/\d{1,2}-[a-z]{3}-20\d{2}(?:-\d+)?$/.test(url)))continue;
+    const regions=alertRegions(meta.scope);
+    const matches=Boolean(selectedRegion&&regions.includes(selectedRegion));
+    const item=record(p,source,saved,{
+      group:matches&&!meta.testNotice?"act":"watch",
+      title:(meta.testNotice?"Official emergency phone alert test":"Official emergency phone alert")+" · "+meta.scope,
+      detail:b.detail,
+      action:meta.testNotice?"The publisher describes this alert as a test. Read the official notice for details.":matches?"The publisher’s named alert area includes your selected region. Read and follow the official alert instructions if they apply to you. Check the affected location; we cannot confirm your address is affected.":"Check whether this alert affects you. Read the official instructions for the named area; do not assume your location is affected.",
+      sourceUrl:url,priority:matches&&!meta.testNotice?500:160,emergencyAlertArea:meta.scope,
+      geography:regions.length?{kind:"regional",regions,basis:"reported-impact"}:{kind:"unknown",regions:[]},
+    });
+    if(item)results.push(item);
+  }
+  return results;
+}
+
+// Only the typed, verified, current-day CFS district schedule can create
+// this single preparation item. It is not evidence of an active fire.
+function cfsPreparation(p:Place,row:Row,now:number,saved:boolean,selectedRegion?:string):MorningItem|undefined {
+  if(p.id!=="AU:sa-cfs"||p.country!=="AU")return;
+  const page="https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/";
+  const source=row.sources.find(s=>s.name==="SA CFS fire danger and total fire ban schedule" &&
+    s.url===page && s.feedUrl==="https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml" &&
+    s.kind==="company" && s.role==="service" && s.pageRead===true && !s.report &&
+    s.indicator==="advisory" && recent(s,now));
+  const schedule=source?.cfsSchedule;
+  if(!source||!schedule||!Array.isArray(schedule.districts)||!schedule.districts.length||schedule.districts.length>15)return;
+  const actualDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Adelaide",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
+  const end=Date.parse(schedule.expiresAt),issued=Date.parse(schedule.issuedAt);
+  const expectedTomorrow=new Date(Date.parse(actualDay+"T00:00:00Z")+86400000).toISOString().slice(0,10);
+  if(schedule.localDate!==actualDay||schedule.localExpiryDate!==expectedTomorrow||
+    !Number.isFinite(end)||end<=now||!Number.isFinite(issued)||issued>now+60000||now-issued>=26*3600000)return;
+  // A second expiry/rollover guard supplements source freshness.
+  const localExpiry=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Adelaide",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(end);
+  const ep=Object.fromEntries(localExpiry.map(x=>[x.type,x.value]));
+  if(ep.year+"-"+ep.month+"-"+ep.day!==schedule.localExpiryDate||ep.hour!=="00"||ep.minute!=="00"||ep.second!=="00")return;
+  const approvedDistricts=new Set(["Adelaide Metropolitan","Mount Lofty Ranges","Kangaroo Island","Mid North","Yorke Peninsula","Murraylands","Riverland","Upper South East","Lower South East","Flinders","North East Pastoral","Eastern Eyre Peninsula","North West Pastoral","Lower Eyre Peninsula","West Coast"]);
+  const names=new Set<string>();
+  const districtDetails:string[]=[];
+  let catastrophic=0,extreme=0,high=0,bans=0;
+  for(const d of schedule.districts){
+    if(!approvedDistricts.has(d.name)||names.has(d.name)||typeof d.ban!=="boolean"||
+      !["No Rating","No rating","Moderate","High","Extreme","Catastrophic"].includes(d.rating)||
+      (!d.ban&&!["High","Extreme","Catastrophic"].includes(d.rating)))return;
+    names.add(d.name);
+    if(d.rating==="Catastrophic")catastrophic++;else if(d.rating==="Extreme")extreme++;else if(d.rating==="High")high++;
+    if(d.ban)bans++;
+    districtDetails.push(d.name+" · "+d.rating+" fire danger"+(d.ban?" · Total Fire Ban":""));
+  }
+  const inState=selectedRegion==="SA";
+  return record(p,source,saved,{
+    group:inState?"prepare":"watch",
+    title:"SA CFS fire danger · "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+bans+" fire bans",
+    detail:schedule.localDate+" (South Australia local date); "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+high+" High; "+bans+" districts with declared Total Fire Bans. Schedule ends at local midnight "+schedule.localExpiryDate+". This is a preparation schedule, not a live fire warning.",
+    action:inState?"Only if you are in or travelling through a listed district: check and follow CFS restrictions, review your bushfire plan and avoid travel to Catastrophic-rated districts. Check live CFS warnings directly; we cannot confirm your location is affected.":"Check whether you are travelling to a listed South Australian district. Follow local CFS advice if relevant; this is not a warning for your selected region.",
+    sourceUrl:page,priority:inState?260:120,fireDistricts:districtDetails,
+    geography:{kind:"regional",regions:["SA"],basis:"publisher-remit"},
+  });
+}
+
 export function morningBriefing(input: BriefingInput) {
   const {country, selectedRegion, region, saved, rows, now, collectedAt, online} = input;
   const fresh = forecastIsCurrent(collectedAt, now, online);
@@ -224,7 +323,9 @@ export function morningBriefing(input: BriefingInput) {
       const rail = railNotices(p, row, now, pinIds.has(p.id));
       const item = itemForRow(p, row, now, pinIds.has(p.id));
       if (item && !rail.length) items.push(item);
-      items.push(...rail);
+      items.push(...rail,...emergencyPhoneAlerts(p,row,now,pinIds.has(p.id),selectedRegion));
+      const fire=cfsPreparation(p,row,now,pinIds.has(p.id),selectedRegion);
+      if(fire)items.push(fire);
     }
   const order: BriefingGroup[] = ["act", "prepare", "watch"];
   items.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) ||
@@ -243,8 +344,8 @@ export function morningBriefing(input: BriefingInput) {
   const matchingArea = (i: MorningItem) => i.geography.regions.some(r=> r === area || parentRegion[r]===area || parentRegion[area]===r);
   const scopes = countryRegions[country] ? {
     national: actionable.filter(i => i.geography.kind === "national"),
-    local: actionable.filter(i => i.geography.kind !== "national" && (i.saved || !area || matchingArea(i))),
-    other: actionable.filter(i => i.geography.kind !== "national" && !i.saved && Boolean(area) && !matchingArea(i)),
+    local: actionable.filter(i => i.geography.kind !== "national" && ((i.emergencyAlertArea||i.fireDistricts) ? Boolean(area)&&matchingArea(i) : (i.saved || !area || matchingArea(i)))),
+    other: actionable.filter(i => i.geography.kind !== "national" && ((i.emergencyAlertArea||i.fireDistricts) ? !area||!matchingArea(i) : !i.saved && Boolean(area) && !matchingArea(i))),
   } : {national:[],local:actionable,other:[]};
   const sections = Object.entries(scopes).map(([key,list]) => ({key, groups:groupBy(list, list.length), total:list.length}));
   const groups = groupBy(actionable);

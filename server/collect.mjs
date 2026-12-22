@@ -1,7 +1,8 @@
 import { historyMs } from "./community-reports.mjs";
 import places from "../shared/places.json" with { type: "json" };
 import feeds from "../shared/feeds.json" with { type: "json" };
-import { readFeed, RequestBudgetReached } from "./feed.mjs";
+import { readFeed, RequestBudgetReached, feedFailureCategory } from "./feed.mjs";
+import { selectPrioritySources, failureDelayMs } from "./source-priority.mjs";
 
 import { matches } from "./match.mjs";
 import { snapshot, londonDay, sectorSource } from "./forecast.mjs";
@@ -64,7 +65,7 @@ function emitStage(onStage, stage, counts = {}) {
     // Preserve normal collection even if a diagnostic sink fails.
   }
 }
-export async function poll(db, registry, now, read, limit, onStage) {
+export async function poll(db, registry, now, read, limit, onStage, directory = places) {
   const saved = new Map(
     (await db.all("SELECT * FROM feed_checks")).map((r) => [r.id, r]),
   );
@@ -74,49 +75,22 @@ export async function poll(db, registry, now, read, limit, onStage) {
     ),
   );
   const host = (s) => new URL(s.url).hostname;
-  const due = registry.filter(
-    (s) =>
-      s.verified &&
-      (s.resumeAfter ?? 0) <= now &&
-      !pauses.has(host(s)) &&
-      (!saved.has(s.id) || saved.get(s.id).due <= now),
-  );
-  // Oldest due first within each pool. Separate slots keep search fallbacks from delaying status checks.
-  const oldest = (a, b) =>
-    (saved.get(a.id)?.due ?? 0) - (saved.get(b.id)?.due ?? 0);
-  const pools = [
-    [60, due.filter((s) => s.role === "service")],
-    [55, due.filter((s) => !["service", "fallback"].includes(s.role))],
-    [
-      28,
-      due.filter((s) => s.role === "fallback" && !s.countries.includes("WW")),
-    ],
-    [
-      12,
-      due.filter((s) => s.role === "fallback" && s.countries.includes("WW")),
-    ],
-  ];
-  // Interleave each pool's oldest entries in proportion to its allocation.
-  // A small hosted batch still reaches both news and service sources.
-  const selection = pools
-    .flatMap(([capacity, sources]) =>
-      sources
-        .sort(oldest)
-        .slice(0, capacity)
-        .map((source, i) => ({ source, slot: i / capacity })),
-    )
-    .sort((a, b) => a.slot - b.slot)
-    .slice(0, limit)
-    .map((entry) => entry.source);
+  const { selected: selection, counts: priorityCounts } =
+    selectPrioritySources(registry, saved, pauses, now, limit, directory);
   let cursor = 0,
     exhausted = false,
     attempted = 0,
-    settled = 0;
-  emitStage(onStage, "poll-selected", { selected: selection.length });
+    settled = 0,
+    failed = 0,
+    backoffScheduled = 0,
+    hostSkipped = 0;
+  const failureCounts = { rateLimited:0, accessDenied:0, notFound:0, upstream:0,
+    otherHttp:0, timeout:0, network:0, redirectLimit:0, bodyLimit:0, parseOrShape:0, other:0 };
+  emitStage(onStage, "poll-selected", priorityCounts);
   async function worker() {
     while (!exhausted && cursor < selection.length) {
       const source = selection[cursor++];
-      if (pauses.has(host(source))) continue;
+      if (pauses.has(host(source))) { hostSkipped++; continue; }
       let dueAt = now + source.interval * MIN,
         ok = 0,
         success = saved.get(source.id)?.success ?? null,
@@ -145,8 +119,12 @@ export async function poll(db, registry, now, read, limit, onStage) {
           exhausted = true;
           return; // Leave this source due, with its last known result intact.
         }
-        dueAt = Math.max(dueAt, e.retryAt || 0);
-        if (e.retryAt && source.role === "fallback") {
+        failed++;
+        failureCounts[feedFailureCategory(e)]++;
+        const delay = failureDelayMs(source, saved.get(source.id));
+        if (delay > source.interval * MIN) backoffScheduled++;
+        dueAt = Math.max(dueAt, now + delay, e?.retryAt || 0);
+        if (e?.retryAt && source.role === "fallback") {
           pauses.set(host(source), e.retryAt);
           await db.run(
             "INSERT OR REPLACE INTO source_pauses VALUES(?,?)",
@@ -166,7 +144,7 @@ export async function poll(db, registry, now, read, limit, onStage) {
         source.id,
         now,
       );
-      saved.set(source.id, { success, ok, data, attempted: now });
+      saved.set(source.id, { success, ok, data, attempted: now, due: dueAt });
       settled++;
     }
   }
@@ -176,6 +154,7 @@ export async function poll(db, registry, now, read, limit, onStage) {
     attempted,
     settled,
     budgetReached: exhausted,
+    failed, backoffScheduled, hostSkipped, failureCounts,
   });
   return registry
     .filter((s) => s.verified)
@@ -245,6 +224,7 @@ export async function collect(db, env, options = {}) {
       options.read ?? readFeed,
       options.limit ?? 155,
       stage,
+      directory,
     );
     stage("classify-start");
     const items = new Map();

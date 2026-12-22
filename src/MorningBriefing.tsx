@@ -4,13 +4,14 @@ import { clockText, type Place, type Row } from "./types";
 
 const titles: Record<BriefingGroup, string> = {act:"Act now", prepare:"Prepare today", watch:"Keep watch"};
 function Item({item, country}: {item:MorningItem;country:string}) {
-  const area = item.geography.kind === "national" ? "Nationwide impact reported" :
+  const area = item.emergencyAlertArea ? "Official alert area: "+item.emergencyAlertArea+" · check whether your location is affected" : item.geography.kind === "national" ? "Nationwide impact reported" :
     item.geography.kind === "regional" ? item.geography.regions.map(r => countryRegions[country]?.[r]).join(", ") + (item.geography.basis==="reported-impact" ? " · reported affected area, not necessarily your address" : " · publisher covers this area; affected locations vary") :
     "We cannot tell which local areas are affected";
   return <li className="briefing-item">
     <span className="briefing-area">{area}{item.saved ? " · Saved service" : ""}</span>
     <h4>{item.title}</h4><p>{item.detail}</p>
     <p><strong>What to do:</strong> {item.action}</p>
+    {item.fireDistricts && <details className="briefing-source"><summary>Listed CFS districts ({item.fireDistricts.length})</summary><ul>{item.fireDistricts.map(d=><li key={d}>{d}</li>)}</ul></details>}
     <details className="briefing-source"><summary>Sources and check time</summary><p>{item.scope}</p>
     <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.source} ↗</a>
     <small>Checked {clockText(item.checkedAt, "UTC", true)}</small>
@@ -42,13 +43,13 @@ export function MorningBriefing({country,countryName,places,saved,rows,now,colle
         </div>
         {briefing.relevantGroups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key} id={"briefing-"+g.key}>
           <h4>{titles[g.key]}</h4>
-          {g.key==="act" ? <ul>{g.items.slice(0,1).map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul> :
+          {g.key==="act" || g.items[0]?.fireDistricts ? <ul>{g.items.slice(0,1).map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul> :
              <details className="briefing-details briefing-first"><summary>{g.items[0]?.title ?? "No report"}</summary><ul>{g.items.slice(0,1).map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul></details>}
           {g.items.length>1 && <details className="briefing-details briefing-more"><summary>{g.items.length-1} more {titles[g.key].toLowerCase()} reports</summary><ul>{g.items.slice(1).map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul></details>}
         </div>)}
       </div>
       {briefing.sections.filter(s=>s.key==="other" && s.total>0).map(s=><details className="briefing-details briefing-other" key={s.key}>
-        <summary>{otherHeading} ({s.total}{s.groups[0].items.length>0?" · "+s.groups[0].items.length+" urgent":""})</summary>
+        <summary>{otherHeading} ({s.total}{s.groups[0].items.length>0?" · "+s.groups[0].items.length+" urgent":""}{s.groups.some(g=>g.items.some(i=>i.emergencyAlertArea))?" · official phone alert":""})</summary>
         <p>These concern other areas, or we cannot tell from the report whether your area is affected.</p>
         {s.groups.filter(g=>g.items.length).map(g=><div className={"briefing-group briefing-"+g.key} key={g.key}>
           <h4>{titles[g.key]}</h4><ul>{g.items.map(item=><Item key={item.providerId+item.sourceUrl+item.title+item.detail} item={item} country={country}/>)}</ul>

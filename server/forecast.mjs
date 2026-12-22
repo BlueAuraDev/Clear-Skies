@@ -1,5 +1,6 @@
 import { matches } from "./match.mjs";
 import { blank, quiet, describe, commonNotes, banned } from "./public-copy.mjs";
+import { cfsTitle, cfsFeed } from "./cfs-fire-ban.mjs";
 import { historicalFormats } from "./feed.mjs";
 const DAY = 86400000;
 export const londonDay = (ms) =>
@@ -15,6 +16,30 @@ export const sectorSource = (s, p) =>
   s.countries.includes(p.country) &&
   (s.sectors.includes(p.sector) ||
     s.owners.some((o) => ["GB:ncsc", "GB:ico"].includes(o)));
+// Source-specific credit for already registered, reviewed feeds only.
+export function sourceAttribution(source, success) {
+  if (source.format === "cfs-fire-ban" && success)
+    return "The Government of South Australia, "+cfsTitle+", sourced on "+new Intl.DateTimeFormat("en-GB",{timeZone:"Australia/Adelaide",day:"numeric",month:"long",year:"numeric"}).format(success)+", "+cfsFeed+". CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); selected current-day facts only.";
+  if (source.format === "govuk-current-alerts")
+    return "Source: GOV.UK Emergency Alerts Service. Contains public sector information licensed under the Open Government Licence v3.0.";
+  if (source.format === "ofgem-portal-notice")
+    return "Ofgem · Crown copyright information under the Open Government Licence v3.0.";
+  if (source.id === "environment-agency-service")
+    return "This uses Environment Agency flood and river level data from the real-time data API (Beta). Open Government Licence v3.0.";
+  if (source.id === "fsa-publisher")
+    return "Food Standards Agency · Open Government Licence v3.0.";
+  if (source.id === "AU:act-esa-service")
+    return "ACT Emergency Services Agency · Current Incidents GeoRSS, CC BY 4.0. Response incidents, not public warnings.";
+  return source.licence?.includes("TfL")
+    ? "Powered by TfL Data"
+    : source.licence?.includes("Open Government Licence")
+      ? "Contains public sector information licensed under the Open Government Licence v3.0."
+      : source.licence?.includes("CC BY")
+        ? "Source: " + source.name + ". Check the publisher’s CC BY 4.0 attribution and terms."
+        : source.licence?.includes("BoM")
+          ? "Bureau of Meteorology · Personal and non-commercial use only."
+          : "";
+}
 export function snapshot({
   places,
   checks,
@@ -87,6 +112,9 @@ export function snapshot({
         ...(c.ok && c.data.indicator === "advisory" && c.data.advisory
           ? { advisoryText: c.data.advisory } : {}),
         ...(c.source.scope ? { scope: c.source.scope } : {}),
+        ...(c.ok && c.source.format === "cfs-fire-ban" && c.data.cfsSchedule ? {
+          cfsSchedule: {localDate:c.data.cfsSchedule.localDate,localExpiryDate:c.data.cfsSchedule.localExpiryDate,expiresAt:c.data.cfsSchedule.expiresAt,issuedAt:c.data.cfsSchedule.issuedAt,districts:c.data.cfsSchedule.districts.map(d=>({name:d.name,rating:d.rating,ban:d.ban}))},
+        } : {}),
         ...(c.source.announcementsOnly && c.source.scope
           ? { scope: c.source.scope }
           : {}),
@@ -121,7 +149,10 @@ export function snapshot({
               feedUrl: c.source.url,
               ...([
                 "status-html",
+                "govuk-current-alerts",
+                "cfs-fire-ban",
                 "act-response-rss",
+                "ofgem-portal-notice",
                 ...historicalFormats,
                 "scoped-statuspage",
                 "adyen-incidents",
@@ -136,6 +167,9 @@ export function snapshot({
                             label: titleFor({ title: b.label }),
                             detail: titleFor({ title: b.detail }),
                             ...(b.url ? { url: b.url } : {}),
+                            ...(c.source.format === "govuk-current-alerts" && b.emergencyAlert ? {
+                              emergencyAlert: {scope:b.emergencyAlert.scope,broadcastDate:b.emergencyAlert.broadcastDate,testNotice:b.emergencyAlert.testNotice === true},
+                            } : {}),
                           })),
                         }
                       : {}),
@@ -160,17 +194,7 @@ export function snapshot({
             }
           : {}),
         checkedAt: c.success ? new Date(c.success).toISOString() : null,
-        attribution: c.source.licence?.includes("TfL")
-          ? "Powered by TfL Data"
-          : c.source.licence?.includes("Open Government Licence")
-            ? "Contains public sector information licensed under the Open Government Licence v3.0."
-            : c.source.licence?.includes("CC BY")
-              ? "Source: " +
-                c.source.name +
-                ". Check the publisher’s CC BY 4.0 attribution and terms."
-              : c.source.licence?.includes("BoM")
-                ? "Bureau of Meteorology · Personal and non-commercial use only."
-                : "",
+        attribution: sourceAttribution(c.source,c.success),
       }));
       if (p.country === "WW") {
         const checked = relevant.filter((c) => c.ok);
@@ -210,15 +234,20 @@ export function snapshot({
           confidence: "Information only",
         };
       }
+      // A broad national or sector feed can yield a positively matched report,
+      // but its successful read is not a provider-specific check. In particular,
+      // a food-safety publisher cannot clear a retailer's cyber or online service.
       const own = relevant.filter(
-        (c) => c.source.role !== "fallback" && c.source.role !== "national",
+        (c) => c.source.owners.includes(p.id) &&
+          c.source.role !== "fallback" && c.source.role !== "national",
       );
-      const news = relevant.filter((c) =>
-        ["national", "fallback"].includes(c.source.role),
+      const providerSearch = relevant.filter((c) =>
+        c.source.role === "fallback" && c.source.owners.includes(p.id),
       );
+      const providerChecked = [...own, ...providerSearch].filter((c) => c.ok);
       const complete =
         own.every((c) => c.ok) &&
-        [...own, ...news].some((c) => c.ok) &&
+        providerChecked.length > 0 &&
         !pending.has(p.id);
       const successful = relevant.filter((c) => c.ok);
       const status = successful.find(
@@ -336,6 +365,17 @@ export function snapshot({
         const { seen, ...details } = active[0];
         return { ...row, ...details, checkedAt: new Date(seen).toISOString() };
       }
+      if (notice && p.id === "GB:ofgem") {
+        const portals=successful.filter(c=>c.source.format==="ofgem-portal-notice" && c.data.portalNotice?.active);
+        if(portals.length) return {
+          ...row, level:-3, source:portals[0].source.name,evidence:portals[0].source.home,
+          summary:"Ofgem displays dated offline notices for: "+portals.map(c=>c.data.portalNotice.name+" ("+c.data.portalNotice.date.slice(0,10)+")").join("; ")+".",
+          unknown:"These are specific scheme portals, not electricity supply or all Ofgem services.",
+          action:"If you use a named scheme, read its official notice and check registered-user updates.",
+          confidence:"Official scheme portal notices",
+          checkedAt:new Date(Math.min(...portals.map(c=>c.success))).toISOString(),
+        };
+      }
       if (notice)
         return {
           ...row,
@@ -374,13 +414,25 @@ export function snapshot({
             reviewPending: pending.has(p.id),
             currentIndependentOutageReport: false,
           };
+        if (!providerChecked.length && !pending.has(p.id)) {
+          const configured = [...own, ...providerSearch];
+          return {
+            ...row,
+            summary: configured.length
+              ? "No current successful provider-specific source check."
+              : "No provider-specific source is connected.",
+            unknown: "General or sector news is not a check of this service.",
+            action: "Check the official provider page before relying on this service.",
+            confidence: "Provider-specific coverage incomplete",
+          };
+        }
         return row;
       }
       const c =
         (status?.data.indicator === "none" ? status : undefined) ||
-        successful.find((c) => c.source.role === "publisher") ||
-        successful[0];
-      const times = [...own.filter((s) => s.ok), ...news.filter((s) => s.ok)];
+        providerChecked.find((c) => c.source.role === "publisher") ||
+        providerChecked[0];
+      const times = providerChecked;
       if (c.source.kind === "status" && c.data.indicator !== "none")
         return { ...row, partial: true };
       const value = {

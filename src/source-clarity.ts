@@ -3,6 +3,7 @@
 import type { Row, Source } from "./types";
 
 export function sourceType(s: Source) {
+  if (s.scope?.startsWith("Ofgem scheme portal:") && s.pageRead) return "Official scheme portal notice";
   if (s.report) return "Official historical report";
   if (s.indicator === "advisory") return "Official local notices";
   if (s.pageRead) return "Official published notices";
@@ -45,6 +46,7 @@ export function sourceResult(s: Source, row?: Row, now = Date.now()): string {
       (({ minor: " (minor incident)", major: " (major incident)", critical: " (critical incident)", maintenance: " (maintenance)" } as Record<string, string>)[result] ?? "");
     return "Source read successfully; see publisher for current service details";
   }
+  if (type === "Official scheme portal notice") return (s.advisoryText || "Dated portal notice read.") + " Does not establish electricity supply or other service availability.";
   if (type === "Official local notices")
     return (s.advisoryText ? s.advisoryText + " " : "") +
       "Local notices read; not an all-clear for your address";
@@ -100,12 +102,12 @@ export function sourceSummary(row?: Row, now = Date.now()): string {
 export function sourceStatusLabel(row: Row): string {
   if (row.level === 0) return "Official feed: no current problems listed";
   if (row.level === -2) return "No matching news reports · status unconfirmed";
-  if (row.level === -1) return "Source check incomplete";
+  if (row.level === -1) return row.confidence === "Provider-specific coverage incomplete" ? "Provider-specific check incomplete · status unconfirmed" : "Source check incomplete";
   if (row.level === -4)
     return row.confidence === "Official service page" ? "Publisher notices · status unconfirmed" :
       row.confidence === "Historical report" ? "Historical report · current status unknown" :
         "Not a live service availability rating";
-  return row.level === -3 ? "Official local notices" :
+  return row.level === -3 ? (row.confidence === "Official scheme portal notices" ? "Official scheme portal notices · scope limited" : "Official local notices") :
     row.level === 1 ? "Reported issue · not confirmed by provider" :
       row.level === 2 ? (row.sources.some(s=>s.name===row.source && s.indicator==="maintenance") ? "Provider lists maintenance" : "Provider reports a service change") :
         row.level === 3 ? "Provider reports possible security issue" :

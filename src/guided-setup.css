@@ -18,3 +18,6 @@
 .setup-steps input[type=text],.setup-steps input[type=search],.setup-steps select{font:inherit;font-size:1rem;min-height:44px;width:100%;max-width:26rem;margin:.35rem 0;padding:.5rem}
 .guided-setup a{text-decoration:underline;color:#185568}.setup-install{margin:.75rem 0}.setup-skip{margin:.4rem .5rem .5rem 0}.setup-essential-group h3{margin:.65rem 0 .3rem;font-size:1.05rem}.setup-steps fieldset{border-color:#6b8089}
 .setup-selected{list-style:none;padding:0}.setup-selected li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.25rem 0}
+.setup-source{margin:0 0 .5rem 1.7rem;font-size:.86rem}
+.setup-source summary{cursor:pointer;font-weight:600}
+.setup-source .source-summary{display:block;margin:.35rem 0}
