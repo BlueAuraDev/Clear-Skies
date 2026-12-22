@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {countryLevel,currentServiceRow,forecastIsCurrent,savedPlacesStatus} from "../shared/incidents.mjs";
+import {countryLevel,currentServiceRow,forecastIsCurrent,savedPlacesStatus,reportEvidenceLabel} from "../shared/incidents.mjs";
 const now=Date.parse("2026-12-22T10:00:00Z"), at=mins=>new Date(now-mins*60000).toISOString();
 const p={id:"AU:commbank"}, source=(mins=8,extra={})=>({name:"Official bank status",kind:"status",role:"service",indicator:"none",ok:true,readState:"read",checkedAt:at(mins),freshForMinutes:40,url:"https://example.org/status",...extra});
 const clear=(s=source(),extra={})=>({id:p.id,level:0,partial:false,reviewPending:false,source:s.name,evidence:s.url,checkedAt:s.checkedAt,summary:"Official feed lists no current problems",action:"Read source",use:"yes",confidence:"Stated by service",news:[],sources:[s],...extra});
@@ -28,4 +28,12 @@ test("pending or delayed information does not erase a still-current confirmed im
  const active=currentServiceRow(impact,now,true);assert.equal(active.level,2);assert.equal(verdict(active).tone,"red");
  const delayed=currentServiceRow(impact,now,false);assert.equal(delayed.level,2);assert.equal(delayed.partial,true);assert.match(delayed.summary,/collection is delayed/);assert.equal(delayed.evidence,s.url);
  const expired=currentServiceRow(clear(source(45,{indicator:"major"}),{level:2,summary:"Provider reports service change"}),now,true);assert.equal(expired.level,-1);assert.match(expired.summary,/Last reported: Provider reports service change/);assert.equal(expired.evidence,s.url);
+});
+
+test("expired confirmed interruption is labelled last reported evidence, never current",()=>{
+ const expired=currentServiceRow(clear(source(45,{indicator:"major"}),{level:2,summary:"Provider reports service change"}),now,forecastIsCurrent(at(8),now));
+ assert.equal(expired.level,-1);assert.equal(reportEvidenceLabel(expired),"Last reported evidence");assert.equal(expired.checkedAt,at(45));assert.match(expired.summary,/Last reported/);
+ const fresh=currentServiceRow(clear(source(8,{indicator:"major"}),{level:2,summary:"Provider reports service change"}),now,true);
+ assert.equal(fresh.level,2);assert.equal(reportEvidenceLabel(fresh),"Current report evidence");
+ const unconfirmed=currentServiceRow(clear(source(45)),now,true);assert.equal(reportEvidenceLabel(unconfirmed),"Last completed source check");
 });

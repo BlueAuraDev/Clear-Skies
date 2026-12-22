@@ -78,6 +78,12 @@ export function currentServiceRow(row, now, forecastCurrent = true) {
   };
   return stamp && stamp !== row.checkedAt ? { ...row, checkedAt: stamp } : row;
 }
+// A retained, expired incident is evidence of the last report, not proof
+// that the interruption is current. Unconfirmed status checks are dated too.
+export function reportEvidenceLabel(row) {
+  if (row.level === -1) return row.evidence ? "Last reported evidence" : "Last completed source check";
+  return "Current report evidence";
+}
 // Older saved forecasts identify the same multi-country status in their summary.
 export function countryLevel(row) {
   if (row.level === 0 && (row.partial || pendingEvidence(row))) return -1;

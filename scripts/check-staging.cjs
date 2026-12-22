@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,".."), base="http://127.0.0.1:4173", places=re
 const now=()=>new Date().toISOString(), link=id=>"https://example.invalid/"+id;
 const source=(name,id,at,extra={})=>({name,url:link(id),kind:"status",role:"service",ok:true,checkedAt:at,attemptedAt:at,readState:"read",indicator:"major",...extra});
 function forecast(mode){
- const at=mode==="stale"?new Date(Date.now()-3600000).toISOString():mode==="staleClear"?new Date(Date.now()-25*60000).toISOString():mode==="expiredClear"?new Date(Date.now()-8*60000).toISOString():now();
+ const at=mode==="stale"?new Date(Date.now()-3600000).toISOString():mode==="staleClear"?new Date(Date.now()-25*60000).toISOString():["expiredClear","expiredPositive"].includes(mode)?new Date(Date.now()-8*60000).toISOString():now();
  const rows=places.map(p=>({id:p.id,level:-1,summary:"Synthetic unchecked listing",unknown:"Not verified",action:"Check the provider directly.",use:"unknown",confidence:"Awaiting a check",checkedAt:null,source:"Clear Skies",news:[],sources:[],partial:true}));
  function set(id,sources,extra={}){const r=rows.find(r=>r.id===id);assert.ok(r,id);Object.assign(r,{level:2,summary:"Synthetic test service change",action:"Check the official source before travel.",use:"partly",confidence:"Stated by the service",checkedAt:at,source:sources[0].name,sources,evidence:sources[0].url,partial:false},extra);}
  if(mode==="active"){
@@ -18,10 +18,11 @@ function forecast(mode){
   set("AU:commbank",[source("Synthetic official bank status","bank-status",at,{indicator:"none"}),source("Synthetic bank news","bank-news",at,{kind:"news",role:"fallback",indicator:undefined,matchingNewsPending:true})],{level:0,summary:"Official status has no current problems listed.",use:"yes",reviewPending:true});
   set("GB:national-rail",[source("Synthetic National Rail notices","rail",at,{kind:"company",pageRead:true,url:"https://www.nationalrail.co.uk/service-disruptions/",indicator:undefined,bulletins:[{label:"Synthetic Railway · disruption notice",detail:"Synthetic current route notice",url:"https://www.nationalrail.co.uk/disruptions/synthetic-route/"}]})],{level:-4,summary:"Published railway notices.",use:"unknown",confidence:"Official service page"});
  }
- if(["pendingClear","staleClear","expiredClear","freshClear"].includes(mode)){
-  const stamp=mode==="expiredClear"?new Date(Date.now()-45*60000).toISOString():at;
-  const bank=source("Synthetic bank status "+mode,"bank-status",stamp,{indicator:"none",freshForMinutes:40});
-  set("AU:commbank",[bank],{level:0,summary:"Official status has no current problems listed.",use:"yes",reviewPending:mode==="pendingClear",partial:false});
+ if(["pendingClear","staleClear","expiredClear","freshClear","expiredPositive","freshPositive"].includes(mode)){
+  const stamp=["expiredClear","expiredPositive"].includes(mode)?new Date(Date.now()-45*60000).toISOString():at;
+  const positive=["expiredPositive","freshPositive"].includes(mode);
+  const bank=source("Synthetic bank status "+mode,"bank-status",stamp,{indicator:positive?"major":"none",freshForMinutes:40});
+  set("AU:commbank",[bank],{level:positive?2:0,summary:positive?"Synthetic confirmed interruption.":"Official status has no current problems listed.",use:positive?"partly":"yes",reviewPending:mode==="pendingClear",partial:false});
  }
  return {version:3,at,day:at.slice(0,10),daily:{clear:0,quiet:0,updates:0,pending:0,advisories:0},rows,groups:[],sectorNews:{}};
 }
@@ -55,7 +56,7 @@ async function verify(browser,viewport){
   mode="stale";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("A current briefing is not available",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   // Regression: only CommBank saved. All three incomplete cases must be
   // visibly neutral even though the API's original row says clear.
-  for(const fixture of ["pendingClear","staleClear","expiredClear","freshClear"]){
+  for(const fixture of ["pendingClear","staleClear","expiredClear","freshClear","expiredPositive","freshPositive"]){
    mode=fixture;
    await page.evaluate(()=>localStorage.setItem("clear-skies.pinned",JSON.stringify(["AU:commbank"])));
    await page.reload();
@@ -64,11 +65,27 @@ async function verify(browser,viewport){
    if(fixture==="freshClear"){
     await saved.getByText("All selected places checked clear",{exact:true}).waitFor();
     assert.equal(await saved.locator(".overall-dot.green").count(),1);
+   }else if(fixture==="freshPositive"){
+    await saved.getByText("Service issue reported",{exact:true}).waitFor();
+    assert.equal(await saved.locator(".overall-dot.red").count(),1);
    }else{
     await saved.getByText("Overall status unconfirmed",{exact:true}).waitFor();
     assert.equal(await saved.locator(".overall-dot.green").count(),0);
     assert.equal(await saved.locator(".overall-dot.neutral").count(),1);
     assert.equal(await page.locator('.country-card[data-country="AU"] .pill.p0').count(),0);
+   }
+   if(["expiredPositive","freshPositive"].includes(fixture)){
+    await page.goto(base+"/#place/AU:commbank");
+    const detail=page.locator("dialog[open]");
+    if(fixture==="expiredPositive"){
+     await detail.getByText(/Last reported evidence:/).waitFor();
+     await detail.getByText(/Last reported: Synthetic confirmed interruption/).waitFor();
+     assert.equal(await detail.getByText(/Current report evidence:/).count(),0);
+    }else{
+     await detail.getByText(/Current report evidence:/).waitFor();
+     assert.equal(await detail.getByText(/Last reported evidence:/).count(),0);
+    }
+    await page.goto(base+"/#");
    }
   }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Home overflow at "+viewport.width);assert.deepEqual(errors,[],"No page errors");

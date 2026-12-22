@@ -14,7 +14,7 @@ import {
   sharedIncidents,
   type SharedIncident,
 } from "./forecast-view";
-import { countryLevel } from "../shared/incidents.mjs";
+import { countryLevel, reportEvidenceLabel } from "../shared/incidents.mjs";
 import { MorningBriefing } from "./MorningBriefing";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
@@ -304,7 +304,7 @@ function Detail({
         <SourceSummary row={r} />
         <p className="checked">
           <Icon name="clock" />
-          {r.checkedAt ? "Current report evidence: " + clockText(r.checkedAt, p.timezone, true) : "No completed report check"}
+          {r.checkedAt ? reportEvidenceLabel(r) + ": " + clockText(r.checkedAt, p.timezone, true) : "No completed report check"}
           {" · See individual source checks below."}
         </p>
       </div>
