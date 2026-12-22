@@ -102,3 +102,14 @@ For a headline containing a prohibited word, the panel shows a neutral link to t
 The review exercises desktop and mobile layouts, keyboard country and sector selection, one-country minimum, local and device dates across all nine time zones, dialog focus return, saved pins, 200% page zoom, reduced motion, offline reload and a mocked password range response. It captures all three summaries at each replay level and the shared-provider example. With Playwright and Chromium available, start the app and run `node scripts/browser-review.cjs`. Set `REVIEW_URL` or `REVIEW_CHROMIUM` for a different local host or browser executable.
 
 The area picker and live model configuration remain future work. Push notifications, native widgets and payments are outside this step.
+
+## Useful today (household preparations)
+
+Open **Useful today** for selected recent food recall notices and, where connected, the GB day-ahead national electricity demand forecast. This public route is separate from the service forecast: it never changes a weather rating or implies stock, local service availability, household tariffs or food safety beyond the official notice. It fetches on demand, with bounded response sizes, deadlines, per-worker cache and in-flight deduplication; there are no extra scheduled collector reads or database migrations. A failed refresh discards the expired cards and shows incomplete coverage.
+
+- UK: [FSA public food alerts](https://data.food.gov.uk/food-alerts/ui/reference), Open Government Licence v3.0, up to five selected recent notices from the latest ten modified records; distribution can vary and Food Standards Scotland is linked separately.
+- Great Britain: [NESO day-ahead demand forecast](https://www.neso.energy/data-portal/1-day-ahead-demand-forecast/day_ahead_national_demand_forecast), NESO Open Data Licence; national generation requirement, not actual demand or prices. Target date and publisher clock time are explicit; stale files and invalid forecasting points are rejected. Supported by National Energy SO Open Data.
+- Australia: [FSANZ recall alerts](https://www.foodstandards.gov.au/food-recalls/recall-alert), selected factual listing fields (not third-party narrative or images), © Food Standards Australia New Zealand, [CC BY 4.0](https://www.foodstandards.gov.au/legal-policies/copyright); up to five recent notices from the first twelve entries. Distribution is stated per notice.
+- South Africa: reference links only, no automated preparation source connected. Water restrictions, retail trends and stock are not automatically inferred in any country. Official links remain in the coverage disclosure, not the morning alerts.
+
+The automated food sample is intentionally limited to the previous seven calendar days and is not an exhaustive list of active recalls. Use the official notices for product, pack and batch details.

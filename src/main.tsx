@@ -38,6 +38,7 @@ import { Icon, Mark, Weather } from "./icons";
 import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
 import { Support } from "./Support";
+import { UsefulToday } from "./UsefulToday";
 import { Feedback } from "./Feedback";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
@@ -655,6 +656,7 @@ function App() {
     !standalone && reportAreas.find((a) => pageHash === "#local/" + a.id);
   const admin = !standalone && pageHash === "#admin";
   const companiesView = /^#companies(?:\/|$)/.test(pageHash);
+  const useful = pageHash === "#useful";
   const browse = /^#places(?:\?|$)/.test(pageHash),
     personal = /^#personal(?:\/|$)/.test(pageHash),
     about = pageHash === "#about",
@@ -950,7 +952,9 @@ function App() {
     history.replaceState(null, "", next);
     setHash(next);
   }
-  const pageTitle = support
+  const pageTitle = useful
+    ? "useful-title"
+    : support
     ? "support-title"
     : localArea
       ? "local-title"
@@ -981,7 +985,9 @@ function App() {
           document.getElementById(pageTitle || "list-heading")?.focus();
         }}
       >
-        {localArea
+        {useful
+          ? "Skip to Useful today"
+          : localArea
           ? "Skip to local reports"
           : feedback
             ? "Skip to feedback"
@@ -1010,6 +1016,7 @@ function App() {
               href="#"
               className={
                 !localArea &&
+                !useful &&
                 !browse &&
                 !companiesView &&
                 !manage &&
@@ -1026,6 +1033,7 @@ function App() {
             >
               Forecast
             </a>
+            <a href="#useful" className={useful ? "current" : ""} aria-current={useful ? "page" : undefined}>Useful today</a>
             <a
               href="#personal"
               aria-current={personal ? "page" : undefined}
@@ -1072,7 +1080,9 @@ function App() {
         </div>
       </header>
       <main className="wrap">
-        {localArea ? (
+        {useful ? (
+          <UsefulToday country={selected[0]} onCountryChange={changeCountry} />
+        ) : localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
         ) : support ? (
           <Support route={pageHash} />
@@ -1492,6 +1502,7 @@ function App() {
           {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
           <a href="#guide">Weather guide</a>
+          <a href="#useful">Useful today</a>
         </div>
       </footer>
       <dialog

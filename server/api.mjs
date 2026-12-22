@@ -1,3 +1,4 @@
+import { usefulToday } from "./useful-today.mjs";
 import { suggestSource, reviewSources } from "./source-suggestions.mjs";
 import { localNotices } from "./local-notices.mjs";
 import { support } from "./support.mjs";
@@ -16,6 +17,10 @@ export async function api(req, db, env = {}) {
   const path = new URL(req.url).pathname;
   const reply = (body, status = 200) =>
     Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  if (path === "/api/useful-today" && req.method === "GET") {
+    const country = new URL(req.url).searchParams.get("country");
+    return ["GB", "ZA", "AU"].includes(country) ? reply(await usefulToday(country)) : reply({}, 400);
+  }
   if (path.startsWith("/api/local/") && req.method === "GET") {
     const data = await localNotices(path.slice("/api/local/".length), db);
     return data ? reply(data) : reply({}, 404);
