@@ -1,3 +1,4 @@
+export type FoodAlert = { scope:string; published:string; updated:string; kind:string; action:string };
 export type Source = {
   name: string;
   url: string;
@@ -13,7 +14,7 @@ export type Source = {
   feedUrl?: string;
   pageRead?: boolean;
   report?: boolean;
-  announcements?: Array<Omit<Story, "source">>;
+  announcements?: Array<Omit<Story, "source"> & {foodAlert?:FoodAlert}>;
   scope?: string;
   /** Verified incident impact, not the publisher's service footprint. */
   impactGeography?: { country: string; nationwide?: boolean; regions?: string[] };

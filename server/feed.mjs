@@ -4,6 +4,8 @@ import { publishedPage } from "./status-pages.mjs";
 
 import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
 
+import { actIncidents } from "./act-incidents.mjs";
+import { parseFsa } from "./useful-today.mjs";
 import { publisherPage } from "./publisher-pages.mjs";
 const publisherPages = new Set([
   "ausgrid-news",
@@ -165,6 +167,7 @@ export async function readFeed(source, fetcher = fetch) {
   return parseFeed(source, body);
 }
 export function parseFeed(s, body, now = Date.now()) {
+  if (s.format === "act-response-rss") return actIncidents(body, now);
   if (publisherPages.has(s.format)) return publisherPage(s, body);
   if (s.format === "catalogue-report") {
     const {
@@ -542,18 +545,22 @@ export function parseFeed(s, body, now = Date.now()) {
     }
     if (!Array.isArray(data.items)) throw Error("Invalid advisory feed");
     if (s.owners.includes("GB:fsa")) {
+      // Use precisely the same validated, deduplicated official alert facts
+      // as Useful today. Neither surface treats a recall as provider health.
+      const alerts = parseFsa(data, now);
       return {
-        items: data.items
-          .map((i) => ({
-            title: clean(i.title),
-            date: i.modified || i.created,
-            url: i["@id"]?.replace(/^http:/, "https:"),
-            excerpt: "",
-          }))
-          .filter(
-            (i) =>
-              i.title && secure(i.url) && Number.isFinite(Date.parse(i.date)),
-          ),
+        indicator: "advisory",
+        advisory: "The Food Standards Agency publishes dated allergy and recall notices. Check the exact product, area and official advice; these notices are not a retailer availability check.",
+        items: alerts.map(a => ({
+          title: a.title,
+          date: a.updated,
+          url: a.url,
+          excerpt: "",
+          foodAlert: {
+            scope: a.scope, published: a.published, updated: a.updated,
+            kind: a.kind, action: a.action,
+          },
+        })),
       };
     }
     if (data.items.some((i) => typeof i.severityLevel !== "number"))

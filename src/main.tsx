@@ -2,6 +2,8 @@ import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
 import { isServiceListing } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import { starterPins } from "./starter-pins";
+import { addConfirmedPins, updateConfirmedRegion, type Setup, type Candidate } from "../shared/onboarding.mjs";
+import { GuidedSetup, CountrySwitch, loadSetup, putSetup } from "./GuidedSetup";
 import {
   FeedSettings,
   hiddenPreference,
@@ -43,7 +45,11 @@ import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
 import { Support } from "./Support";
 import { UsefulToday } from "./UsefulToday";
+import { foodAlertEvidence } from "../shared/food-alert-evidence.mjs";
 import { Feedback } from "./Feedback";
+import { HelpEntry } from "./HelpEntry";
+import { EmergencyContacts } from "./EmergencyContacts";
+import { helpRoute } from "./help-navigation";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
 import {
@@ -250,6 +256,7 @@ function Detail({
   p,
   r,
   now,
+  collectionCurrent,
   example = false,
   pinned,
   toggle,
@@ -260,6 +267,7 @@ function Detail({
   p: Place;
   r: Row;
   now: number;
+  collectionCurrent: boolean;
   example: boolean;
   pinned: boolean;
   toggle: () => void;
@@ -420,6 +428,7 @@ function Detail({
               )}
               {!example && (
                 <small>
+                  {p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" && "Publisher coverage (not an individual alert’s distribution): "}
                   {s.scope ||
                     (s.role === "national"
                       ? "General news coverage, not a service-specific status check."
@@ -430,19 +439,29 @@ function Detail({
               )}
               {!!s.announcements?.length && (
                 <>
-                  <strong>Official announcements</strong>
+                  <strong>{p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" ? "Official food alerts" : "Official announcements"}</strong>
+                  {p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" && (!collectionCurrent || sourceState(s, now)!=="read") &&
+                    <p>Last recorded alerts; check the official publisher for current information.</p>}
                   <ul className="stories">
-                    {s.announcements.map((n) => (
-                      <li key={n.url}>
-                        <small>
-                          {new Intl.DateTimeFormat("en-GB", {
+                    {s.announcements.map((n) => {
+                      const fsa=p.id==="GB:fsa" && s.name==="Food Standards Agency food alerts";
+                      const facts=fsa?foodAlertEvidence(n.foodAlert,n.date):null;
+                      return <li key={n.url}>
+                        {facts ? <>
+                          {n.foodAlert?.kind && <small>{n.foodAlert.kind}</small>}
+                          <Outside url={n.url}>{n.title}</Outside>
+                          <p>{facts.scope}</p>
+                          <small>{facts.dates}</small>
+                          {facts.action && <p>{facts.action}</p>}
+                        </> : <>
+                          <small>{new Intl.DateTimeFormat("en-GB", {
                             dateStyle: "long",
                             timeZone: "UTC",
-                          }).format(new Date(n.date))}
-                        </small>
-                        <Outside url={n.url}>{n.title}</Outside>
-                      </li>
-                    ))}
+                          }).format(new Date(n.date))}</small>
+                          <Outside url={n.url}>{n.title}</Outside>
+                        </>}
+                      </li>;
+                    })}
                   </ul>
                 </>
               )}
@@ -544,6 +563,7 @@ function Guide() {
           </p>
         </div>
       </div>
+      <p className="emergency-notice"><strong>For immediate danger, contact local emergency services directly.</strong> <a href="#emergency">Emergency contacts and official warnings</a></p>
       <section aria-labelledby="forecast-levels-title">
         <h3 id="forecast-levels-title">Forecast levels</h3>
         <ul className="guide-levels">
@@ -581,7 +601,10 @@ const companyIds = new Set(
 function getPins(): string[] {
   try {
     const stored = localStorage.getItem(pinKey);
-    if (stored === null) return [...starterPins];
+    if (stored === null)
+      return localStorage.getItem("clear-skies.countries") === null
+        ? [] // New installation: never silently assume customer providers.
+        : [...starterPins]; // Preserve legacy defaults for established devices.
     const input: unknown = JSON.parse(stored);
     if (!Array.isArray(input)) return [];
     const pins = new Set<string>();
@@ -631,6 +654,7 @@ function App() {
     [online, setOnline] = useState(false),
     [now, setNow] = useState(Date.now),
     [selected, setSelected] = useState(getCountries),
+    [setup, setSetup] = useState(() => loadSetup(getCountries()[0])),
     [homeFilters, setHomeFilters] = useState(emptyDirectoryFilters),
     [area, setArea] = useState("all"),
     [sector, setSector] = useState("all"),
@@ -668,9 +692,11 @@ function App() {
     );
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
-  const support = !standalone && /^#support(?:\/|$)/.test(pageHash);
-  const feedback =
-    !standalone && ["#feedback", "#feedback/management"].includes(pageHash);
+  const helpSection = helpRoute(pageHash, standalone);
+  const help = helpSection === "help";
+  const emergency = pageHash === "#emergency";
+  const support = helpSection === "support";
+  const feedback = helpSection === "feedback";
   const localArea =
     !standalone && reportAreas.find((a) => pageHash === "#local/" + a.id);
   const admin = !standalone && pageHash === "#admin";
@@ -728,6 +754,8 @@ function App() {
         detailOrigin.current = "";
       else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
+          from === "#help" ||
+          from === "#emergency" ||
           from === "#feedback" ||
           from === "#feedback/management" ||
           from === "#admin" ||
@@ -833,6 +861,9 @@ function App() {
       !about &&
       !admin &&
       !feedback &&
+      !support &&
+      !help &&
+      !emergency &&
       !localArea
     )
       return;
@@ -842,7 +873,13 @@ function App() {
           ? "companies-title"
           : localArea
             ? "local-title"
-            : feedback
+            : emergency
+              ? "emergency-title"
+              : help
+              ? "help-title"
+              : support
+                ? "support-title"
+                : feedback
               ? "feedback-title"
               : browse
                 ? "browse-title"
@@ -852,7 +889,7 @@ function App() {
       )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [companiesView, browse, about, admin, feedback, localArea]);
+  }, [companiesView, browse, about, admin, feedback, support, help, emergency, localArea]);
   useEffect(() => {
     if (hash === "#my-places") {
       const saved = document.getElementById("home-saved");
@@ -934,9 +971,27 @@ function App() {
     setHomeFilters(emptyDirectoryFilters);
     setSelected(next);
     try {
+      if (localStorage.getItem(pinKey) === null)
+        localStorage.setItem(pinKey, JSON.stringify(storedPins));
       localStorage.setItem("clear-skies.countries", JSON.stringify(next));
     } catch {}
     if (!next.includes(area)) setArea("all");
+  }
+  function applySetup(next: Setup, country: string, chosen: string[], candidates: Candidate[]) {
+    const nextPins=addConfirmedPins(storedPins,chosen,candidates,country,allPlaces);
+    setSetup(next);
+    setPins(nextPins);
+    changeCountry(country);
+    const stored=putSetup(next);
+    try {localStorage.setItem(pinKey,JSON.stringify(nextPins));return stored;} catch {return false;}
+  }
+  function changeRegion(region: string) {
+    const next=updateConfirmedRegion(setup,selected[0],region);
+    setSetup(next);putSetup(next);
+  }
+  function skipSetup() {
+    const next={...setup,skipped:true};
+    setSetup(next);putSetup(next);
   }
   function drill(code: string, id: string) {
     if (!inlineDirectory) {
@@ -980,6 +1035,10 @@ function App() {
   }
   const pageTitle = useful
     ? "useful-title"
+    : emergency
+    ? "emergency-title"
+    : help
+    ? "help-title"
     : support
     ? "support-title"
     : localArea
@@ -1015,7 +1074,13 @@ function App() {
           ? "Skip to Useful today"
           : localArea
           ? "Skip to local reports"
-          : feedback
+          : emergency
+            ? "Skip to emergency contacts"
+            : help
+            ? "Skip to help and feedback"
+            : support
+              ? "Skip to support"
+              : feedback
             ? "Skip to feedback"
             : admin
               ? "Skip to provider requests"
@@ -1052,6 +1117,8 @@ function App() {
                 !personal &&
                 !support &&
                 !feedback &&
+                !help &&
+                !emergency &&
                 !isGuide
                   ? "current"
                   : ""
@@ -1089,17 +1156,9 @@ function App() {
               About
             </a>
             {!standalone && (
-              <a
-                href="#feedback"
-                aria-current={feedback ? "page" : undefined}
-                className={feedback ? "current" : ""}
-              >
-                Feedback
-              </a>
-            )}
-            {!standalone && (
-              <a href="#support" aria-current={support ? "page" : undefined}>
-                Ask support
+              <a href="#help" className={helpSection || emergency ? "current" : ""}
+                aria-current={help ? "page" : support || feedback || emergency ? "location" : undefined}>
+                Help &amp; feedback
               </a>
             )}
           </nav>
@@ -1110,6 +1169,10 @@ function App() {
           <UsefulToday country={selected[0]} onCountryChange={changeCountry} />
         ) : localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
+        ) : emergency ? (
+          <EmergencyContacts />
+        ) : help ? (
+          <HelpEntry />
         ) : support ? (
           <Support route={pageHash} />
         ) : feedback ? (
@@ -1161,6 +1224,7 @@ function App() {
           />
         ) : manage ? (
           <>
+            {!example && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} full />}
             <FeedSettings
               selectedCountries={selected}
               sector={
@@ -1256,9 +1320,12 @@ function App() {
               )}
               {!example && (
                 <>
+                  <CountrySwitch active={selected[0]} prefs={setup} change={changeCountry} />
                   <MorningBriefing country={selected[0]} countryName={countries.find(c=>c.code===selected[0])!.name}
-                    places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online} />
+                    places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online}
+                    confirmedRegion={setup.byCountry[selected[0]]?.region??""} onRegionChange={changeRegion} />
                   {!standalone && <UsefulToday country={selected[0]} compact />}
+                  {!standalone && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} onSave={applySetup} onSkip={skipSetup} />}
                   <details className="briefing-details" id="home-saved">
                     <summary>My saved services and source checks ({homeSaved.length})</summary>
                   <PersonalForecast
@@ -1509,7 +1576,7 @@ function App() {
           ["#providers", "pin", "My places"],
           ["#places", "book", "Browse"],
           ["#personal", "info", "Am I affected?"],
-          ...(!standalone ? [["#feedback", "message", "Feedback"]] : []),
+          ...(!standalone ? [["#help", "message", "Help & feedback"]] : []),
         ].map(([url, icon, label]) => (
           <a
             key={url}
@@ -1520,6 +1587,7 @@ function App() {
               (browse && url === "#places") ||
               (personal && url === "#personal")
                 ? "page"
+                : (helpSection || emergency) && url === "#help" ? "location"
                 : undefined
             }
           >
@@ -1533,9 +1601,10 @@ function App() {
           <span>
             <Mark /> Clear Skies
           </span>
-          {!standalone && <a href="#support">Ask support</a>}
+          {!standalone && <a href="#help">Help &amp; feedback</a>}
           {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
+          <a href="#emergency">Emergency contacts</a>
           <a href="#guide">Weather guide</a>
           <a href="#useful">Useful today</a>
         </div>
@@ -1562,7 +1631,9 @@ function App() {
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
-              {feedback
+              {help
+                ? "Back to Help & feedback"
+                : feedback
                 ? "Back to Feedback"
                 : admin
                   ? "Back to Provider admin"
@@ -1579,8 +1650,8 @@ function App() {
                             : "Back to forecast"}
             </button>
             {!standalone && (
-              <a className="dialog-feedback" href="#feedback">
-                Feedback
+              <a className="dialog-feedback" href="#help">
+                Help &amp; feedback
               </a>
             )}
             <button className="close" aria-label="Close" onClick={close}>
@@ -1594,6 +1665,7 @@ function App() {
               p={p}
               r={row}
               now={times}
+              collectionCurrent={collectionCurrent}
               example={example}
               pinned={
                 !pageHash
