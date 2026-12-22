@@ -16,6 +16,8 @@ import {
 import { countryLevel } from "../shared/incidents.mjs";
 import { PersonalForecast, IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
+import { SourceSummary } from "./SourceSummary";
+import { sourceResult, sourceStatusLabel, sourceType } from "./source-clarity";
 import { SourceTimeline } from "./SourceTimeline";
 import { LocalReports, areas as reportAreas } from "./LocalReports";
 import { AdminCoverage } from "./AdminCoverage";
@@ -143,7 +145,7 @@ function Card({
       className="card"
       href={href}
       data-place={p.id}
-      aria-label={p.name + ", " + statusName(r.level) + ". View report"}
+      aria-label={p.name + ", " + sourceStatusLabel(r) + ". View report"}
     >
       <div className="card-head">
         <Weather level={r.level} />
@@ -157,9 +159,10 @@ function Card({
           <Icon name="arrow" size={15} />
         </span>
       </div>
-      <span className={"pill p" + r.level}>{statusName(r.level)}</span>
-      <span className="coverage-label">{p.coverage}</span>
+      <span className={"pill p" + r.level}>{sourceStatusLabel(r)}</span>
+      <span className="coverage-label">{p.country === "WW" ? "Worldwide company listing" : listingScope(p)}</span>
       <p className="card-summary">{r.summary}</p>
+      <SourceSummary row={r} />
       <p className="action">{r.action}</p>
       <div className="checked">
         <Icon name="clock" size={14} />
@@ -274,13 +277,12 @@ function Detail({
           </div>
         </div>
         <div className="inline-meta">
-          <span className={"pill p" + r.level}>{statusName(r.level)}</span>
-          <span className="coverage-label">{p.coverage}</span>
-          <span>{r.confidence}</span>
+          <span className={"pill p" + r.level}>{sourceStatusLabel(r)}</span>
+
         </div>
         {!example && (
           <p>
-            <strong>Listing scope</strong> · {listingScope(p)}.{" "}
+            <strong>Listing scope</strong> · {p.country === "WW" ? "Worldwide company listing; not a country-specific service" : listingScope(p)}.{" "}
             {p.coverage === "News only" &&
               "Clear Skies monitors news for this listing."}
           </p>
@@ -296,9 +298,11 @@ function Detail({
           </p>
         )}
         <p className="detail-lead">{r.summary}</p>
+        <SourceSummary row={r} />
         <p className="checked">
           <Icon name="clock" />
-          {checked(r.checkedAt, now, p.timezone)}
+          {r.checkedAt ? "Current report evidence: " + clockText(r.checkedAt, p.timezone, true) : "No completed report check"}
+          {" · See individual source checks below."}
         </p>
       </div>
       {example ? (
@@ -324,8 +328,8 @@ function Detail({
       ))}
       {r.partial && (
         <p className="notice">
-          The latest check is incomplete. See the sources below for their last
-          updates.
+          Some source checks are incomplete. The source list below shows which
+          publishers were read, which were unavailable, and when each last succeeded.
         </p>
       )}
       <section className="advice">
@@ -338,7 +342,7 @@ function Detail({
               : r.use === "no"
                 ? "The source says it is unavailable."
                 : r.level === 0
-                  ? "The sources checked have no recent report of a problem."
+                  ? "The official status source lists no current problems for the services it covers."
                   : "We do not have a full answer yet."}
         </p>
         <h3>What to do</h3>
@@ -383,32 +387,40 @@ function Detail({
             <small>Headlines are the publisher’s own words.</small>
           </>
         ) : (
-          <p>No matching headlines to show from the feeds checked.</p>
+          <p>No matching headlines are shown. News coverage cannot confirm whether a service is working.</p>
         )}
       </section>
       <section>
         <h3>Where this comes from</h3>
+        <p>Each source has its own check time. An official status feed covers only the services it lists; company announcements and news are not service availability checks.</p>
+        {!r.sources.length && <p>No monitored source result recorded yet.</p>}
+        {!r.sources.some((s) => sourceType(s) === "Official service-status feed") &&
+          <p>No verified live service-status feed is connected for this listing. Availability remains unconfirmed.</p>}
+        {!r.sources.some((s) => s.kind === "news") && <p>No news feed is configured for this listing. No independent news check is confirmed.</p>}
         <ul className="source-list">
           {r.sources.map((s) => (
             <li key={s.name}>
               <Outside url={s.url}>{s.name}</Outside>
+              <strong className="source-kind">{sourceType(s)}</strong>
+              <p>{sourceResult(s, r, now)}</p>
               {s.feedUrl && (
                 <div>
                   <Outside url={s.feedUrl}>
-                    {s.report
-                      ? "Official historical report"
-                      : s.pageRead
-                        ? "Official service page"
-                        : "Official status feed"}
+                    {sourceType(s)}
                   </Outside>
                 </div>
+              )}
+              {s.sourceUrl && !s.feedUrl && s.sourceUrl !== s.url && (
+                <div><Outside url={s.sourceUrl}>Exact feed checked</Outside></div>
               )}
               {!example && (
                 <small>
                   {s.scope ||
-                    (s.kind === "news"
-                      ? "News coverage. Check the location in each report."
-                      : "Geographic coverage of this source is unverified.")}
+                    (s.role === "national"
+                      ? "General news coverage, not a service-specific status check."
+                      : s.kind === "news"
+                        ? "News coverage. Check the location in each report."
+                        : "Geographic coverage of this source is unverified.")}
                 </small>
               )}
               {!!s.announcements?.length && (
@@ -448,9 +460,10 @@ function Detail({
                   ))}
                 </ul>
               )}
-              <small>
-                {s.ok ? "" : "Latest check unavailable · "}
-                {checked(s.checkedAt, now, p.timezone)} {s.attribution}
+              <small className="source-time">
+                {s.attemptedAt && s.attemptedAt !== s.checkedAt && <>Last attempted: {clockText(s.attemptedAt, p.timezone, true)}<br /></>}
+                {s.checkedAt ? "Last successful read: " + clockText(s.checkedAt, p.timezone, true) : "No successful read recorded."}
+                {s.attribution && <> · {s.attribution}</>}
               </small>
             </li>
           ))}
@@ -460,8 +473,10 @@ function Detail({
             {p.status
               ? r.sources.some((s) => s.report)
                 ? "Official historical report"
-                : "Official service page"
-              : "Official website"}
+                : r.sources.some((s) => s.feedUrl)
+                  ? "Official publisher page"
+                  : "Official reference page (not a verified live feed)"
+              : "Official website (reference)"}
           </Outside>
         )}
         {p.alternative && p.alternative.url !== p.status && !example && (

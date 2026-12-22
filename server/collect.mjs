@@ -166,7 +166,7 @@ export async function poll(db, registry, now, read, limit, onStage) {
         source.id,
         now,
       );
-      saved.set(source.id, { success, ok, data });
+      saved.set(source.id, { success, ok, data, attempted: now });
       settled++;
     }
   }
@@ -185,6 +185,8 @@ export async function poll(db, registry, now, read, limit, onStage) {
         source,
         data: s?.data ? JSON.parse(s.data) : { items: [] },
         success: s?.success || null,
+        attempted: s?.attempted || null,
+        lastAttemptOk: s?.attempted ? !!s.ok : undefined,
         ok:
           !!s?.ok && now - s.success <= Math.max(3 * source.interval, 40) * MIN,
       };

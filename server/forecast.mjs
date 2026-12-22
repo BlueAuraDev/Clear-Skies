@@ -55,7 +55,21 @@ export function snapshot({
         name: c.source.name,
         url: c.source.home,
         kind: c.source.kind,
+        role: c.source.role,
         ok: c.ok,
+        attemptedAt: c.attempted ? new Date(c.attempted).toISOString() : null,
+        freshForMinutes: Math.max(3 * (c.source.interval || 0), 40),
+        readState: c.ok
+          ? "read"
+          : c.lastAttemptOk === true
+            ? "stale"
+            : c.lastAttemptOk === false
+              ? "unavailable"
+              : c.attempted === null
+                ? "not_checked"
+                : "unconfirmed",
+        ...(c.source.url && c.source.url !== c.source.home && c.source.role !== "service" ? { sourceUrl: c.source.url } : {}),
+        ...(c.source.scope ? { scope: c.source.scope } : {}),
         ...(c.source.announcementsOnly && c.source.scope
           ? { scope: c.source.scope }
           : {}),
@@ -98,7 +112,7 @@ export function snapshot({
                   }
                 : {}),
               ...(c.source.scope ? { scope: c.source.scope } : {}),
-              ...(p.country === "WW" && c.ok && c.data.indicator
+              ...(c.data.indicator
                 ? { indicator: c.data.indicator }
                 : {}),
               updates: c.data.items
@@ -185,6 +199,7 @@ export function snapshot({
         ...blank(p),
         sources: summaries,
         partial: !complete,
+        ...(pending.has(p.id) ? { reviewPending: true } : {}),
         checkedAt: previous?.checkedAt || null,
       };
       const matching = signals

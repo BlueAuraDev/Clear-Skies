@@ -2,6 +2,8 @@ import { useState } from "react";
 import { companyCoverage, companyMatchesCountries } from "./company-regions";
 import countries from "../shared/countries.json";
 import { CommunityReports } from "./CommunityReports";
+import { SourceSummary } from "./SourceSummary";
+import { sourceResult, sourceType } from "./source-clarity";
 import { ListingStatus } from "./ListingStatus";
 import { Icon } from "./icons";
 import directory from "../shared/company-watchlists.json";
@@ -297,20 +299,8 @@ function CompanyEntry({
   togglePin: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const service = row?.sources.find((s) => s.feedUrl),
-    news = row?.sources.find((s) => s.kind === "news" && !s.feedUrl),
+  const service = row?.sources.find((s) => sourceType(s) === "Official service-status feed"),
     press = row?.sources.find((s) => s.kind === "company" && !s.feedUrl);
-  const coverage = service
-    ? feedInfo[c.id]?.scope === "Cloud platform"
-      ? "Cloud status feed"
-      : "Official status feed"
-    : press
-      ? "Company announcements"
-      : news
-        ? "News search"
-        : c.ai?.status
-          ? "Status page link"
-          : "Directory listing";
   return (
     <div className="company-choice">
       <label className="company-check">
@@ -337,9 +327,10 @@ function CompanyEntry({
             <div>
               <strong>{c.name}</strong>
               <span className="watch-coverage">
-                {coverage}
+                Worldwide company listing, not a country service
                 {pinned && " · Pinned"}
               </span>
+              <SourceSummary row={row} />
             </div>
           </div>
           <ListingStatus row={row} />
@@ -398,67 +389,34 @@ function CompanyEntry({
                 </a>
               ))}
             </div>
-            {service && (
-              <p>
-                <a href={service.feedUrl} target="_blank" rel="noreferrer">
-                  {coverage}
-                </a>{" "}
-                ·{" "}
-                {service.ok
-                  ? service.indicator === "none"
-                    ? "Provider lists no current change"
-                    : service.indicator
-                      ? "Provider lists a service change"
-                      : "Publisher feed available"
-                  : "Latest read unavailable"}
-                .{" "}
-                {service.checkedAt &&
-                  "Last successful read " +
-                    clockText(service.checkedAt, "UTC", true)}
-                .
-              </p>
-            )}
-            {service?.scope && <p>{service.scope}</p>}
             {c.ai?.status && (
               <p>
-                <a
-                  href={feedInfo[c.id]?.page || c.ai.status}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Provider status page
+                <a href={feedInfo[c.id]?.page || c.ai.status} target="_blank" rel="noreferrer">
+                  Provider reference page
                 </a>
               </p>
             )}
-            {service?.updates?.map((n) => (
-              <p key={n.url}>
-                <a href={n.url} target="_blank" rel="noreferrer">
-                  {n.title}
-                </a>{" "}
-                · {clockText(n.date, "UTC", true)}
-              </p>
+            <h3>Sources checked for this company</h3>
+            {row?.sources.map((s) => (
+              <div key={s.name} className="watch-source">
+                <p>
+                  <a href={s.feedUrl || s.sourceUrl || s.url} target="_blank" rel="noreferrer">{s.name}</a>
+                  {" · "}{sourceType(s)}.
+                </p>
+                <p>{sourceResult(s, row)}
+                  {s.scope && " · " + s.scope}.
+                  {s.attemptedAt && s.attemptedAt !== s.checkedAt && " Last attempted: " + clockText(s.attemptedAt, "UTC", true) + "."}
+                  {s.checkedAt ? " Last successful read: " + clockText(s.checkedAt, "UTC", true) + "." : " No successful read recorded."}
+                </p>
+                {s.updates?.map((n) => (
+                  <p key={n.url}>
+                    <a href={n.url} target="_blank" rel="noreferrer">{n.title}</a>
+                    {" · "}{clockText(n.date, "UTC", true)}
+                  </p>
+                ))}
+              </div>
             ))}
-            {press?.scope && <p>{press.scope}</p>}
-            {press && (
-              <p>
-                <a href={press.url} target="_blank" rel="noreferrer">
-                  Official company announcements
-                </a>{" "}
-                · {press.ok ? "Feed checked" : "Awaiting a fresh check"}
-                {press.checkedAt &&
-                  " · " + clockText(press.checkedAt, "UTC", true)}
-              </p>
-            )}
-            {news && (
-              <p>
-                <a href={news.url} target="_blank" rel="noreferrer">
-                  Google News search
-                </a>{" "}
-                · {news.ok ? "Feed checked" : "Awaiting a fresh check"}
-                {news.checkedAt &&
-                  " · " + clockText(news.checkedAt, "UTC", true)}
-              </p>
-            )}
+            {!row?.sources.length && <p>No source check recorded.</p>}
             {row?.news.map((n) => (
               <p key={n.url}>
                 <a href={n.url} target="_blank" rel="noreferrer">

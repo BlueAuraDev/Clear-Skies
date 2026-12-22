@@ -2,6 +2,11 @@ export type Source = {
   name: string;
   url: string;
   kind: string;
+  role?: string;
+  readState?: "read" | "stale" | "unavailable" | "not_checked" | "unconfirmed";
+  attemptedAt?: string | null;
+  freshForMinutes?: number;
+  sourceUrl?: string;
   attribution?: string;
   feedUrl?: string;
   pageRead?: boolean;
@@ -33,6 +38,7 @@ export type Row = {
   news: Story[];
   sources: Source[];
   partial: boolean;
+  reviewPending?: boolean;
   worldwideStatus?: boolean;
   evidence?: string;
 };

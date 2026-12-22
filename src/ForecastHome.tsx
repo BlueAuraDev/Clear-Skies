@@ -4,6 +4,7 @@ import { listingScope } from "./provider-scope";
 import type { Place, Row } from "./types";
 import { clockText } from "./types";
 import { coverageLabel, type SharedIncident } from "./forecast-view";
+import { SourceSummary } from "./SourceSummary";
 import { Icon, Weather } from "./icons";
 
 export function PersonalForecast({
@@ -83,6 +84,7 @@ export function PersonalForecast({
                   ? "Shared report"
                   : coverageLabel(rows.get(p.id)!)}
               </small>
+              <SourceSummary row={rows.get(p.id)} />
             </a>
           ))}
         </div>
