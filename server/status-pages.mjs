@@ -1,4 +1,5 @@
 import { parseHTML } from "linkedom/worker";
+import { royalMailPage } from "./royal-mail.mjs";
 
 // Only extract the publisher's named service fields. Surrounding navigation,
 // help text and page availability do not describe an operational state.
@@ -54,7 +55,8 @@ const layouts = {
   },
 };
 const text = (node) => node?.textContent.replace(/\s+/g, " ").trim() || "";
-export function publishedPage(source, html) {
+export function publishedPage(source, html, now = Date.now()) {
+  if (source.owners.includes("GB:royal-mail")) return royalMailPage(html, now);
   const doc = parseHTML(html).document;
   const uid = source.owners[0].includes(":")
     ? source.owners[0]
@@ -100,6 +102,24 @@ export function publishedPage(source, html) {
         label: "Temporary Disaster Roaming",
         detail: text(li),
       }));
+    // Telstra also publishes dated activations as paragraphs before its history.
+    for (
+      let line = list;
+      line?.tagName === "P";
+      line = line.nextElementSibling
+    ) {
+      const location = text(line.querySelector("strong"));
+      const detail = text(line);
+      if (
+        !location ||
+        !detail.startsWith(location) ||
+        !/^\s*[-–—]\s*since\s+.+\d{1,2}\/\d{1,2}\/\d{2,4}$/i.test(
+          detail.slice(location.length),
+        )
+      )
+        break;
+      bulletins.push({ label: "Temporary Disaster Roaming", detail });
+    }
   } else if (uid === "AU:aussie-broadband") {
     const current = [...doc.querySelectorAll("h2")].find(
       (h) => text(h) === "Current Outages",

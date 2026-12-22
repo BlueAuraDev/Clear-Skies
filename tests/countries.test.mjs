@@ -12,6 +12,35 @@ import { parseFeed } from "../server/feed.mjs";
 import { localDB } from "../server/local-db.mjs";
 import { commonNotes } from "../server/public-copy.mjs";
 import { snapshot } from "../server/forecast.mjs";
+test("Telstra reads current roaming lists and dated paragraphs without past activations", () => {
+  const source = feeds.find((s) => s.id === "AU:telstra-service");
+  const parse = (active) =>
+    parseFeed(
+      source,
+      `<main><h2>Where is Temporary Disaster Roaming currently active?</h2>
+    <h3>Active Locations:</h3>${active}
+    <h3>Previously Active Locations:</h3>
+    <p><strong>Past town</strong> - since 1:05pm AEDT 20/12/2026</p></main>`,
+    );
+  assert.deepEqual(
+    parse("<ul><li>Town A</li></ul>").bulletins.map((b) => b.detail),
+    ["Town A"],
+  );
+  const current = parse(
+    "<p><span><strong>Town B</strong> - since 6:05pm AEDT 22/12/2026</span></p>",
+  );
+  assert.deepEqual(current.bulletins, [
+    {
+      label: "Temporary Disaster Roaming",
+      detail: "Town B - since 6:05pm AEDT 22/12/2026",
+    },
+  ]);
+  assert.throws(
+    () => parse("<p><strong>See the help page</strong></p>"),
+    /Status fields unavailable/,
+  );
+  assert.throws(() => parse(""), /Status fields unavailable/);
+});
 test("all countries keep stable IDs, local exclusions and place time zones", () => {
   for (const [country, total, picker] of [
     ["GB", 261, 4],
@@ -428,7 +457,7 @@ test("the status-page review accounts for both lists and deduplicates shared sub
     "../shared/feed-verification.json",
     { with: { type: "json" } }
   );
-  assert.equal(new Set(review.entries.map((r) => r.uid)).size, 64);
+  assert.equal(new Set(review.entries.map((r) => r.uid)).size, 66);
   assert.equal(
     review.entries.filter((r) => r.group === "Candidate").length,
     20,

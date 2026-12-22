@@ -145,6 +145,10 @@
     "website": "https://www.eonnext.com/",
     "status": "",
     "newsroom": "",
+    "alternative": {
+      "url": "https://www.eonnext.com/help/emergencies",
+      "label": "Power cuts and network operator guidance"
+    },
     "status_page": null,
     "news_feed": null,
     "news_aliases": [
@@ -4829,9 +4833,21 @@
     "category": "Communications",
     "sector": "communications",
     "website": "https://www.royalmail.com/",
-    "status": "",
+    "status": "https://www.royalmail.com/service-update",
     "newsroom": "https://www.royalmail.com/rss.xml",
-    "status_page": null,
+    "alternative": {
+      "url": "https://www.royalmail.com/service-checker",
+      "label": "Check deliveries in your area"
+    },
+    "status_page": {
+      "url": "https://www.royalmail.com/service-update",
+      "scope": "Royal Mail dated UK logistics notices. A reported route or mail centre delay is not a general UK outage; use Service Checker for address-level deliveries.",
+      "kind": "status-html",
+      "machine_readable": true,
+      "verified": true,
+      "machine_url": "https://www.royalmail.com/service-update",
+      "licence": "Official public status updates. Show attribution and link to the publisher."
+    },
     "news_feed": {
       "url": "https://www.royalmail.com/rss.xml",
       "kind": "rss",
@@ -4843,7 +4859,7 @@
     "news_aliases": [
       "Royal Mail"
     ],
-    "coverage": "Company news",
+    "coverage": "Service feed and news",
     "watch": false,
     "local": false,
     "groups": [
