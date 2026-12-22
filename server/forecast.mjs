@@ -15,6 +15,24 @@ export const sectorSource = (s, p) =>
   s.countries.includes(p.country) &&
   (s.sectors.includes(p.sector) ||
     s.owners.some((o) => ["GB:ncsc", "GB:ico"].includes(o)));
+// Source-specific credit for already registered, reviewed feeds only.
+export function sourceAttribution(source) {
+  if (source.id === "environment-agency-service")
+    return "This uses Environment Agency flood and river level data from the real-time data API (Beta). Open Government Licence v3.0.";
+  if (source.id === "fsa-publisher")
+    return "Food Standards Agency · Open Government Licence v3.0.";
+  if (source.id === "AU:act-esa-service")
+    return "ACT Emergency Services Agency · Current Incidents GeoRSS, CC BY 4.0. Response incidents, not public warnings.";
+  return source.licence?.includes("TfL")
+    ? "Powered by TfL Data"
+    : source.licence?.includes("Open Government Licence")
+      ? "Contains public sector information licensed under the Open Government Licence v3.0."
+      : source.licence?.includes("CC BY")
+        ? "Source: " + source.name + ". Check the publisher’s CC BY 4.0 attribution and terms."
+        : source.licence?.includes("BoM")
+          ? "Bureau of Meteorology · Personal and non-commercial use only."
+          : "";
+}
 export function snapshot({
   places,
   checks,
@@ -160,17 +178,7 @@ export function snapshot({
             }
           : {}),
         checkedAt: c.success ? new Date(c.success).toISOString() : null,
-        attribution: c.source.licence?.includes("TfL")
-          ? "Powered by TfL Data"
-          : c.source.licence?.includes("Open Government Licence")
-            ? "Contains public sector information licensed under the Open Government Licence v3.0."
-            : c.source.licence?.includes("CC BY")
-              ? "Source: " +
-                c.source.name +
-                ". Check the publisher’s CC BY 4.0 attribution and terms."
-              : c.source.licence?.includes("BoM")
-                ? "Bureau of Meteorology · Personal and non-commercial use only."
-                : "",
+        attribution: sourceAttribution(c.source),
       }));
       if (p.country === "WW") {
         const checked = relevant.filter((c) => c.ok);
