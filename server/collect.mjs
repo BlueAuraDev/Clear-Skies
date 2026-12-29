@@ -333,6 +333,8 @@ export async function collect(db, env, options = {}) {
         continue;
       }
       for (const report of result.reports) {
+        if (report.about_this_org === false || report.is_current === false)
+          continue;
         const c = entry.contexts.get(report.organisation);
         if (c) signals.push({ ...c, report, item: entry.item });
       }

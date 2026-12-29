@@ -291,7 +291,7 @@ export function snapshot({
         )
         .slice(0, 5)
         .map((s) => ({
-          title: titleFor(s.item),
+          title: s.item.title,
           source: s.source.name,
           date: s.item.date,
           url: s.item.url,

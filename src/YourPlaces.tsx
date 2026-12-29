@@ -1,0 +1,268 @@
+import { useMemo, useState } from "react";
+import type { Place, Row } from "./types";
+import { Weather } from "./icons";
+import {
+  affectingLine,
+  capeTownTrip,
+  placeLabel,
+  rankHome,
+} from "./watchlist";
+import {
+  askFoodShop,
+  cardSentence,
+  clearCount,
+  latestCheck,
+  minutesAgo,
+  weatherDescription,
+  weatherName,
+} from "./place-copy";
+import { themes, type ThemeId } from "./theme";
+
+export function YourPlaces({
+  country,
+  places,
+  rows,
+  pins,
+  region,
+  now,
+  theme,
+  onTheme,
+  onCountry,
+  onTogglePin,
+}: {
+  country: string;
+  places: Place[];
+  rows: Map<string, Row>;
+  pins: string[];
+  region: string;
+  now: number;
+  theme: ThemeId;
+  onTheme: (id: ThemeId) => void;
+  onCountry: (code: string) => void;
+  onTogglePin: (id: string) => void;
+}) {
+  const ranked = useMemo(
+    () => rankHome({ places, rows, pins, country, region }),
+    [places, rows, pins, country, region],
+  );
+  const counts = clearCount(ranked.yours, rows);
+  const checked = latestCheck(ranked.yours, rows);
+  const [askOpen, setAskOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [query, setQuery] = useState("");
+  const matches = places
+    .filter(
+      (p) =>
+        !p.local &&
+        (p.country === country || p.country === "WW") &&
+        (!query.trim() ||
+          (placeLabel(p) + " " + p.name)
+            .toLowerCase()
+            .includes(query.trim().toLowerCase())),
+    )
+    .slice(0, 8);
+
+  return (
+    <section className="weather-home" aria-labelledby="home-title">
+      <div className="weather-hero">
+        <p className="weather-kicker">Clear Skies</p>
+        <h1 id="home-title" tabIndex={-1}>
+          Your places
+        </h1>
+        <p className="weather-summary">
+          {counts.total
+            ? counts.clear +
+              " of " +
+              counts.total +
+              " are clear. " +
+              (checked
+                ? minutesAgo(new Date(checked).toISOString(), now).replace(
+                    "Checked",
+                    "Last checked",
+                  )
+                : "Last checked time unknown") +
+              "."
+            : "Add the places you use. Your list stays on this device."}
+        </p>
+        <p className="weather-affect">
+          Is anything affecting you right now? {affectingLine(ranked.yours, rows)}
+        </p>
+        {country === "ZA" && <p className="trip-note">{capeTownTrip.label}</p>}
+        <button
+          type="button"
+          className="ask-line"
+          aria-expanded={askOpen}
+          onClick={() => setAskOpen((v) => !v)}
+        >
+          Ask: can I do my food shop online today?
+        </button>
+        {askOpen && (
+          <p className="ask-answer" role="status">
+            {askFoodShop(ranked.yours, rows)} We'll tell you when that changes.
+          </p>
+        )}
+        <div className="country-pills" role="group" aria-label="Country">
+          {[
+            ["GB", "United Kingdom"],
+            ["ZA", "South Africa"],
+            ["AU", "Australia"],
+          ].map(([code, name]) => (
+            <button
+              key={code}
+              type="button"
+              aria-pressed={country === code}
+              onClick={() => onCountry(code)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="theme-pills" role="group" aria-label="Look">
+          {themes.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={theme === item.id}
+              onClick={() => onTheme(item.id)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+        <div className="home-actions">
+          <button type="button" onClick={() => setEditing((v) => !v)}>
+            {editing ? "Done editing" : "Edit your places"}
+          </button>
+          <a href="#personal">Am I affected?</a>
+          <a href="#places">Add a place</a>
+        </div>
+      </div>
+
+      {editing && (
+        <div className="watch-edit home-fold">
+          <label>
+            Find a place to add
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search a bank, shop or service"
+            />
+          </label>
+          <ul>
+            {ranked.yours.map((p) => (
+              <li key={p.id}>
+                <span>{placeLabel(p)}</span>
+                <button type="button" onClick={() => onTogglePin(p.id)}>
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+          {query.trim() && (
+            <ul>
+              {matches
+                .filter((p) => !pins.includes(p.id))
+                .map((p) => (
+                  <li key={p.id}>
+                    <span>{placeLabel(p)}</span>
+                    <button type="button" onClick={() => onTogglePin(p.id)}>
+                      Add
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <div className="place-list">
+        {ranked.yours.map((p) => {
+          const row = rows.get(p.id);
+          if (!row) return null;
+          return (
+            <a
+              key={p.id}
+              className={"place-card level-" + Math.max(0, row.level)}
+              href={"#place/" + p.id}
+              data-place={p.id}
+            >
+              <Weather level={row.level} size={42} />
+              <span>
+                <h2>{placeLabel(p)}</h2>
+                <p className="place-level">
+                  {weatherName(row.level)} · {weatherDescription(row.level)}
+                </p>
+                <p className="place-sentence">{cardSentence(p, row)}</p>
+                <p className="place-checked">{minutesAgo(row.checkedAt, now)}</p>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+
+      {ranked.nationwide.length > 0 && (
+        <details className="home-fold">
+          <summary>
+            Nationwide reports that may affect lots of people (
+            {ranked.nationwide.length})
+          </summary>
+          <div className="place-list">
+            {ranked.nationwide.map((p) => {
+              const row = rows.get(p.id)!;
+              return (
+                <a
+                  key={p.id}
+                  className={"place-card level-" + Math.max(0, row.level)}
+                  href={"#place/" + p.id}
+                  data-place={p.id}
+                >
+                  <Weather level={row.level} size={36} />
+                  <span>
+                    <h2>{placeLabel(p)}</h2>
+                    <p className="place-level">{weatherName(row.level)}</p>
+                    <p className="place-sentence">{cardSentence(p, row)}</p>
+                    <p className="place-checked">
+                      {minutesAgo(row.checkedAt, now)}
+                    </p>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </details>
+      )}
+
+      {ranked.hidden.length > 0 && (
+        <details className="home-fold">
+          <summary>
+            Other reports, including places far from you ({ranked.hidden.length})
+          </summary>
+          <p>
+            These are not on your list. Regional items, such as a northern rail
+            line, stay here unless they look nationwide.
+          </p>
+          <div className="place-list">
+            {ranked.hidden.slice(0, 8).map((p) => {
+              const row = rows.get(p.id)!;
+              return (
+                <a
+                  key={p.id}
+                  className={"place-card level-" + Math.max(0, row.level)}
+                  href={"#place/" + p.id}
+                  data-place={p.id}
+                >
+                  <Weather level={row.level} size={36} />
+                  <span>
+                    <h2>{placeLabel(p)}</h2>
+                    <p className="place-sentence">{cardSentence(p, row)}</p>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </details>
+      )}
+    </section>
+  );
+}

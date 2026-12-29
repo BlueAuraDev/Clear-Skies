@@ -91,13 +91,13 @@ export type Place = {
   newsroom: string;
   alternative?: { label: string; url: string };
 };
-export const levels = ["No problems listed", "Possible issue reported", "Provider-reported service change", "Possible security issue", "Customer data may be affected"];
+export const levels = ["Clear", "Cloudy", "Rain", "Storm", "Worth checking"];
 export const explanations = [
-  "Nothing reported in the sources checked. A small or local problem may take time to show up.",
-  "People or news outlets are reporting a problem. The service has yet to confirm it.",
-  "The service says something is not working properly. This is a service problem.",
-  "The service has reported a possible security issue. It is still checking what happened.",
-  "The service says some customer details may have been affected. Check its advice for the next steps.",
+  "Nothing reported. Use it as normal.",
+  "Some people are reporting problems. Nobody has confirmed anything yet.",
+  "The service isn't working properly. Your details are not thought to be affected.",
+  "A possible security issue has been reported. It isn't known yet whether customer details may have been affected.",
+  "The company says some customer details may have been affected. A few short steps are ready.",
 ];
 export const statusName = (n: number) =>
   n === -4

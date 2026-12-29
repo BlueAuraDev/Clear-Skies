@@ -90,11 +90,11 @@ export function Weather({
   // Status shapes complement explicit text labels; never encode urgency only through colour.
   return <span className={"weather w"+level} style={{"--wx":size+"px"} as CSSProperties}>
     <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-      {level===0 ? <><circle cx="24" cy="24" r="17"/><path d="m15 24 6 6 12-13"/></> :
-       level===1 ? <><circle cx="24" cy="24" r="17"/><path d="M19 18a5 5 0 1 1 8 4c-2 2-3 3-3 6m0 6h.1"/></> :
-       level===2 ? <><path d="M24 6 43 39H5Z"/><path d="M24 17v10m0 6h.1"/></> :
-       level===3 ? <><path d="M24 5 40 12v13c0 9-8 15-16 18-8-3-16-9-16-18V12Z"/><path d="M24 15v11m0 6h.1"/></> :
-       level===4 ? <><rect x="9" y="20" width="30" height="22" rx="5"/><path d="M15 20v-6a9 9 0 0 1 18 0v6M24 27v6m0 4h.1"/></> :
+      {level===0 ? <><circle cx="24" cy="24" r="8"/><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11 11l3 3M34 34l3 3M11 37l3-3M34 14l3-3"/></> :
+       level===1 ? <><path d="M16 32h18a8 8 0 0 0 0-16 10 10 0 0 0-19-2 7 7 0 0 0 1 18Z"/></> :
+       level===2 ? <><path d="M16 28h18a8 8 0 0 0 0-16 10 10 0 0 0-19-2 7 7 0 0 0 1 18Z"/><path d="M18 34v6M24 34v6M30 34v6"/></> :
+       level===3 ? <><path d="M16 26h18a8 8 0 0 0 0-16 10 10 0 0 0-19-2 7 7 0 0 0 1 18Z"/><path d="m22 28 4 6h-5l4 8"/></> :
+       level===4 ? <><path d="M24 10v4"/><path d="M10 28a14 14 0 0 1 28 0H10Z"/><path d="M24 28v10a4 4 0 0 1-8 0"/></> :
        level===-3 ? <><circle cx="24" cy="24" r="17"/><path d="M24 15h.1M24 22v12"/></> :
        <><circle cx="24" cy="24" r="17" strokeDasharray="3 4"/><path d="M24 13v12l7 4"/></>}
     </svg>

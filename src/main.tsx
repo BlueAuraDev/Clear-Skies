@@ -1,9 +1,20 @@
 import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
 import { isServiceListing, displayCategory } from "./service-directory";
 import { listingScope } from "./provider-scope";
-import { starterPins } from "./starter-pins";
+import { YourPlaces } from "./YourPlaces";
+import { allDefaultPins, seedFlag } from "./watchlist";
+import { applyTheme, readTheme, saveTheme, type ThemeId } from "./theme";
+import {
+  canUseToday,
+  cardSentence,
+  minutesAgo,
+  needToDo,
+  weatherDescription,
+  weatherName,
+} from "./place-copy";
+import "./weather.css";
 import { addConfirmedPins, updateConfirmedRegion, type Setup, type Candidate } from "../shared/onboarding.mjs";
-import { GuidedSetup, CountrySwitch, loadSetup, putSetup } from "./GuidedSetup";
+import { GuidedSetup, loadSetup, putSetup } from "./GuidedSetup";
 import {
   FeedSettings,
   hiddenPreference,
@@ -17,8 +28,7 @@ import {
   type SharedIncident,
 } from "./forecast-view";
 import { countryLevel, reportEvidenceLabel } from "../shared/incidents.mjs";
-import { MorningBriefing } from "./MorningBriefing";
-import { PersonalForecast, IncidentNote } from "./ForecastHome";
+import { IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { SourceSummary } from "./SourceSummary";
 import { ProviderCheckSummary } from "./ProviderCheckSummary";
@@ -289,7 +299,7 @@ function Detail({
           </div>
         </div>
         <div className="inline-meta">
-          <span className={"pill p" + r.level}>{sourceStatusLabel(r)}</span>
+          <span className={"pill p" + r.level}>{weatherName(r.level)} · {weatherDescription(r.level)}</span>
 
         </div>
         {!example && (
@@ -309,12 +319,24 @@ function Detail({
             Sector watch. There is no public service page for this sector.
           </p>
         )}
-        <p className="detail-lead">{r.summary}</p>
+        <p className="detail-lead">{cardSentence(p, r)}</p>
+        <p className="place-level">{weatherName(r.level)} · {weatherDescription(r.level)}</p>
+        <div className="detail-answers">
+          <section>
+            <h3>Can I use it today?</h3>
+            <p>{canUseToday(p, r)}</p>
+          </section>
+          <section>
+            <h3>Do I need to do anything?</h3>
+            <p>{needToDo(r)}</p>
+          </section>
+        </div>
         <ProviderCheckSummary row={r} place={p} now={now} collectionCurrent={collectionCurrent} />
         <p className="checked">
           <Icon name="clock" />
-          {r.checkedAt ? reportEvidenceLabel(r) + ": " + clockText(r.checkedAt, p.timezone, true) : "No completed report check"}
-          {" · See individual source checks below."}
+          {minutesAgo(r.checkedAt, now)}
+          {r.checkedAt ? " · " + reportEvidenceLabel(r) : ""}
+          {" · Quiet does not mean all clear."}
         </p>
       </div>
       {example ? (
@@ -388,8 +410,8 @@ function Detail({
           <p>Matching independent news is awaiting verification. This is not a confirmed incident; see the named source and its check time below.</p>}
         {r.news.length ? (
           <>
-            <ul className="stories">
-              {r.news.map((s) => (
+            <ul className="stories news-panel">
+              {r.news.slice(0, 5).map((s) => (
                 <li key={s.url}>
                   <small>
                     {s.source} · {clockText(s.date, p.timezone, true)}
@@ -398,7 +420,7 @@ function Detail({
                 </li>
               ))}
             </ul>
-            <small>Headlines are the publisher’s own words.</small>
+            <small>Headlines are shown as published by the source, with a link. They are not our words.</small>
           </>
         ) : (
           <p>No matching headlines are shown. News coverage cannot confirm whether a service is working.</p>
@@ -602,10 +624,27 @@ const companyIds = new Set(
 function getPins(): string[] {
   try {
     const stored = localStorage.getItem(pinKey);
-    if (stored === null)
-      return localStorage.getItem("clear-skies.countries") === null
-        ? [] // New installation: never silently assume customer providers.
-        : [...starterPins]; // Preserve legacy defaults for established devices.
+    if (stored === null) {
+      const seeded = allDefaultPins();
+      try {
+        localStorage.setItem(pinKey, JSON.stringify(seeded));
+        localStorage.setItem(seedFlag, "1");
+      } catch {}
+      return seeded;
+    }
+    try {
+      const parsed = JSON.parse(stored);
+      if (
+        Array.isArray(parsed) &&
+        parsed.length === 0 &&
+        localStorage.getItem(seedFlag) !== "1"
+      ) {
+        const seeded = allDefaultPins();
+        localStorage.setItem(pinKey, JSON.stringify(seeded));
+        localStorage.setItem(seedFlag, "1");
+        return seeded;
+      }
+    } catch {}
     const input: unknown = JSON.parse(stored);
     if (!Array.isArray(input)) return [];
     const pins = new Set<string>();
@@ -665,7 +704,12 @@ function App() {
     [hash, setHash] = useState(location.hash),
     [storedPins, setPins] = useState(getPins),
     [hidden, setHidden] = useState(readHidden),
-    [preferenceError, setPreferenceError] = useState("");
+    [preferenceError, setPreferenceError] = useState(""),
+    [theme, setTheme] = useState<ThemeId>(() => {
+      const id = readTheme();
+      applyTheme(id);
+      return id;
+    });
   // The fixed mobile navigation may wrap to more rows at enlarged text sizes.
   // Reserve its measured height so the final content remains reachable.
   useEffect(()=>{
@@ -1301,41 +1345,36 @@ function App() {
         ) : (
           <>
             <div className="forecast-board">
-              <section className={"atlas-title"+(!example&&!standalone&&setup.skipped?" daily-dashboard-title":"")}>
+              {!example && (
+                <YourPlaces
+                  country={selected[0]}
+                  places={visible}
+                  rows={byId}
+                  pins={[
+                    ...new Set([
+                      ...homePins,
+                      ...pinsForLists(storedPins, ["WW"]),
+                    ]),
+                  ]}
+                  region={setup.byCountry[selected[0]]?.region || (selected[0] === "GB" ? "LON" : selected[0] === "ZA" ? "WCCT" : "")}
+                  now={times}
+                  theme={theme}
+                  onTheme={(id) => {
+                    saveTheme(id);
+                    setTheme(id);
+                  }}
+                  onCountry={changeCountry}
+                  onTogglePin={toggleHome}
+                />
+              )}
+              {example && (
+              <section className="atlas-title">
                 <div>
-                  <p className="dateline">
-                    {example
-                      ? "HOW TO READ A FORECAST"
-                      : online
-                        ? "SERVICE FORECAST · PUBLIC BETA"
-                        : "SAVED SERVICE FORECAST"}
-                  </p>
-                  <h1 id="home-title" tabIndex={-1}>
-                    {example ? "Example forecast" : "Your daily forecast"}
-                  </h1>
-                  <p className="forecast-date">
-                    {example ? "Example date" : "Latest collection"} ·{" "}
-                    {clockText(
-                      view.at,
-                      Intl.DateTimeFormat().resolvedOptions().timeZone,
-                      true,
-                    )}
-                  </p>
+                  <p className="dateline">HOW TO READ A FORECAST</p>
+                  <h1 id="home-title" tabIndex={-1}>Example forecast</h1>
                 </div>
-                <label className="forecast-country">
-                  Country
-                  <select
-                    value={selected[0]}
-                    onChange={(e) => changeCountry(e.target.value)}
-                  >
-                    {countries.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
               </section>
+              )}
               {example && (
                 <div className="replay-bar">
                   <strong>These providers and reports are fictional.</strong>
@@ -1360,22 +1399,7 @@ function App() {
               )}
               {!example && (
                 <>
-                  {!standalone && !setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} rows={byId} now={times} onSave={applySetup} onSkip={skipSetup} />}
                   {setupNotice && <p role="status">{setupNotice}</p>}
-                  <CountrySwitch active={selected[0]} prefs={setup} change={changeCountry} />
-                  <MorningBriefing country={selected[0]} countryName={countries.find(c=>c.code===selected[0])!.name}
-                    places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online}
-                    confirmedRegion={setup.byCountry[selected[0]]?.region??""} onRegionChange={changeRegion} />
-                  {!standalone && <UsefulToday country={selected[0]} compact />}
-                  {!standalone && setup.skipped && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} rows={byId} now={times} onSave={applySetup} onSkip={skipSetup} />}
-                  <details className="briefing-details" id="home-saved">
-                    <summary>My saved services and source checks ({homeSaved.length})</summary>
-                  <PersonalForecast
-                    places={homeSaved}
-                    rows={byId}
-                    incidents={incidents}
-                  />
-                  </details>
                   {!standalone && (
                     <details className="briefing-details" id="home-directory">
                       <summary>Find or manage services and their sources</summary>
