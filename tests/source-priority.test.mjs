@@ -37,29 +37,34 @@ test("only a due, successful CFS schedule gets the short renewal window", () => 
   assert.equal(pick(), other.id);
 });
 
-test("healthy full-registry rotation renews CFS within expiry while retaining all service peers", () => {
-  const saved = new Map(), directory = new Map(places.map(place => [place.id, place]));
-  const cfs = feeds.find(f => f.id === "AU:sa-cfs-service");
-  const gaps = [];
-  for (let slot = 0; slot < 288; slot++) {
-    const at = now + slot*5*MIN, limit = slot%2 ? 12 : 40;
-    const {selected} = selectPrioritySources(feeds, saved, new Map(), at, limit, directory);
-    assert.ok(selected.length <= limit);
-    for (const source of selected) {
-      const previous = saved.get(source.id);
-      if (previous) {
-        assert.ok(previous.due <= at);
-        if (source.id === cfs.id) gaps.push(at - previous.success);
+for (const cadence of ["primary only", "alternating primary and recovery"]) {
+  test("full-registry rotation renews CFS within expiry and retains peers: " + cadence, () => {
+    const saved = new Map(), directory = new Map(places.map(place => [place.id, place]));
+    const cfs = feeds.find(f => f.id === "AU:sa-cfs-service");
+    const gaps = [];
+    // A healthy ten-minute slot skips the five-minute recovery. Also stress
+    // the selector separately with every recovery lane occupied.
+    const step = cadence === "primary only" ? 2 : 1;
+    for (let slot = 0; slot < 288; slot += step) {
+      const at = now + slot*5*MIN, limit = slot%2 ? 12 : 40;
+      const {selected} = selectPrioritySources(feeds, saved, new Map(), at, limit, directory);
+      assert.ok(selected.length <= limit);
+      for (const source of selected) {
+        const previous = saved.get(source.id);
+        if (previous) {
+          assert.ok(previous.due <= at);
+          if (source.id === cfs.id) gaps.push(at - previous.success);
+        }
+        saved.set(source.id, {ok: 1, success: at, attempted: at, due: at + source.interval*MIN});
       }
-      saved.set(source.id, {ok: 1, success: at, attempted: at, due: at + source.interval*MIN});
     }
-  }
-  assert.ok(gaps.length > 1);
-  assert.ok(Math.max(...gaps) <= cfsMaxAgeMs);
-  assert.ok(now + 1440*MIN - saved.get(cfs.id).success <= cfsMaxAgeMs);
-  for (const source of feeds.filter(s => s.verified && s.role === "service"))
-    assert.ok(saved.has(source.id), source.id);
-});
+    assert.ok(gaps.length > 1);
+    assert.ok(Math.max(...gaps) <= cfsMaxAgeMs);
+    assert.ok(now + 1440*MIN - saved.get(cfs.id).success <= cfsMaxAgeMs);
+    for (const source of feeds.filter(s => s.verified && s.role === "service"))
+      assert.ok(saved.has(source.id), source.id);
+  });
+}
 
 test("hosted 40 and recovery 12 reserve all lanes, favor official sources, never cross cap",()=>{
  const sources=[["service","GB"],["publisher","GB"],["fallback","ZA"],["fallback","WW"]].flatMap(([role,country])=>

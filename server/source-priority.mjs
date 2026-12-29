@@ -34,11 +34,12 @@ function quotas(limit) {
 }
 function renewalWindow(s, last) {
   // A successful CFS schedule expires after at most 20 minutes. Allow one
-  // primary collection interval to renew it before expiry, only once due.
+  // primary interval plus its recovery delay, since healthy slots skip
+  // recovery. This affects rank only after the normal due time.
   // Failed reads retain the normal queue rank and publisher backoff.
   if (last.ok && last.success && s.id === "AU:sa-cfs-service" &&
       s.format === "cfs-fire-ban" && s.role === "service" && s.url === cfsFeed)
-    return Math.max(0, cfsMaxAgeMs - 10 * MIN);
+    return Math.max(0, cfsMaxAgeMs - (10 + 5) * MIN);
   return Math.max(3 * s.interval, 40) * MIN;
 }
 export function isDue(s,saved,pauses,now) {
