@@ -72,7 +72,7 @@ const national={
 };
 const regional={
  GB:{
-  LON:[["GB:tfl","London public transport",[]],["GB:lfb","London Fire Brigade information",[]],["GB:thames-water","Possible water supplier in London; supply areas vary. Only add if you use Thames Water",["home","work"],true],["GB:ukpn","Possible local electricity network; check which network covers your address",["home","work"],true]],
+  LON:[["GB:tfl","TfL rail and trams",[]],["GB:lfb","London Fire Brigade information",[]],["GB:thames-water","Possible water supplier in London; supply areas vary. Only add if you use Thames Water",["home","work"],true],["GB:ukpn","Possible local electricity network; check which network covers your address",["home","work"],true]],
   SCT:[["GB:scot-gov","Scottish Government information",[]],["GB:scotrail","ScotRail routes, not all Scottish transport",[]]],
   WLS:[["GB:welsh-gov","Welsh Government information",[]]],
   NIR:[["GB:nidirect","Northern Ireland government information",[]],["GB:nie","Northern Ireland electricity network; only add if it covers your address",["home","work"],true]],

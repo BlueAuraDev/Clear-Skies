@@ -7,6 +7,7 @@ import { applyTheme, readTheme, saveTheme, type ThemeId } from "./theme";
 import {
   canUseToday,
   cardSentence,
+  isTflLineStatus,
   minutesAgo,
   needToDo,
   weatherDescription,
@@ -299,7 +300,7 @@ function Detail({
           </div>
         </div>
         <div className="inline-meta">
-          <span className={"pill p" + r.level}>{weatherName(r.level)} · {weatherDescription(r.level)}</span>
+          <span className={"pill p" + r.level}>{weatherName(r.level)} · {weatherDescription(r.level, r)}</span>
 
         </div>
         {!example && (
@@ -320,7 +321,7 @@ function Detail({
           </p>
         )}
         <p className="detail-lead">{cardSentence(p, r)}</p>
-        <p className="place-level">{weatherName(r.level)} · {weatherDescription(r.level)}</p>
+        <p className="place-level">{weatherName(r.level)} · {weatherDescription(r.level, r)}</p>
         <div className="detail-answers">
           <section>
             <h3>Can I use it today?</h3>
@@ -369,7 +370,7 @@ function Detail({
       <section className="advice">
         <h3>What this may mean for you</h3>
         <p>
-          {r.use === "yes"
+          {isTflLineStatus(r) ? "This check cannot determine whether your journey is affected." : r.use === "yes"
             ? "The source says you can use it."
             : r.use === "partly"
               ? "Some parts may be unavailable."

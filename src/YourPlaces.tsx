@@ -191,7 +191,7 @@ export function YourPlaces({
               <span>
                 <h2>{placeLabel(p)}</h2>
                 <p className="place-level">
-                  {weatherName(row.level)} · {weatherDescription(row.level)}
+                  {weatherName(row.level)} · {weatherDescription(row.level, row)}
                 </p>
                 <p className="place-sentence">{cardSentence(p, row)}</p>
                 <p className="place-checked">{minutesAgo(row.checkedAt, now)}</p>

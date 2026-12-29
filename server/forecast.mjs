@@ -89,6 +89,8 @@ export function snapshot({
         url: c.source.home,
         kind: c.source.kind,
         role: c.source.role,
+        ...(c.source.id === "tfl-service" && c.ok && c.data.tflCoverageComplete === true
+          ? { tflCoverageComplete: true } : {}),
         ok: c.ok,
         attemptedAt: c.attempted ? new Date(c.attempted).toISOString() : null,
         // A publisher's explicit response-list expiry can be shorter than
@@ -253,11 +255,13 @@ export function snapshot({
       const status = successful.find(
         (c) => c.source.role === "service" && c.source.kind === "status",
       );
+      const tfl = status?.source.id === "tfl-service";
+      const lineAdvice = "Check your line and travel time with TfL before travelling.";
       const previous = prior?.rows.find((r) => r.id === p.id);
       const row = {
         ...blank(p),
         sources: summaries,
-        partial: !complete,
+        partial: !complete || (tfl && !status.data.tflCoverageComplete),
         ...(pending.has(p.id) ? { reviewPending: true } : {}),
         checkedAt: previous?.checkedAt || null,
       };
@@ -348,12 +352,12 @@ export function snapshot({
               (status.source.countries.length > 1
                 ? " lists a change on its worldwide page. Local effects are unclear."
                 : " lists a possible service change."),
-          unknown: "Some parts may still be working.",
-          action: "Check the service page before you use it.",
+          unknown: tfl ? "Bus services, individual stops and personal journeys are outside this check." : "Some parts may still be working.",
+          action: tfl ? lineAdvice : "Check the service page before you use it.",
           ...(status.source.countries.length > 1
             ? { worldwideStatus: true }
             : {}),
-          use: status.source.countries.length > 1 ? "unknown" : "partly",
+          use: tfl || status.source.countries.length > 1 ? "unknown" : "partly",
           source: status.source.name,
           evidence: status.source.home,
           confidence: "Stated by the service",
@@ -433,6 +437,8 @@ export function snapshot({
         providerChecked.find((c) => c.source.role === "publisher") ||
         providerChecked[0];
       const times = providerChecked;
+      if (tfl && !status.data.tflCoverageComplete)
+        return { ...row, level: -1, partial: true, summary: "TfL line coverage is incomplete.", action: lineAdvice };
       if (c.source.kind === "status" && c.data.indicator !== "none")
         return { ...row, partial: true };
       const value = {
@@ -443,6 +449,7 @@ export function snapshot({
         ).toISOString(),
       };
       if (status?.data.serviceText) value.summary = status.data.serviceText;
+      if (tfl) value.action = lineAdvice;
       return value;
     });
   const sectorNews = {};

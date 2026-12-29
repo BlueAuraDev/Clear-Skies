@@ -1,6 +1,7 @@
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { z } from "zod";
 import { cfsCurrentBanSchedule } from "./cfs-fire-ban.mjs";
+import { tflLines } from "./tfl-lines.mjs";
 import { publishedPage } from "./status-pages.mjs";
 
 import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
@@ -553,38 +554,7 @@ export function parseFeed(s, body, now = Date.now()) {
         items: [],
       };
     }
-    if (s.owners.includes("GB:tfl")) {
-      if (
-        !Array.isArray(data) ||
-        !data.length ||
-        !data.every(
-          (l) =>
-            Array.isArray(l.lineStatuses) &&
-            l.lineStatuses.length &&
-            l.lineStatuses.every((x) => Number.isInteger(x.statusSeverity)),
-        )
-      )
-        throw Error("Invalid transport status");
-      const current = data
-        .flatMap((l) => l.lineStatuses)
-        .filter(
-          (x) =>
-            !x.validityPeriods?.length ||
-            x.validityPeriods.some(
-              (v) =>
-                (!v.fromDate || Date.parse(v.fromDate) <= Date.now()) &&
-                (!v.toDate || Date.parse(v.toDate) >= Date.now()),
-            ),
-        );
-      if (!current.length || current.some((x) => x.statusSeverity === 0))
-        throw Error("No current transport status");
-      return {
-        indicator: current.some((x) => x.statusSeverity !== 10)
-          ? "minor"
-          : "none",
-        items: [],
-      };
-    }
+    if (s.id === "tfl-service") return tflLines(data, now);
     if (!Array.isArray(data.items)) throw Error("Invalid advisory feed");
     if (s.owners.includes("GB:fsa")) {
       // Use precisely the same validated, deduplicated official alert facts

@@ -67,7 +67,9 @@ export function currentServiceRow(row, now, forecastCurrent = true) {
   const pending = pendingEvidence(row);
   const portalStale = row.level === -3 && row.confidence === "Official scheme portal notices" &&
     row.sources.some(s=>s.ok && s.scope?.startsWith("Ofgem scheme portal:") && s.indicator==="advisory" && !freshSource(s,now));
-  const stale = candidate && (!rowFresh || portalStale || (evidence && !freshSource(evidence, now)) || (clear && !freshSource(direct, now)));
+  // Older cached TfL snapshots had no evidence that all five modes were read.
+  const unverifiedLines = clear && row.id === "GB:tfl" && !direct?.tflCoverageComplete;
+  const stale = candidate && (!rowFresh || portalStale || unverifiedLines || (evidence && !freshSource(evidence, now)) || (clear && !freshSource(direct, now)));
   if (stale || (clear && (!forecastCurrent || row.partial || pending))) {
     const summary = clear
       ? pending
