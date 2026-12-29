@@ -106,6 +106,7 @@ export function YourPlaces({
               <summary>Check the {fire.fireDistricts.length} listed districts</summary>
               <ul>{fire.fireDistricts.map((line) => <li key={line}>{line}</li>)}</ul>
               <p>Checked <time dateTime={fire.checkedAt}>{new Date(fire.checkedAt).toUTCString()}</time></p>
+              {fire.fireAttribution && <small>{fire.fireAttribution}</small>}
             </details>
             <a href={fire.sourceUrl} target="_blank" rel="noopener noreferrer">Check current CFS ratings and bans</a>
           </section>

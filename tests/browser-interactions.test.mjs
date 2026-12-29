@@ -92,6 +92,8 @@ test("Home keeps unknown services neutral and scopes current CFS district rating
     url: "https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/",
     feedUrl: "https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml",
     ok: true, checkedAt: at, pageRead: true, indicator: "advisory", freshForMinutes: 20,
+    attribution: "Government of South Australia · Synthetic fixture",
+    bulletins: [{ label: "Mid North", detail: "Cached district bulletin" }],
     cfsSchedule: {
       localDate: "2026-12-29", localExpiryDate: "2026-12-30", issuedAt: at,
       expiresAt: "2026-12-29T13:30:00Z",
@@ -105,7 +107,8 @@ test("Home keeps unknown services neutral and scopes current CFS district rating
     const page = await browser.newPage({ viewport: { width, height: 844 }, serviceWorkers: "block" });
     page.setDefaultTimeout(6000);
     await page.clock.setFixedTime(new Date(at));
-    await page.route("**/api/forecast", (route) => route.fulfill({ json: { ...first, at, rows } }));
+    let collected = at;
+    await page.route("**/api/forecast", (route) => route.fulfill({ json: { ...first, at: collected, rows } }));
     await page.goto(url);
     await page.getByRole("status").filter({ hasText: at }).waitFor();
     const schedule = page.locator(".district-schedule");
@@ -119,14 +122,23 @@ test("Home keeps unknown services neutral and scopes current CFS district rating
     assert.equal(await schedule.locator("a").getAttribute("href"), source.url);
     await schedule.locator("summary").click();
     await schedule.getByText("Mid North · Extreme fire danger · Total Fire Ban").waitFor();
+    await schedule.getByText(source.attribution).waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.getByRole("button", { name: "South Africa", exact: true }).click();
     assert.equal(await schedule.count(), 0);
     await page.getByRole("button", { name: "Australia", exact: true }).click();
     await schedule.waitFor();
+    await page.goto(url + "/#place/AU:sa-cfs");
+    const detail = page.locator("dialog[open]");
+    await detail.getByText("Mid North · Extreme fire danger · Total Fire Ban").waitFor();
+    // A new aggregate can still contain a source that has aged out in the browser.
+    collected = "2026-12-29T07:30:00.000Z";
     await page.clock.setFixedTime(new Date("2026-12-29T07:31:00Z"));
     await page.reload();
-    await page.getByRole("status").filter({ hasText: at }).waitFor();
+    await page.getByRole("status").filter({ hasText: collected }).waitFor();
+    await detail.getByText(/Check CFS directly for current district ratings/).waitFor();
+    assert.doesNotMatch(await detail.innerText(), /Mid North|Cached district bulletin/);
+    assert.ok(await detail.locator('a[href="' + source.url + '"]').count());
     assert.equal(await schedule.count(), 0);
     await page.close();
   }

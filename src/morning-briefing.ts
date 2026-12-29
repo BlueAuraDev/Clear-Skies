@@ -21,6 +21,7 @@ export type MorningItem = {
   emergencyAlertArea?: string;
   fireDistricts?: string[];
   fireSummary?: string;
+  fireAttribution?: string;
   geography: { kind: "national" | "regional" | "unknown"; regions: string[]; basis?: "reported-impact" | "publisher-remit" };
 };
 type BriefingInput = {
@@ -303,6 +304,7 @@ export function cfsPreparation(p:Place,row:Row,now:number,saved:boolean,selected
     group:inState?"prepare":"watch",
     title:"SA CFS fire danger · "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+bans+" fire bans",
     fireSummary: schedule.localDate+" · "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+high+" High · "+bans+" districts with Total Fire Bans",
+    fireAttribution: source.attribution,
     detail:schedule.localDate+" (South Australia local date); "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+high+" High; "+bans+" districts with declared Total Fire Bans. Schedule ends at local midnight "+schedule.localExpiryDate+". This is a preparation schedule, not a live fire warning.",
     action:inState?"Only if you are in or travelling through a listed district: check and follow CFS restrictions, review your bushfire plan and avoid travel to Catastrophic-rated districts. Check live CFS warnings directly; we cannot confirm your location is affected.":"Check whether you are travelling to a listed South Australian district. Follow local CFS advice if relevant; this is not a warning for your selected region.",
     sourceUrl:page,priority:inState?260:120,fireDistricts:districtDetails,

@@ -2,6 +2,7 @@ import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
 import { isServiceListing, displayCategory } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import { YourPlaces } from "./YourPlaces";
+import { cfsPreparation } from "./morning-briefing";
 import { allDefaultPins, seedFlag } from "./watchlist";
 import { applyTheme, readTheme, saveTheme, type ThemeId } from "./theme";
 import {
@@ -263,6 +264,25 @@ function Correction({ id }: { id: string }) {
     </div>
   );
 }
+// Cached raw bulletins can outlive their district schedule while the app
+// stays open. Use the same validated, dated district facts as Home.
+function CfsDistricts({ place, row, now, collectionCurrent }: {
+  place: Place;
+  row: Row;
+  now: number;
+  collectionCurrent: boolean;
+}) {
+  const fire = collectionCurrent ? cfsPreparation(place, row, now, false) : undefined;
+  if (!fire?.fireDistricts) return <p>Check CFS directly for current district ratings and restrictions.</p>;
+  return (
+    <section aria-label="South Australian district schedule">
+      <p>{fire.detail}</p>
+      <ul>{fire.fireDistricts.map(line => <li key={line}>{line}</li>)}</ul>
+      <Outside url={fire.sourceUrl}>Check current CFS ratings and bans</Outside>
+    </section>
+  );
+}
+
 function Detail({
   p,
   r,
@@ -488,7 +508,9 @@ function Detail({
                   </ul>
                 </>
               )}
-              {!!s.bulletins?.length && (
+              {p.id === "AU:sa-cfs" && s.role === "service" ? (
+                <CfsDistricts place={p} row={r} now={now} collectionCurrent={collectionCurrent} />
+              ) : !!s.bulletins?.length && (
                 <ul>
                   {s.bulletins.map((b, i) => (
                     <li key={i}>
