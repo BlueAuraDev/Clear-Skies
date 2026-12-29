@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Place, Row } from "./types";
 import { Weather } from "./icons";
+import { cfsPreparation } from "./morning-briefing";
 import {
   affectingLine,
   capeTownTrip,
@@ -19,6 +20,7 @@ import {
 import { themes, type ThemeId } from "./theme";
 
 export function YourPlaces({
+  collectionCurrent,
   country,
   places,
   rows,
@@ -30,6 +32,7 @@ export function YourPlaces({
   onCountry,
   onTogglePin,
 }: {
+  collectionCurrent: boolean;
   country: string;
   places: Place[];
   rows: Map<string, Row>;
@@ -46,6 +49,13 @@ export function YourPlaces({
     [places, rows, pins, country, region],
   );
   const counts = clearCount(ranked.yours, rows);
+  // District schedules are regional notices, separate from service incidents
+  // and the user's saved-place count. Respect an explicitly hidden provider.
+  const cfs = country === "AU" ? places.find((p) => p.id === "AU:sa-cfs") : undefined;
+  const cfsRow = cfs && rows.get(cfs.id);
+  const fire = collectionCurrent && cfs && cfsRow
+    ? cfsPreparation(cfs, cfsRow, now, pins.includes(cfs.id), region)
+    : undefined;
   const checked = latestCheck(ranked.yours, rows);
   const [askOpen, setAskOpen] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -87,6 +97,21 @@ export function YourPlaces({
         <p className="weather-affect">
           Is anything affecting you right now? {affectingLine(ranked.yours, rows)}
         </p>
+        {fire?.fireDistricts ? (
+          <section className="district-schedule" aria-label="South Australia fire danger">
+            <strong>South Australia · CFS fire danger</strong>
+            <p>{fire.fireSummary}</p>
+            <p>South Australian local date, until midnight. Ratings describe potential fire danger. Check your district for local restrictions and live warnings.</p>
+            <details>
+              <summary>Check the {fire.fireDistricts.length} listed districts</summary>
+              <ul>{fire.fireDistricts.map((line) => <li key={line}>{line}</li>)}</ul>
+              <p>Checked <time dateTime={fire.checkedAt}>{new Date(fire.checkedAt).toUTCString()}</time></p>
+            </details>
+            <a href={fire.sourceUrl} target="_blank" rel="noopener noreferrer">Check current CFS ratings and bans</a>
+          </section>
+        ) : cfs && (region === "SA" || pins.includes(cfs.id)) && (
+          <p><a href="#place/AU:sa-cfs">Check South Australian fire danger and restrictions with CFS</a></p>
+        )}
         {country === "ZA" && <p className="trip-note">{capeTownTrip.label}</p>}
         <button
           type="button"
@@ -183,7 +208,7 @@ export function YourPlaces({
           return (
             <a
               key={p.id}
-              className={"place-card level-" + Math.max(0, row.level)}
+              className={"place-card " + (row.level < 0 ? "unconfirmed" : "level-" + row.level)}
               href={"#place/" + p.id}
               data-place={p.id}
             >
@@ -213,7 +238,7 @@ export function YourPlaces({
               return (
                 <a
                   key={p.id}
-                  className={"place-card level-" + Math.max(0, row.level)}
+                  className={"place-card level-" + row.level}
                   href={"#place/" + p.id}
                   data-place={p.id}
                 >

@@ -80,6 +80,58 @@ test("production monitor recognizes the built Home and its live forecast", async
   }
 });
 
+test("Home keeps unknown services neutral and scopes current CFS district ratings to Australia", async (t) => {
+  await ensureBuild();
+  const { server, url } = await serve();
+  t.after(() => server.close());
+  const browser = await chromium.launch({ executablePath: process.env.REVIEW_CHROMIUM || undefined });
+  t.after(() => browser.close());
+  const at = "2026-12-29T07:10:00.000Z";
+  const source = {
+    name: "SA CFS fire danger and total fire ban schedule", kind: "company", role: "service",
+    url: "https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/",
+    feedUrl: "https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml",
+    ok: true, checkedAt: at, pageRead: true, indicator: "advisory", freshForMinutes: 20,
+    cfsSchedule: {
+      localDate: "2026-12-29", localExpiryDate: "2026-12-30", issuedAt: at,
+      expiresAt: "2026-12-29T13:30:00Z",
+      districts: [{ name: "Mid North", rating: "Extreme", ban: true }],
+    },
+  };
+  const rows = first.rows.map((r) => r.id === "AU:sa-cfs"
+    ? { ...r, level: -3, source: source.name, sources: [source], checkedAt: at }
+    : { ...r, level: -1, sources: [], partial: true });
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, serviceWorkers: "block" });
+    page.setDefaultTimeout(6000);
+    await page.clock.setFixedTime(new Date(at));
+    await page.route("**/api/forecast", (route) => route.fulfill({ json: { ...first, at, rows } }));
+    await page.goto(url);
+    await page.getByRole("status").filter({ hasText: at }).waitFor();
+    const schedule = page.locator(".district-schedule");
+    assert.equal(await schedule.count(), 0);
+    await page.getByRole("button", { name: "Australia", exact: true }).click();
+    await schedule.waitFor();
+    assert.match(await page.locator(".weather-affect").innerText(), /can’t confirm/);
+    assert.ok(await page.locator(".place-card.unconfirmed").count() > 0);
+    assert.equal(await page.locator(".place-card.level-0").count(), 0);
+    assert.match(await schedule.innerText(), /2026-12-29.*1 Extreme/);
+    assert.equal(await schedule.locator("a").getAttribute("href"), source.url);
+    await schedule.locator("summary").click();
+    await schedule.getByText("Mid North · Extreme fire danger · Total Fire Ban").waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.getByRole("button", { name: "South Africa", exact: true }).click();
+    assert.equal(await schedule.count(), 0);
+    await page.getByRole("button", { name: "Australia", exact: true }).click();
+    await schedule.waitFor();
+    await page.clock.setFixedTime(new Date("2026-12-29T07:31:00Z"));
+    await page.reload();
+    await page.getByRole("status").filter({ hasText: at }).waitFor();
+    assert.equal(await schedule.count(), 0);
+    await page.close();
+  }
+});
+
 test("home cards, country toggles, filters and detail work with mouse and a phone-sized tap", async () => {
   await ensureBuild();
   const { server, url } = await serve();

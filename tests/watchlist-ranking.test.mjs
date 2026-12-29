@@ -6,7 +6,8 @@ import {
   isFarRegional,
   affectingLine,
 } from "../src/watchlist.ts";
-import { cardSentence, weatherName, askFoodShop } from "../src/place-copy.ts";
+import { cardSentence, weatherName, askFoodShop, clearCount } from "../src/place-copy.ts";
+import { currentServiceRow } from "../shared/incidents.mjs";
 
 const now = Date.parse("2026-12-29T06:00:00Z");
 const place = (id, name, extra = {}) => ({
@@ -28,6 +29,33 @@ const row = (id, extra = {}) => ({
   news: [],
   sources: [],
   ...extra,
+});
+
+test("watchlist reassurance requires a current complete check for every saved service", () => {
+  const a = place("hsbc", "HSBC"), b = place("amazon", "Amazon");
+  const source = { name: "Official status page", kind: "status", ok: true, checkedAt: new Date(now).toISOString() };
+  const clear = currentServiceRow(row(a.id, { sources: [source] }), now);
+  const both = [a, b];
+  const rows = new Map([[a.id, clear]]);
+  assert.match(affectingLine([], rows), /Add/);
+  assert.match(affectingLine([a], rows), /no current problems/);
+  assert.match(affectingLine(both, rows), /can’t confirm/);
+  for (const other of [
+    row(b.id, { level: -1 }), row(b.id, { level: -2 }), row(b.id, { level: -4 }),
+    row(b.id, { partial: true }), row(b.id, { reviewPending: true }),
+    row(b.id, { sources: [{ ...source, matchingNewsPending: true }] }),
+    currentServiceRow(row(b.id, { sources: [source] }), now, false),
+    currentServiceRow(row(b.id, { sources: [source] }), now + 61 * 60000),
+  ]) {
+    rows.set(b.id, other);
+    assert.deepEqual(clearCount(both, rows), { clear: 1, total: 2 });
+    assert.match(affectingLine(both, rows), /can’t confirm/);
+    assert.match(affectingLine([b], rows), /can’t confirm/);
+  }
+  rows.set(b.id, row(b.id, { level: -3 }));
+  assert.match(affectingLine(both, rows), /local notices/);
+  rows.set(a.id, row(a.id, { level: 2, partial: true }));
+  assert.match(affectingLine(both, rows), /HSBC may need a look/);
 });
 
 test("watchlist places rank above far regional rail notices", () => {

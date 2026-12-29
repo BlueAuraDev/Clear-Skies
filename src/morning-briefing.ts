@@ -20,6 +20,7 @@ export type MorningItem = {
   referenceOnly?: boolean;
   emergencyAlertArea?: string;
   fireDistricts?: string[];
+  fireSummary?: string;
   geography: { kind: "national" | "regional" | "unknown"; regions: string[]; basis?: "reported-impact" | "publisher-remit" };
 };
 type BriefingInput = {
@@ -266,7 +267,7 @@ function emergencyPhoneAlerts(p:Place,row:Row,now:number,saved:boolean,selectedR
 
 // Only the typed, verified, current-day CFS district schedule can create
 // this single preparation item. It is not evidence of an active fire.
-function cfsPreparation(p:Place,row:Row,now:number,saved:boolean,selectedRegion?:string):MorningItem|undefined {
+export function cfsPreparation(p:Place,row:Row,now:number,saved:boolean,selectedRegion?:string):MorningItem|undefined {
   if(p.id!=="AU:sa-cfs"||p.country!=="AU")return;
   const page="https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/";
   const source=row.sources.find(s=>s.name==="SA CFS fire danger and total fire ban schedule" &&
@@ -301,6 +302,7 @@ function cfsPreparation(p:Place,row:Row,now:number,saved:boolean,selectedRegion?
   return record(p,source,saved,{
     group:inState?"prepare":"watch",
     title:"SA CFS fire danger · "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+bans+" fire bans",
+    fireSummary: schedule.localDate+" · "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+high+" High · "+bans+" districts with Total Fire Bans",
     detail:schedule.localDate+" (South Australia local date); "+catastrophic+" Catastrophic, "+extreme+" Extreme, "+high+" High; "+bans+" districts with declared Total Fire Bans. Schedule ends at local midnight "+schedule.localExpiryDate+". This is a preparation schedule, not a live fire warning.",
     action:inState?"Only if you are in or travelling through a listed district: check and follow CFS restrictions, review your bushfire plan and avoid travel to Catastrophic-rated districts. Check live CFS warnings directly; we cannot confirm your location is affected.":"Check whether you are travelling to a listed South Australian district. Follow local CFS advice if relevant; this is not a warning for your selected region.",
     sourceUrl:page,priority:inState?260:120,fireDistricts:districtDetails,

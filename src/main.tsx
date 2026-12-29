@@ -1347,6 +1347,7 @@ function App() {
             <div className="forecast-board">
               {!example && (
                 <YourPlaces
+                  collectionCurrent={collectionCurrent}
                   country={selected[0]}
                   places={visible}
                   rows={byId}

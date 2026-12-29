@@ -1,4 +1,5 @@
 import type { Place, Row } from "./types";
+import { countryLevel } from "../shared/incidents.mjs";
 
 const labels: Record<string, string> = {
   hsbc: "HSBC",
@@ -156,7 +157,10 @@ export function needToDo(row: Row) {
 }
 
 export function clearCount(places: Place[], rows: Map<string, Row>) {
-  const clear = places.filter((p) => rows.get(p.id)?.level === 0).length;
+  const clear = places.filter((p) => {
+    const row = rows.get(p.id);
+    return row && countryLevel(row) === 0;
+  }).length;
   return { clear, total: places.length };
 }
 
