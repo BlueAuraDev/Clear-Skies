@@ -22,7 +22,7 @@ test("semantic labels distinguish actual issue, unconfirmed report, security and
  assert.equal(new Set(labels).size,labels.length);
  assert.match(labels[0],/no current problems/);assert.match(labels[1],/not confirmed/);assert.match(labels[2],/service change/);
  assert.match(labels[3],/security issue/);assert.match(labels[4],/customer data may be affected/);assert.match(labels[5],/incomplete/);
- assert.match(statusName(4),/Customer data/);assert.match(statusName(-1),/unconfirmed/);
+ assert.match(statusName(4),/Worth checking/);assert.match(statusName(-1),/unconfirmed/);
  assert.match(sourceStatusLabel(row(p("AU:commbank"),source({indicator:"maintenance"}),{level:2})),/lists maintenance/);
  const r=currentServiceRow(row(p("AU:commbank"),source({checkedAt:at(45)})),now,true);
  assert.equal(r.level,-1);assert.equal(savedPlacesStatus([p("AU:commbank")],new Map([[r.id,r]]),[]).tone,"neutral");
