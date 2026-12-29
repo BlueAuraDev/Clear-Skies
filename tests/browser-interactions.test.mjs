@@ -6,6 +6,7 @@ import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
+import monitor from "../scripts/check-production.cjs";
 import first from "../shared/first-forecast.json" with { type: "json" };
 
 const root = fileURLToPath(new URL("../dist", import.meta.url));
@@ -30,11 +31,12 @@ async function ensureBuild() {
 }
 
 function serve() {
+  const at = new Date().toISOString();
   const server = createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://127.0.0.1");
     if (url.pathname === "/api/forecast") {
       res.writeHead(200, { "content-type": "application/json" });
-      res.end(JSON.stringify({ ...first, at: new Date().toISOString() }));
+      res.end(JSON.stringify({ ...first, at }));
       return;
     }
     if (url.pathname.startsWith("/api/")) {
@@ -62,6 +64,21 @@ function serve() {
     });
   });
 }
+
+test("production monitor recognizes the built Home and its live forecast", async () => {
+  await ensureBuild();
+  const { server, url } = await serve();
+  try {
+    const browser = await chromium.launch({ executablePath: process.env.REVIEW_CHROMIUM || undefined });
+    try {
+      await monitor.checkHost(url, browser);
+    } finally {
+      await browser.close();
+    }
+  } finally {
+    server.close();
+  }
+});
 
 test("home cards, country toggles, filters and detail work with mouse and a phone-sized tap", async () => {
   await ensureBuild();

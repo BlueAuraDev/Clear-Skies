@@ -29,7 +29,10 @@ async function readForecast(base, fetcher = fetch) {
     signal: AbortSignal.timeout(20000),
   });
   if (!r.ok) throw Error("Forecast HTTP " + r.status);
-  const j = await r.json();
+  return forecastSummary(await r.json());
+}
+
+function forecastSummary(j) {
   const result = {
     at: j.at,
     version: j.version,
@@ -40,7 +43,7 @@ async function readForecast(base, fetcher = fetch) {
 }
 
 function verifyRendered(snapshot, rendered, now = Date.now()) {
-  if (rendered.label !== "SERVICE FORECAST · PUBLIC BETA")
+  if (!rendered.at || rendered.at !== rendered.browserAt)
     throw Error("Home does not show a live public forecast.");
   if (rendered.at !== snapshot.at)
     throw Error("Rendered forecast timestamp does not match API: " + rendered.at);
@@ -53,32 +56,31 @@ async function checkHost(base, b, fetcher = fetch) {
   let snapshot = await readForecast(base, fetcher);
   const p = await b.newPage({ serviceWorkers: "block" });
   try {
-    const home = await p.goto(base, {
-      waitUntil: "domcontentloaded",
-      timeout: 30000,
-    });
-    if (!home?.ok()) throw Error("Home HTTP " + home?.status());
-    async function renderedForecast() {
-      await p
-        .getByRole("heading", { name: "Your daily forecast" })
-        .waitFor({ timeout: 20000 });
-      const label = p.getByText("SERVICE FORECAST · PUBLIC BETA", { exact: true });
-      await label.waitFor({ timeout: 20000 });
+    async function renderedForecast(navigate) {
+      // Home can paint a bundled forecast before the network returns. Require
+      // the browser's own successful fetch and wait for that snapshot to render.
+      const [response, home] = await Promise.all([
+        p.waitForResponse(new URL("/api/forecast", base).href, { timeout: 30000 }),
+        navigate({ waitUntil: "domcontentloaded", timeout: 30000 }),
+      ]);
+      if (!home?.ok()) throw Error("Home HTTP " + home?.status());
+      if (!response.ok()) throw Error("Browser forecast HTTP " + response.status());
+      const browser = forecastSummary(await response.json());
+      await p.locator(".weather-home h1#home-title").waitFor({ timeout: 20000 });
+      await p.locator(".weather-home a.place-card").first().waitFor({ timeout: 20000 });
       const status = await p
         .getByRole("status")
-        .filter({ hasText: /^\s*Forecast updated\s+/ })
+        .filter({ hasText: "Forecast updated " + browser.at })
         .textContent({ timeout: 20000 });
       const match = status?.match(/^\s*Forecast updated\s+(\S+Z)\s*\./);
-      return { label: (await label.textContent())?.trim(), at: match?.[1] };
+      return { browserAt: browser.at, at: match?.[1] };
     }
-    let rendered = await renderedForecast();
+    let rendered = await renderedForecast((options) => p.goto(base, options));
     // Allow the collection to roll over between the independent checks.
     if (rendered.at !== snapshot.at) {
       snapshot = await readForecast(base, fetcher);
       if (rendered.at !== snapshot.at) {
-        const reloaded = await p.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
-        if (!reloaded?.ok()) throw Error("Home HTTP " + reloaded?.status());
-        rendered = await renderedForecast();
+        rendered = await renderedForecast((options) => p.reload(options));
         snapshot = await readForecast(base, fetcher);
       }
     }

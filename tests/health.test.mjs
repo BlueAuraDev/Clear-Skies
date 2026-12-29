@@ -22,10 +22,12 @@ test("watchdog fails at two missed refreshes and rejects empty or invalid foreca
 test("watchdog rejects saved rendering and API timestamp mismatch", () => {
   const now = Date.now();
   const snapshot = { at: new Date(now).toISOString(), rowCount: 1, version: 3 };
-  const rendered = { at: snapshot.at, label: "SERVICE FORECAST · PUBLIC BETA" };
+  const rendered = { at: snapshot.at, browserAt: snapshot.at };
   assert.equal(monitor.verifyRendered(snapshot, rendered, now).rows, 1);
-  assert.throws(() => monitor.verifyRendered(snapshot, { ...rendered, label: "SAVED SERVICE FORECAST" }, now));
-  assert.throws(() => monitor.verifyRendered(snapshot, { ...rendered, at: new Date(now - 600000).toISOString() }, now));
+  const saved = new Date(now - 600000).toISOString();
+  assert.throws(() => monitor.verifyRendered(snapshot, { at: snapshot.at }, now), /live public forecast/);
+  assert.throws(() => monitor.verifyRendered(snapshot, { ...rendered, at: saved }, now), /live public forecast/);
+  assert.throws(() => monitor.verifyRendered(snapshot, { at: saved, browserAt: saved }, now), /does not match API/);
   assert.equal(monitor.verify({ ...snapshot, at: new Date(now + 60000).toISOString() }, now).rows, 1);
   assert.throws(() => monitor.verify({ ...snapshot, at: new Date(now + 60001).toISOString() }, now));
 });
@@ -44,16 +46,19 @@ test("watchdog fetches the complete forecast from the selected host", async () =
 test("watchdog rechecks the API when a collection rolls over during browser render", async () => {
   const old = new Date(Date.now() - 600000).toISOString();
   const current = new Date().toISOString();
-  const title = { waitFor: async () => {} };
+  const visible = { first: () => visible, waitFor: async () => {} };
   const status = {
     filter: () => status,
     textContent: async () => "  Forecast updated  " + current + " .  0 places",
   };
-  const label = { waitFor: async () => {}, textContent: async () => "SERVICE FORECAST · PUBLIC BETA" };
   const page = {
     goto: async () => ({ ok: () => true }),
-    getByRole: (name) => name === "heading" ? title : status,
-    getByText: () => label,
+    waitForResponse: async (url) => {
+      assert.equal(url, "https://example.com/api/forecast");
+      return { ok: () => true, json: async () => ({ at: current, version: 3, rows: [{}] }) };
+    },
+    getByRole: () => status,
+    locator: () => visible,
     reload: () => assert.fail("A matching second API fetch should not reload the page"),
     close: async () => {},
   };
@@ -70,14 +75,10 @@ test("watchdog rejects a saved-only browser despite healthy API", async () => {
   const current = new Date().toISOString();
   const page = {
     goto: async () => ({ ok: () => true }),
-    getByRole: () => ({ waitFor: async () => {} }),
-    getByText: (label) => ({ waitFor: async () => {
-      assert.equal(label, "SERVICE FORECAST · PUBLIC BETA");
-      throw Error("live label never appeared");
-    }}),
+    waitForResponse: async () => ({ ok: () => false, status: () => 503 }),
     close: async () => {},
   };
   await assert.rejects(() => monitor.checkHost("https://example.com", {
     newPage: async () => page,
-  }, async () => new Response(JSON.stringify({at: current, version: 3,rows:[{}]}))), /live label never appeared/);
+  }, async () => new Response(JSON.stringify({at: current, version: 3,rows:[{}]}))), /Browser forecast HTTP 503/);
 });
