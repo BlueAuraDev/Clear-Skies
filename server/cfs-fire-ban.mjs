@@ -1,6 +1,7 @@
 import {XMLParser,XMLValidator} from "fast-xml-parser";
 
 export const cfsFeed = "https://data.eso.sa.gov.au/prod/cfs/criimson/fireDangerRating.xml";
+export const cfsMaxAgeMs = 20 * 60000;
 export const cfsPage = "https://cfs.sa.gov.au/warnings-restrictions/restrictions/total-fire-bans-ratings/";
 export const cfsTitle = "SA Country Fire Service Fire Danger and Total Fire Ban Information";
 const districtNames = [
@@ -95,7 +96,7 @@ export function cfsCurrentBanSchedule(body,now=Date.now()){
   if(!Number.isFinite(dayEnd)||seen.size!==15)fail();
   // An already-expired record must not survive the current collection. Daily
   // issue deadline plus 2h grace prevents old published schedules lingering.
-  const validUntil=new Date(Math.min(dayEnd,issue+26*3600000,now+20*60000)).toISOString();
+  const validUntil=new Date(Math.min(dayEnd,issue+26*3600000,now+cfsMaxAgeMs)).toISOString();
   if(Date.parse(validUntil)<=now)fail();
   return {items:[],indicator:"advisory",validUntil,bulletins,
     cfsSchedule:{localDate:localTime(dayStart).slice(0,10),localExpiryDate:localTime(dayEnd).slice(0,10),expiresAt:new Date(dayEnd).toISOString(),issuedAt:new Date(issue).toISOString(),districts:positiveDistricts},

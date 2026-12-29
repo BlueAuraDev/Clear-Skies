@@ -4,10 +4,63 @@ import { sourcePool, selectPrioritySources, failureDelayMs } from "../server/sou
 import { poll } from "../server/collect.mjs";
 import { sourceAttribution } from "../server/forecast.mjs";
 import feeds from "../shared/feeds.json" with {type:"json"};
+import places from "../shared/places.json" with {type:"json"};
+import { cfsMaxAgeMs } from "../server/cfs-fire-ban.mjs";
 import { localDB } from "../server/local-db.mjs";
 const MIN=60000,now=Date.parse("2026-12-22T10:00:00Z");
 const p=(id,sector="emergency",country="GB")=>({id,sector,country});
 const s=(id,role="service",country="GB",props={})=>({id,role,countries:[country],owners:[id],verified:true,url:"https://example.org/"+id,interval:10,kind:"status",...props});
+test("only a due, successful CFS schedule gets the short renewal window", () => {
+  const cfs = feeds.find(f => f.id === "AU:sa-cfs-service");
+  const other = s("ordinary");
+  const saved = new Map([
+    [cfs.id, {ok: 1, success: now-10*MIN, attempted: now-10*MIN, due: now}],
+    [other.id, {ok: 1, success: now-25*MIN, attempted: now-25*MIN, due: now}],
+  ]);
+  const pick = (source = cfs, pauses = new Map()) =>
+    selectPrioritySources([other, source], saved, pauses, now, 1, places).selected[0].id;
+  assert.equal(pick(), cfs.id);
+  assert.equal(pick({...cfs, url: other.url}), other.id);
+  assert.equal(pick({...cfs, verified: false}), other.id);
+  assert.equal(pick({...cfs, resumeAfter: now+1}), other.id);
+  assert.equal(pick(cfs, new Map([[new URL(cfs.url).hostname, now+MIN]])), other.id);
+  const last = saved.get(cfs.id);
+  last.due = now+1;
+  assert.equal(pick(), other.id);
+  last.due = now;
+  last.ok = 0;
+  assert.equal(pick(), other.id);
+  last.ok = 1;
+  saved.delete(other.id);
+  assert.equal(pick(), other.id);
+  saved.set(other.id, {ok: 1, success: now-50*MIN, attempted: now-50*MIN, due: now});
+  assert.equal(pick(), other.id);
+});
+
+test("healthy full-registry rotation renews CFS within expiry while retaining all service peers", () => {
+  const saved = new Map(), directory = new Map(places.map(place => [place.id, place]));
+  const cfs = feeds.find(f => f.id === "AU:sa-cfs-service");
+  const gaps = [];
+  for (let slot = 0; slot < 288; slot++) {
+    const at = now + slot*5*MIN, limit = slot%2 ? 12 : 40;
+    const {selected} = selectPrioritySources(feeds, saved, new Map(), at, limit, directory);
+    assert.ok(selected.length <= limit);
+    for (const source of selected) {
+      const previous = saved.get(source.id);
+      if (previous) {
+        assert.ok(previous.due <= at);
+        if (source.id === cfs.id) gaps.push(at - previous.success);
+      }
+      saved.set(source.id, {ok: 1, success: at, attempted: at, due: at + source.interval*MIN});
+    }
+  }
+  assert.ok(gaps.length > 1);
+  assert.ok(Math.max(...gaps) <= cfsMaxAgeMs);
+  assert.ok(now + 1440*MIN - saved.get(cfs.id).success <= cfsMaxAgeMs);
+  for (const source of feeds.filter(s => s.verified && s.role === "service"))
+    assert.ok(saved.has(source.id), source.id);
+});
+
 test("hosted 40 and recovery 12 reserve all lanes, favor official sources, never cross cap",()=>{
  const sources=[["service","GB"],["publisher","GB"],["fallback","ZA"],["fallback","WW"]].flatMap(([role,country])=>
   Array.from({length:90},(_,i)=>s(role+country+i,role,country)));
