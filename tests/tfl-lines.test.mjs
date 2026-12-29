@@ -2,11 +2,23 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { currentServiceRow } from "../shared/incidents.mjs";
 import { canUseToday, cardSentence, needToDo } from "../src/place-copy.ts";
-import { lines, disruptions, forecastRow } from "./tfl-fixture.mjs";
+import { lines, disruptions, busyLines, forecastRow } from "./tfl-fixture.mjs";
 
 const now = Date.parse("2026-12-29T11:00:00Z");
 const date = minutes => new Date(now + minutes * 60000).toISOString();
 const period = (from, to) => [{ fromDate: date(from), toDate: date(to) }];
+
+test("busy line reports retain every distinct change for details without copying untrusted reasons", () => {
+  const input = busyLines(now);
+  input.push(input.at(-1));
+  input[0].lineStatuses[0].reason = "Unverified details";
+  const row = forecastRow(input, now);
+  assert.equal(row.tflLineChanges.length, 8);
+  assert.equal(new Set(row.tflLineChanges).size, 8);
+  assert.doesNotMatch(JSON.stringify(row), /Unverified details/);
+  assert.equal(currentServiceRow(row, now + 120000).level, -1);
+  assert.equal(forecastRow(input, now + 120000).tflLineChanges, undefined);
+});
 
 test("TfL preserves line-specific live and planned changes without personal or bus claims", () => {
   const data = disruptions();

@@ -287,6 +287,9 @@ function Detail({
   incidents: SharedIncident[];
   members: Place[];
 }) {
+  const lineChanges = r.level === 2 && isTflLineStatus(r) &&
+    Array.isArray(r.tflLineChanges) && r.tflLineChanges.every(line => typeof line === "string")
+    ? r.tflLineChanges : undefined;
   return (
     <>
       <div className={"provider-hero tone" + r.level}>
@@ -320,7 +323,14 @@ function Detail({
             Sector watch. There is no public service page for this sector.
           </p>
         )}
-        <p className="detail-lead">{cardSentence(p, r)}</p>
+        {lineChanges?.length ? (
+          <section aria-label="TfL line changes">
+            <h3>{lineChanges.length} TfL line changes</h3>
+            <p>Rail and trams only. Bus routes and individual journeys are not checked.</p>
+            <ul>{lineChanges.map(line => <li key={line}>{line}</li>)}</ul>
+            <small>Powered by TfL Data</small>
+          </section>
+        ) : <p className="detail-lead">{cardSentence(p, r)}</p>}
         <p className="place-level">{weatherName(r.level)} · {weatherDescription(r.level, r)}</p>
         <div className="detail-answers">
           <section>

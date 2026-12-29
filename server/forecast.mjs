@@ -354,6 +354,8 @@ export function snapshot({
                 : " lists a possible service change."),
           unknown: tfl ? "Bus services, individual stops and personal journeys are outside this check." : "Some parts may still be working.",
           action: tfl ? lineAdvice : "Check the service page before you use it.",
+          ...(tfl && status.data.tflLineChanges
+            ? { tflLineChanges: status.data.tflLineChanges } : {}),
           ...(status.source.countries.length > 1
             ? { worldwideStatus: true }
             : {}),

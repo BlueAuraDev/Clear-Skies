@@ -27,3 +27,17 @@ export function forecastRow(data, now) {
     checks: [{ source, success: now, attempted: now, ok: true, data: parsed }],
   }).rows[0];
 }
+
+export function busyLines(now) {
+  const data = disruptions();
+  for (const name of ["Bakerloo", "District", "Jubilee", "Northern", "Victoria", "Waterloo & City"]) {
+    data.push({ modeName: "tube", name, lineStatuses: [{
+      statusSeverity: 6, statusSeverityDescription: "Severe Delays",
+      validityPeriods: [{
+        fromDate: new Date(now - 60000).toISOString(),
+        toDate: new Date(now + 120000).toISOString(),
+      }],
+    }] });
+  }
+  return data;
+}
