@@ -1,7 +1,7 @@
 import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
 import { isServiceListing, displayCategory } from "./service-directory";
 import { listingScope } from "./provider-scope";
-import { YourPlaces } from "./YourPlaces";
+import { LastReport, YourPlaces } from "./YourPlaces";
 import { cfsPreparation } from "./morning-briefing";
 import { allDefaultPins, seedFlag } from "./watchlist";
 import { applyTheme, readTheme, saveTheme, type ThemeId } from "./theme";
@@ -28,7 +28,7 @@ import {
   sharedIncidents,
   type SharedIncident,
 } from "./forecast-view";
-import { countryLevel, reportEvidenceLabel } from "../shared/incidents.mjs";
+import { countryLevel, MAX_FORECAST_AGE, reportEvidenceLabel } from "../shared/incidents.mjs";
 import { IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { SourceSummary } from "./SourceSummary";
@@ -308,9 +308,9 @@ function Detail({
 }) {
   return (
     <>
-      <div className={"provider-hero tone" + r.level}>
+      <div className={"provider-hero tone" + (collectionCurrent ? r.level : -1)}>
         <div className="detail-intro">
-          <Weather level={r.level} size={54} />
+          <Weather level={collectionCurrent ? r.level : -1} size={54} />
           <div>
             <div className="type">
               {p.country} · {displayCategory(p.category)}
@@ -318,10 +318,12 @@ function Detail({
             <h2 id="dialog-title">{p.name}</h2>
           </div>
         </div>
+        {collectionCurrent && (
         <div className="inline-meta">
           <span className={"pill p" + r.level}>{weatherName(r.level)} · {weatherDescription(r.level)}</span>
 
         </div>
+        )}
         {!example && (
           <p>
             <strong>Listing scope</strong> · {p.country === "WW" ? "Worldwide company listing; not a country-specific service" : listingScope(p)}.{" "}
@@ -334,6 +336,12 @@ function Detail({
             Check your network by postcode
           </Outside>
         )}
+        {!collectionCurrent ? (
+          <div className="forecast-delay">
+            <strong>Forecast out of date</strong>
+            <LastReport row={r} />
+          </div>
+        ) : <>
         {p.watch && (
           <p className="notice">
             Sector watch. There is no public service page for this sector.
@@ -351,13 +359,14 @@ function Detail({
             <p>{needToDo(r)}</p>
           </section>
         </div>
+        </>}
         <ProviderCheckSummary row={r} place={p} now={now} collectionCurrent={collectionCurrent} />
-        <p className="checked">
+        {collectionCurrent && <p className="checked">
           <Icon name="clock" />
           {minutesAgo(r.checkedAt, now)}
           {r.checkedAt ? " · " + reportEvidenceLabel(r) : ""}
           {" · Quiet does not mean all clear."}
-        </p>
+        </p>}
       </div>
       {example ? (
         <p className="notice">
@@ -386,7 +395,7 @@ function Detail({
           publishers were read, which were unavailable, and when each last succeeded.
         </p>
       )}
-      <section className="advice">
+      {collectionCurrent && <section className="advice">
         <h3>What this may mean for you</h3>
         <p>
           {r.use === "yes"
@@ -401,7 +410,7 @@ function Detail({
         </p>
         <h3>What to do</h3>
         <p>{r.action}</p>
-      </section>
+      </section>}
       <section>
         <h3>Evidence and uncertainty</h3>
         {r.evidence && <Outside url={r.evidence}>{r.source}</Outside>}
@@ -811,6 +820,16 @@ function App() {
       /^#providers(?:\?|$)/.test(pageHash) || pageHash === "#providers/request",
     open = !!p || isGuide;
   const times = example ? Date.parse(view.at) : now;
+  // Expire an open Home at the same boundary as the independent monitor,
+  // even between clock ticks or during a slow forecast request.
+  useEffect(() => {
+    if (!online) return;
+    const expiry = Date.parse(live.at) + MAX_FORECAST_AGE;
+    const remaining = expiry - Date.now();
+    if (remaining <= 0 || remaining > MAX_FORECAST_AGE + 60000) return;
+    const timer = setTimeout(() => setNow(Date.now()), remaining);
+    return () => clearTimeout(timer);
+  }, [live.at, online]);
   function toggleHidden(id: string) {
     const next = hidden.includes(id)
       ? hidden.filter((item) => item !== id)
@@ -911,6 +930,7 @@ function App() {
         }
         if (!valid(v)) throw Error();
         if (alive) {
+          setNow(Date.now());
           setLive(v);
           setOnline(hasSnapshot);
           try {
@@ -923,7 +943,10 @@ function App() {
     }
     window.addEventListener("provider-published", update);
     void update();
-    const tick = setInterval(() => setNow(Date.now()), 30000),
+    const syncClock = () => setNow(Date.now());
+    document.addEventListener("visibilitychange", syncClock);
+    window.addEventListener("pageshow", syncClock);
+    const tick = setInterval(syncClock, 30000),
       refresh = setInterval(update, 60000);
     return () => {
       alive = false;
@@ -931,6 +954,8 @@ function App() {
       c.abort();
       clearInterval(tick);
       clearInterval(refresh);
+      document.removeEventListener("visibilitychange", syncClock);
+      window.removeEventListener("pageshow", syncClock);
       window.removeEventListener("storage", syncHidden);
       window.removeEventListener("hashchange", nav);
       document.removeEventListener("click", remember);
@@ -1370,6 +1395,7 @@ function App() {
               {!example && (
                 <YourPlaces
                   collectionCurrent={collectionCurrent}
+                  collectedAt={view.at}
                   country={selected[0]}
                   places={visible}
                   rows={byId}
@@ -1488,9 +1514,11 @@ function App() {
               </details>
             </div>
             <span className="sr-only" role="status" aria-live="polite">
-              Forecast updated {view.at}.{" "}
-              {countryRows.filter((r) => countryLevel(r) > 0).length} places
-              with a reported change.
+              {collectionCurrent ? <>
+                Forecast updated {view.at}.{" "}
+                {countryRows.filter((r) => countryLevel(r) > 0).length} places
+                with a reported change.
+              </> : <>Forecast out of date. Current conditions unconfirmed.</>}
             </span>
             {inlineDirectory && (
               <section id="places">
