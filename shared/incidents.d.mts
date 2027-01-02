@@ -1,4 +1,4 @@
-import type { Place, Row } from "../src/types";
+import type { Place, Row, Source } from "../src/types";
 export type SharedIncident = {
   key: string;
   title: string;
@@ -25,3 +25,5 @@ export function savedPlacesStatus(
   rows: Map<string, Row>,
   incidents: SharedIncident[],
 ): { tone: "neutral" | "red" | "amber" | "green"; label: string };
+
+export function freshSource(source: Source, now: number): boolean;

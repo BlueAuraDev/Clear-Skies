@@ -261,7 +261,13 @@ test("home cards, country toggles, filters and detail work with mouse and a phon
       await page.getByRole("button", { name: "Ask: can I do my food shop online today?" }).click();
       await page.locator(".ask-answer").waitFor();
       await page.locator('a[href="#places"]:visible').first().click();
-      await page.getByRole("searchbox").fill("HSBC");
+      // The hash changes before React replaces Home's briefing search.
+      // Exercise the directory field only after Browse has actually opened.
+      await page.getByRole("heading", {name:"Browse", exact:true}).waitFor();
+      const directorySearch = page.getByRole("searchbox", {name:"Find a place"});
+      await directorySearch.fill("HSBC");
+      await page.waitForURL("**/#places?q=HSBC");
+      assert.equal(await directorySearch.inputValue(), "HSBC");
       await page.getByRole("link", { name: /HSBC/ }).first().waitFor();
       await context.close();
     }
@@ -312,6 +318,79 @@ test("TfL Home and details show named lines, planned work and limits on mobile a
     await detail.waitFor();
     assert.equal(await changes.count(), 0);
     assert.doesNotMatch(await detail.locator(".detail-lead").innerText(), /Severe Delays|Minor Delays/);
+    await page.close();
+  }
+});
+
+test("Daily brief limits headlines, keeps questions local and remembers separate regions at narrow and wide widths", async (t) => {
+  await ensureBuild();
+  const {server,url}=await serve();
+  t.after(()=>server.close());
+  const browser=await chromium.launch({executablePath:process.env.REVIEW_CHROMIUM || undefined});
+  t.after(()=>browser.close());
+  const at=new Date().toISOString();
+  const rows=first.rows.map(row=>{
+    const base={...row,level:-1,partial:true,sources:[],checkedAt:null};
+    if(row.id==="hsbc")return {...base,level:-4,source:"Bank notices",checkedAt:at,sources:[
+      {name:"Bank notices",kind:"company",role:"service",ok:true,checkedAt:at,pageRead:true,
+        url:"https://www.hsbc.co.uk/service-status/",bulletins:[{label:"Mobile banking",detail:"Intermittent sign-in"}]}]};
+    if(!["GB:talktalk","amazon","marks-spencer","GB:deliveroo"].includes(row.id))return base;
+    return {...base,level:2,partial:false,summary:"Update for "+row.id,action:"Check the affected feature.",
+      source:"Status",checkedAt:at,sources:[{name:"Status",url:"https://example.test/"+row.id,
+        checkedAt:at,ok:true,kind:"status",role:"service",indicator:"major"}]};
+  });
+  for (const width of [320,390,1440]) {
+    const page=await browser.newPage({viewport:{width,height:844},serviceWorkers:"block"});
+    page.setDefaultTimeout(7500);
+    const outbound=[];
+    page.on("request",r=>outbound.push(r.url()+" "+(r.postData()||"")));
+    await page.route("**/api/forecast",route=>route.fulfill({json:{...first,at,rows}}));
+    await page.goto(url);
+    await page.getByRole("status").filter({hasText:at}).waitFor();
+    const home=page.locator(".weather-home");
+    const region=home.getByRole("combobox",{name:"Region",exact:true});
+    const switchTo=name=>home.getByRole("button",{name,exact:true}).click();
+    await region.selectOption("LON");
+    const before=await page.evaluate(()=>localStorage.getItem("clear-skies.pinned"));
+    assert.equal(await home.locator(".brief-item:visible").count(),3);
+    await home.locator(".brief-headlines summary").click();
+    assert.equal(await home.locator(".brief-item:visible").count(),4);
+    const input=home.getByRole("searchbox");
+    await input.fill("Is HSBC mobile banking working? LOCALONLY42");
+    await input.press("Enter");
+    const result=home.locator(".ask-answer");
+    assert.match(await result.innerText(),/Intermittent sign-in/);
+    assert.equal(await result.locator("time").getAttribute("datetime"),at);
+    assert.equal(await result.locator("a").first().getAttribute("href"),"https://www.hsbc.co.uk/service-status/");
+    await switchTo("Australia");
+    assert.equal(await result.count(),0);
+    await region.selectOption("QLD");
+    assert.match(await home.locator(".weather-affect").innerText(),/can’t confirm/);
+    assert.equal(await home.locator(".brief-item").count(),0);
+    await switchTo("South Africa");
+    await region.selectOption("WCCT");
+    await page.reload();
+    await page.getByRole("status").filter({hasText:at}).waitFor();
+    assert.equal(await region.inputValue(),"WCCT");
+    await switchTo("Australia");
+    assert.equal(await region.inputValue(),"QLD");
+    await switchTo("United Kingdom");
+    assert.equal(await region.inputValue(),"LON");
+    assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),before);
+    assert.equal(outbound.some(s=>s.includes("LOCALONLY42")),false);
+    assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes("LOCALONLY42")),false);
+    for (const size of [100,150,200]) {
+      await page.evaluate(size=>document.documentElement.style.fontSize=size+"%",size);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow at "+width+" / "+size);
+      await input.focus();
+      await page.keyboard.press("Tab");
+      await page.waitForTimeout(180);
+      assert.ok(await page.evaluate(()=>{
+        const b=document.activeElement.getBoundingClientRect();
+        const nav=document.querySelector(".mobile-tabs")?.getBoundingClientRect();
+        return document.activeElement.textContent==="Search" && b.top>=0 && b.bottom<=(nav?.height ? nav.top : innerHeight)+1;
+      }),"search focus at "+width+" / "+size);
+    }
     await page.close();
   }
 });

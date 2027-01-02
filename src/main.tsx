@@ -78,6 +78,7 @@ import { Disclosure } from "./Disclosure";
 import countries from "../shared/countries.json";
 import "./style.css";
 import "./redesign.css";
+import "./briefing.css";
 
 const standalone = location.protocol === "file:";
 const key = "clear-skies.forecast.v3";
@@ -1407,6 +1408,8 @@ function App() {
             <div className="forecast-board">
               {!example && (
                 <YourPlaces
+                  key={selected[0]}
+                  onRegion={changeRegion}
                   collectionCurrent={collectionCurrent}
                   collectedAt={view.at}
                   country={selected[0]}
@@ -1418,7 +1421,7 @@ function App() {
                       ...pinsForLists(storedPins, ["WW"]),
                     ]),
                   ]}
-                  region={setup.byCountry[selected[0]]?.region || (selected[0] === "GB" ? "LON" : selected[0] === "ZA" ? "WCCT" : "")}
+                  region={setup.byCountry[selected[0]]?.region || ""}
                   now={times}
                   theme={theme}
                   onTheme={(id) => {

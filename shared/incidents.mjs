@@ -27,7 +27,7 @@ export function forecastIsCurrent(collectedAt, now, online = true) {
   const t = Date.parse(collectedAt);
   return online && Number.isFinite(t) && now >= t - MINUTE && now - t < MAX_FORECAST_AGE;
 }
-function freshSource(source, now) {
+export function freshSource(source, now) {
   const t = Date.parse(source?.checkedAt);
   return !!source?.ok && (!source.readState || source.readState === "read") &&
     Number.isFinite(t) && now >= t - MINUTE &&
