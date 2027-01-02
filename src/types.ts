@@ -1,5 +1,17 @@
 export type FoodAlert = { scope:string; published:string; updated:string; kind:string; action:string };
+export type UKNotice = {
+  topic: "money" | "government" | "scams" | "transport";
+  department: string;
+  providerId: string;
+  name: string;
+  headline: string;
+  url: string;
+  updated: string;
+  checkedAt: string;
+};
 export type Source = {
+  tflCoverageComplete?: boolean;
+  floodAreas?: [number, number, number];
   name: string;
   url: string;
   kind: string;
@@ -51,6 +63,7 @@ export type Row = {
   evidence?: string;
 };
 export type Snapshot = {
+  ukNotices?: UKNotice[];
   approvedPlaces?: Place[];
   version: number;
   at: string;

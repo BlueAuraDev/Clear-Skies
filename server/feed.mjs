@@ -1,3 +1,4 @@
+import { floodAreas } from "./uk-notices.mjs";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { z } from "zod";
 import { cfsCurrentBanSchedule } from "./cfs-fire-ban.mjs";
@@ -599,6 +600,7 @@ export function parseFeed(s, body, now = Date.now()) {
       throw Error("Invalid flood update");
     return {
       indicator: "advisory",
+      ...(s.id==="environment-agency-service" ? {floodAreas:floodAreas(data.items)} : {}),
       advisory: data.items.length
         ? "The Environment Agency lists local flood notices. Check its map for your area."
         : "The Environment Agency lists no current flood notices.",

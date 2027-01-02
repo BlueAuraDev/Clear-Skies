@@ -4,7 +4,8 @@ import { highlights } from "./briefing";
 import { regions } from "../shared/onboarding.mjs";
 import { companyMatchesCountries } from "./company-regions";
 import { useMemo, useState } from "react";
-import type { Place, Row } from "./types";
+import { UKBriefing } from "./UKBriefing";
+import type { Place, Row, UKNotice } from "./types";
 import { Weather } from "./icons";
 import { morningBriefing } from "./morning-briefing";
 import { capeTownTrip, placeLabel, rankHome } from "./watchlist";
@@ -65,6 +66,7 @@ function SavedCard({ place, row }: { place: Place; row: Row }) {
 }
 
 export function YourPlaces({
+  notices,
   collectionCurrent,
   collectedAt,
   country,
@@ -79,6 +81,7 @@ export function YourPlaces({
   onRegion,
   onTogglePin,
 }: {
+  notices?: UKNotice[];
   collectionCurrent: boolean;
   collectedAt: string;
   country: string;
@@ -339,6 +342,18 @@ export function YourPlaces({
                   </p>
                 )}
               </section>
+              {country === "GB" && (
+                <UKBriefing
+                  country={country}
+                  region={region}
+                  current={collectionCurrent}
+                  at={collectedAt}
+                  now={now}
+                  rows={rows}
+                  notices={notices}
+                  personalLinks={updates.map((item) => item.sourceUrl)}
+                />
+              )}
               <Ask
                 country={country}
                 current={collectionCurrent}

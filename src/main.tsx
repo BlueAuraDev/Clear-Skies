@@ -1408,6 +1408,7 @@ function App() {
             <div className="forecast-board">
               {!example && (
                 <YourPlaces
+                  notices={view.ukNotices}
                   key={selected[0]}
                   onRegion={changeRegion}
                   collectionCurrent={collectionCurrent}
