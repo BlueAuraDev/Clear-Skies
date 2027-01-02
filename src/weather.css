@@ -182,6 +182,32 @@ header {
   color: var(--muted);
   font-size: 0.92rem;
 }
+.forecast-delay {
+  padding: 12px;
+  background: var(--card);
+  border-left: 5px solid var(--worth);
+  line-height: 1.45;
+}
+.forecast-delay strong { color: var(--worth); font-size: 1.15rem; }
+.forecast-delay p { margin: 4px 0 0; }
+.district-schedule {
+  margin-top: 14px;
+  padding: 12px;
+  border-left: 5px solid var(--worth);
+  background: var(--card);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.district-schedule p { margin: 6px 0; }
+.district-schedule summary, .district-schedule a {
+  display: block;
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: underline;
+}
+.district-schedule summary { display: list-item; }
+.place-card.unconfirmed { border-left: 6px solid var(--muted); }
 .place-card.level-0 { border-left: 6px solid var(--clear); }
 .place-card.level-1 { border-left: 6px solid var(--cloudy); }
 .place-card.level-2 { border-left: 6px solid var(--rain); }

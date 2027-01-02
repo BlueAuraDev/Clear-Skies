@@ -20,7 +20,7 @@ const fpsMembers = new Set([
 const participantList =
   "https://www.wearepay.uk/what-we-do/payment-systems/faster-payment-system/payment-system-participant-list/";
 const MINUTE = 60000;
-const MAX_FORECAST_AGE = 20 * MINUTE;
+export const MAX_FORECAST_AGE = 20 * MINUTE;
 // A successful old collection is not a current forecast, even if a publisher
 // had previously been checked. Honour the same window in all live views.
 export function forecastIsCurrent(collectedAt, now, online = true) {

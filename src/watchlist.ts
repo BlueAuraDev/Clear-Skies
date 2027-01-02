@@ -1,4 +1,5 @@
 import type { Place, Row } from "./types";
+import { savedPlacesStatus } from "../shared/incidents.mjs";
 
 export const watchlistKey = "clear-skies.pinned";
 export const seedFlag = "clear-skies.watchlist.seeded.v1";
@@ -185,7 +186,13 @@ export function rankHome(opts: {
 export function affectingLine(places: Place[], rows: Map<string, Row>) {
   const hits = places.filter((p) => (rows.get(p.id)?.level ?? 0) > 0);
   if (!places.length) return "Add the places you use to see if anything affects you.";
-  if (!hits.length) return "Nothing on your list looks like a problem right now.";
+  if (!hits.length) {
+    // Rows are freshness-checked by currentServiceRow before Home renders.
+    const status = savedPlacesStatus(places, rows, []);
+    if (status.tone === "green") return "Official feeds report no current problems for your places.";
+    if (status.tone === "amber") return "Check the local notices below. We can’t confirm whether they affect your area.";
+    return "We can’t confirm the status of every place on your list yet.";
+  }
   if (hits.length === 1)
     return hits[0] ? placeLabel(hits[0]) + " may need a look." : "";
   return hits.length + " of your places may need a look.";
