@@ -5,6 +5,17 @@ const now=Date.parse("2026-12-22T10:00:00Z"), at=mins=>new Date(now-mins*60000).
 const p={id:"AU:commbank"}, source=(mins=8,extra={})=>({name:"Official bank status",kind:"status",role:"service",indicator:"none",ok:true,readState:"read",checkedAt:at(mins),freshForMinutes:40,url:"https://example.org/status",...extra});
 const clear=(s=source(),extra={})=>({id:p.id,level:0,partial:false,reviewPending:false,source:s.name,evidence:s.url,checkedAt:s.checkedAt,summary:"Official feed lists no current problems",action:"Read source",use:"yes",confidence:"Stated by service",news:[],sources:[s],...extra});
 const verdict=r=>savedPlacesStatus([p],new Map([[p.id,r]]),[]);
+test("information-only timestamps never imply current report evidence",()=>{
+ const failed=source(0,{role:"publisher",kind:"news",ok:false,readState:"unavailable",checkedAt:null,attemptedAt:at(0)});
+ const info=clear(failed,{level:-4,confidence:"Sector watch",checkedAt:at(14*1440),evidence:undefined,partial:true});
+ const cached=currentServiceRow(info,now,true);
+ assert.equal(cached.checkedAt,info.checkedAt);
+ assert.equal(reportEvidenceLabel(cached),"Last recorded check");
+ for(const confidence of ["Information only","Historical report","Official service page"]){
+  const page=currentServiceRow(clear(source(5),{level:-4,confidence}),now,true);
+  assert.equal(reportEvidenceLabel(page),"Last recorded check");
+ }
+});
 test("current complete verified status may show green; pending matching news must not",()=>{
  const pending=clear(source(),{reviewPending:true,partial:false});
  const r=currentServiceRow(pending,now,forecastIsCurrent(at(8),now));

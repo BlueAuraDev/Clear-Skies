@@ -28,6 +28,9 @@ function forecast(mode){
  const rows=places.map(p=>({id:p.id,level:-1,summary:"Synthetic unchecked listing",unknown:"Not verified",action:"Check the provider directly.",use:"unknown",confidence:"Awaiting a check",checkedAt:null,source:"Clear Skies",news:[],sources:[],partial:true}));
  function set(id,sources,extra={}){const r=rows.find(r=>r.id===id);assert.ok(r,id);Object.assign(r,{level:2,summary:"Synthetic test service change",action:"Check the official source before travel.",use:"partly",confidence:"Stated by the service",checkedAt:at,source:sources[0].name,sources,evidence:sources[0].url,partial:false},extra);}
  if(mode==="active"){
+  // A sector listing may carry a previous timestamp even when the publisher has no successful read.
+  set("AU:arpansa",[source("Synthetic publisher","info",null,{kind:"news",role:"publisher",ok:false,readState:"unavailable",attemptedAt:at,indicator:undefined})],
+   {level:-4,confidence:"Sector watch",partial:true,use:"unknown",evidence:undefined,summary:"Information only.",checkedAt:new Date(Date.now()-14*86400000).toISOString()});
   set("AU:auspost",[source("Synthetic Australia Post status","auspost",at,{indicator:"minor",impactGeography:{country:"AU",nationwide:true}})],{summary:"Synthetic nationwide postal disruption."});
   set("AU:energex",[source("Synthetic Energex official source","energex",at)],{summary:"Synthetic SE Queensland outage."});
   set("AU:translink",[source("Synthetic TransLink source","translink",at,{kind:"company",indicator:"maintenance"})],{summary:"Synthetic Queensland planned maintenance."});
@@ -261,6 +264,11 @@ async function verify(browser,viewport){
   assert.equal(await page.evaluate(()=>localStorage.getItem("clear-skies.pinned")),originalPins);
   await page.locator(".forecast-country select").selectOption("AU");assert.equal(await selector.inputValue(),"QLD");
   assert.equal(await page.locator(".transport-references").count(),0);
+  await page.goto(base+"/#place/AU:arpansa");
+  const infoDetail=page.locator("dialog[open]");
+  await infoDetail.getByText(/Last recorded check:/).waitFor();
+  assert.equal(await infoDetail.getByText(/Current report evidence:/).count(),0);
+  await page.goto(base+"/#");
   mode="empty";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("No confirmed problem to act on in these checks",{exact:true}).waitFor();await briefing.getByText(/saved services still need a current status check/).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   mode="stale";await page.evaluate(()=>window.dispatchEvent(new Event("provider-published")));await briefing.getByText("A current briefing is not available",{exact:true}).waitFor();assert.equal(await briefing.locator(".briefing-item").count(),0);
   // Regression: only CommBank saved. All three incomplete cases must be

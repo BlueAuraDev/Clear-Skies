@@ -98,6 +98,8 @@ export function currentServiceRow(row, now, forecastCurrent = true) {
 // A retained, expired incident is evidence of the last report, not proof
 // that the interruption is current. Unconfirmed status checks are dated too.
 export function reportEvidenceLabel(row) {
+  // Information-only listings may retain a check from a previous collection.
+  if (row.level === -4) return "Last recorded check";
   if (row.level === -1) return row.evidence ? "Last reported evidence" : "Last completed source check";
   return "Current report evidence";
 }
