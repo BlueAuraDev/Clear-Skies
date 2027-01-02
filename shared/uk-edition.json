@@ -1,47 +1,73 @@
 {
   "day": "2027-01-02",
-  "checkedAt": "2027-01-02T13:09:17Z",
+  "checkedAt": "2027-01-02T14:17:10Z",
+  "comparison": { "forDay": "2027-01-02", "headlines": [], "facts": [] },
   "stories": [
     {
       "topic": "money",
       "publisher": "Ofgem",
       "scope": "Great Britain",
-      "headline": "Energy cap rises 26% for January to March",
-      "fact": "For typical dual-fuel use paid by Direct Debit, the new rates work out at £2,166 a year. Your bill depends on usage. Existing fixed deals keep their rates until they end.",
-      "action": "Compare your tariff’s unit rates and standing charges with your supplier’s January notice.",
+      "headline": "Check your January energy rates",
+      "fact": "Great Britain’s cap rose 26% for January–March. £2,166 is a typical annual figure for dual fuel by Direct Debit. Your bill depends on usage and tariff.",
+      "action": "Compare your unit rates.",
       "date": "Published 25 Nov 2026",
       "url": "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
-      "expiresAt": "2027-01-03T00:00:00Z"
+      "expiresAt": "2027-01-03T00:00:00Z",
+      "pair": "energy",
+      "regions": [
+        "NE",
+        "NW",
+        "YH",
+        "EM",
+        "WM",
+        "EE",
+        "LON",
+        "SE",
+        "SW",
+        "SCT",
+        "WLS"
+      ]
     },
     {
       "topic": "weather",
       "publisher": "Met Office",
       "scope": "Parts of Scotland, northern England and the Midlands",
-      "headline": "Yellow snow and ice warning from 18:00 GMT",
-      "fact": "The warning runs to noon on 3 January. Higher routes are more likely to see snow.",
-      "action": "If travelling this evening, check the warning map for your route and allow extra time.",
+      "headline": "Snow and ice from 18:00 GMT",
+      "fact": "A yellow warning runs to noon on 3 January. Snow is more likely on higher routes.",
+      "action": "Check your route against the warning map before travelling.",
       "date": "Issued 2 Jan 2027 at 10:29 GMT",
       "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings?areaName=uk",
-      "expiresAt": "2027-01-02T15:00:00Z"
+      "expiresAt": "2027-01-02T15:00:00Z",
+      "regions": [
+        "SCT",
+        "NE",
+        "NW",
+        "YH",
+        "EM",
+        "WM"
+      ]
     },
     {
       "topic": "transport",
       "publisher": "National Rail",
       "scope": "London · Elizabeth line",
-      "headline": "No trains between Stratford and Romford on 2–3 January",
-      "fact": "Planned works split services at Stratford and Romford. Trains run between Romford and Shenfield.",
-      "action": "Plan a separate connection across the gap before setting out.",
+      "headline": "Allow for a gap on the Elizabeth line",
+      "fact": "No trains between Stratford and Romford on 2–3 January during planned works.",
+      "action": "If you cross that section, arrange a separate connection.",
       "date": "Works 27 Dec 2026 – 3 Jan 2027",
       "url": "https://www.nationalrail.co.uk/engineering-works/london-liverpool-street-and-shenfield-20261227/",
-      "expiresAt": "2027-01-02T19:00:00Z"
+      "expiresAt": "2027-01-02T19:00:00Z",
+      "regions": [
+        "LON"
+      ]
     },
     {
       "topic": "world",
       "publisher": "ITV News",
       "scope": "International · UK response",
-      "headline": "UK urged alternatives before renewed strikes on Iran",
-      "fact": "ITV reports that the US and Israel launched fresh strikes. The UK Prime Minister had raised the possible impact on living costs.",
-      "action": "Fuel costs could change. The report does not establish a rise at UK pumps.",
+      "headline": "What could change at UK petrol pumps?",
+      "fact": "ITV reports fresh strikes on Iran by the US and Israel. The UK raised concerns about living costs.",
+      "action": "Watch local fuel prices. A UK price rise is unconfirmed.",
       "date": "Reported 2 Jan 2027 at 02:18 GMT",
       "url": "https://www.itv.com/news/2027-01-01/us-launched-fresh-strikes-on-iran-after-burnham-pressed-for-all-alternatives",
       "expiresAt": "2027-01-02T18:00:00Z"
@@ -50,23 +76,39 @@
       "topic": "government",
       "publisher": "GOV.UK",
       "scope": "England",
-      "headline": "£100 household energy payment depends on where you live on 4 January",
-      "fact": "The qualifying home must be your sole or main residence in council tax bands A–D on that date. Councils pay on different schedules.",
-      "action": "Check your band and council’s timetable. Without Direct Debit, a council tax credit may apply if bank details are missing by 1 March.",
+      "headline": "Who may get £100 in England?",
+      "fact": "Your main home must be in council tax bands A–D on 4 January. Councils set payment dates.",
+      "action": "Check your council tax band and local payment dates.",
       "date": "Published 24 Nov 2026",
       "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households",
-      "expiresAt": "2027-01-03T00:00:00Z"
+      "expiresAt": "2027-01-03T00:00:00Z",
+      "pair": "energy",
+      "regions": [
+        "NE",
+        "NW",
+        "YH",
+        "EM",
+        "WM",
+        "EE",
+        "LON",
+        "SE",
+        "SW"
+      ]
     },
     {
       "topic": "scams",
       "publisher": "Bassetlaw District Council",
       "scope": "Bassetlaw · England",
-      "headline": "Council warns of fake credit emails",
-      "fact": "The council reported emails asking residents to fill in a form to claim a council tax credit linked to the energy payment.",
-      "action": "Ignore unexpected requests for bank details. Contact your council through its own website.",
+      "headline": "Bassetlaw’s 3 December scam warning",
+      "fact": "The council reported fake emails offering a council tax credit for the energy payment.",
+      "action": "Verify unexpected requests through the council’s own website.",
       "date": "Updated 3 Dec 2026",
       "url": "https://www.bassetlaw.gov.uk/media-centre/news/latest-news/please-be-aware-of-scams-linked-to-the-new-household-energy-payment/",
-      "expiresAt": "2027-01-03T00:00:00Z"
+      "expiresAt": "2027-01-03T00:00:00Z",
+      "regions": [
+        "EM"
+      ],
+      "context": true
     },
     {
       "topic": "positive",
@@ -77,7 +119,8 @@
       "action": "",
       "date": "Published 30 Dec 2026",
       "url": "https://www.gov.uk/government/news/uk-celebrates-change-makers-and-campaigners-from-across-the-uk-in-hm-the-kings-new-year-honours-list",
-      "expiresAt": "2027-01-03T00:00:00Z"
+      "expiresAt": "2027-01-03T00:00:00Z",
+      "context": true
     }
   ]
 }

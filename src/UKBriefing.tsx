@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
-import { topics, ukBriefing, ukStamp } from "./uk-briefing";
+import {
+  actionCards,
+  topics,
+  ukBriefing,
+  ukStamp,
+  type Story,
+} from "./uk-briefing";
 import "./uk-briefing.css";
 
-type Story = ReturnType<typeof ukBriefing>[number];
 const calendar = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/London",
   weekday: "short",
@@ -11,66 +16,81 @@ const calendar = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
 });
 
-const clock = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Europe/London",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZoneName: "short",
-});
+function label(s: Story) {
+  if (s.severe || s.topic === "food") return "Check now";
+  if (s.context) return s.topic === "positive" ? "Good news" : "Local context";
+  if (s.topic === "world") return "Watch";
+  if (s.topic === "transport" || s.topic === "weather") return "Plan ahead";
+  return "Check today";
+}
 
-function Note({ story: s }: { story: Story }) {
+function Card({ stories }: { stories: Story[] }) {
+  const [first, second] = stories;
+  const watch = first.topic === "world";
+  const evidence = stories.map((s) => s.publisher).join(" + ");
   return (
-    <li>
-      <h4>{s.headline}</h4>
-      {s.fact && <p>{s.fact}</p>}
-      {s.action && (
+    <article
+      className="uk-story"
+      data-topic={first.topic}
+      data-urgent={first.severe || first.topic === "food"}
+    >
+      <div className="uk-kicker">
+        <span>{label(first)}</span>
+        {first.origin.startsWith("Independent")
+          ? "Independent news"
+          : first.context
+            ? first.scope
+            : second
+              ? "Household bills"
+              : first.scope || topics[first.topic]}
+      </div>
+      <h3>{first.headline}</h3>
+      {stories.map((s, i) => (
+        <div key={s.url} className="uk-fact">
+          {i > 0 && <strong>{s.headline} </strong>}
+          {s.fact}
+        </div>
+      ))}
+      {first.action && (
         <p className="uk-step">
-          <strong>{s.topic === "world" ? "What to watch" : "Next step"}</strong>{" "}
-          {s.action}
+          <strong>{watch ? "What to watch" : "What to do"}</strong>{" "}
+          {stories.map((s) => s.action).join(" ")}
         </p>
       )}
-      <small>
-        {s.scope} · {s.origin}
-        <br />
-        <a href={s.url} target="_blank" rel="noopener noreferrer">
-          {s.publisher} ↗
-        </a>
-        {" · "}
-        {s.date} · Checked{" "}
-        <time dateTime={s.checkedAt}>{ukStamp(s.checkedAt)}</time>
-        {s.attribution && <> {s.attribution}</>}
-      </small>
-    </li>
+      <details className="uk-citations">
+        <summary>
+          {evidence} · {second ? "Sources" : "Source"} &amp; dates
+        </summary>
+        {stories.map((s) => (
+          <p key={s.url}>
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.publisher} ↗
+            </a>
+            {" · "}
+            {s.origin}
+            <br />
+            {s.scope} · {s.date}
+            <br />
+            Checked <time dateTime={s.checkedAt}>{ukStamp(s.checkedAt)}</time>
+          </p>
+        ))}
+      </details>
+      {first.attribution && <small>{first.attribution}</small>}
+    </article>
   );
 }
-
-function Sections({ items }: { items: Story[] }) {
-  const groups = new Map<Story["topic"], Story[]>();
-  for (const s of items)
-    groups.set(s.topic, [...(groups.get(s.topic) ?? []), s]);
-  return (
-    <>
-      {[...groups].map(([topic, stories]) => (
-        <section key={topic} className="uk-topic">
-          <h3>{topics[topic]}</h3>
-          <ul>
-            {stories.map((story) => (
-              <Note key={story.url} story={story} />
-            ))}
-          </ul>
-        </section>
-      ))}
-    </>
-  );
-}
-
-export function UKBriefing(props: Parameters<typeof ukBriefing>[0]) {
-  const [expanded, setExpanded] = useState(false);
+type Props = Parameters<typeof ukBriefing>[0] & {
+  focusHeading: boolean;
+  updateCount: number;
+  unconfirmed: number;
+  total: number;
+};
+export function UKBriefing(props: Props) {
   const [tick, setTick] = useState(0);
   const now = Math.max(props.now, tick);
   const items = ukBriefing({ ...props, now });
-  // Expire the open edition at source deadlines and the next UK midnight,
-  // even with no new forecast response. UK midnight is on a UTC hour.
+  const { cards, extra } = actionCards(items);
+  // Re-evaluate an open edition on expiry or UK midnight, even without new data.
   const next = Math.min(
     (Math.floor(now / 3600000) + 1) * 3600000,
     ...items.map((s) => s.expires),
@@ -82,98 +102,93 @@ export function UKBriefing(props: Parameters<typeof ukBriefing>[0]) {
     );
     return () => clearTimeout(timer);
   }, [next]);
-  const top = items
-    .filter((s, i) => items.findIndex((other) => other.topic === s.topic) === i)
-    .slice(0, 3);
-  const latest = Math.max(...items.map((s) => Date.parse(s.checkedAt)));
   return (
-    <section className="uk-daily" aria-labelledby="uk-title">
+    <section className="uk-daily" aria-label="UK daily briefing">
       <header>
-        <h2 id="uk-title">UK daily briefing</h2>
-        <p>
-          {calendar.format(now)}
-          {items.length > 0 && (
-            <>
-              {" "}
-              · Latest check{" "}
-              <time dateTime={new Date(latest).toISOString()}>
-                {clock.format(latest)}
-              </time>
-            </>
-          )}
-        </p>
+        <h2
+          tabIndex={-1}
+          id={props.focusHeading ? "briefing-heading" : "uk-title"}
+        >
+          What matters today
+        </h2>
+        <p>UK daily briefing · {calendar.format(now)}</p>
       </header>
-      {!items.length ? (
+      {(props.updateCount > 0 || props.unconfirmed > 0) && (
+        <button
+          className="uk-jump"
+          type="button"
+          onClick={() => {
+            const heading = document.querySelector<HTMLElement>(
+              props.updateCount ? "#uk-personal" : ".brief-saved h2",
+            );
+            heading?.focus({ preventScroll: true });
+            heading?.scrollIntoView({ block: "center" });
+          }}
+        >
+          <span>
+            {props.updateCount
+              ? props.updateCount +
+                " personal update" +
+                (props.updateCount === 1 ? "" : "s")
+              : "Your places"}
+            {props.unconfirmed > 0 && (
+              <span className="uk-coverage">
+                {" "}
+                · {props.unconfirmed} of {props.total} unconfirmed
+              </span>
+            )}
+          </span>
+          <span aria-hidden="true">↓</span>
+        </button>
+      )}
+      {!cards.length && (
         <p className="uk-gap">
           No fresh national items verified for today yet. Coverage is
           incomplete.
         </p>
-      ) : (
-        <>
-          {!expanded && (
-            <ul className="uk-preview">
-              {top.map((s, index) => (
-                <li key={s.url}>
-                  <strong>{s.headline}</strong>
-                  {index === 0 && s.action && <p>{s.action}</p>}
-                  <small>
-                    {s.scope} ·{" "}
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">
-                      {s.publisher} ↗
-                    </a>{" "}
-                    · {s.origin} ·{" "}
-                    <time dateTime={s.checkedAt}>
-                      {clock.format(Date.parse(s.checkedAt))}
-                    </time>
-                  </small>
-                </li>
-              ))}
-            </ul>
+      )}
+      {cards.map((group) => (
+        <Card stories={group} key={group[0].url} />
+      ))}
+      {extra.length > 0 && (
+        <details className="uk-extra">
+          <summary>
+            {extra.every((s) => s.context || s.topic === "positive")
+              ? "Also worth knowing"
+              : "More UK updates"}{" "}
+            ({extra.length})
+          </summary>
+          {extra.map((s) => (
+            <Card stories={[s]} key={s.url} />
+          ))}
+        </details>
+      )}
+      {items.length > 0 && (
+        <footer>
+          Selected updates only. Reviewed items are editorial checks. Other
+          notices refresh from official feeds.
+          {items.some(
+            (s) =>
+              [
+                "GOV.UK",
+                "Food Standards Agency",
+                "Environment Agency",
+              ].includes(s.publisher) || s.scope === "GOV.UK announcement",
+          ) && (
+            <>
+              {" "}
+              Contains public sector information licensed under the{" "}
+              <a
+                href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Government Licence v3.0
+              </a>
+              .
+            </>
           )}
-          <button
-            type="button"
-            aria-expanded={expanded}
-            aria-controls="uk-stories"
-            onClick={() => setExpanded(!expanded)}
-          >
-            {expanded
-              ? "Show headlines only"
-              : "Read the briefing & next steps (" + items.length + ")"}
-          </button>
-          <div id="uk-stories" hidden={!expanded}>
-            {expanded && <Sections items={items} />}
-          </div>
-          <footer>
-            Selected updates only. Coverage is incomplete.
-            {expanded &&
-              " Reviewed stories are editorial checks. Other notices refresh from official feeds."}
-            {(expanded ? items : top).some(
-              (s) =>
-                [
-                  "GOV.UK",
-                  "Food Standards Agency",
-                  "Environment Agency",
-                ].includes(s.publisher) || s.scope === "GOV.UK announcement",
-            ) && (
-              <>
-                {" "}
-                Contains public sector information licensed under the{" "}
-                <a
-                  href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Government Licence v3.0
-                </a>
-                .
-              </>
-            )}
-            {!expanded &&
-              top
-                .filter((s) => s.attribution)
-                .map((s) => <span key={s.url}> {s.attribution}</span>)}
-          </footer>
-        </>
+        </footer>
       )}
     </section>
   );

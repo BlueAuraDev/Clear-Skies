@@ -1,78 +1,159 @@
 .daily .uk-daily {
-  padding: var(--pad);
-  border-radius: 1.2rem;
   background: var(--card);
+  border-radius: 1.2rem;
+  padding: var(--pad);
   box-shadow: 0 4px 16px #183d5010;
-  line-height: 1.45;
+  line-height: 1.4;
 }
-.daily .uk-daily header {
-  border-bottom: 2px solid var(--sea);
-  padding-bottom: 0.75rem;
+.uk-daily header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  justify-content: space-between;
 }
 .daily .uk-daily header p,
-.daily .uk-daily small,
-.daily .uk-daily footer {
-  display: block;
+.daily .uk-daily footer,
+.uk-story small,
+.uk-citations {
+  font-size: 0.9rem;
   color: var(--muted);
-  margin-top: 0.45rem;
-  font-size: 0.9rem;
 }
-.daily .uk-daily .uk-topic,
-.daily .uk-daily .uk-gap {
+.daily .uk-jump {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  width: 100%;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--sea);
+  background: var(--wash);
+}
+.uk-jump > span:last-child {
+  font-size: 1.15rem;
+}
+.uk-story {
   padding-top: 1rem;
+  --label: #075875;
+  --tint: #e6f4fa;
 }
-.daily .uk-daily h3 {
+.uk-story + .uk-story,
+.uk-extra {
+  border-top: 1px solid #c5dbe3;
+}
+.uk-story:is([data-topic="weather"], [data-topic="transport"]) {
+  --label: #854300;
+  --tint: #fff1d6;
+}
+.uk-story[data-topic="world"] {
+  --label: #51447d;
+  --tint: #f2edff;
+}
+.uk-story[data-urgent="true"] {
+  --label: #912d10;
+  --tint: #ffeee6;
+}
+.uk-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  flex-wrap: wrap;
   font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.uk-kicker span {
+  display: inline-block;
+  padding: 0.2rem 0.52rem;
+  color: var(--label);
+  background: var(--tint);
+  border-radius: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+.daily .uk-story h3 {
+  margin: 0.38rem 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+.uk-fact + .uk-fact,
+.daily .uk-story .uk-step {
+  margin-top: 0.45rem;
+}
+.uk-step strong {
+  color: var(--label);
+  margin-right: 0.2rem;
+}
+.uk-daily summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.75rem 0;
+  font-weight: 650;
   color: var(--sea);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
-.daily .uk-daily ul {
-  margin: 0.28rem 0 0;
-  padding-left: 1.1rem;
-  list-style: disc;
+.uk-citations[open] {
+  padding-bottom: 0.75rem;
 }
-.daily .uk-daily li::marker {
-  color: var(--sea);
+.daily .uk-citations p {
+  padding: 0.5rem 0.75rem;
+  background: var(--wash);
+  border-radius: 0.5rem;
 }
-.daily .uk-daily li + li {
-  margin-top: 0.8rem;
+.daily .uk-citations p + p {
+  margin-top: 0.45rem;
 }
-.daily .uk-daily h4 {
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.3;
+.daily .uk-daily footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid #c5dbe3;
 }
-.daily .uk-daily li p {
-  margin-top: 0.34rem;
+.daily .uk-gap {
+  padding: 1rem 0;
 }
-.daily .uk-daily .uk-step strong {
-  color: var(--sea);
-  margin-right: 0.22em;
+.daily[data-country="GB"] .brief-saved .weather-affect {
+  font-size: 0.95rem;
+  margin: 0.65rem 0;
+}
+@media (max-width: 32rem) {
+  .daily[data-country="GB"] .brief-banner {
+    padding-block: 0.6rem;
+  }
+  .daily[data-country="GB"] .brief-banner h1 {
+    font-size: 1.55rem;
+  }
+  .daily[data-country="GB"] .brief-location {
+    padding-block: 0.4rem;
+    gap: 0.3rem;
+  }
+  .daily .uk-story h3 {
+    font-size: 1.125rem;
+  }
+  .daily .uk-daily {
+    padding-block: 0.85rem;
+  }
+  .uk-story {
+    padding-top: 0.75rem;
+  }
 }
 
-.daily .uk-daily .uk-preview {
-  margin-top: 0.8rem;
+@media (min-width: 52.01rem) {
+  /* The full count is adjacent in Your places on wide screens. */
+  .uk-jump .uk-coverage {
+    display: none;
+  }
 }
-.daily .uk-daily .uk-preview small {
-  margin-top: 0.12rem;
+.uk-jump .uk-coverage {
+  font-weight: 450;
+  color: var(--muted);
 }
-.daily .uk-daily .uk-preview strong {
-  line-height: 1.3;
-  display: block;
+.uk-daily header p {
+  border: 0;
 }
-.daily .uk-daily button {
-  display: block;
-  border: 1px solid currentColor;
-  margin-top: 1rem;
-  width: 100%;
-  background: var(--wash);
-  color: var(--sea);
-  border-radius: 0.7rem;
-  padding: 0.75rem;
-  font-weight: 700;
-  min-height: 44px;
-}
-.daily .uk-daily footer {
-  margin-top: 1rem;
+.uk-daily .uk-step strong {
+  font-weight: 720;
 }

@@ -154,14 +154,42 @@ export function YourPlaces({
     matchesProvider(query, placeLabel(p), p.name, ...p.news_aliases);
   const savedMatches = ranked.yours.filter(matchesQuery);
   const matches = catalogue
-    .filter(
-      (p) =>
-        !p.local &&
-        !pins.includes(p.id) &&
-        matchesQuery(p),
-    )
+    .filter((p) => !p.local && !pins.includes(p.id) && matchesQuery(p))
     .slice(0, 8);
 
+  const urgentFirst =
+    country === "GB" && updates.some((item) => item.group === "act");
+  const coverage = (
+    <p className="weather-affect">
+      {!counts.total
+        ? "Add your services to personalise this briefing."
+        : incomplete
+          ? "We can’t confirm " +
+            incomplete +
+            " of " +
+            counts.total +
+            " service checks."
+          : counts.clear === counts.total
+            ? "No incidents reported by the checked services on your list."
+            : "See your saved services for the full list of checks."}
+    </p>
+  );
+  const uk = country === "GB" && (
+    <UKBriefing
+      focusHeading={!urgentFirst}
+      updateCount={urgentFirst ? 0 : updates.length}
+      unconfirmed={incomplete}
+      total={counts.total}
+      country={country}
+      region={region}
+      current={collectionCurrent}
+      at={collectedAt}
+      now={now}
+      rows={rows}
+      notices={notices}
+      personalLinks={updates.map((item) => item.sourceUrl)}
+    />
+  );
   function savedCard(p: Place) {
     const row = rows.get(p.id);
     if (!row) return null;
@@ -204,11 +232,16 @@ export function YourPlaces({
     );
   }
   return (
-    <section className="weather-home daily" aria-labelledby="home-title">
+    <section
+      className="weather-home daily"
+      data-country={country}
+      aria-labelledby="home-title"
+    >
       <div className="brief-banner">
         <Horizon />
         <p>
           {new Date(now).toLocaleDateString("en-GB", {
+            ...(country === "GB" ? { timeZone: "Europe/London" } : {}),
             weekday: "long",
             day: "numeric",
             month: "long",
@@ -276,84 +309,80 @@ export function YourPlaces({
             </div>
           ) : (
             <>
-              <section
-                aria-labelledby="briefing-heading"
-                className="brief-headlines"
-              >
-                <h2 tabIndex={-1} id="briefing-heading">
-                  Is anything affecting you right now?
-                </h2>
-                <p className="weather-affect">
-                  {!counts.total
-                    ? "Add your services to personalise this briefing."
-                    : incomplete
-                      ? "We can’t confirm " +
-                        incomplete +
-                        " of " +
-                        counts.total +
-                        " service checks."
-                      : counts.clear === counts.total
-                        ? "No incidents reported by the checked services on your list."
-                        : "See your saved services for the full list of checks."}
-                </p>
-                {updates.slice(0, 3).map((i) => (
-                  <Highlight
-                    key={i.providerId + i.sourceUrl + i.detail}
-                    item={i}
-                  />
-                ))}
-                {updates.length > 3 && (
-                  <details>
-                    <summary>
-                      {updates.length - 3} more updates ·{" "}
-                      {updates.slice(3).filter((i) => i.group === "act").length}{" "}
-                      urgent
-                    </summary>
-                    {updates.slice(3).map((i) => (
-                      <Highlight
-                        key={i.providerId + i.sourceUrl + i.detail}
-                        item={i}
-                      />
-                    ))}
-                  </details>
-                )}
-                {!updates.length && localMap && (
-                  <p className="brief-local">
-                    <strong>Checking a power cut?</strong> UK Power Networks
-                    lists current and restored supplies.{" "}
-                    <a
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      href={localMap.sourceUrl}
-                    >
-                      Look up your postcode on the map ↗
-                    </a>
-                    <span className="brief-source">
-                      Checked <Checked at={localMap.checkedAt} />
-                    </span>
-                  </p>
-                )}
-                {showFireLink && (
-                  <p>
-                    <a href="#place/AU:sa-cfs">
-                      Check South Australian fire danger and restrictions with
-                      CFS
-                    </a>
-                  </p>
-                )}
-              </section>
-              {country === "GB" && (
-                <UKBriefing
-                  country={country}
-                  region={region}
-                  current={collectionCurrent}
-                  at={collectedAt}
-                  now={now}
-                  rows={rows}
-                  notices={notices}
-                  personalLinks={updates.map((item) => item.sourceUrl)}
-                />
+              {!urgentFirst && uk}
+              {(country !== "GB" || updates.length > 0 || localMap) && (
+                <section
+                  aria-labelledby={
+                    country === "GB" && !urgentFirst
+                      ? "uk-personal"
+                      : "briefing-heading"
+                  }
+                  className="brief-headlines"
+                >
+                  <h2
+                    tabIndex={-1}
+                    id={
+                      country === "GB" && !urgentFirst
+                        ? "uk-personal"
+                        : "briefing-heading"
+                    }
+                  >
+                    {country === "GB"
+                      ? "What affects me?"
+                      : "Is anything affecting you right now?"}
+                  </h2>
+                  {country !== "GB" && coverage}
+                  {updates.slice(0, 3).map((i) => (
+                    <Highlight
+                      key={i.providerId + i.sourceUrl + i.detail}
+                      item={i}
+                    />
+                  ))}
+                  {updates.length > 3 && (
+                    <details>
+                      <summary>
+                        {updates.length - 3} more updates ·{" "}
+                        {
+                          updates.slice(3).filter((i) => i.group === "act")
+                            .length
+                        }{" "}
+                        urgent
+                      </summary>
+                      {updates.slice(3).map((i) => (
+                        <Highlight
+                          key={i.providerId + i.sourceUrl + i.detail}
+                          item={i}
+                        />
+                      ))}
+                    </details>
+                  )}
+                  {!updates.length && localMap && (
+                    <p className="brief-local">
+                      <strong>Checking a power cut?</strong> UK Power Networks
+                      lists current and restored supplies.{" "}
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={localMap.sourceUrl}
+                      >
+                        Look up your postcode on the map ↗
+                      </a>
+                      <span className="brief-source">
+                        Checked <Checked at={localMap.checkedAt} />
+                      </span>
+                    </p>
+                  )}
+                  {showFireLink && (
+                    <p>
+                      <a href="#place/AU:sa-cfs">
+                        Check South Australian fire danger and restrictions with
+                        CFS
+                      </a>
+                    </p>
+                  )}
+                </section>
               )}
+              {urgentFirst && uk}
               <Ask
                 country={country}
                 current={collectionCurrent}
@@ -377,7 +406,7 @@ export function YourPlaces({
         </div>
         <section className="brief-saved" aria-label="Saved services">
           <div className="brief-row">
-            <h2>Your places</h2>
+            <h2 tabIndex={-1}>Your places</h2>
             <button
               type="button"
               aria-expanded={editing}
@@ -386,6 +415,7 @@ export function YourPlaces({
               {editing ? "Done editing" : "Edit your places"}
             </button>
           </div>
+          {country === "GB" && collectionCurrent && coverage}
           {country === "ZA" && (
             <p className="trip-note">{capeTownTrip.label}</p>
           )}
@@ -403,7 +433,10 @@ export function YourPlaces({
               <ul>
                 {savedMatches.map((p) => (
                   <li key={p.id}>
-                    <span>{placeLabel(p)}{query.trim() && " · Already saved"}</span>
+                    <span>
+                      {placeLabel(p)}
+                      {query.trim() && " · Already saved"}
+                    </span>
                     <button type="button" onClick={() => onTogglePin(p.id)}>
                       Remove
                     </button>
@@ -416,13 +449,13 @@ export function YourPlaces({
               {query.trim() && (
                 <ul>
                   {matches.map((p) => (
-                      <li key={p.id}>
-                        <span>{placeLabel(p)}</span>
-                        <button type="button" onClick={() => onTogglePin(p.id)}>
-                          Add
-                        </button>
-                      </li>
-                    ))}
+                    <li key={p.id}>
+                      <span>{placeLabel(p)}</span>
+                      <button type="button" onClick={() => onTogglePin(p.id)}>
+                        Add
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               )}
             </div>

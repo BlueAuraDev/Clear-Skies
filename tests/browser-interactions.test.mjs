@@ -98,43 +98,74 @@ test("UK national briefing, London, UK midnight and stale-source guards work thr
     );
     await page.goto(url);
     const section = page.getByRole("region", { name: "UK daily briefing" });
-    const previews = section.locator(".uk-preview li");
-    const expand = section.getByRole("button", { name: /Read the briefing/ });
-    await expand.waitFor();
-    assert.ok((await previews.count()) > 0 && (await previews.count()) <= 3);
-    assert.equal(await page.locator(".brief-headlines + .uk-daily").count(), 1);
-    await page
-      .getByRole("combobox", { name: "Region", exact: true })
-      .selectOption("LON");
-    await expand.click();
-    const text = await section.innerText();
-    assert.ok((await section.locator("h3").count()) > 0);
-    assert.ok((await section.locator(".uk-step").count()) > 0);
+    const previews = section.locator(":scope > .uk-story");
+    await previews.first().waitFor();
+    assert.ok((await previews.count()) > 0 && (await previews.count()) <= 5);
+    assert.equal(
+      await page.locator(".brief-main > .uk-daily:first-child").count(),
+      1,
+    );
+    await page.getByRole("heading", { name: "What matters today" }).waitFor();
+    await page.locator(".brief-saved .weather-affect").waitFor();
+    const visible = await section.innerText();
+    assert.doesNotMatch(visible, /all clear|right now|United Cup/i);
     if (ukEdition.day === "2027-01-02") {
-      assert.match(text, /Independent news/);
-      assert.match(text, /does not establish a rise at UK pumps/);
-      assert.match(text, /£2,166/);
-      assert.match(text, /bands A–D/);
-      assert.match(text, /Elizabeth line/);
-      assert.match(text, /10:29 GMT/);
+      assert.equal(await previews.count(), 4);
+      assert.match(visible, /Independent news/);
+      assert.match(visible, /UK price rise is unconfirmed/);
+      assert.match(visible, /yellow warning/);
+      assert.doesNotMatch(visible, /Bassetlaw|Honours/);
+      const money = previews.first();
+      const copy = await money.innerText();
+      assert.match(copy, /£2,166.*annual/);
+      assert.match(copy, /bill depends on usage/);
+      assert.match(copy, /£100 in England/);
+      assert.match(copy, /bands A–D on 4 January/);
+      assert.match(copy, /Councils set payment dates/);
+      assert.equal(await money.locator("a").count(), 2);
+      const bounds = await money.locator(".uk-step").boundingBox();
+      const nav = await page.locator(".mobile-tabs").boundingBox();
       assert.ok(
-        (await section.locator("h4").first().innerText()).includes("Stratford"),
+        bounds.y + bounds.height <= (nav?.y ?? 844),
+        "Household action above navigation",
       );
     }
+    const more = section.locator(".uk-extra > summary");
+    if (await more.count()) await more.click();
+    for (const summary of await section.locator(".uk-citations summary").all())
+      await summary.click();
+    const text = await section.innerText();
     for (const item of ukEdition.stories) {
       assert.ok(text.includes(item.headline));
       assert.ok(text.includes(item.scope));
       assert.ok(text.includes(item.date));
+      const link = section.locator('a[href="' + item.url + '"]');
+      assert.equal(await link.count(), 1);
+      assert.equal(await link.isVisible(), true);
+      assert.ok((await link.innerText()).includes(item.publisher));
       assert.equal(
-        await section.locator('a[href="' + item.url + '"]').count(),
-        1,
+        await link.locator("..").locator("time").getAttribute("datetime"),
+        ukEdition.checkedAt,
       );
     }
-    assert.equal(
-      await section.locator("li time").count(),
-      ukEdition.stories.length,
-    );
-    assert.doesNotMatch(text, /all clear|right now|United Cup/i);
+    if (ukEdition.day === "2027-01-02") {
+      assert.match(text, /10:29 GMT/);
+      assert.match(text, /Bassetlaw.*3 December/);
+    }
+    await page
+      .getByRole("combobox", { name: "Region", exact: true })
+      .selectOption("LON");
+    if (ukEdition.day === "2027-01-02") {
+      assert.equal(await previews.count(), 3);
+      assert.match(await previews.first().innerText(), /Stratford and Romford/);
+      assert.doesNotMatch(
+        await section.textContent(),
+        /Bassetlaw|snow and ice|yellow warning/i,
+      );
+      const action = await previews.first().locator(".uk-step").boundingBox();
+      const nav = await page.locator(".mobile-tabs").boundingBox();
+      assert.ok(action.y + action.height <= (nav?.y ?? 844));
+    }
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -149,9 +180,16 @@ test("UK national briefing, London, UK midnight and stale-source guards work thr
       ),
     );
     await page.evaluate(() => (document.documentElement.style.fontSize = ""));
-    await section.getByRole("button", { name: "Show headlines only" }).click();
     await page.reload();
-    await expand.waitFor();
+    await section.waitFor();
+    const jump = section.locator(".uk-jump");
+    if (await jump.count()) {
+      await jump.focus();
+      await page.keyboard.press("Enter");
+      assert.ok(
+        await page.locator("#uk-personal:focus,.brief-saved h2:focus").count(),
+      );
+    }
     assert.equal(
       await page
         .getByRole("combobox", { name: "Region", exact: true })
@@ -392,7 +430,7 @@ test("home cards, country toggles, filters and detail work with mouse and a phon
       const page = await context.newPage();
       await page.goto(url);
       await page.getByRole("heading", { name: "Your places" }).waitFor();
-      await page.getByText("Is anything affecting you right now?").waitFor();
+      await page.getByRole("heading", {name:"What matters today"}).waitFor();
       const card = page.locator("a.place-card").first();
       await card.waitFor();
       await card.click();
@@ -502,6 +540,8 @@ test("Daily brief limits headlines, keeps questions local and remembers separate
     const switchTo=name=>home.getByRole("button",{name,exact:true}).click();
     await region.selectOption("LON");
     const before=await page.evaluate(()=>localStorage.getItem("clear-skies.pinned"));
+    assert.equal(await home.locator(".brief-main > .brief-headlines:first-child").count(),1);
+    assert.equal(await home.locator(".brief-headlines + .uk-daily").count(),1);
     assert.equal(await home.locator(".brief-item:visible").count(),3);
     await home.locator(".brief-headlines summary").click();
     assert.equal(await home.locator(".brief-item:visible").count(),4);
