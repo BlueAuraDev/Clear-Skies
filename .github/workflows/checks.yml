@@ -79,6 +79,29 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_SEND_METRICS: 'false'
         run: pnpm dlx wrangler@4.177.0 deploy --keep-vars
+      # Optional. When a TFL_APP_KEY repository secret exists, check that TfL
+      # accepts it and copy it to the Worker. TfL refuses every request that
+      # carries an invalid key, so a key that fails the check is not set.
+      - name: Copy the TfL key to the Worker when one is saved
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TFL_APP_KEY: ${{ secrets.TFL_APP_KEY }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [ -z "$TFL_APP_KEY" ]; then
+            echo "No TFL_APP_KEY repository secret. The Worker's own setting is left as it is."
+            exit 0
+          fi
+          if ! printf '%s' "$TFL_APP_KEY" | grep -Eq '^[A-Za-z0-9]{16,64}$'; then
+            echo "::warning::TFL_APP_KEY is not 16 to 64 letters and digits, so it was not set on the Worker."
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 -H "app_key: $TFL_APP_KEY" https://api.tfl.gov.uk/Line/Mode/tram/Status || true)
+          if [ "$code" != "200" ]; then
+            echo "::warning::TfL answered $code for TFL_APP_KEY, so it was not set on the Worker."
+            exit 0
+          fi
+          printf '%s' "$TFL_APP_KEY" | pnpm dlx wrangler@4.177.0 secret put TFL_APP_KEY
       - name: Confirm the public site serves this build
         run: |
           bundle=$(grep -o '/assets/index-[A-Za-z0-9_-]*\.js' dist/index.html | head -1)

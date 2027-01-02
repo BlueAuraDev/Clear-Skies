@@ -248,7 +248,7 @@ export async function collect(db, env, options = {}) {
       db,
       registry,
       now,
-      options.read ?? readFeed,
+      options.read ?? ((source) => readFeed(source, fetch, { tflAppKey: env?.TFL_APP_KEY })),
       options.limit ?? 155,
       stage,
       directory,
