@@ -1,4 +1,4 @@
-import { displayCategory } from "./service-directory";
+import { displayCategory, matchesProvider } from "./service-directory";
 import {
   companyMatchesCountries,
   companyLists,
@@ -95,9 +95,7 @@ export function FeedSettings({
     (p) =>
       (!sector || p.sector === sector) &&
       (choosing
-        ? [p.name, ...p.news_aliases].some((n) =>
-            n.toLowerCase().includes(search),
-          )
+        ? matchesProvider(search, p.name, ...p.news_aliases)
         : hidden.includes(p.id)),
   );
   function identity(p: Place) {

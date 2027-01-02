@@ -1,5 +1,6 @@
+import { matchesProvider } from "./service-directory";
 import { Ask, Checked, Highlight, Horizon } from "./BriefingPanel";
-import { highlights, words } from "./briefing";
+import { highlights } from "./briefing";
 import { regions } from "../shared/onboarding.mjs";
 import { companyMatchesCountries } from "./company-regions";
 import { useMemo, useState } from "react";
@@ -149,12 +150,15 @@ export function YourPlaces({
     catalogue.some((p) => p.id === "AU:sa-cfs");
   const [editing, setEditing] = useState(false);
   const [query, setQuery] = useState("");
+  const matchesQuery = (p: Place) =>
+    matchesProvider(query, placeLabel(p), p.name, ...p.news_aliases);
+  const savedMatches = ranked.yours.filter(matchesQuery);
   const matches = catalogue
     .filter(
       (p) =>
         !p.local &&
         !pins.includes(p.id) &&
-        words(placeLabel(p) + " " + p.name).includes(words(query)),
+        matchesQuery(p),
     )
     .slice(0, 8);
 
@@ -397,20 +401,21 @@ export function YourPlaces({
                 />
               </label>
               <ul>
-                {ranked.yours.map((p) => (
+                {savedMatches.map((p) => (
                   <li key={p.id}>
-                    <span>{placeLabel(p)}</span>
+                    <span>{placeLabel(p)}{query.trim() && " · Already saved"}</span>
                     <button type="button" onClick={() => onTogglePin(p.id)}>
                       Remove
                     </button>
                   </li>
                 ))}
               </ul>
+              {query.trim() && !matches.length && !savedMatches.length && (
+                <p role="status">No matching places in this country.</p>
+              )}
               {query.trim() && (
                 <ul>
-                  {matches
-                    .filter((p) => !pins.includes(p.id))
-                    .map((p) => (
+                  {matches.map((p) => (
                       <li key={p.id}>
                         <span>{placeLabel(p)}</span>
                         <button type="button" onClick={() => onTogglePin(p.id)}>

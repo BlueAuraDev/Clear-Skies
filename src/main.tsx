@@ -1,5 +1,5 @@
 import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
-import { isServiceListing, displayCategory } from "./service-directory";
+import { isServiceListing, displayCategory, matchesProvider } from "./service-directory";
 import { listingScope } from "./provider-scope";
 import { LastReport, YourPlaces } from "./YourPlaces";
 import { cfsPreparation } from "./morning-briefing";
@@ -1059,9 +1059,7 @@ function App() {
       (area === "all" || p.country === area) &&
       (sector === "all" || p.sector === sector) &&
       (level === "all" || byId.get(p.id)?.level === Number(level)) &&
-      [p.name, ...p.news_aliases].some((n) =>
-        n.toLowerCase().includes(query.trim().toLowerCase()),
-      ),
+      matchesProvider(query, p.name, ...p.news_aliases),
   );
   const pinned = example ? [] : directory.filter((p) => pins.includes(p.id));
   const pinnedCompanies = example

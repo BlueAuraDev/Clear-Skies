@@ -1,6 +1,6 @@
 import { browseSelection, browseListingMatches, browseCompanyLists } from "./browse-selection";
 import type { Setup } from "../shared/onboarding.mjs";
-import { displayCategory } from "./service-directory";
+import { displayCategory, matchesProvider } from "./service-directory";
 import { companyMatchesCountries, pinsForLists } from "./company-regions";
 import { listingScope } from "./provider-scope";
 import { useState } from "react";
@@ -81,9 +81,7 @@ export function Browse({
         (!level || level === String(rows.get(p.id)?.level)) &&
         (!term ||
           issuers.has(p.id) ||
-          [p.name, ...p.news_aliases].some((n) =>
-            n.toLowerCase().includes(term),
-          )),
+          matchesProvider(term, p.name, ...p.news_aliases)),
     )
     .sort(
       (a, b) =>
@@ -96,9 +94,7 @@ export function Browse({
           (!country || p.country === country) &&
           (!sector || p.sector === sector) &&
           (!term ||
-            [p.name, ...p.news_aliases].some((n) =>
-              n.toLowerCase().includes(term),
-            )),
+            matchesProvider(term, p.name, ...p.news_aliases)),
       );
   function update(key: string, value: string) {
     if (value) filters.set(key, value);
