@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { currentServiceRow } from "../shared/incidents.mjs";
 import { canUseToday, cardSentence, needToDo } from "../src/place-copy.ts";
 import { lines, disruptions, busyLines, forecastRow } from "./tfl-fixture.mjs";
+import feeds from "../shared/feeds.json" with { type: "json" };
+import { budgetedFeedFetch, publisherKeyHeaders, readFeed } from "../server/feed.mjs";
 
 const now = Date.parse("2026-12-29T11:00:00Z");
 const date = minutes => new Date(now + minutes * 60000).toISOString();
@@ -76,4 +78,31 @@ test("TfL Special Service is a named line change, not a failed read", () => {
   // An undescribed severity 0 is still a change, never an all-clear.
   data[0].lineStatuses = [{ statusSeverity: 0 }];
   assert.equal(currentServiceRow(forecastRow(data, now), now).level, 2);
+});
+
+test("a configured TfL key goes only to the registered TfL endpoint", async () => {
+  const tfl = feeds.find(s => s.id === "tfl-service");
+  const key = "a".repeat(32);
+  const seen = [];
+  const fetcher = async (url, options) => {
+    seen.push([url, options.headers.app_key]);
+    return new Response(JSON.stringify(lines()));
+  };
+  await readFeed(tfl, fetcher, { tflAppKey: key });
+  await readFeed(tfl, fetcher);
+  await readFeed(tfl, fetcher, { tflAppKey: "not a key" });
+  assert.deepEqual(seen.map(([, sent]) => sent), [key, undefined, undefined]);
+  assert.ok(seen.every(([url]) => !url.includes(key)));
+  assert.deepEqual(publisherKeyHeaders({ ...tfl, url: "https://example.org/status" }, { tflAppKey: key }), {});
+  assert.deepEqual(publisherKeyHeaders({ ...tfl, id: "other" }, { tflAppKey: key }), {});
+  // A redirect to another host must not carry the key; the same host may.
+  const hops = [];
+  const redirecting = budgetedFeedFetch(5, async (url, options) => {
+    hops.push([new URL(url).host, options.headers.app_key]);
+    if (hops.length === 1) return new Response(null, { status: 302, headers: { Location: "/moved" } });
+    if (hops.length === 2) return new Response(null, { status: 302, headers: { Location: "https://example.org/x" } });
+    return new Response(JSON.stringify(lines()));
+  });
+  await readFeed(tfl, redirecting, { tflAppKey: key });
+  assert.deepEqual(hops, [["api.tfl.gov.uk", key], ["api.tfl.gov.uk", key], ["example.org", undefined]]);
 });

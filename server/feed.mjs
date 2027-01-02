@@ -103,7 +103,13 @@ export function budgetedFeedFetch(maxRequests, fetcher = fetch) {
         return response;
       await response.body?.cancel();
       if (redirects >= 20) throw failure(Error("Too many feed redirects"), "redirectLimit");
-      url = new URL(location, url).href;
+      const next = new URL(location, url);
+      // A publisher API key must never follow a redirect to another host.
+      if (options?.headers?.app_key && next.host !== new URL(url).host) {
+        const { app_key, ...headers } = options.headers;
+        options = { ...options, headers };
+      }
+      url = next.href;
     }
   };
 }
@@ -127,11 +133,21 @@ export async function boundedText(r, limit = 2_000_000) {
   return body;
 }
 
-export async function readFeed(source, fetcher = fetch) {
+// TfL limits requests that carry no key. Send the operator's registered
+// key, when one is configured, only to the registered TfL endpoint.
+const tflKey = /^[A-Za-z0-9]{16,64}$/;
+export function publisherKeyHeaders(source, keys = {}) {
+  return source.id === "tfl-service" && new URL(source.url).host === "api.tfl.gov.uk" &&
+    typeof keys.tflAppKey === "string" && tflKey.test(keys.tflAppKey)
+    ? { app_key: keys.tflAppKey } : {};
+}
+
+export async function readFeed(source, fetcher = fetch, keys = {}) {
   let r;
   try { r = await fetcher(source.url, {
     signal: AbortSignal.timeout(15000),
     headers: {
+      ...publisherKeyHeaders(source, keys),
       "User-Agent":
         "ClearSkiesPrototype/0.3 (+https://github.com/BlueAuraDev/Clear-Skies)",
       Accept:

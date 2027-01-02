@@ -62,7 +62,7 @@ export default {
         },
         limit:
           new Date(event.scheduledTime).getUTCMinutes() % 10 === 0 ? 40 : 12,
-        read: (source) => readFeed(source, fetchFeed),
+        read: (source) => readFeed(source, fetchFeed, { tflAppKey: env.TFL_APP_KEY }),
       })
         .then(async (view) => {
           if (view) diagnostic(lastStage === "slot-already-current" ? "already-current" : "completed");
