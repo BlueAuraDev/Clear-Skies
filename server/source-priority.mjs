@@ -1,4 +1,5 @@
 // Pure source scheduling policy. No network, no database, no quota escalation.
+import { cfsFeed, cfsMaxAgeMs } from "./cfs-fire-ban.mjs";
 const MIN = 60000;
 // Only existing source IDs with reviewed publisher permission and scoped semantics.
 // This is scheduling priority, never new entitlement, source eligibility, or impact scope.
@@ -31,7 +32,16 @@ function quotas(limit) {
   }
   return q;
 }
-const freshness=s=>Math.max(3*s.interval,40)*MIN;
+function renewalWindow(s, last) {
+  // A successful CFS schedule expires after at most 20 minutes. Allow one
+  // primary interval plus its recovery delay, since healthy slots skip
+  // recovery. This affects rank only after the normal due time.
+  // Failed reads retain the normal queue rank and publisher backoff.
+  if (last.ok && last.success && s.id === "AU:sa-cfs-service" &&
+      s.format === "cfs-fire-ban" && s.role === "service" && s.url === cfsFeed)
+    return Math.max(0, cfsMaxAgeMs - (10 + 5) * MIN);
+  return Math.max(3 * s.interval, 40) * MIN;
+}
 export function isDue(s,saved,pauses,now) {
   return s.verified && (s.resumeAfter??0)<=now && !pauses.has(new URL(s.url).hostname) &&
     (!saved.has(s.id)||saved.get(s.id).due<=now);
@@ -55,7 +65,7 @@ export function selectPrioritySources(registry,saved,pauses,now,limit,directory)
     const neverX=!x?.attempted,neverY=!y?.attempted;
     if(neverX!==neverY) return neverX?-1:1;
     if(neverX&&neverY) return Number(urgent.get(b.id))-Number(urgent.get(a.id));
-    const deadline=(s,r)=>(r.success||r.attempted)+freshness(s)-
+    const deadline=(s,r)=>(r.success||r.attempted)+renewalWindow(s,r)-
       (urgent.get(s.id)?(sourcePool(s)===0?5:30)*MIN:0);
     return deadline(a,x)-deadline(b,y) || (x.due-y.due) || (x.attempted-y.attempted);
   };
