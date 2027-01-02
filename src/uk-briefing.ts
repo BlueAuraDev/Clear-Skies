@@ -3,6 +3,8 @@ import { forecastIsCurrent, freshSource } from "../shared/incidents.mjs";
 import { foodAlertEvidence } from "../shared/food-alert-evidence.mjs";
 import edition from "../shared/uk-edition.json" with { type: "json" };
 
+import publishers from "../shared/uk-publishers.json" with { type: "json" };
+
 const minute = 60_000;
 const calendar = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Europe/London",
@@ -22,13 +24,17 @@ export const topics = {
   food: "Food safety",
 };
 type Topic = keyof typeof topics;
-type Story = {
+export type Story = {
+  pair?: string;
+  context?: boolean;
+  severe?: boolean;
   topic: Topic;
   publisher: string;
   scope: string;
   headline: string;
   fact: string;
-  action: string;
+  action?: string;
+  actionSource?: { publisher: string; url: string; date: string };
   url: string;
   date: string;
   checkedAt: string;
@@ -46,23 +52,12 @@ type Input = {
   notices?: UKNotice[];
   personalLinks?: string[];
 };
-const reviewedHosts = new Map([
-  ["Ofgem", "www.ofgem.gov.uk"],
-  ["GOV.UK", "www.gov.uk"],
-  ["National Rail", "www.nationalrail.co.uk"],
-  ["ITV News", "www.itv.com"],
-  ["Met Office", "weather.metoffice.gov.uk"],
-  ["Bassetlaw District Council", "www.bassetlaw.gov.uk"],
-]);
-const nextSteps: Record<UKNotice["topic"], string> = {
-  money:
-    "Check the effective date and eligibility before changing your budget.",
-  government: "Check the area covered and any deadline for your household.",
-  scams:
-    "Use the organisation’s own website to verify requests for money or personal details.",
-  transport:
-    "Compare the dates and routes in the announcement with your travel plans.",
-};
+const noticeTopics: UKNotice["topic"][] = [
+  "money",
+  "government",
+  "scams",
+  "transport",
+];
 function safe(url: string, host?: string) {
   try {
     const u = new URL(url);
@@ -73,7 +68,16 @@ function safe(url: string, host?: string) {
     return false;
   }
 }
-export function ukBriefing(ctx: Input, review = edition): Story[] {
+type Edition = {
+  day: string;
+  checkedAt: string;
+  stories: (Omit<Story, "checkedAt" | "expires" | "origin" | "topic"> & {
+    topic: string;
+    expiresAt: string;
+    regions?: string[];
+  })[];
+};
+export function ukBriefing(ctx: Input, review: Edition = edition): Story[] {
   const {
     country,
     region,
@@ -92,10 +96,21 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
     for (const entry of review.stories) {
       const topic = entry.topic as Topic;
       const expires = Date.parse(entry.expiresAt);
+      const publisher = publishers[entry.publisher as keyof typeof publishers];
       if (
         !Object.hasOwn(topics, topic) ||
         !(expires > now) ||
-        !safe(entry.url, reviewedHosts.get(entry.publisher))
+        (region && entry.regions && !entry.regions.includes(region)) ||
+        !publisher ||
+        !safe(entry.url, publisher.host) ||
+        (entry.actionSource &&
+          (!entry.action ||
+            !safe(
+              entry.actionSource.url,
+              publishers[
+                entry.actionSource.publisher as keyof typeof publishers
+              ]?.host,
+            )))
       )
         continue;
       items.push({
@@ -104,7 +119,7 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
         expires,
         checkedAt: review.checkedAt,
         origin:
-          entry.publisher === "ITV News"
+          publisher.kind === "independent"
             ? "Independent news · reviewed"
             : "Official · reviewed",
       });
@@ -141,7 +156,7 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
       !s ||
       !safe(s.url, "www.gov.uk") ||
       !recent(s, 90) ||
-      !Object.hasOwn(nextSteps, n.topic) ||
+      !noticeTopics.includes(n.topic) ||
       !safe(n.url, "www.gov.uk") ||
       !n.url.startsWith("https://www.gov.uk/government/news/") ||
       day(Date.parse(n.updated)) !== today ||
@@ -153,7 +168,6 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
       scope: "GOV.UK announcement",
       headline: n.headline,
       fact: "",
-      action: nextSteps[n.topic],
       publisher: n.department,
       url: n.url,
       origin: "Official",
@@ -173,6 +187,7 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
   const counts = ea?.floodAreas;
   if (
     ea &&
+    !["NIR", "WLS", "SCT"].includes(region) &&
     recent(ea, 20) &&
     Array.isArray(counts) &&
     counts.length === 3 &&
@@ -188,10 +203,9 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
     items.push({
       topic: "weather",
       scope: "England",
+      severe: counts[0] > 0,
       headline: summary,
-      fact: "These counts cover named flood areas across England.",
-      action:
-        "Look up your postcode on the flood map for the warnings that apply near you.",
+      fact: "The totals cover flood areas across England. They do not identify whether your address is affected.",
       publisher: "Environment Agency",
       url: "https://check-for-flooding.service.gov.uk/alerts-and-warnings",
       origin: "Official",
@@ -268,8 +282,6 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
         .slice(0, 2)
         .join(". "),
       fact: "Selected changes only. Bus routes and individual journeys are outside this check.",
-      action:
-        "Compare your stops with the affected sections before travelling.",
       publisher: "TfL",
       url: lines.url,
       date: "Line status",
@@ -280,13 +292,14 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
     });
   }
   function rank(item: Story) {
-    if (item.publisher === "Environment Agency" && counts?.[0]) return 0;
+    if (item.context || item.topic === "positive") return 10;
+    if (item.severe) return 0;
     if (item.topic === "food") return 1;
     if (item.publisher === "National Rail" && region === "LON") return 2;
     if (item.topic === "money") return 3;
     if (item.publisher === "Met Office") return 4;
     if (item.topic === "world") return 5;
-    return item.topic === "positive" ? 10 : 6;
+    return 6;
   }
   const seen = new Set(personalLinks);
   // The personal source link can point to the raw API rather than the map.
@@ -303,6 +316,25 @@ export function ukBriefing(ctx: Input, review = edition): Story[] {
     })
     .slice(0, 12);
 }
+// Pair only surviving, relevant evidence. Never let one source extend another.
+export function actionCards(items: Story[]) {
+  const cards: Story[][] = [];
+  const extra: Story[] = [];
+  for (const story of items) {
+    if (story.context || story.topic === "positive") {
+      extra.push(story);
+      continue;
+    }
+    const pair =
+      story.pair && cards.find(([first]) => first.pair === story.pair);
+    if (pair) pair.push(story);
+    else if (cards.length < 5 || story.severe || story.topic === "food")
+      cards.push([story]);
+    else extra.push(story);
+  }
+  return { cards, extra };
+}
+
 export function ukStamp(at: string) {
   return new Date(at).toLocaleString("en-GB", {
     timeZone: "Europe/London",

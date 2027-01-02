@@ -83,6 +83,7 @@ export function Highlight({ item }: { item: MorningItem }) {
       </section>
     );
   const tfl = item.providerId === "GB:tfl";
+  const guidance = nextStep(item);
   return (
     <article className={"brief-item brief-" + item.group}>
       <div className="brief-priority">
@@ -112,9 +113,7 @@ export function Highlight({ item }: { item: MorningItem }) {
           )}
         </>
       )}
-      <p>
-        <strong>{nextStep(item)}</strong>
-      </p>
+      {guidance && <p>{tfl ? guidance : <strong>{guidance}</strong>}</p>}
       <Evidence
         name={item.source}
         url={item.sourceUrl}

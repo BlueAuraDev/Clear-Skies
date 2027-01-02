@@ -1,3 +1,4 @@
+import { isBriefingFiller } from "../shared/briefing-copy.mjs";
 import { forecastIsCurrent, freshSource } from "../shared/incidents.mjs";
 import type { MorningItem } from "./morning-briefing";
 import type { Place, Row, Source } from "./types";
@@ -39,9 +40,9 @@ export function lineSummary(summary: string, query = "", full?: string[]) {
           .slice(12)
           .replace(/( and \d+ more changes?)?\.$/, "")
           .split(", ");
-  const unique = changes.filter(
-    (c) => !changes.includes(c + " (planned work)"),
-  );
+  const unique = changes
+    .filter((c) => !changes.includes(c + " (planned work)"))
+    .map((c) => c.replace("Planned Closure (planned work)", "Planned Closure"));
   const matching =
     query &&
     unique.filter((c) => includesPhrase(query, words(c.split(" · ")[0])));
@@ -58,18 +59,14 @@ export function lineSummary(summary: string, query = "", full?: string[]) {
 
 export function nextStep(item: MorningItem) {
   if (item.providerId === "GB:tfl")
-    return "Compare your stops with the affected sections. Buses and individual trips aren’t checked.";
-  if (item.providerId === "GB:ukpn")
-    return "Enter your postcode on the network map and look for the restoration time. Records may already be resolved.";
-  if (item.relatedSource)
-    return "Compare both reports before changing your plans.";
+    return "Line status excludes buses and individual journeys.";
   if (item.emergencyAlertArea)
-    return "Read the official instructions for the named area and follow them if they apply to you.";
-  if (item.action === "Check the service page before you use it.")
-    return "Check which features are affected and when the provider expects them back before retrying.";
-  if (/journey planner|nothing to do|as normal/i.test(item.action))
-    return "Match the affected service and times to your plans.";
-  return item.action;
+    return "Follow the official instructions if you are in the named area.";
+  if (item.fireDistricts) return item.action;
+  if (item.providerId === "GB:ukpn")
+    return "The map includes restored supplies as well as current cuts.";
+  if (item.relatedSource || item.action === item.detail) return "";
+  return isBriefingFiller(item.action) ? "" : item.action;
 }
 
 export function safeLink(link?: string) {
@@ -375,14 +372,14 @@ export function answer(
       ],
     };
   }
-  if (active)
+  if (active) {
+    const step = nextStep(active);
     return {
       title,
       place,
       text:
         (active.fireSummary || active.detail) +
-        " " +
-        nextStep(active) +
+        (step ? " " + step : "") +
         (place.country === "WW" || row?.worldwideStatus
           ? " Worldwide report. Local effects aren’t confirmed."
           : ""),
@@ -395,6 +392,7 @@ export function answer(
         ...(active.relatedSource ? [active.relatedSource] : []),
       ],
     };
+  }
   const sources =
     row?.sources.filter(
       (s) => ["company", "status"].includes(s.kind) && freshSource(s, now),
