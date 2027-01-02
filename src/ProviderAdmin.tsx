@@ -159,7 +159,7 @@ export function ProviderAdmin({
   coveragePanel,
 }: {
   onPublish: () => void;
-  coveragePanel: React.ReactNode;
+  coveragePanel: (token: string) => React.ReactNode;
 }) {
   const [showSupport, setShowSupport] = useState(false);
   const [showLog, setShowLog] = useState(false);
@@ -345,7 +345,7 @@ export function ProviderAdmin({
               Sign out
             </button>
           </div>
-          {data && coveragePanel}
+          {data && coveragePanel(token)}
           {data && (
             <div className="admin-feedback">
               <button

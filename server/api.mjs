@@ -1,3 +1,4 @@
+import { adminSources } from "./source-checks.mjs";
 import { usefulToday } from "./useful-today.mjs";
 import { suggestSource, reviewSources } from "./source-suggestions.mjs";
 import { localNotices } from "./local-notices.mjs";
@@ -35,6 +36,8 @@ export async function api(req, db, env = {}) {
       env.CLEAR_SKIES_ADMIN_TOKEN,
       path === "/api/admin/support",
     );
+  if (path === "/api/admin/sources/check" || path === "/api/admin/sources")
+    return adminSources(req, db, env);
   if (path === "/api/admin/operations")
     return operations(req, db, env.CLEAR_SKIES_ADMIN_TOKEN);
   if (path === "/api/feedback/status") return feedbackStatus(req, db);
@@ -47,10 +50,13 @@ export async function api(req, db, env = {}) {
   if (path.startsWith("/api/community-reports/"))
     return communityReports(req, db);
   if (path === "/api/forecast" && req.method === "GET") {
-    const [snapshot, approved] = await Promise.all([
+    const [stored, approved] = await Promise.all([
       readSnapshot(db),
       additions(db),
     ]);
+    // Until the first complete collection, keep the existing no-forecast
+    // response. Older clients append its approved rows to their offline copy.
+    const snapshot = stored?.at ? stored : null;
     return reply({
       ...snapshot,
       at: snapshot?.at ?? null,

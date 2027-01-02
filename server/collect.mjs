@@ -65,7 +65,7 @@ function emitStage(onStage, stage, counts = {}) {
     // Preserve normal collection even if a diagnostic sink fails.
   }
 }
-export async function poll(db, registry, now, read, limit, onStage, directory = places, scheduled = false) {
+export async function poll(db, registry, now, read, limit, onStage, directory = places, scheduled = false, { token = null, manual } = {}) {
   // Schedule from timestamps first. On the Worker, loading every historical
   // article body before choosing a batch can exhaust CPU before the first read.
   const saved = new Map(
@@ -80,9 +80,12 @@ export async function poll(db, registry, now, read, limit, onStage, directory = 
   );
   const host = (s) => new URL(s.url).hostname;
   const { selected: selection, counts: priorityCounts } =
-    selectPrioritySources(registry, saved, pauses, now, limit, directory);
+    manual
+      ? { selected: registry.filter(s => s.verified && manual.ids.has(s.id)), counts: {} }
+      : selectPrioritySources(registry, saved, pauses, now, limit, directory);
   let cursor = 0,
     exhausted = false,
+    superseded = false,
     attempted = 0,
     settled = 0,
     failed = 0,
@@ -115,9 +118,12 @@ export async function poll(db, registry, now, read, limit, onStage, directory = 
     }
   }
   async function worker() {
-    while (!exhausted && cursor < selection.length) {
+    while (!superseded && !exhausted && cursor < selection.length) {
       const source = selection[cursor++];
-      if (pauses.has(host(source))) { hostSkipped++; continue; }
+      if (manual) {
+        if (!await manual.reserve(source, pauses.get(host(source)), token)) continue;
+      } else if (pauses.has(host(source))) { hostSkipped++; continue; }
+      let category = null;
       let dueAt = now + source.interval * MIN,
         ok = 0,
         success = saved.get(source.id)?.success ?? null,
@@ -140,28 +146,35 @@ export async function poll(db, registry, now, read, limit, onStage, directory = 
         ok = 1;
       } catch (e) {
         if (
-          e instanceof RequestBudgetReached ||
-          /too many subrequests/i.test(e?.message)
+          !manual && (e instanceof RequestBudgetReached ||
+          /too many subrequests/i.test(e?.message))
         ) {
           exhausted = true;
           return; // Leave this source due, with its last known result intact.
         }
         failed++;
-        failureCounts[feedFailureCategory(e)]++;
+        category = feedFailureCategory(e);
+        failureCounts[category]++;
         const delay = failureDelayMs(source, saved.get(source.id));
         if (delay > source.interval * MIN) backoffScheduled++;
-        dueAt = Math.max(dueAt, now + delay, e?.retryAt || 0);
-        if (e?.retryAt && source.role === "fallback") {
-          pauses.set(host(source), e.retryAt);
+        dueAt = Math.max(dueAt, now + delay, e?.retryAt || 0, saved.get(source.id)?.due || 0);
+        const pause = source.role === "fallback" ? e?.retryAt : e?.publisherUntil;
+        if (pause) {
+          pauses.set(host(source), Math.max(pauses.get(host(source)) || 0, pause));
           await db.run(
-            "INSERT OR REPLACE INTO source_pauses VALUES(?,?)",
-            host(source),
-            e.retryAt,
+            `INSERT INTO source_pauses(id,until_ms)
+             SELECT ?,? WHERE ? IS NULL OR EXISTS (SELECT 1 FROM lease WHERE id=1 AND token=?)
+             ON CONFLICT(id) DO UPDATE SET until_ms=max(until_ms,excluded.until_ms)`,
+            host(source), pause, token, token,
           );
         }
       }
-      await db.run(
-        "INSERT OR REPLACE INTO feed_checks SELECT ?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM feed_checks WHERE id=? AND attempted>?)",
+      // Fence the source writes too. A late response from a superseded
+      // manual or scheduled run must not change the new holder's back-off.
+      const written = await db.run(
+        `INSERT OR REPLACE INTO feed_checks SELECT ?,?,?,?,?,?
+         WHERE NOT EXISTS (SELECT 1 FROM feed_checks WHERE id=? AND attempted>?)
+         AND (? IS NULL OR EXISTS (SELECT 1 FROM lease WHERE id=1 AND token=?))`,
         source.id,
         now,
         success,
@@ -170,12 +183,25 @@ export async function poll(db, registry, now, read, limit, onStage, directory = 
         data,
         source.id,
         now,
+        token,
+        token,
       );
+      if (!written.changes) {
+        if (token) superseded = true;
+        continue;
+      }
+      manual?.settled(source, category);
       saved.set(source.id, { success, ok, data, attempted: now, due: dueAt });
       settled++;
     }
   }
-  await Promise.all(Array.from({ length: 4 }, worker));
+  // Process provider checks in order so a new host pause applies immediately.
+  await Promise.all(Array.from({ length: manual ? 1 : 4 }, worker));
+  if (superseded) {
+    emitStage(onStage, "publish-superseded");
+    return null;
+  }
+  if (manual && !settled) return null;
   emitStage(onStage, "poll-finished", {
     selected: selection.length,
     attempted,
@@ -216,10 +242,11 @@ export async function collect(db, env, options = {}) {
   // A terminated Worker must release its slot before the five-minute retry.
   // Local collectors can poll a larger batch and retain their longer lease.
   const scheduled = Number.isFinite(options.scheduledTime);
+  const manual = options.manual;
   const lock = await db.run(
     "INSERT INTO lease VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token,expires=excluded.expires WHERE lease.expires < ?",
     token,
-    now + (scheduled ? 4 : 10) * MIN,
+    now + (scheduled || manual ? 4 : 10) * MIN,
     now,
   );
   if (!lock.changes) {
@@ -252,8 +279,10 @@ export async function collect(db, env, options = {}) {
       options.limit ?? 155,
       stage,
       directory,
-      scheduled,
+      scheduled || !!manual,
+      { token, manual },
     );
+    if (!checks) return null;
     stage("classify-start");
     const items = new Map();
     for (const c of checks.filter((c) => c.ok)) {
@@ -350,6 +379,17 @@ export async function collect(db, env, options = {}) {
       pendingNews,
       now,
     });
+    // The v3 collection clock drives Home, external monitors and slot recovery.
+    // A manual publication evaluates expiry at now and records new observations,
+    // but cannot make the whole batch younger. Before the first full batch,
+    // the snapshot trigger requires a non-null reference (empty means undated).
+    const observedAt = view.at;
+    if (manual) {
+      view.at =
+        prior?.version === 3 && prior.rows?.length && Number.isFinite(Date.parse(prior.at))
+          ? prior.at
+          : "";
+    }
     const priorById = new Map(
       (prior?.version === 3 ? prior.rows : []).map((r) => [r.id, r]),
     );
@@ -361,10 +401,10 @@ export async function collect(db, env, options = {}) {
             priorById.get(r.id)?.evidence !== r.evidence),
       )
       .map((r) => ({
-        id: r.id + "-" + view.at,
+        id: r.id + "-" + observedAt,
         org: r.id,
         country: r.country,
-        observed: view.at,
+        observed: observedAt,
         level: r.level,
         summary: r.summary,
         url: r.evidence,
@@ -379,7 +419,9 @@ export async function collect(db, env, options = {}) {
     // Publish both snapshots only while this run still owns the lease.
     stage("publish-start");
     const published = await db.run(
-      "INSERT OR REPLACE INTO snapshots SELECT id,? FROM (SELECT 'latest' AS id UNION ALL SELECT ?) WHERE EXISTS (SELECT 1 FROM lease WHERE token=?)",
+      `INSERT OR REPLACE INTO snapshots
+       SELECT id,? FROM (SELECT 'latest' AS id UNION ALL SELECT ?)
+       WHERE EXISTS (SELECT 1 FROM lease WHERE id=1 AND token=?)`,
       json,
       view.day,
       token,
