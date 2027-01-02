@@ -61,6 +61,19 @@ test("missing, incomplete, old and unknown TfL checks cannot claim all clear", (
   const data = lines();
   data[0].lineStatuses[0].validityPeriods = period(2, 7);
   assert.equal(forecastRow(data, now).level, -1);
-  data[0].lineStatuses = [{ statusSeverity: 0 }];
+  data[0].lineStatuses = [{ statusSeverity: -1 }];
   assert.throws(() => forecastRow(data, now));
+});
+
+test("TfL Special Service is a named line change, not a failed read", () => {
+  const data = lines();
+  data[0].lineStatuses = [{ statusSeverity: 0, statusSeverityDescription: "Special Service" }];
+  data[2].lineStatuses = [{ statusSeverity: 14, statusSeverityDescription: "Change of frequency" }];
+  const row = currentServiceRow(forecastRow(data, now), now);
+  assert.equal(row.level, 2);
+  assert.match(row.summary, /Central · Special Service/);
+  assert.match(row.summary, /DLR · Change of frequency/);
+  // An undescribed severity 0 is still a change, never an all-clear.
+  data[0].lineStatuses = [{ statusSeverity: 0 }];
+  assert.equal(currentServiceRow(forecastRow(data, now), now).level, 2);
 });
