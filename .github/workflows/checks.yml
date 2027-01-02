@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Manual run: tests, then deploys the chosen commit. Use it after applying
+  # a D1 migration by hand, or re-run an earlier run to roll back.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,3 +24,71 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
       - run: pnpm test
+
+  # Releases main to the existing clear-skies Worker once the checks pass.
+  # Never runs for pull requests, so forks cannot reach the secrets.
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: clear-skies-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require Cloudflare credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to deploy."
+            exit 1
+          fi
+      # Schema changes need a compatibility check and a manual
+      # `wrangler d1 migrations apply clear-skies --remote` first (see
+      # OPERATIONS.md). Then start this workflow by hand to release the code.
+      - name: Hold pushes that change D1 migrations
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "::error::Cannot compare with the previous main commit. Check for migrations, then run this workflow by hand."
+            exit 1
+          fi
+          changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- migrations)
+          if [ -n "$changed" ]; then
+            echo "::error::This push changes D1 migrations. Apply them, then run this workflow by hand."
+            echo "$changed"
+            exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Deploy the Worker, keeping its dashboard variables
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: pnpm dlx wrangler@4.177.0 deploy --keep-vars
+      - name: Confirm the public site serves this build
+        run: |
+          bundle=$(grep -o '/assets/index-[A-Za-z0-9_-]*\.js' dist/index.html | head -1)
+          test -n "$bundle"
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 20 https://clear-skies-b24.pages.dev/ | grep -qF "$bundle"; then
+              echo "Live site serves $bundle"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The public site does not serve $bundle yet."
+          exit 1
