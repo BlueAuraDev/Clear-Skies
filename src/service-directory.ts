@@ -64,6 +64,13 @@ export function searchKey(s: string) {
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, "");
 }
+// Compare each label independently so a match cannot bridge two aliases.
+// A blank filter means all providers. Punctuation by itself is not a name.
+export function matchesProvider(query: string, ...labels: string[]) {
+  if (!query.trim()) return true;
+  const term = searchKey(query);
+  return !!term && labels.some((label) => searchKey(label).includes(term));
+}
 export function serviceInfo(p: Place) {
   const company = companyById.get(p.id);
   const ai = company?.ai;

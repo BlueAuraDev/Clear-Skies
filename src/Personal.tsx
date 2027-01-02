@@ -1,3 +1,4 @@
+import { matchesProvider } from "./service-directory";
 import { useEffect, useRef, useState } from "react";
 import { appearsOnList } from "./password";
 import { checked, type Place, type Row } from "./types";
@@ -172,9 +173,7 @@ export function Personal({
   const term = search.trim().toLowerCase();
   const matches = term
     ? places.filter((p) =>
-        [p.name, ...p.news_aliases].some((name) =>
-          name.toLowerCase().includes(term),
-        ),
+        matchesProvider(term, p.name, ...p.news_aliases),
       )
     : places;
   const saved = matches.filter((p) => pins.includes(p.id));
