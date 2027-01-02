@@ -1,20 +1,17 @@
+import { Ask, Checked, Highlight, Horizon } from "./BriefingPanel";
+import { highlights, words } from "./briefing";
+import { regions } from "../shared/onboarding.mjs";
+import { companyMatchesCountries } from "./company-regions";
 import { useMemo, useState } from "react";
 import type { Place, Row } from "./types";
 import { Weather } from "./icons";
-import { cfsPreparation } from "./morning-briefing";
+import { morningBriefing } from "./morning-briefing";
+import { capeTownTrip, placeLabel, rankHome } from "./watchlist";
 import {
-  affectingLine,
-  capeTownTrip,
-  placeLabel,
-  rankHome,
-} from "./watchlist";
-import {
-  askFoodShop,
+  isTflLineStatus,
   cardSentence,
   clearCount,
-  latestCheck,
   minutesAgo,
-  weatherDescription,
   weatherName,
 } from "./place-copy";
 import { themes, type ThemeId } from "./theme";
@@ -22,18 +19,29 @@ import { themes, type ThemeId } from "./theme";
 // Only use levels already checked against each publisher's own expiry window.
 // A late collection can retain a still-relevant warning, never a live verdict.
 export function LastReport({ row }: { row: Row }) {
-  const report = row.level === 4 ? "Possible customer data exposure reported"
-    : row.level === 3 ? "Possible security issue reported"
-    : row.level === 2 ? "Service change reported"
-    : row.level === 1 ? "Unconfirmed problems reported"
-    : row.level === -3 ? "Local notice recorded"
-    : "Current status unknown";
+  const report =
+    row.level === 4
+      ? "Possible customer data exposure reported"
+      : row.level === 3
+        ? "Possible security issue reported"
+        : row.level === 2
+          ? "Service change reported"
+          : row.level === 1
+            ? "Unconfirmed problems reported"
+            : row.level === -3
+              ? "Local notice recorded"
+              : "Current status unknown";
   return (
     <>
       <p className="place-level">{report}</p>
       {row.level > 0 && <p>{row.source} · Check the latest notice</p>}
       {row.checkedAt && Number.isFinite(Date.parse(row.checkedAt)) && (
-        <p className="place-checked">Last check <time dateTime={row.checkedAt}>{new Date(row.checkedAt).toUTCString()}</time></p>
+        <p className="place-checked">
+          Last check{" "}
+          <time dateTime={row.checkedAt}>
+            {new Date(row.checkedAt).toUTCString()}
+          </time>
+        </p>
       )}
     </>
   );
@@ -41,7 +49,11 @@ export function LastReport({ row }: { row: Row }) {
 
 function SavedCard({ place, row }: { place: Place; row: Row }) {
   return (
-    <a className="place-card unconfirmed" href={"#place/" + place.id} data-place={place.id}>
+    <a
+      className="place-card unconfirmed"
+      href={"#place/" + place.id}
+      data-place={place.id}
+    >
       <Weather level={-1} size={42} />
       <span>
         <h2>{placeLabel(place)}</h2>
@@ -63,6 +75,7 @@ export function YourPlaces({
   theme,
   onTheme,
   onCountry,
+  onRegion,
   onTogglePin,
 }: {
   collectionCurrent: boolean;
@@ -75,6 +88,7 @@ export function YourPlaces({
   now: number;
   theme: ThemeId;
   onTheme: (id: ThemeId) => void;
+  onRegion: (code: string) => void;
   onCountry: (code: string) => void;
   onTogglePin: (id: string) => void;
 }) {
@@ -83,96 +97,126 @@ export function YourPlaces({
     [places, rows, pins, country, region],
   );
   const counts = clearCount(ranked.yours, rows);
-  // District schedules are regional notices, separate from service incidents
-  // and the user's saved-place count. Respect an explicitly hidden provider.
-  const cfs = country === "AU" ? places.find((p) => p.id === "AU:sa-cfs") : undefined;
-  const cfsRow = cfs && rows.get(cfs.id);
-  const fire = collectionCurrent && cfs && cfsRow
-    ? cfsPreparation(cfs, cfsRow, now, pins.includes(cfs.id), region)
-    : undefined;
-  const checked = latestCheck(ranked.yours, rows);
-  const [askOpen, setAskOpen] = useState(false);
+  const catalogue = places.filter(
+    (p) =>
+      p.country === country ||
+      (p.country === "WW" &&
+        (p.sector !== "companies" ||
+          companyMatchesCountries(p.id, [country]) ||
+          pins.includes(p.id))),
+  );
+  const brief = morningBriefing({
+    country,
+    selectedRegion: region,
+    region: catalogue,
+    saved: ranked.yours,
+    rows,
+    now,
+    collectedAt,
+    online: collectionCurrent,
+  });
+  const allItems = brief.sections.flatMap((s) =>
+    s.groups.flatMap((g) => g.items),
+  );
+  const fire = allItems.find((i) => i.fireDistricts);
+  const relevant = brief.relevantGroups.flatMap((g) => g.items);
+  if (
+    fire &&
+    (!region || pins.includes(fire.providerId)) &&
+    !relevant.includes(fire)
+  )
+    relevant.push(fire);
+  const updates = highlights(relevant);
+  const featuredTfl = updates
+    .slice(0, 3)
+    .some((i) => i.providerId === "GB:tfl");
+  const localMap = brief.references.find(
+    (i) =>
+      i.saved &&
+      i.providerId === "GB:ukpn" &&
+      (!region || ["LON", "EE", "SE"].includes(region)),
+  );
+  const incomplete = ranked.yours.filter(
+    (p) => (rows.get(p.id)?.level ?? -1) < 0,
+  ).length;
+  const showFireLink =
+    !fire &&
+    country === "AU" &&
+    (region === "SA" || pins.includes("AU:sa-cfs")) &&
+    catalogue.some((p) => p.id === "AU:sa-cfs");
   const [editing, setEditing] = useState(false);
   const [query, setQuery] = useState("");
-  const matches = places
+  const matches = catalogue
     .filter(
       (p) =>
         !p.local &&
-        (p.country === country || p.country === "WW") &&
-        (!query.trim() ||
-          (placeLabel(p) + " " + p.name)
-            .toLowerCase()
-            .includes(query.trim().toLowerCase())),
+        !pins.includes(p.id) &&
+        words(placeLabel(p) + " " + p.name).includes(words(query)),
     )
     .slice(0, 8);
 
-  return (
-    <section className="weather-home" aria-labelledby="home-title">
-      <div className="weather-hero">
-        <p className="weather-kicker">Clear Skies</p>
-        <h1 id="home-title" tabIndex={-1}>
-          Your places
-        </h1>
-        {!collectionCurrent ? (
-          <div className="forecast-delay">
-            <strong>Forecast out of date</strong>
-            <p>We can’t confirm current conditions. Open a place to check its official source.</p>
-            {Date.parse(collectedAt) <= now && (
-              <p>Last forecast <time dateTime={collectedAt}>{new Date(collectedAt).toUTCString()}</time></p>
-            )}
-          </div>
-        ) : <>
-          <p className="weather-summary">
-            {counts.total
-              ? counts.clear +
-                " of " +
-                counts.total +
-                " are clear. " +
-                (checked
-                  ? minutesAgo(new Date(checked).toISOString(), now).replace(
-                      "Checked",
-                      "Last checked",
-                    )
-                  : "Last checked time unknown") +
-                "."
-              : "Add the places you use. Your list stays on this device."}
+  function savedCard(p: Place) {
+    const row = rows.get(p.id);
+    if (!row) return null;
+    if (!collectionCurrent) return <SavedCard key={p.id} place={p} row={row} />;
+    const featured = p.id === "GB:tfl" && featuredTfl;
+    return (
+      <a
+        key={p.id}
+        className={
+          (featured ? "saved-row " : "place-card ") +
+          (row.level < 0 ? "unconfirmed" : "level-" + row.level)
+        }
+        href={"#place/" + p.id}
+        data-place={featured ? undefined : p.id}
+      >
+        <Weather level={row.level} size={42} />
+        <span>
+          <h2>{placeLabel(p)}</h2>
+          <p className="place-level">
+            {row.level === 0
+              ? "No incident reported"
+              : row.level === 1
+                ? "Unconfirmed report"
+                : row.level === 2
+                  ? "Service change"
+                  : row.level === 3
+                    ? "Security notice"
+                    : row.level === 4
+                      ? "Possible data exposure"
+                      : row.level === -3
+                        ? "Local notices"
+                        : "Status unconfirmed"}
           </p>
-          <p className="weather-affect">
-            Is anything affecting you right now? {affectingLine(ranked.yours, rows)}
-          </p>
-        </>}
-        {fire?.fireDistricts ? (
-          <section className="district-schedule" aria-label="South Australia fire danger">
-            <strong>South Australia · CFS fire danger</strong>
-            <p>{fire.fireSummary}</p>
-            <p>South Australian local date, until midnight. Ratings describe potential fire danger. Check your district for local restrictions and live warnings.</p>
-            <details>
-              <summary>Check the {fire.fireDistricts.length} listed districts</summary>
-              <ul>{fire.fireDistricts.map((line) => <li key={line}>{line}</li>)}</ul>
-              <p>Checked <time dateTime={fire.checkedAt}>{new Date(fire.checkedAt).toUTCString()}</time></p>
-              {fire.fireAttribution && <small>{fire.fireAttribution}</small>}
-            </details>
-            <a href={fire.sourceUrl} target="_blank" rel="noopener noreferrer">Check current CFS ratings and bans</a>
-          </section>
-        ) : cfs && (region === "SA" || pins.includes(cfs.id)) && (
-          <p><a href="#place/AU:sa-cfs">Check South Australian fire danger and restrictions with CFS</a></p>
-        )}
-        {country === "ZA" && <p className="trip-note">{capeTownTrip.label}</p>}
-        {collectionCurrent && <>
-          <button
-            type="button"
-            className="ask-line"
-            aria-expanded={askOpen}
-            onClick={() => setAskOpen((v) => !v)}
-          >
-            Ask: can I do my food shop online today?
-          </button>
-          {askOpen && (
-            <p className="ask-answer" role="status">
-              {askFoodShop(ranked.yours, rows)} We'll tell you when that changes.
-            </p>
+          {!featured && isTflLineStatus(row) && row.level === 2 && (
+            <p className="place-sentence">{cardSentence(p, row)}</p>
           )}
-        </>}
+          <p className="place-checked">{minutesAgo(row.checkedAt, now)}</p>
+        </span>
+      </a>
+    );
+  }
+  return (
+    <section className="weather-home daily" aria-labelledby="home-title">
+      <div className="brief-banner">
+        <Horizon />
+        <p>
+          {new Date(now).toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          })}
+        </p>
+        <h1 id="home-title" tabIndex={-1}>
+          Your daily brief
+        </h1>
+        {collectionCurrent && (
+          <span>
+            Updated <Checked at={collectedAt} />
+          </span>
+        )}
+      </div>
+      <div className="brief-location">
         <div className="country-pills" role="group" aria-label="Country">
           {[
             ["GB", "United Kingdom"],
@@ -182,108 +226,218 @@ export function YourPlaces({
             <button
               key={code}
               type="button"
+              aria-label={name}
               aria-pressed={country === code}
               onClick={() => onCountry(code)}
             >
-              {name}
+              <span>{name}</span>
+              <abbr>{code === "GB" ? "UK" : code}</abbr>
             </button>
           ))}
         </div>
-        <div className="theme-pills" role="group" aria-label="Look">
-          {themes.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={theme === item.id}
-              onClick={() => onTheme(item.id)}
-            >
-              {item.name}
-            </button>
-          ))}
-        </div>
-        <div className="home-actions">
-          <button type="button" onClick={() => setEditing((v) => !v)}>
-            {editing ? "Done editing" : "Edit your places"}
-          </button>
-          <a href="#personal">Am I affected?</a>
-          <a href="#places">Add a place</a>
-        </div>
-      </div>
 
-      {editing && (
-        <div className="watch-edit home-fold">
-          <label>
-            Find a place to add
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search a bank, shop or service"
-            />
-          </label>
-          <ul>
-            {ranked.yours.map((p) => (
-              <li key={p.id}>
-                <span>{placeLabel(p)}</span>
-                <button type="button" onClick={() => onTogglePin(p.id)}>
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
-          {query.trim() && (
-            <ul>
-              {matches
-                .filter((p) => !pins.includes(p.id))
-                .map((p) => (
+        <select
+          aria-label="Region"
+          value={region}
+          onChange={(e) => onRegion(e.target.value)}
+        >
+          <option value="">National view</option>
+          {Object.entries(regions[country] || {}).map(([code, name]) => (
+            <option key={code} value={code}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="brief-layout">
+        <div className="brief-main">
+          {!collectionCurrent ? (
+            <div className="forecast-delay">
+              <strong>Forecast out of date</strong>
+              <p>
+                We can’t confirm current conditions. Open a place to check its
+                official source.
+              </p>
+              {Date.parse(collectedAt) <= now && (
+                <p>
+                  Last forecast{" "}
+                  <time dateTime={collectedAt}>
+                    {new Date(collectedAt).toUTCString()}
+                  </time>
+                </p>
+              )}
+            </div>
+          ) : (
+            <>
+              <section
+                aria-labelledby="briefing-heading"
+                className="brief-headlines"
+              >
+                <h2 tabIndex={-1} id="briefing-heading">
+                  Is anything affecting you right now?
+                </h2>
+                <p className="weather-affect">
+                  {!counts.total
+                    ? "Add your services to personalise this briefing."
+                    : incomplete
+                      ? "We can’t confirm " +
+                        incomplete +
+                        " of " +
+                        counts.total +
+                        " service checks."
+                      : counts.clear === counts.total
+                        ? "No incidents reported by the checked services on your list."
+                        : "See your saved services for the full list of checks."}
+                </p>
+                {updates.slice(0, 3).map((i) => (
+                  <Highlight
+                    key={i.providerId + i.sourceUrl + i.detail}
+                    item={i}
+                  />
+                ))}
+                {updates.length > 3 && (
+                  <details>
+                    <summary>
+                      {updates.length - 3} more updates ·{" "}
+                      {updates.slice(3).filter((i) => i.group === "act").length}{" "}
+                      urgent
+                    </summary>
+                    {updates.slice(3).map((i) => (
+                      <Highlight
+                        key={i.providerId + i.sourceUrl + i.detail}
+                        item={i}
+                      />
+                    ))}
+                  </details>
+                )}
+                {!updates.length && localMap && (
+                  <p className="brief-local">
+                    <strong>Checking a power cut?</strong> UK Power Networks
+                    lists current and restored supplies.{" "}
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={localMap.sourceUrl}
+                    >
+                      Look up your postcode on the map ↗
+                    </a>
+                    <span className="brief-source">
+                      Checked <Checked at={localMap.checkedAt} />
+                    </span>
+                  </p>
+                )}
+                {showFireLink && (
+                  <p>
+                    <a href="#place/AU:sa-cfs">
+                      Check South Australian fire danger and restrictions with
+                      CFS
+                    </a>
+                  </p>
+                )}
+              </section>
+              <Ask
+                country={country}
+                current={collectionCurrent}
+                at={collectedAt}
+                saved={ranked.yours}
+                places={catalogue}
+                rows={rows}
+                items={allItems.filter(
+                  (i) => !i.emergencyAlertArea || i.group === "act",
+                )}
+                region={region}
+                now={now}
+              />
+            </>
+          )}
+          <div className="brief-links">
+            <a href="#personal">Am I affected?</a>
+            <a href="#useful">Useful today</a>
+            <a href="#emergency">Emergency contacts</a>
+          </div>
+        </div>
+        <section className="brief-saved" aria-label="Saved services">
+          <div className="brief-row">
+            <h2>Your places</h2>
+            <button
+              type="button"
+              aria-expanded={editing}
+              onClick={() => setEditing((v) => !v)}
+            >
+              {editing ? "Done editing" : "Edit your places"}
+            </button>
+          </div>
+          {country === "ZA" && (
+            <p className="trip-note">{capeTownTrip.label}</p>
+          )}
+          {editing && (
+            <div className="watch-edit home-fold">
+              <label>
+                Find a place to add
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search a bank, shop or service"
+                />
+              </label>
+              <ul>
+                {ranked.yours.map((p) => (
                   <li key={p.id}>
                     <span>{placeLabel(p)}</span>
                     <button type="button" onClick={() => onTogglePin(p.id)}>
-                      Add
+                      Remove
                     </button>
                   </li>
                 ))}
-            </ul>
+              </ul>
+              {query.trim() && (
+                <ul>
+                  {matches
+                    .filter((p) => !pins.includes(p.id))
+                    .map((p) => (
+                      <li key={p.id}>
+                        <span>{placeLabel(p)}</span>
+                        <button type="button" onClick={() => onTogglePin(p.id)}>
+                          Add
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              )}
+            </div>
           )}
-        </div>
-      )}
 
-      <div className="place-list">
-        {ranked.yours.map((p) => {
-          const row = rows.get(p.id);
-          if (!row) return null;
-          if (!collectionCurrent) return <SavedCard key={p.id} place={p} row={row} />;
-          return (
-            <a
-              key={p.id}
-              className={"place-card " + (row.level < 0 ? "unconfirmed" : "level-" + row.level)}
-              href={"#place/" + p.id}
-              data-place={p.id}
-            >
-              <Weather level={row.level} size={42} />
-              <span>
-                <h2>{placeLabel(p)}</h2>
-                <p className="place-level">
-                  {weatherName(row.level)} · {weatherDescription(row.level, row)}
-                </p>
-                <p className="place-sentence">{cardSentence(p, row)}</p>
-                <p className="place-checked">{minutesAgo(row.checkedAt, now)}</p>
-              </span>
-            </a>
-          );
-        })}
+          <div className="place-list">
+            {ranked.yours.slice(0, 4).map(savedCard)}
+            {ranked.yours.length > 4 && (
+              <details>
+                <summary>
+                  Show the other {ranked.yours.length - 4} saved services
+                </summary>
+                {ranked.yours.slice(4).map(savedCard)}
+              </details>
+            )}
+          </div>
+
+          <a className="brief-add" href="#places">
+            + Add a place
+          </a>
+        </section>
       </div>
-
       {ranked.nationwide.length > 0 && (
         <details className="home-fold">
           <summary>
-            {collectionCurrent ? "Nationwide reports that may affect lots of people" : "Earlier nationwide reports"} (
-            {ranked.nationwide.length})
+            {collectionCurrent
+              ? "Nationwide reports that may affect lots of people"
+              : "Earlier nationwide reports"}{" "}
+            ({ranked.nationwide.length})
           </summary>
           <div className="place-list">
             {ranked.nationwide.map((p) => {
               const row = rows.get(p.id)!;
-              if (!collectionCurrent) return <SavedCard key={p.id} place={p} row={row} />;
+              if (!collectionCurrent)
+                return <SavedCard key={p.id} place={p} row={row} />;
               return (
                 <a
                   key={p.id}
@@ -295,7 +449,7 @@ export function YourPlaces({
                   <span>
                     <h2>{placeLabel(p)}</h2>
                     <p className="place-level">{weatherName(row.level)}</p>
-                    <p className="place-sentence">{cardSentence(p, row)}</p>
+
                     <p className="place-checked">
                       {minutesAgo(row.checkedAt, now)}
                     </p>
@@ -310,7 +464,8 @@ export function YourPlaces({
       {ranked.hidden.length > 0 && (
         <details className="home-fold">
           <summary>
-            Other reports, including places far from you ({ranked.hidden.length})
+            Other reports, including places far from you ({ranked.hidden.length}
+            )
           </summary>
           <p>
             These are not on your list. Regional items, such as a northern rail
@@ -319,18 +474,18 @@ export function YourPlaces({
           <div className="place-list">
             {ranked.hidden.slice(0, 8).map((p) => {
               const row = rows.get(p.id)!;
-              if (!collectionCurrent) return <SavedCard key={p.id} place={p} row={row} />;
+              if (!collectionCurrent)
+                return <SavedCard key={p.id} place={p} row={row} />;
               return (
                 <a
                   key={p.id}
-                  className={"place-card level-" + Math.max(0, row.level)}
+                  className={"place-card level-" + row.level}
                   href={"#place/" + p.id}
                   data-place={p.id}
                 >
                   <Weather level={row.level} size={36} />
                   <span>
                     <h2>{placeLabel(p)}</h2>
-                    <p className="place-sentence">{cardSentence(p, row)}</p>
                   </span>
                 </a>
               );
@@ -338,6 +493,18 @@ export function YourPlaces({
           </div>
         </details>
       )}
+      <div className="theme-pills" role="group" aria-label="Look">
+        {themes.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={theme === item.id}
+            onClick={() => onTheme(item.id)}
+          >
+            {item.name}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }
