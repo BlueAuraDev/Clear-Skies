@@ -36,7 +36,7 @@ export function LastReport({ row }: { row: Row }) {
   return (
     <>
       <p className="place-level">{report}</p>
-      {row.level > 0 && <p>{row.source} · Check the latest notice</p>}
+      {row.level > 0 && <p>{row.source}</p>}
       {row.checkedAt && Number.isFinite(Date.parse(row.checkedAt)) && (
         <p className="place-checked">
           Last check{" "}
@@ -295,8 +295,7 @@ export function YourPlaces({
             <div className="forecast-delay">
               <strong>Forecast out of date</strong>
               <p>
-                We can’t confirm current conditions. Open a place to check its
-                official source.
+                We can’t confirm current conditions.
               </p>
               {Date.parse(collectedAt) <= now && (
                 <p>

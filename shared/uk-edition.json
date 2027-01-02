@@ -1,15 +1,18 @@
 {
   "day": "2027-01-02",
-  "checkedAt": "2027-01-02T14:17:10Z",
-  "comparison": { "forDay": "2027-01-02", "headlines": [], "facts": [] },
+  "checkedAt": "2027-01-02T14:32:16Z",
+  "comparison": {
+    "forDay": "2027-01-02",
+    "headlines": [],
+    "facts": []
+  },
   "stories": [
     {
       "topic": "money",
       "publisher": "Ofgem",
       "scope": "Great Britain",
-      "headline": "Check your January energy rates",
-      "fact": "Great Britain’s cap rose 26% for January–March. £2,166 is a typical annual figure for dual fuel by Direct Debit. Your bill depends on usage and tariff.",
-      "action": "Compare your unit rates.",
+      "headline": "Energy cap up 26% for January–March",
+      "fact": "£2,166 is the annualised cost for typical GB dual-fuel use on a standard variable tariff paid by Direct Debit. Bills vary with usage. Fixed rates stay the same until the deal ends.",
       "date": "Published 25 Nov 2026",
       "url": "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
       "expiresAt": "2027-01-03T00:00:00Z",
@@ -31,10 +34,9 @@
     {
       "topic": "weather",
       "publisher": "Met Office",
-      "scope": "Parts of Scotland, northern England and the Midlands",
-      "headline": "Snow and ice from 18:00 GMT",
-      "fact": "A yellow warning runs to noon on 3 January. Snow is more likely on higher routes.",
-      "action": "Check your route against the warning map before travelling.",
+      "scope": "Parts of Scotland, North East and North West England, Yorkshire and the Humber, and the East and West Midlands",
+      "headline": "Snow and ice could delay road and rail travel",
+      "fact": "The yellow warning runs from 18:00 GMT on 2 January to noon on 3 January. Snow is most likely above 200 metres. Ice may make driving difficult as temperatures fall.",
       "date": "Issued 2 Jan 2027 at 10:29 GMT",
       "url": "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings?areaName=uk",
       "expiresAt": "2027-01-02T15:00:00Z",
@@ -51,23 +53,27 @@
       "topic": "transport",
       "publisher": "National Rail",
       "scope": "London · Elizabeth line",
-      "headline": "Allow for a gap on the Elizabeth line",
-      "fact": "No trains between Stratford and Romford on 2–3 January during planned works.",
-      "action": "If you cross that section, arrange a separate connection.",
+      "headline": "No trains between Stratford and Romford",
+      "fact": "Planned works split the Elizabeth line on 2–3 January. Trains still run between Romford and Shenfield.",
       "date": "Works 27 Dec 2026 – 3 Jan 2027",
       "url": "https://www.nationalrail.co.uk/engineering-works/london-liverpool-street-and-shenfield-20261227/",
       "expiresAt": "2027-01-02T19:00:00Z",
       "regions": [
         "LON"
-      ]
+      ],
+      "action": "For the closed section, replacement bus C runs between Stratford City Bus Station and Romford via Ilford.",
+      "actionSource": {
+        "publisher": "TfL",
+        "url": "https://tfl.gov.uk/overground/stop/910GROMFORD/romford-rail-station/",
+        "date": "Replacement service 27 Dec 2026 – 3 Jan 2027"
+      }
     },
     {
       "topic": "world",
       "publisher": "ITV News",
       "scope": "International · UK response",
-      "headline": "What could change at UK petrol pumps?",
-      "fact": "ITV reports fresh strikes on Iran by the US and Israel. The UK raised concerns about living costs.",
-      "action": "Watch local fuel prices. A UK price rise is unconfirmed.",
+      "headline": "UK fuel price impact remains uncertain",
+      "fact": "ITV reports renewed US and Israeli strikes on Iran. The UK raised living-cost concerns. The report doesn’t establish a rise at UK pumps.",
       "date": "Reported 2 Jan 2027 at 02:18 GMT",
       "url": "https://www.itv.com/news/2027-01-01/us-launched-fresh-strikes-on-iran-after-burnham-pressed-for-all-alternatives",
       "expiresAt": "2027-01-02T18:00:00Z"
@@ -76,9 +82,8 @@
       "topic": "government",
       "publisher": "GOV.UK",
       "scope": "England",
-      "headline": "Who may get £100 in England?",
-      "fact": "Your main home must be in council tax bands A–D on 4 January. Councils set payment dates.",
-      "action": "Check your council tax band and local payment dates.",
+      "headline": "£100 energy payment in England.",
+      "fact": "Eligibility is based on your main home being in council tax bands A–D on 4 January. Councils set payment dates. Council tax Direct Debit payers usually receive it automatically.",
       "date": "Published 24 Nov 2026",
       "url": "https://www.gov.uk/government/publications/household-energy-payment-2027-factsheet-for-households/household-energy-payment-2027-factsheet-for-households",
       "expiresAt": "2027-01-03T00:00:00Z",
@@ -99,16 +104,16 @@
       "topic": "scams",
       "publisher": "Bassetlaw District Council",
       "scope": "Bassetlaw · England",
-      "headline": "Bassetlaw’s 3 December scam warning",
-      "fact": "The council reported fake emails offering a council tax credit for the energy payment.",
-      "action": "Verify unexpected requests through the council’s own website.",
+      "headline": "Fake council tax credit emails in Bassetlaw",
+      "fact": "On 3 December the council warned that emails were asking residents to complete a form to claim an energy payment credit.",
       "date": "Updated 3 Dec 2026",
       "url": "https://www.bassetlaw.gov.uk/media-centre/news/latest-news/please-be-aware-of-scams-linked-to-the-new-household-energy-payment/",
       "expiresAt": "2027-01-03T00:00:00Z",
       "regions": [
         "EM"
       ],
-      "context": true
+      "context": true,
+      "action": "Do not enter bank details through a link in an unsolicited email."
     },
     {
       "topic": "positive",
@@ -116,7 +121,6 @@
       "scope": "United Kingdom",
       "headline": "Community volunteers recognised in the New Year Honours",
       "fact": "Local campaigners and fundraisers are among the 1,171 people recognised across the UK.",
-      "action": "",
       "date": "Published 30 Dec 2026",
       "url": "https://www.gov.uk/government/news/uk-celebrates-change-makers-and-campaigners-from-across-the-uk-in-hm-the-kings-new-year-honours-list",
       "expiresAt": "2027-01-03T00:00:00Z",

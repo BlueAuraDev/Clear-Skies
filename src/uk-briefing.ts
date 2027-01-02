@@ -33,7 +33,8 @@ export type Story = {
   scope: string;
   headline: string;
   fact: string;
-  action: string;
+  action?: string;
+  actionSource?: { publisher: string; url: string; date: string };
   url: string;
   date: string;
   checkedAt: string;
@@ -51,15 +52,12 @@ type Input = {
   notices?: UKNotice[];
   personalLinks?: string[];
 };
-const nextSteps: Record<UKNotice["topic"], string> = {
-  money:
-    "Check the effective date and eligibility before changing your budget.",
-  government: "Check the area covered and any deadline for your household.",
-  scams:
-    "Use the organisation’s own website to verify requests for money or personal details.",
-  transport:
-    "Compare the dates and routes in the announcement with your travel plans.",
-};
+const noticeTopics: UKNotice["topic"][] = [
+  "money",
+  "government",
+  "scams",
+  "transport",
+];
 function safe(url: string, host?: string) {
   try {
     const u = new URL(url);
@@ -104,7 +102,15 @@ export function ukBriefing(ctx: Input, review: Edition = edition): Story[] {
         !(expires > now) ||
         (region && entry.regions && !entry.regions.includes(region)) ||
         !publisher ||
-        !safe(entry.url, publisher.host)
+        !safe(entry.url, publisher.host) ||
+        (entry.actionSource &&
+          (!entry.action ||
+            !safe(
+              entry.actionSource.url,
+              publishers[
+                entry.actionSource.publisher as keyof typeof publishers
+              ]?.host,
+            )))
       )
         continue;
       items.push({
@@ -150,7 +156,7 @@ export function ukBriefing(ctx: Input, review: Edition = edition): Story[] {
       !s ||
       !safe(s.url, "www.gov.uk") ||
       !recent(s, 90) ||
-      !Object.hasOwn(nextSteps, n.topic) ||
+      !noticeTopics.includes(n.topic) ||
       !safe(n.url, "www.gov.uk") ||
       !n.url.startsWith("https://www.gov.uk/government/news/") ||
       day(Date.parse(n.updated)) !== today ||
@@ -162,7 +168,6 @@ export function ukBriefing(ctx: Input, review: Edition = edition): Story[] {
       scope: "GOV.UK announcement",
       headline: n.headline,
       fact: "",
-      action: nextSteps[n.topic],
       publisher: n.department,
       url: n.url,
       origin: "Official",
@@ -200,9 +205,7 @@ export function ukBriefing(ctx: Input, review: Edition = edition): Story[] {
       scope: "England",
       severe: counts[0] > 0,
       headline: summary,
-      fact: "These counts cover named flood areas across England.",
-      action:
-        "Look up your postcode on the flood map for the warnings that apply near you.",
+      fact: "The totals cover flood areas across England. They do not identify whether your address is affected.",
       publisher: "Environment Agency",
       url: "https://check-for-flooding.service.gov.uk/alerts-and-warnings",
       origin: "Official",
@@ -279,8 +282,6 @@ export function ukBriefing(ctx: Input, review: Edition = edition): Story[] {
         .slice(0, 2)
         .join(". "),
       fact: "Selected changes only. Bus routes and individual journeys are outside this check.",
-      action:
-        "Compare your stops with the affected sections before travelling.",
       publisher: "TfL",
       url: lines.url,
       date: "Line status",

@@ -1,6 +1,6 @@
 # UK daily briefing
 
-On UK Home, **What matters today** leads with up to five practical cards. Urgent personal alerts take precedence. The shortcut opens personal updates or saved places. The coverage count stays beside the saved indicators. Actions are visible immediately. Open each source row for its publisher, evidence type, dates and check time.
+On UK Home, **What matters today** leads with up to five practical cards. Urgent personal alerts take precedence. The shortcut opens personal updates or saved places. The coverage count stays beside the saved indicators. Specific alternatives or safety instructions appear alongside the finding when supported. Open each source row for its publisher, evidence type, dates and check time.
 
 National view includes scoped examples. A selected region filters reviewed items by explicit region codes. A London selection gives relevant rail work priority. A council notice stays dated and local. No item establishes an individual journey, residency or eligibility.
 
@@ -10,7 +10,7 @@ The Worker reuses successful reads from the existing collector. It adds optional
 
 | Source | Eligible material | Maximum age of the read |
 | --- | --- | --- |
-| GOV.UK | Up to eight same-day news updates on selected household topics from 11 registered department Atom feeds. The date indicates an update. Titles link to the department and topic rules supply the next step. | 90 minutes |
+| GOV.UK | Up to eight same-day news updates on selected household topics from 11 registered department Atom feeds. The date indicates an update. Titles link to the department. A topic alone never supplies advice. | 90 minutes |
 | Environment Agency | Unique active English flood areas by severity, excluding withdrawn notices. Ambiguous counts are withheld. | 20 minutes |
 | Food Standards Agency | Alerts updated today with distribution, original publication date, update and action. | 60 minutes |
 | TfL | Selected current line changes with complete evidence for monitored London rail and tram modes. No bus or individual journey inference. | 30 minutes |
@@ -22,6 +22,14 @@ The [GOV.UK terms](https://www.gov.uk/help/terms-conditions), [Environment Agenc
 ## Renew the editorial edition
 
 A new full briefing still needs an editor to verify the facts. There is no scheduled writer. Without a fresh edition, only eligible automatic updates remain. Never roll yesterday’s date forward.
+
+### Write the finding first
+
+Give the event, affected area or group, dates and practical consequence in the visible headline, scope and fact. State uncertainty where it matters. Do not send people elsewhere for the answer. For example, specify the closed section and dates of an engineering closure. Give the replacement service only when a dated source names it.
+
+Leave `action` out unless it adds a distinct, supported decision, alternative or protective step. Include applicable conditions. Keep genuine safety instructions. Do not pad a story with advice to consult a map, allow extra time or contact a provider. The validator catches common filler and repeated text. The editor must still assess usefulness and evidence.
+
+If TfL confirms an alternative for a London National Rail item, add an `actionSource` object with `publisher` set to `TfL`, the direct `url` and a dated `date` label. Verify both sources together and expire the item at the earlier cutoff. This is a manually reviewed link and adds no automatic bus coverage.
 
 ### Checklist
 

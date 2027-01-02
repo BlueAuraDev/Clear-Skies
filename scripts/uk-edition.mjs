@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { z } from "zod";
+import { isBriefingFiller } from "../shared/briefing-copy.mjs";
 import { regions } from "../shared/onboarding.mjs";
 import publishers from "../shared/uk-publishers.json" with { type: "json" };
 
@@ -38,10 +39,17 @@ const story = z.strictObject({
     "food",
   ]),
   publisher: z.enum(Object.keys(publishers)),
-  scope: copy(85),
+  scope: copy(155),
   headline: copy(95),
   fact: copy(225),
-  action: z.union([copy(145), z.literal("")]),
+  action: z.union([copy(145), z.literal("")]).optional(),
+  actionSource: z
+    .strictObject({
+      publisher: z.literal("TfL"),
+      url: z.url().max(400),
+      date: copy(75),
+    })
+    .optional(),
   url: z.url().max(400),
   date: copy(75),
   expiresAt: stamp,
@@ -100,7 +108,6 @@ export function prepare(now = Date.now(), previous) {
         scope: "",
         headline: "",
         fact: "",
-        action: "",
         url: "",
         date: "",
         expiresAt: "",
@@ -160,23 +167,6 @@ export function validateEdition(
       expiry > checked && day(expiry - 1) === e.day && (!renew || expiry > now),
       "Expiry must be after review and no later than UK midnight. Remove expired items before renewal.",
     );
-    const url = new URL(s.url);
-    const permittedQuery =
-      !url.search ||
-      s.url ===
-        "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings?areaName=uk";
-    check(
-      url.protocol === "https:" &&
-        !url.username &&
-        !url.password &&
-        url.host === publishers[s.publisher].host &&
-        url.pathname !== "/" &&
-        !url.hash &&
-        permittedQuery,
-      "Use the publisher’s direct HTTPS link without credentials or tracking",
-    );
-    check(!urls.has(url.origin + url.pathname), "Duplicate source link");
-    urls.add(url.origin + url.pathname);
     const title = fingerprint(s.headline);
     check(
       key(s.headline) && !titles.has(title),
@@ -187,7 +177,17 @@ export function validateEdition(
       "Recheck the story and write a current summary",
     );
     titles.add(title);
-    check(s.topic === "positive" || s.action, "Include a useful action");
+    check(
+      ![s.headline, s.fact, s.action].some(isBriefingFiller),
+      "Give the specific finding instead of a generic instruction",
+    );
+    if (s.action)
+      check(
+        ![s.headline, s.fact].some(
+          (t) => fingerprint(t) === fingerprint(s.action),
+        ),
+        "Omit advice that repeats the finding",
+      );
     check(
       !s.context || ["positive", "scams"].includes(s.topic),
       "Keep actionable stories in the main briefing",
@@ -207,22 +207,50 @@ export function validateEdition(
         (s.context && s.regions?.length === 1 && s.regions[0] === "EM"),
       "Keep council evidence local",
     );
-    const when = s.date.match(/\b(\d{1,2}) ([A-Z][a-z]{2}) (20\d{2})\b/);
-    check(when, "Include the original date, e.g. 2 Jan 2027");
-    const month =
-      "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"
-        .split(" ")
-        .indexOf(when[2]) + 1;
-    const original =
-      when[3] +
-      "-" +
-      String(month).padStart(2, "0") +
-      "-" +
-      when[1].padStart(2, "0");
-    check(
-      z.iso.date().safeParse(original).success && original <= e.day,
-      "Check the original date",
-    );
+    if (s.actionSource)
+      check(
+        s.action &&
+          s.topic === "transport" &&
+          s.publisher === "National Rail" &&
+          s.regions?.length === 1 &&
+          s.regions[0] === "LON",
+        "The extra TfL source requires a specific London rail alternative",
+      );
+    for (const ref of s.actionSource ? [s, s.actionSource] : [s]) {
+      const url = new URL(ref.url);
+      const permittedQuery =
+        !url.search ||
+        ref.url ===
+          "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings?areaName=uk";
+      check(
+        url.protocol === "https:" &&
+          !url.username &&
+          !url.password &&
+          url.host === publishers[ref.publisher].host &&
+          url.pathname !== "/" &&
+          !url.hash &&
+          permittedQuery,
+        "Use the publisher’s direct HTTPS link without credentials or tracking",
+      );
+      check(!urls.has(url.origin + url.pathname), "Duplicate source link");
+      urls.add(url.origin + url.pathname);
+      const when = ref.date.match(/\b(\d{1,2}) ([A-Z][a-z]{2}) (20\d{2})\b/);
+      check(when, "Include the original date, e.g. 2 Jan 2027");
+      const month =
+        "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"
+          .split(" ")
+          .indexOf(when[2]) + 1;
+      const original =
+        when[3] +
+        "-" +
+        String(month).padStart(2, "0") +
+        "-" +
+        when[1].padStart(2, "0");
+      check(
+        z.iso.date().safeParse(original).success && original <= e.day,
+        "Check the original date",
+      );
+    }
     if (s.pair) {
       check(
         (s.topic === "money" && s.publisher === "Ofgem") ||

@@ -1,3 +1,8 @@
+import { createServer } from "vite";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { parseHTML } from "linkedom";
+import { nextStep } from "../src/briefing.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { prepare, validateEdition } from "../scripts/uk-edition.mjs";
@@ -13,26 +18,25 @@ const sample = {
     {
       publisher: "Ofgem",
       topic: "money",
-      headline: "Compare current tariff rates",
+      headline: "Variable tariff rates are changing",
       fact: "A change to unit rates applies to specific tariffs.",
       scope: "Great Britain",
       regions: ["LON", "SCT"],
       pair: "energy",
       url: "https://www.ofgem.gov.uk/example",
-      action: "Compare your tariff.",
       date: "Published 7 May 2027",
       expiresAt: "2027-05-07T14:00:00Z",
     },
     {
       publisher: "GOV.UK",
       topic: "government",
-      headline: "Check eligibility for support",
+      headline: "Support depends on residency",
       scope: "England",
       regions: ["LON"],
       pair: "energy",
       url: "https://www.gov.uk/example",
       fact: "The example has a residency condition.",
-      action: "Check local dates.",
+      action: "Apply before 1 June if your letter requests it.",
       date: "Updated 6 May 2027",
       expiresAt: "2027-05-07T23:00:00Z",
     },
@@ -91,7 +95,6 @@ test("UK renewal rejects stale reviews, future dates, invalid dates, excessive l
     { date: "Published 8 May 2027" },
     { regions: ["QLD"] },
     { regions: ["LON", "LON"] },
-    { action: "" },
     { context: true },
     { type: "critical" },
     { fact: "<img>" },
@@ -108,7 +111,7 @@ test("UK renewal refuses copied headlines and recycled claims even when punctuat
     () =>
       verify(
         change({
-          headline: "Compare CURRENT tariff rates!",
+          headline: "Variable TARIFF rates are changing!",
           fact: "New text.",
         }),
         old,
@@ -155,7 +158,13 @@ test("UK renewal enforces approved links and territory, prevents duplicate sourc
     assert.throws(() => verify(change(patch)));
   assert.throws(
     () =>
-      verify({ ...sample, stories: [...sample.stories, sample.stories[0]] }),
+      verify({
+        ...sample,
+        stories: [
+          ...sample.stories,
+          { ...sample.stories[0], headline: "Same source again" },
+        ],
+      }),
     /Duplicate source/,
   );
 });
@@ -171,7 +180,7 @@ test("A household card drops each individual claim and action on independent exp
   const later = cards("LON", Date.parse(sample.stories[0].expiresAt));
   assert.deepEqual(
     later.cards.flat().map((s) => s.action),
-    ["Check local dates."],
+    ["Apply before 1 June if your letter requests it."],
   );
   assert.equal(
     cards("LON", Date.parse(sample.stories[1].expiresAt)).cards.length,
@@ -220,4 +229,120 @@ test("Stored comparison rejects recycled copy in a shallow checkout without read
     /new comparison/,
   );
   assert.equal(prepare(time, draft).comparison, draft.comparison);
+});
+
+test("UK renewal lets a fact stand alone and refuses generic or repeated instructions", () => {
+  assert.equal(verify(change({})).stories[0].action, undefined);
+  assert.doesNotThrow(() => verify(change({ action: "" })));
+  for (const copy of [
+    "If travelling, check the warning map.",
+    "Check X.",
+    "Allow extra time.",
+    "Use a journey planner.",
+    "Compare your stops.",
+    "Contact your provider.",
+    "Look for updates on the official page.",
+  ]) {
+    for (const key of ["action", "headline", "fact"])
+      assert.throws(
+        () => verify(change({ [key]: copy })),
+        /generic instruction/,
+      );
+    assert.equal(nextStep({ action: copy }), "");
+  }
+  assert.throws(
+    () => verify(change({ action: sample.stories[0].fact })),
+    /repeats/,
+  );
+  for (const action of [
+    "Do not eat this product.",
+    "Check the batch code for 47A.",
+    "Check your account for unauthorised transfers.",
+  ])
+    assert.equal(nextStep({ action }), action);
+  assert.match(
+    nextStep({ emergencyAlertArea: "London" }),
+    /official instructions/,
+  );
+  assert.equal(
+    nextStep({ fireDistricts: ["A"], action: "Follow the district fire ban." }),
+    "Follow the district fire ban.",
+  );
+});
+
+test("UK renewal ties an extra official reference to the London alternative and checks both links", () => {
+  const actionSource = {
+    publisher: "TfL",
+    url: "https://tfl.gov.uk/example",
+    date: "Service 7 May 2027",
+  };
+  const rail = {
+    topic: "transport",
+    publisher: "National Rail",
+    url: "https://www.nationalrail.co.uk/example",
+    pair: undefined,
+    regions: ["LON"],
+    scope: "London",
+    headline: "No trains between A and B",
+    fact: "Works close this section on 7 May.",
+    action: "Replacement bus C links A and B.",
+    actionSource,
+  };
+  assert.doesNotThrow(() => verify(change(rail)));
+  for (const patch of [
+    { action: "" },
+    { regions: ["SCT"] },
+    {
+      actionSource: {
+        ...actionSource,
+        url: "https://tfl.gov.uk.invalid/example",
+      },
+    },
+    { actionSource: { ...actionSource, date: "From 9 May 2027" } },
+  ])
+    assert.throws(() => verify(change({ ...rail, ...patch })));
+});
+
+test("Every editorial topic accepts a missing or empty action including weather", () => {
+  for (const topic of [
+    "money",
+    "weather",
+    "government",
+    "world",
+    "transport",
+    "scams",
+    "positive",
+    "food",
+  ]) {
+    for (const action of [undefined, ""]) {
+      const entry = { ...sample.stories[0], topic, pair: undefined };
+      if (action !== undefined) entry.action = action;
+      assert.doesNotThrow(() =>
+        verify({ ...sample, stories: [entry, sample.stories[1]] }),
+      );
+    }
+  }
+});
+test("A paired card renders the second source's own instruction even if the first has none", async () => {
+  const vite = await createServer({
+    configFile: false,
+    esbuild: { jsx: "automatic" },
+    server: { middlewareMode: true, ws: false, hmr: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+  });
+  try {
+    const { UKStoryCard } = await vite.ssrLoadModule("/src/UKBriefing.tsx");
+    const stories = cards("LON").cards[0];
+    const html = renderToStaticMarkup(createElement(UKStoryCard, { stories }));
+    const { document } = parseHTML(html);
+    const [first, second] = document.querySelectorAll(".uk-evidence");
+    assert.equal(first.querySelector(".uk-step"), null);
+    assert.equal(
+      second.querySelector(".uk-step").textContent,
+      sample.stories[1].action,
+    );
+    assert.equal(document.querySelectorAll("a").length, 2);
+  } finally {
+    await vite.close();
+  }
 });

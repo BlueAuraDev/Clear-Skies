@@ -17,17 +17,23 @@ const calendar = new Intl.DateTimeFormat("en-GB", {
 });
 
 function label(s: Story) {
-  if (s.severe || s.topic === "food") return "Check now";
+  if (s.severe) return "Severe warning";
+  if (s.topic === "food") return "Food alert";
   if (s.context) return s.topic === "positive" ? "Good news" : "Local context";
-  if (s.topic === "world") return "Watch";
-  if (s.topic === "transport" || s.topic === "weather") return "Plan ahead";
-  return "Check today";
+  if (s.topic === "world") return "Uncertain impact";
+  if (s.topic === "transport" || s.topic === "weather")
+    return s.topic === "transport" ? "Travel disruption" : "Weather";
+  return s.topic === "scams" ? "Scam warning" : "Update";
 }
 
-function Card({ stories }: { stories: Story[] }) {
+export function UKStoryCard({ stories }: { stories: Story[] }) {
   const [first, second] = stories;
-  const watch = first.topic === "world";
-  const evidence = stories.map((s) => s.publisher).join(" + ");
+  const sources = stories.flatMap((s) =>
+    s.actionSource
+      ? [s, { ...s, ...s.actionSource, origin: "Official · reviewed" }]
+      : [s],
+  );
+  const evidence = sources.map((s) => s.publisher).join(" + ");
   return (
     <article
       className="uk-story"
@@ -46,22 +52,25 @@ function Card({ stories }: { stories: Story[] }) {
       </div>
       <h3>{first.headline}</h3>
       {stories.map((s, i) => (
-        <div key={s.url} className="uk-fact">
-          {i > 0 && <strong>{s.headline} </strong>}
-          {s.fact}
+        <div className="uk-evidence" key={s.url}>
+          {(s.fact || i > 0) && (
+            <p className="uk-fact">
+              {i > 0 && <strong>{s.headline} </strong>}
+              {s.fact}
+            </p>
+          )}
+          {s.action && (
+            <p className="uk-step">
+              <strong>{s.action}</strong>
+            </p>
+          )}
         </div>
       ))}
-      {first.action && (
-        <p className="uk-step">
-          <strong>{watch ? "What to watch" : "What to do"}</strong>{" "}
-          {stories.map((s) => s.action).join(" ")}
-        </p>
-      )}
       <details className="uk-citations">
         <summary>
-          {evidence} · {second ? "Sources" : "Source"} &amp; dates
+          {evidence} · {sources.length > 1 ? "Sources" : "Source"} &amp; dates
         </summary>
-        {stories.map((s) => (
+        {sources.map((s) => (
           <p key={s.url}>
             <a href={s.url} target="_blank" rel="noopener noreferrer">
               {s.publisher} ↗
@@ -148,7 +157,7 @@ export function UKBriefing(props: Props) {
         </p>
       )}
       {cards.map((group) => (
-        <Card stories={group} key={group[0].url} />
+        <UKStoryCard stories={group} key={group[0].url} />
       ))}
       {extra.length > 0 && (
         <details className="uk-extra">
@@ -159,7 +168,7 @@ export function UKBriefing(props: Props) {
             ({extra.length})
           </summary>
           {extra.map((s) => (
-            <Card stories={[s]} key={s.url} />
+            <UKStoryCard stories={[s]} key={s.url} />
           ))}
         </details>
       )}

@@ -57,7 +57,7 @@ test("UK edition has a verified date, permitted links, scoped facts and explicit
   assert.ok(stories.length > 0);
   for (const s of stories) {
     assert.ok(s.date && s.scope && s.headline && s.fact);
-    assert.ok(s.action || s.topic === "positive");
+    assert.ok(!s.actionSource || s.action);
     assert.equal(londonDay(s.expires - 1), edition.day);
     assert.ok(
       !ukBriefing(base(s.expires), edition).some((i) => i.url === s.url),
@@ -103,13 +103,13 @@ test("editorial news stays separate from official facts and never rolls into a n
   ])
     assert.deepEqual(ukBriefing({ ...base(), ...change }, review), []);
 });
-test("registered GOV.UK Atom -> v3 -> briefing uses a dated update with a household action and no copied body", () => {
+test("registered GOV.UK Atom -> v3 -> briefing keeps dated evidence without guessing an action or copying the body", () => {
   const ctx = project([hmrc]);
   assert.equal(ctx.notices.length, 1);
   const [story] = ukBriefing(ctx, blank);
   assert.equal(story.topic, "money");
   assert.equal(story.publisher, "HMRC");
-  assert.match(story.action, /eligibility/);
+  assert.equal(story.action, undefined);
   assert.match(story.date, /Updated 12 Jul/);
   assert.equal(story.origin, "Official");
   assert.doesNotMatch(JSON.stringify([ctx.notices, story]), /test marker/);
@@ -173,6 +173,7 @@ test("Environment Agency active area counts exclude withdrawals and expire indep
     /1 severe flood warning, 2 flood warnings, 1 flood alert/,
   );
   assert.equal(s.scope, "England");
+  assert.equal(s.action, undefined);
   assert.match(s.attribution, /Environment Agency/);
   assert.deepEqual(
     ukBriefing(
@@ -231,6 +232,7 @@ test("London TfL is scoped, linked and omitted if featured personally, incomplet
   ctx.rows.set(row.id, row);
   const [s] = ukBriefing(ctx, blank);
   assert.match(s.headline, /Central/);
+  assert.equal(s.action, undefined);
   assert.equal(ukBriefing({ ...ctx, region: "LON" }, blank).length, 1);
   for (const changes of [
     { region: "WLS" },

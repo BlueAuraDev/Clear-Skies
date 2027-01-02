@@ -112,22 +112,30 @@ test("UK national briefing, London, UK midnight and stale-source guards work thr
     if (ukEdition.day === "2027-01-02") {
       assert.equal(await previews.count(), 4);
       assert.match(visible, /Independent news/);
-      assert.match(visible, /UK price rise is unconfirmed/);
+      assert.match(visible, /UK fuel price impact remains uncertain/);
+      assert.match(visible, /18:00 GMT on 2 January to noon on 3 January/);
+      assert.match(visible, /200 metres/);
+      assert.doesNotMatch(visible,/what to (do|watch)|check (your|the)|allow extra time|journey planner|compare your|watch local/i);
+      assert.equal(await previews.locator(".uk-step").count(),1);
+      assert.equal(await section.locator('[data-topic="world"] .uk-step,[data-topic="weather"] .uk-step').count(),0);
       assert.match(visible, /yellow warning/);
       assert.doesNotMatch(visible, /Bassetlaw|Honours/);
       const money = previews.first();
       const copy = await money.innerText();
       assert.match(copy, /£2,166.*annual/);
-      assert.match(copy, /bill depends on usage/);
-      assert.match(copy, /£100 in England/);
+      assert.match(copy,/Bills vary with usage/);
+      assert.match(copy,/Fixed rates stay the same until the deal ends/);
+      assert.match(copy,/Direct Debit payers usually receive it automatically/);
+      assert.equal(await money.locator(".uk-step").count(),0);
+      assert.match(copy, /£100 energy payment in England/);
       assert.match(copy, /bands A–D on 4 January/);
       assert.match(copy, /Councils set payment dates/);
       assert.equal(await money.locator("a").count(), 2);
-      const bounds = await money.locator(".uk-step").boundingBox();
+      const bounds = await money.locator(".uk-fact").last().boundingBox();
       const nav = await page.locator(".mobile-tabs").boundingBox();
       assert.ok(
         bounds.y + bounds.height <= (nav?.y ?? 844),
-        "Household action above navigation",
+        "Both household findings above navigation",
       );
     }
     const more = section.locator(".uk-extra > summary");
@@ -150,7 +158,12 @@ test("UK national briefing, London, UK midnight and stale-source guards work thr
     }
     if (ukEdition.day === "2027-01-02") {
       assert.match(text, /10:29 GMT/);
-      assert.match(text, /Bassetlaw.*3 December/);
+      assert.match(text,/Replacement service 27 Dec 2026/);
+      assert.equal(await section.locator('a[href^="https://tfl.gov.uk/overground/stop/"]').count(),1);
+      const local = await section.locator('[data-topic="scams"]').innerText();
+      assert.match(local, /Bassetlaw/);
+      assert.match(local, /On 3 December/);
+      assert.match(local, /Do not enter bank details/);
     }
     await page
       .getByRole("combobox", { name: "Region", exact: true })
@@ -162,6 +175,8 @@ test("UK national briefing, London, UK midnight and stale-source guards work thr
         await section.textContent(),
         /Bassetlaw|snow and ice|yellow warning/i,
       );
+      assert.match(await previews.first().innerText(),/2–3 January/);
+      assert.match(await previews.first().innerText(),/bus C runs between Stratford City Bus Station and Romford via Ilford/);
       const action = await previews.first().locator(".uk-step").boundingBox();
       const nav = await page.locator(".mobile-tabs").boundingBox();
       assert.ok(action.y + action.height <= (nav?.y ?? 844));
@@ -239,6 +254,7 @@ test("UK national briefing, London, UK midnight and stale-source guards work thr
     await page.reload();
     await section.getByText(update.headline).waitFor();
     assert.equal(await previews.count(), 1);
+    assert.equal(await previews.locator(".uk-step, .uk-fact").count(), 0);
     await page.clock.fastForward(6000);
     await section.getByText(/No fresh national items/).waitFor();
     assert.equal(await previews.count(), 0);
@@ -483,6 +499,9 @@ test("TfL Home and details show named lines, planned work and limits on mobile a
     const card = page.locator('.place-card[data-place="GB:tfl"]');
     const copy = await card.innerText();
     assert.match(copy, /TfL rail and trams/);
+    const personal = await card.locator("..").innerText();
+    assert.doesNotMatch(personal,/compare your stops|journey planner/i);
+    assert.match(personal,/excludes buses and individual journeys/);
     assert.match(copy, /Central · Minor Delays/);
     assert.match(copy, /Suffragette · Part Closure \(planned work\)/);
     assert.match(copy, /2 more changes/);
@@ -545,6 +564,7 @@ test("Daily brief limits headlines, keeps questions local and remembers separate
     assert.equal(await home.locator(".brief-item:visible").count(),3);
     await home.locator(".brief-headlines summary").click();
     assert.equal(await home.locator(".brief-item:visible").count(),4);
+    assert.doesNotMatch(await home.locator(".brief-headlines").innerText(),/Check the affected feature/);
     const input=home.getByRole("searchbox");
     await input.fill("Is HSBC mobile banking working? LOCALONLY42");
     await input.press("Enter");

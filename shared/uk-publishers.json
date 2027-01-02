@@ -1,11 +1,30 @@
 {
-  "Ofgem": { "host": "www.ofgem.gov.uk", "kind": "official" },
-  "GOV.UK": { "host": "www.gov.uk", "kind": "official" },
-  "National Rail": { "host": "www.nationalrail.co.uk", "kind": "official" },
-  "ITV News": { "host": "www.itv.com", "kind": "independent" },
-  "Met Office": { "host": "weather.metoffice.gov.uk", "kind": "official" },
+  "Ofgem": {
+    "host": "www.ofgem.gov.uk",
+    "kind": "official"
+  },
+  "GOV.UK": {
+    "host": "www.gov.uk",
+    "kind": "official"
+  },
+  "National Rail": {
+    "host": "www.nationalrail.co.uk",
+    "kind": "official"
+  },
+  "ITV News": {
+    "host": "www.itv.com",
+    "kind": "independent"
+  },
+  "Met Office": {
+    "host": "weather.metoffice.gov.uk",
+    "kind": "official"
+  },
   "Bassetlaw District Council": {
     "host": "www.bassetlaw.gov.uk",
+    "kind": "official"
+  },
+  "TfL": {
+    "host": "tfl.gov.uk",
     "kind": "official"
   }
 }
