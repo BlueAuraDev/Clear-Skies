@@ -51,7 +51,7 @@ export const displayNames: Record<string, string> = {
   "GB:thames-water": "Thames Water",
   "GB:neso": "UK electricity grid",
   "GB:ukpn": "London electricity network",
-  "GB:tfl": "London buses and TfL",
+  "GB:tfl": "TfL rail and trams",
   govuk: "GOV.UK",
   "GB:hmrc": "HMRC",
   "ZA:eskom": "Eskom load-shedding",

@@ -47,6 +47,7 @@ export type Row = {
   reviewPending?: boolean;
   currentIndependentOutageReport?: boolean;
   worldwideStatus?: boolean;
+  tflLineChanges?: string[];
   evidence?: string;
 };
 export type Snapshot = {

@@ -11,7 +11,7 @@ const labels: Record<string, string> = {
   "GB:thames-water": "Thames Water",
   "GB:neso": "UK electricity grid",
   "GB:ukpn": "London electricity network",
-  "GB:tfl": "London buses and TfL",
+  "GB:tfl": "TfL rail and trams",
   govuk: "GOV.UK",
   "GB:hmrc": "HMRC",
   "ZA:eskom": "Eskom load-shedding",
@@ -58,7 +58,14 @@ export function weatherName(level: number) {
   return "Check not finished";
 }
 
-export function weatherDescription(level: number) {
+export function isTflLineStatus(row: Row) {
+  return row.id === "GB:tfl" && (row.level === 0 || row.level === 2) &&
+    row.sources.some(s => s.kind === "status" && s.role === "service" && s.name === row.source);
+}
+
+export function weatherDescription(level: number, row?: Row) {
+  if (row && isTflLineStatus(row))
+    return level === 2 ? "TfL line changes" : "Good service on checked lines";
   if (level >= 0 && level <= 4) return weatherShown[level];
   if (level === -3) return "Official notices are listed. Your street may not be affected.";
   return "We do not have a full check yet.";
@@ -91,6 +98,10 @@ export function minutesAgo(stamp: string | null | undefined, now: number) {
 export function cardSentence(p: Place, row: Row) {
   const name = placeLabel(p);
   const source = sourceName(row);
+  if (isTflLineStatus(row)) {
+    const summary = row.summary.startsWith("TfL ") ? row.summary : "TfL reports a line change.";
+    return summary + " Rail and trams only. Bus routes and individual journeys are not checked. Powered by TfL Data.";
+  }
   if (row.level === 0)
     return clean(source + " lists no current problems for " + name + ". Nothing reported.");
   if (row.level === 1)
@@ -134,6 +145,7 @@ export function cardSentence(p: Place, row: Row) {
 
 export function canUseToday(p: Place, row: Row) {
   const name = placeLabel(p);
+  if (isTflLineStatus(row)) return "It depends on your line and travel time. Check your journey with TfL.";
   if (row.use === "yes" || row.level === 0)
     return "Yes. " + name + " looks usable from the latest check.";
   if (row.use === "partly" || row.level === 2)
@@ -147,6 +159,7 @@ export function canUseToday(p: Place, row: Row) {
 }
 
 export function needToDo(row: Row) {
+  if (isTflLineStatus(row)) return "Check TfL for current delays, planned work and alternative routes.";
   if (row.level === 4) return "It may be worth checking. A few short steps are ready.";
   if (row.level === 3) return "Nothing to do right now. Watch for unexpected emails or texts.";
   if (row.level === 2) return "Nothing urgent. Use another way if you need to, and check again later.";

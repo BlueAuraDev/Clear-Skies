@@ -7,6 +7,7 @@ import { applyTheme, readTheme, saveTheme, type ThemeId } from "./theme";
 import {
   canUseToday,
   cardSentence,
+  isTflLineStatus,
   minutesAgo,
   needToDo,
   weatherDescription,
@@ -286,6 +287,9 @@ function Detail({
   incidents: SharedIncident[];
   members: Place[];
 }) {
+  const lineChanges = r.level === 2 && isTflLineStatus(r) &&
+    Array.isArray(r.tflLineChanges) && r.tflLineChanges.every(line => typeof line === "string")
+    ? r.tflLineChanges : undefined;
   return (
     <>
       <div className={"provider-hero tone" + r.level}>
@@ -299,7 +303,7 @@ function Detail({
           </div>
         </div>
         <div className="inline-meta">
-          <span className={"pill p" + r.level}>{weatherName(r.level)} · {weatherDescription(r.level)}</span>
+          <span className={"pill p" + r.level}>{weatherName(r.level)} · {weatherDescription(r.level, r)}</span>
 
         </div>
         {!example && (
@@ -319,8 +323,15 @@ function Detail({
             Sector watch. There is no public service page for this sector.
           </p>
         )}
-        <p className="detail-lead">{cardSentence(p, r)}</p>
-        <p className="place-level">{weatherName(r.level)} · {weatherDescription(r.level)}</p>
+        {lineChanges?.length ? (
+          <section aria-label="TfL line changes">
+            <h3>{lineChanges.length} TfL line changes</h3>
+            <p>Rail and trams only. Bus routes and individual journeys are not checked.</p>
+            <ul>{lineChanges.map(line => <li key={line}>{line}</li>)}</ul>
+            <small>Powered by TfL Data</small>
+          </section>
+        ) : <p className="detail-lead">{cardSentence(p, r)}</p>}
+        <p className="place-level">{weatherName(r.level)} · {weatherDescription(r.level, r)}</p>
         <div className="detail-answers">
           <section>
             <h3>Can I use it today?</h3>
@@ -369,7 +380,7 @@ function Detail({
       <section className="advice">
         <h3>What this may mean for you</h3>
         <p>
-          {r.use === "yes"
+          {isTflLineStatus(r) ? "This check cannot determine whether your journey is affected." : r.use === "yes"
             ? "The source says you can use it."
             : r.use === "partly"
               ? "Some parts may be unavailable."

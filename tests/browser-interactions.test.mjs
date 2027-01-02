@@ -8,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 import monitor from "../scripts/check-production.cjs";
 import first from "../shared/first-forecast.json" with { type: "json" };
+import { busyLines, forecastRow } from "./tfl-fixture.mjs";
 
 const root = fileURLToPath(new URL("../dist", import.meta.url));
 const types = {
@@ -122,5 +123,50 @@ test("home cards, country toggles, filters and detail work with mouse and a phon
   } finally {
     await browser.close();
     server.close();
+  }
+});
+
+test("TfL Home and details show named lines, planned work and limits on mobile and desktop", async (t) => {
+  await ensureBuild();
+  const { server, url } = await serve();
+  t.after(() => server.close());
+  const browser = await chromium.launch({ executablePath: process.env.REVIEW_CHROMIUM || undefined });
+  t.after(() => browser.close());
+  const now = Date.now(), at = new Date(now).toISOString();
+  const tfl = forecastRow(busyLines(now), now);
+  const rows = first.rows.map(r => r.id === tfl.id ? tfl : r);
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, serviceWorkers: "block" });
+    page.setDefaultTimeout(8000);
+    await page.route("**/api/forecast", route => route.fulfill({ json: { ...first, at, rows } }));
+    await page.goto(url);
+    await page.getByRole("status").filter({ hasText: at }).waitFor();
+    const card = page.locator('.place-card[data-place="GB:tfl"]');
+    const copy = await card.innerText();
+    assert.match(copy, /TfL rail and trams/);
+    assert.match(copy, /Central · Minor Delays/);
+    assert.match(copy, /Suffragette · Part Closure \(planned work\)/);
+    assert.match(copy, /2 more changes/);
+    assert.doesNotMatch(copy, /Waterloo & City/);
+    assert.doesNotMatch(copy, /London buses and TfL|customer details|isn't working properly/);
+    await card.click();
+    const detail = page.locator("dialog[open]");
+    const text = await detail.innerText();
+    assert.match(text, /Tube, DLR, London Overground, Elizabeth line and trams/);
+    assert.match(text, /Bus routes and individual journeys are not checked/);
+    assert.match(text, /Central · Minor Delays/);
+    assert.match(text, /Powered by TfL Data/);
+    const changes = detail.getByRole("region", { name: "TfL line changes" });
+    assert.equal(await changes.getByRole("listitem").count(), 8);
+    assert.match(await changes.innerText(), /Waterloo & City · Severe Delays/);
+    assert.ok(await detail.locator('a[href^="https:\/\/tfl.gov.uk\/tube-dlr-overground\/status"]').count());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.clock.setFixedTime(new Date(now + 120000));
+    await page.reload();
+    await page.getByRole("status").filter({ hasText: at }).waitFor();
+    await detail.waitFor();
+    assert.equal(await changes.count(), 0);
+    assert.doesNotMatch(await detail.locator(".detail-lead").innerText(), /Severe Delays|Minor Delays/);
+    await page.close();
   }
 });
