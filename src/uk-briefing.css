@@ -1,0 +1,78 @@
+.daily .uk-daily {
+  padding: var(--pad);
+  border-radius: 1.2rem;
+  background: var(--card);
+  box-shadow: 0 4px 16px #183d5010;
+  line-height: 1.45;
+}
+.daily .uk-daily header {
+  border-bottom: 2px solid var(--sea);
+  padding-bottom: 0.75rem;
+}
+.daily .uk-daily header p,
+.daily .uk-daily small,
+.daily .uk-daily footer {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+}
+.daily .uk-daily .uk-topic,
+.daily .uk-daily .uk-gap {
+  padding-top: 1rem;
+}
+.daily .uk-daily h3 {
+  font-size: 0.9rem;
+  color: var(--sea);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.daily .uk-daily ul {
+  margin: 0.28rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.daily .uk-daily li::marker {
+  color: var(--sea);
+}
+.daily .uk-daily li + li {
+  margin-top: 0.8rem;
+}
+.daily .uk-daily h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+.daily .uk-daily li p {
+  margin-top: 0.34rem;
+}
+.daily .uk-daily .uk-step strong {
+  color: var(--sea);
+  margin-right: 0.22em;
+}
+
+.daily .uk-daily .uk-preview {
+  margin-top: 0.8rem;
+}
+.daily .uk-daily .uk-preview small {
+  margin-top: 0.12rem;
+}
+.daily .uk-daily .uk-preview strong {
+  line-height: 1.3;
+  display: block;
+}
+.daily .uk-daily button {
+  display: block;
+  border: 1px solid currentColor;
+  margin-top: 1rem;
+  width: 100%;
+  background: var(--wash);
+  color: var(--sea);
+  border-radius: 0.7rem;
+  padding: 0.75rem;
+  font-weight: 700;
+  min-height: 44px;
+}
+.daily .uk-daily footer {
+  margin-top: 1rem;
+}

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 import monitor from "../scripts/check-production.cjs";
+import ukEdition from "../shared/uk-edition.json" with { type: "json" };
 import first from "../shared/first-forecast.json" with { type: "json" };
 import { api } from "../server/api.mjs";
 import { collect } from "../server/collect.mjs";
@@ -70,6 +71,150 @@ function serve() {
     });
   });
 }
+
+test("UK national briefing, London, UK midnight and stale-source guards work through Home", async (t) => {
+  await ensureBuild();
+  const { server, url } = await serve();
+  t.after(() => server.close());
+  const browser = await chromium.launch({
+    executablePath: process.env.REVIEW_CHROMIUM || undefined,
+  });
+  t.after(() => browser.close());
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 844 },
+      serviceWorkers: "block",
+    });
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.name));
+    let clock = Date.parse(ukEdition.checkedAt);
+    let view = { ...first, at: new Date(clock).toISOString() };
+    await page.clock.setFixedTime(new Date(clock));
+    await page.route("**/api/**", (route) =>
+      route.fulfill({
+        json: route.request().url() === url + "/api/forecast" ? view : {},
+      }),
+    );
+    await page.goto(url);
+    const section = page.getByRole("region", { name: "UK daily briefing" });
+    const previews = section.locator(".uk-preview li");
+    const expand = section.getByRole("button", { name: /Read the briefing/ });
+    await expand.waitFor();
+    assert.ok((await previews.count()) > 0 && (await previews.count()) <= 3);
+    assert.equal(await page.locator(".brief-headlines + .uk-daily").count(), 1);
+    await page
+      .getByRole("combobox", { name: "Region", exact: true })
+      .selectOption("LON");
+    await expand.click();
+    const text = await section.innerText();
+    assert.ok((await section.locator("h3").count()) > 0);
+    assert.ok((await section.locator(".uk-step").count()) > 0);
+    if (ukEdition.day === "2027-01-02") {
+      assert.match(text, /Independent news/);
+      assert.match(text, /does not establish a rise at UK pumps/);
+      assert.match(text, /£2,166/);
+      assert.match(text, /bands A–D/);
+      assert.match(text, /Elizabeth line/);
+      assert.match(text, /10:29 GMT/);
+      assert.ok(
+        (await section.locator("h4").first().innerText()).includes("Stratford"),
+      );
+    }
+    for (const item of ukEdition.stories) {
+      assert.ok(text.includes(item.headline));
+      assert.ok(text.includes(item.scope));
+      assert.ok(text.includes(item.date));
+      assert.equal(
+        await section.locator('a[href="' + item.url + '"]').count(),
+        1,
+      );
+    }
+    assert.equal(
+      await section.locator("li time").count(),
+      ukEdition.stories.length,
+    );
+    assert.doesNotMatch(text, /all clear|right now|United Cup/i);
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.evaluate(
+      () => (document.documentElement.style.fontSize = "150%"),
+    );
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.evaluate(() => (document.documentElement.style.fontSize = ""));
+    await section.getByRole("button", { name: "Show headlines only" }).click();
+    await page.reload();
+    await expand.waitFor();
+    assert.equal(
+      await page
+        .getByRole("combobox", { name: "Region", exact: true })
+        .inputValue(),
+      "LON",
+    );
+    for (const country of ["Australia", "South Africa", "United Kingdom"]) {
+      await page.getByRole("button", { name: country, exact: true }).click();
+      assert.equal(await section.count(), country === "United Kingdom" ? 1 : 0);
+      await page.getByLabel("Ask about a service").waitFor();
+      assert.ok((await page.locator(".brief-saved a").count()) > 0);
+    }
+    // An open page must drop expired items at the UK day boundary in summer.
+    clock = Date.parse("2028-06-10T22:59:55.000Z");
+    const at = new Date(clock).toISOString();
+    const source = {
+      name: "HMRC updates",
+      checkedAt: at,
+      attemptedAt: at,
+      role: "publisher",
+      kind: "company",
+      url: "https://www.gov.uk/government/organisations/hm-revenue-customs",
+      readState: "read",
+      ok: true,
+    };
+    const update = {
+      topic: "scams",
+      name: source.name,
+      providerId: "GB:hmrc",
+      headline: "Example tax refund scam warning",
+      department: "HMRC",
+      checkedAt: at,
+      updated: at,
+      url: "https://www.gov.uk/government/news/example-alert",
+    };
+    view = {
+      ...first,
+      at,
+      ukNotices: [update, update],
+      rows: first.rows.map((r) =>
+        r.id === "GB:hmrc"
+          ? { ...r, sources: [source] }
+          : { ...r, sources: [] },
+      ),
+    };
+    await page.clock.install({ time: new Date(clock) });
+    await page.reload();
+    await section.getByText(update.headline).waitFor();
+    assert.equal(await previews.count(), 1);
+    await page.clock.fastForward(6000);
+    await section.getByText(/No fresh national items/).waitFor();
+    assert.equal(await previews.count(), 0);
+    assert.equal(await section.locator("a").count(), 0);
+    view = { ...view, at: new Date(clock - 25 * 60000).toISOString() };
+    await page.reload();
+    await page
+      .locator('.weather-home .forecast-delay time[datetime="' + view.at + '"]')
+      .waitFor();
+    assert.equal(await section.count(), 0);
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+});
 
 test("production monitor recognizes the built Home and its live forecast", async () => {
   await ensureBuild();

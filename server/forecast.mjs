@@ -1,15 +1,16 @@
+import { ukNotices } from "./uk-notices.mjs";
 import { matches } from "./match.mjs";
 import { blank, quiet, describe, commonNotes, banned } from "./public-copy.mjs";
 import { cfsTitle, cfsFeed } from "./cfs-fire-ban.mjs";
 import { historicalFormats } from "./feed.mjs";
 const DAY = 86400000;
-export const londonDay = (ms) =>
-  new Intl.DateTimeFormat("en-CA", {
+const londonDate = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Europe/London",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(ms);
+  });
+export const londonDay = (ms) => londonDate.format(ms);
 export const titleFor = (item) =>
   banned.test(item.title) ? "Read the publisher’s update" : item.title;
 export const sectorSource = (s, p) =>
@@ -114,6 +115,8 @@ export function snapshot({
         ...(c.ok && c.data.indicator === "advisory" && c.data.advisory
           ? { advisoryText: c.data.advisory } : {}),
         ...(c.source.scope ? { scope: c.source.scope } : {}),
+        ...(c.ok && c.source.id === "environment-agency-service" && c.data.floodAreas
+          ? {floodAreas:c.data.floodAreas} : {}),
         ...(c.ok && c.source.format === "cfs-fire-ban" && c.data.cfsSchedule ? {
           cfsSchedule: {localDate:c.data.cfsSchedule.localDate,localExpiryDate:c.data.cfsSchedule.localExpiryDate,expiresAt:c.data.cfsSchedule.expiresAt,issuedAt:c.data.cfsSchedule.issuedAt,districts:c.data.cfsSchedule.districts.map(d=>({name:d.name,rating:d.rating,ban:d.ban}))},
         } : {}),
@@ -494,6 +497,7 @@ export function snapshot({
     version: 3,
     at: new Date(now).toISOString(),
     day: londonDay(now),
+    ukNotices: ukNotices(checks, now, londonDay),
     rows,
     daily,
     groups: commonNotes(places, rows),
