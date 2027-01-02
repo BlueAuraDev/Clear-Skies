@@ -32,6 +32,7 @@ import {
 import { countryLevel, MAX_FORECAST_AGE, reportEvidenceLabel } from "../shared/incidents.mjs";
 import { IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
+import { MonitoringRequest } from "./MonitoringRequest";
 import { SourceSummary } from "./SourceSummary";
 import { ProviderCheckSummary } from "./ProviderCheckSummary";
 import { sourceResult, sourceStatusLabel, sourceType, sourceState } from "./source-clarity";
@@ -389,6 +390,7 @@ function Detail({
         </button>
       )}
 
+      {!example && !standalone && <MonitoringRequest key={p.id} place={p} row={r} current={collectionCurrent} />}
       {incidents.map((i) => (
         <IncidentNote
           key={i.key}

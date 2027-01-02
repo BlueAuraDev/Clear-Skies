@@ -1,0 +1,12 @@
+import type {Place,Row} from "../src/types";
+export type MonitoringReceipt={id:string;state:"pending"|"received";at:number};
+export const requestStorageKey:string;
+export const feedbackStorageKey:string;
+export function publicProvider(place:Place):{id:string;name:string;country:string}|null;
+export function monitoringReviewEligible(place:Place,row:Row|undefined,current:boolean,serviceListing?:boolean):boolean;
+export function monitoringMessage(place:Place):string;
+export function requestPayload(place:Place,id:string):{id:string;category:string;message:string;images:[]};
+export function readRequests(raw:unknown):Record<string,MonitoringReceipt>;
+export function rememberRequest(raw:unknown,provider:string,record:MonitoringReceipt):Record<string,MonitoringReceipt>;
+export function rememberFeedbackId(raw:unknown,id:string):string[];
+export function sendMonitoringReview(place:Place,id:string,fetcher?:typeof fetch):Promise<string>;
