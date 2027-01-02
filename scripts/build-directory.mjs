@@ -32,6 +32,8 @@ const organisations = coverage.organisations.map((o) => {
       url: subscription.page,
       scope: subscription.scope,
       ...(subscription.interval ? { interval: subscription.interval } : {}),
+      ...(subscription.announcementsOnly ? { announcementsOnly: true } : {}),
+      ...(subscription.name ? { name: subscription.name } : {}),
       kind: subscription.format,
       machine_readable: true,
       verified: true,
@@ -115,7 +117,7 @@ function add(o, s, role, url, home, format) {
       kind:
         service && ["statuspage-json", "json-api"].includes(format)
           ? "status"
-          : fallback || national
+          : fallback || (national && !s?.announcementsOnly)
             ? "news"
             : "company",
       name:
@@ -140,7 +142,7 @@ function add(o, s, role, url, home, format) {
   if (s?.keepAnnouncements) f.keepAnnouncements = true;
   if (!f.countries.includes(o.country)) f.countries.push(o.country);
   if (!f.owners.includes(id)) f.owners.push(id);
-  if (o.regulator && role !== "service" && !f.sectors.includes(o.sector))
+  if (o.regulator && role !== "service" && !s?.announcementsOnly && !f.sectors.includes(o.sector))
     f.sectors.push(o.sector);
   for (const n of [...o.licence_notes, s?.licence].filter(Boolean))
     if (!f.licences.includes(n)) f.licences.push(n);

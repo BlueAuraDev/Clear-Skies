@@ -2,6 +2,7 @@ import type { Place } from "./types";
 
 // Service areas describe the listing. A publisher's feed may cover less.
 const scopeById: Record<string, string> = {
+  "GB:tfl": "Tube, DLR, London Overground, Elizabeth line and trams. Buses, individual stops and personal journeys are outside this check",
   "GB:neso": "Electricity system · Great Britain",
   "GB:ukpn": "Electricity network · London, East and South East England",
   "GB:nie": "Electricity network · Northern Ireland",

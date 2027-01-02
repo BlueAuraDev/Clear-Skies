@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {createRequire} from "node:module";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {parseHTML} from "linkedom";
+import {transformWithEsbuild} from "vite";
+import {helpRoute} from "../src/help-navigation.ts";
+const require = createRequire(import.meta.url);
+test("one Help route, existing support and feedback routes preserved without parsing keys",()=>{
+ assert.equal(helpRoute("#help"),"help");
+ for(const hash of ["#support","#support/synthetic-id/synthetic-private-reference"]) assert.equal(helpRoute(hash),"support");
+ for(const hash of ["#feedback","#feedback/management"]) assert.equal(helpRoute(hash),"feedback");
+ for(const hash of ["#providers/request","#supporting","#feedback-no","#help/no"]) assert.equal(helpRoute(hash),null);
+ for(const hash of ["#help","#support","#feedback"]) assert.equal(helpRoute(hash,true),null);
+});
+test("the actual Help entry renders three distinct existing routes without duplicate forms or keys",async()=>{
+ const filename = new URL("../src/HelpEntry.tsx",import.meta.url);
+ const code=await readFile(filename,"utf8");
+ const rendered=await transformWithEsbuild(code,filename.pathname,{loader:"tsx",format:"cjs",jsx:"automatic"});
+ const mod={exports:{}};
+ new Function("module","exports","require",rendered.code)(mod,mod.exports,require);
+ const html=renderToStaticMarkup(createElement(mod.exports.HelpEntry));
+ const {document}=parseHTML(html);
+ assert.equal(document.querySelector("h1").textContent,"Help & feedback");
+ assert.deepEqual([...document.querySelectorAll("a")].map(a=>a.getAttribute("href")),["#emergency","#support","#feedback","#providers/request"]);
+ assert.equal(document.querySelectorAll("form,input,textarea").length,0);
+ assert.match(html,/queued for review/); assert.match(html,/private support conversation/); assert.match(html,/rather than a chat/);
+});
+test("main nav, mobile and footer point to Help; existing route components remain",async()=>{
+ const main=await readFile(new URL("../src/main.tsx",import.meta.url),"utf8");
+ assert.match(main,/helpRoute\(pageHash, standalone\)/);
+ assert.match(main,/<HelpEntry \/>/); assert.match(main,/forecastIsCurrent\(view.at, times, online\)/); assert.match(main,/reportEvidenceLabel\(r\)/); assert.match(main,/<Support route=\{pageHash\} \/>/);
+ assert.match(main,/management=\{pageHash === "#feedback\/management"\}/);
+ assert.match(main,/href="#help"/); assert.match(main,/\["#help", "message", "Help & feedback"\]/);
+ const support=await readFile(new URL("../src/Support.tsx",import.meta.url),"utf8");
+ const feedback=await readFile(new URL("../src/Feedback.tsx",import.meta.url),"utf8");
+ assert.match(support,/private conversation you can return to and continue/);
+ assert.match(feedback,/private.*reference/s); assert.match(feedback,/not a support conversation/);
+ assert.match(support,/href="#feedback"/); assert.match(feedback,/href="#support"/);
+});

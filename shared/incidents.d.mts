@@ -11,6 +11,7 @@ export type SharedIncident = {
   relationship?: string;
   aggregate?: boolean;
 };
+export const MAX_FORECAST_AGE: number;
 export function forecastIsCurrent(collectedAt: string, now: number, online?: boolean): boolean;
 export function currentServiceRow(row: Row, now: number, forecastCurrent?: boolean): Row;
 export function reportEvidenceLabel(row: Row): string;

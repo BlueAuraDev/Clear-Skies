@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import "./useful-today.css";
+import { foodAlertEvidence, foodDateStamp as stamp } from "../shared/food-alert-evidence.mjs";
 
 type Source = { id:string; name:string; url:string; scope:string; license:string; attribution:string; state:"checked"|"unavailable"; checkedAt:string };
 type BaseCard = { id:string; title:string; kind:string; scope:string; collected:string; action:string; source:string; url:string };
@@ -18,14 +19,6 @@ const knownLink = (raw:string) => {
 function External({url,children}: {url:string; children:ReactNode}) {
   const href = knownLink(url);
   return href ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> : null;
-}
-function stamp(raw:string) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-    const date = new Date(raw+"T00:00:00Z");
-    return Number.isFinite(+date) ? new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"}).format(date) : raw;
-  }
-  const date = new Date(raw);
-  return Number.isFinite(+date) ? new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZoneName:"short"}).format(date) : raw;
 }
 const britishTime = (raw:string) => new Intl.DateTimeFormat("en-GB",{
   timeZone:"Europe/London",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short",
@@ -80,7 +73,9 @@ export function UsefulToday({country, compact=false, onCountryChange, example=fa
   const Heading=compact?"h2":"h1";
   const checked=current?.sources.filter(s=>s.state==="checked").length??0;
   const unavailable=current?.sources.filter(s=>s.state==="unavailable").length??0;
-  return <section className={"useful-today"+(compact?" useful-compact":"")} aria-labelledby={titleId}>
+  const verifiedFood=food.filter(c=>current?.sources.some(s=>s.id===c.source&&s.state==="checked")).length;
+  const verifiedDemand=demand.filter(c=>current?.sources.some(s=>s.id===c.source&&s.state==="checked")).length;
+  const content=<section className={"useful-today"+(compact?" useful-compact":"")} aria-labelledby={titleId}>
     <div className="useful-heading">
       <div>
         <p className="eyebrow">Prepare · Food, shopping, energy &amp; water</p>
@@ -104,11 +99,10 @@ export function UsefulToday({country, compact=false, onCountryChange, example=fa
       return <li key={card.id} className="useful-card card">
         <p className="useful-kind">{card.kind}</p>
         <h3>{card.title}</h3>
-        <p className="useful-scope">{card.scope}</p>
+        <p className="useful-scope">{card.category==="food"?foodAlertEvidence(card).scope:card.scope}</p>
         <p className="useful-action">{card.action}</p>
         {card.category==="food" ?
-          <p className="useful-date">{card.published?"Published "+stamp(card.published):"Publisher listing date "+stamp(card.listedDate??"")}
-            {card.updated?" · Updated "+stamp(card.updated):""}</p> :
+          <p className="useful-date">{foodAlertEvidence(card).dates}</p> :
           <div className="useful-forecast">
             <p><strong>Forecast for {stamp(card.targetDate)}, not observed demand.</strong></p>
             {pointLine("Highest forecast peak window",card.peak)}
@@ -135,4 +129,8 @@ export function UsefulToday({country, compact=false, onCountryChange, example=fa
     </details>}
     {compact&&current&&<p className="useful-coverage-note">Limited sources only. Current stock and water rules are not automatically verified; <a href="#useful">see coverage and official links</a>.</p>}
   </section>;
+  return compact ? <details className="briefing-details useful-home-disclosure">
+    <summary>Useful today · {current ? verifiedFood+" sampled recall notices, "+verifiedDemand+" planning updates"+(unavailable?" · some checks unavailable":"") : state==="loading"?"checking sources":"checks unavailable"}</summary>
+    {content}
+  </details> : content;
 }

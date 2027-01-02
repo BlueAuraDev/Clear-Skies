@@ -4,6 +4,7 @@ import { listingScope } from "./provider-scope";
 import { SourceSummary } from "./SourceSummary";
 import { ListingStatus } from "./ListingStatus";
 import { Icon } from "./icons";
+import { TransportReferences } from "./TransportReferences";
 import { searchKey, serviceInfo } from "./service-directory";
 
 export type DirectoryFilters = {
@@ -72,6 +73,7 @@ export function ServiceDirectory({
         {country}
       </h2>
       <p>Tick a service to save it on this device. Select its name to open its report, including a separate monitoring review request if no operational feed is configured.</p>
+      {country === "United Kingdom" && <TransportReferences directoryQuery={filters.query} />}
       <div className="service-filters">
         <label>
           Search services

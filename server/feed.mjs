@@ -1,10 +1,16 @@
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { z } from "zod";
+import { cfsCurrentBanSchedule } from "./cfs-fire-ban.mjs";
+import { tflLines } from "./tfl-lines.mjs";
 import { publishedPage } from "./status-pages.mjs";
 
 import { availabilityReport, uberNewsroom } from "./official-updates.mjs";
 
+import { actIncidents } from "./act-incidents.mjs";
+import { parseFsa } from "./useful-today.mjs";
+import { govukCurrentAlerts, govukCacheValidity } from "./govuk-alerts.mjs";
 import { publisherPage } from "./publisher-pages.mjs";
+import { ofgemPortalNotice } from "./ofgem-portal-notices.mjs";
 const publisherPages = new Set([
   "ausgrid-news",
   "nie-news",
@@ -57,6 +63,32 @@ const secure = (url) => {
 
 export class RequestBudgetReached extends Error {}
 
+// Categories are internal to the existing collector diagnostic callback. No raw
+// message, response, source identifier, credential or per-user value is emitted.
+const failureCategories = new WeakMap();
+function failure(error, category) {
+  if (error && (typeof error === "object" || typeof error === "function"))
+    failureCategories.set(error, category);
+  return error;
+}
+export function feedFailureCategory(error) {
+  if (error && (typeof error === "object" || typeof error === "function"))
+    return failureCategories.get(error) || "other";
+  return "other";
+}
+function transportFailure(error) {
+  if (error instanceof RequestBudgetReached) return error;
+  return failure(error, ["TimeoutError","AbortError"].includes(error?.name) ? "timeout" : "network");
+}
+function httpFailure(status) {
+  if (status === 429) return "rateLimited";
+  if (status === 401 || status === 403) return "accessDenied";
+  if (status === 404 || status === 410) return "notFound";
+  if (status >= 500) return "upstream";
+  return "otherHttp";
+}
+
+
 // Workers count each redirect as another outbound request. All four pollers
 // share this counter so concurrent requests cannot spend the same last slot.
 export function budgetedFeedFetch(maxRequests, fetcher = fetch) {
@@ -70,7 +102,7 @@ export function budgetedFeedFetch(maxRequests, fetcher = fetch) {
       if (!location || ![301, 302, 303, 307, 308].includes(response.status))
         return response;
       await response.body?.cancel();
-      if (redirects >= 20) throw Error("Too many feed redirects");
+      if (redirects >= 20) throw failure(Error("Too many feed redirects"), "redirectLimit");
       url = new URL(location, url).href;
     }
   };
@@ -87,7 +119,7 @@ export async function boundedText(r, limit = 2_000_000) {
     size += value.length;
     if (size > limit) {
       await reader.cancel();
-      throw Error("Feed too large");
+      throw failure(Error("Feed too large"), "bodyLimit");
     }
     body += decoder.decode(value, { stream: true });
   }
@@ -96,7 +128,8 @@ export async function boundedText(r, limit = 2_000_000) {
 }
 
 export async function readFeed(source, fetcher = fetch) {
-  const r = await fetcher(source.url, {
+  let r;
+  try { r = await fetcher(source.url, {
     signal: AbortSignal.timeout(15000),
     headers: {
       "User-Agent":
@@ -105,7 +138,7 @@ export async function readFeed(source, fetcher = fetch) {
         source.format === "pdf-report"
           ? "application/pdf"
           : publisherPages.has(source.format) ||
-              ["status-html", "availability-report", "uber-newsroom"].includes(
+              ["status-html", "availability-report", "uber-newsroom", "ofgem-portal-notice", "govuk-current-alerts"].includes(
                 source.format,
               )
             ? "text/html"
@@ -120,7 +153,7 @@ export async function readFeed(source, fetcher = fetch) {
               ? "application/json"
               : "application/rss+xml, application/atom+xml, application/xml, text/xml",
     },
-  });
+  }); } catch (error) { throw failureCategories.has(error) ? error : transportFailure(error); }
   if (!r.ok) {
     const error = Error("Source returned " + r.status);
     if (r.status === 429 || r.status === 503) {
@@ -134,12 +167,14 @@ export async function readFeed(source, fetcher = fetch) {
         Number.isFinite(retryAt) ? retryAt : 0,
       );
     }
-    throw error;
+    throw failure(error, httpFailure(r.status));
   }
-  const body = await boundedText(
+  let body;
+  try { body = await boundedText(
     r,
     source.owners?.includes("GB:northern") ? 6_000_000 : 2_000_000,
-  );
+  ); } catch (error) { throw failureCategories.has(error) ? error : transportFailure(error); }
+  try {
   if (source.format === "pdf-report") {
     const modified = Date.parse(r.headers.get("last-modified"));
     if (
@@ -162,9 +197,20 @@ export async function readFeed(source, fetcher = fetch) {
       ],
     };
   }
+  if (source.format === "govuk-current-alerts") {
+    const now = Date.now();
+    const parsed = parseFeed(source, body, now);
+    parsed.validUntil = govukCacheValidity(r.headers, now);
+    return parsed;
+  }
   return parseFeed(source, body);
+  } catch (error) { throw failure(error, "parseOrShape"); }
 }
 export function parseFeed(s, body, now = Date.now()) {
+  if (s.format === "govuk-current-alerts") return govukCurrentAlerts(body, now);
+  if (s.format === "cfs-fire-ban") return cfsCurrentBanSchedule(body, now);
+  if (s.format === "act-response-rss") return actIncidents(body, now);
+  if (s.format === "ofgem-portal-notice") return ofgemPortalNotice(s,body,now);
   if (publisherPages.has(s.format)) return publisherPage(s, body);
   if (s.format === "catalogue-report") {
     const {
@@ -508,52 +554,25 @@ export function parseFeed(s, body, now = Date.now()) {
         items: [],
       };
     }
-    if (s.owners.includes("GB:tfl")) {
-      if (
-        !Array.isArray(data) ||
-        !data.length ||
-        !data.every(
-          (l) =>
-            Array.isArray(l.lineStatuses) &&
-            l.lineStatuses.length &&
-            l.lineStatuses.every((x) => Number.isInteger(x.statusSeverity)),
-        )
-      )
-        throw Error("Invalid transport status");
-      const current = data
-        .flatMap((l) => l.lineStatuses)
-        .filter(
-          (x) =>
-            !x.validityPeriods?.length ||
-            x.validityPeriods.some(
-              (v) =>
-                (!v.fromDate || Date.parse(v.fromDate) <= Date.now()) &&
-                (!v.toDate || Date.parse(v.toDate) >= Date.now()),
-            ),
-        );
-      if (!current.length || current.some((x) => x.statusSeverity === 0))
-        throw Error("No current transport status");
-      return {
-        indicator: current.some((x) => x.statusSeverity !== 10)
-          ? "minor"
-          : "none",
-        items: [],
-      };
-    }
+    if (s.id === "tfl-service") return tflLines(data, now);
     if (!Array.isArray(data.items)) throw Error("Invalid advisory feed");
     if (s.owners.includes("GB:fsa")) {
+      // Use precisely the same validated, deduplicated official alert facts
+      // as Useful today. Neither surface treats a recall as provider health.
+      const alerts = parseFsa(data, now);
       return {
-        items: data.items
-          .map((i) => ({
-            title: clean(i.title),
-            date: i.modified || i.created,
-            url: i["@id"]?.replace(/^http:/, "https:"),
-            excerpt: "",
-          }))
-          .filter(
-            (i) =>
-              i.title && secure(i.url) && Number.isFinite(Date.parse(i.date)),
-          ),
+        indicator: "advisory",
+        advisory: "The Food Standards Agency publishes dated allergy and recall notices. Check the exact product, area and official advice; these notices are not a retailer availability check.",
+        items: alerts.map(a => ({
+          title: a.title,
+          date: a.updated,
+          url: a.url,
+          excerpt: "",
+          foodAlert: {
+            scope: a.scope, published: a.published, updated: a.updated,
+            kind: a.kind, action: a.action,
+          },
+        })),
       };
     }
     if (data.items.some((i) => typeof i.severityLevel !== "number"))

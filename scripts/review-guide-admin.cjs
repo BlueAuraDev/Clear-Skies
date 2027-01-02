@@ -51,7 +51,7 @@ async function inspect(browser, width) {
     assert.equal(new URL(page.url()).hash, "#about");
     await page.goto(base + "/#guide");
     await guide
-      .getByRole("link", { name: "View fictional Rain example" })
+      .getByRole("link", { name: "View fictional Provider-reported service change example" })
       .click();
     await page.getByRole("heading", { name: "Forecast replay" }).waitFor();
     await page

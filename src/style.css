@@ -1302,3 +1302,13 @@ textarea {
 .briefing-coverage { margin-top: 1.1rem; font-size: .9rem; }
 .briefing-details { margin: .75rem 0; border: 1px solid currentColor; border-radius: .7rem; }
 .briefing-details > summary { cursor: pointer; padding: .9rem; font-weight: 600; }
+/* Compact daily dashboard: words and counts remain meaningful without colour. */
+.briefing-time { font-size: .86rem; margin: .2rem 0 .65rem; }
+.briefing-location summary { cursor: pointer; font-weight: 600; }
+.briefing-indicators { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; margin-bottom: .6rem; }
+.briefing-indicator { display:flex; align-items:center; gap:.35rem; border:1px solid currentColor; border-radius:.45rem; padding:.4rem; font-size:.85rem; }
+.briefing-indicator strong { font-size:1.05rem; }
+.briefing-group > ul { margin:.35rem 0; }
+.briefing-group > ul > .briefing-item { padding:.65rem; }
+.briefing-item .briefing-source { margin-top:.35rem; }
+@media(min-width:700px) { .briefing-indicators { grid-template-columns:repeat(4,minmax(0,1fr)); } }

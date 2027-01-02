@@ -291,12 +291,21 @@ export function publishedPage(source, html, now = Date.now()) {
       "section:has(> .status-header)",
     )) {
       const heading = text(section.querySelector(".status-header h2"));
-      const count = section.querySelectorAll(".card-notice.--outage").length;
-      if (/^outages\b/i.test(heading) && count)
+      const cards = [...section.querySelectorAll(".card-notice.--outage")];
+      if (/^outages\b/i.test(heading) && cards.length) {
         bulletins.push({
           label: heading,
-          detail: count + " outage notices on the published list.",
+          detail: cards.length + " outage notices on the published list; local impact only.",
         });
+        const localities = new Set(cards.map(c => text(c.querySelector(".card-header dt")))
+          .filter(x => /^[A-Za-z][A-Za-z .'-]{0,70}$/.test(x) &&
+            !/\b(?:road|rd|street|st|avenue|ave|lane|drive|place|crescent)\b/i.test(x)));
+        for (const locality of localities)
+          bulletins.push({
+            label: heading + " · " + locality,
+            detail: "Afrihost lists an outage notice for this locality; see the provider page for the affected network or address.",
+          });
+      }
     }
   } else {
     const layout = layouts[uid];

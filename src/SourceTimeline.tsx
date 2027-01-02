@@ -1,6 +1,7 @@
 import type { SharedIncident } from "./forecast-view";
 import { useEffect, useState } from "react";
 import { clockText, type Row } from "./types";
+import { foodAlertEvidence } from "../shared/food-alert-evidence.mjs";
 
 type Event = { observed: string; summary: string; url?: string };
 type Entry = {
@@ -60,14 +61,17 @@ export function SourceTimeline({
       url: i.url,
     });
   for (const s of row.sources) {
-    for (const u of [...(s.updates || []), ...(s.announcements || [])])
+    for (const u of [...(s.updates || []), ...(s.announcements || [])]) {
+      const fsa=row.id==="GB:fsa" && s.name==="Food Standards Agency food alerts";
+      const facts=fsa?foodAlertEvidence("foodAlert" in u?u.foodAlert:undefined,u.date):null;
       add({
         date: u.date,
-        kind: "Published update",
+        kind: facts?"Official food alert · recorded update":"Published update",
         label: u.title,
-        source: s.name,
+        source: facts?s.name+" · "+facts.scope+" · "+facts.dates:s.name,
         url: u.url,
       });
+    }
     if (s.checkedAt)
       add({
         date: s.checkedAt,

@@ -1,7 +1,22 @@
 import { ServiceDirectory, emptyDirectoryFilters } from "./ServiceDirectory";
-import { isServiceListing } from "./service-directory";
+import { isServiceListing, displayCategory } from "./service-directory";
 import { listingScope } from "./provider-scope";
-import { starterPins } from "./starter-pins";
+import { LastReport, YourPlaces } from "./YourPlaces";
+import { cfsPreparation } from "./morning-briefing";
+import { allDefaultPins, seedFlag } from "./watchlist";
+import { applyTheme, readTheme, saveTheme, type ThemeId } from "./theme";
+import {
+  canUseToday,
+  cardSentence,
+  isTflLineStatus,
+  minutesAgo,
+  needToDo,
+  weatherDescription,
+  weatherName,
+} from "./place-copy";
+import "./weather.css";
+import { addConfirmedPins, updateConfirmedRegion, type Setup, type Candidate } from "../shared/onboarding.mjs";
+import { GuidedSetup, loadSetup, putSetup } from "./GuidedSetup";
 import {
   FeedSettings,
   hiddenPreference,
@@ -14,12 +29,12 @@ import {
   sharedIncidents,
   type SharedIncident,
 } from "./forecast-view";
-import { countryLevel, reportEvidenceLabel } from "../shared/incidents.mjs";
-import { MorningBriefing } from "./MorningBriefing";
-import { PersonalForecast, IncidentNote } from "./ForecastHome";
+import { countryLevel, MAX_FORECAST_AGE, reportEvidenceLabel } from "../shared/incidents.mjs";
+import { IncidentNote } from "./ForecastHome";
 import { SourceSuggestion, providerLinks } from "./SourceSuggestion";
 import { MonitoringRequest } from "./MonitoringRequest";
 import { SourceSummary } from "./SourceSummary";
+import { ProviderCheckSummary } from "./ProviderCheckSummary";
 import { sourceResult, sourceStatusLabel, sourceType, sourceState } from "./source-clarity";
 import { SourceTimeline } from "./SourceTimeline";
 import { LocalReports, areas as reportAreas } from "./LocalReports";
@@ -44,7 +59,11 @@ import sectors from "../shared/sectors.json";
 import replay from "../shared/replay.json";
 import { Support } from "./Support";
 import { UsefulToday } from "./UsefulToday";
+import { foodAlertEvidence } from "../shared/food-alert-evidence.mjs";
 import { Feedback } from "./Feedback";
+import { HelpEntry } from "./HelpEntry";
+import { EmergencyContacts } from "./EmergencyContacts";
+import { helpRoute } from "./help-navigation";
 import { Personal } from "./Personal";
 import { Browse, UpcomingPlaces } from "./Browse";
 import {
@@ -155,7 +174,7 @@ function Card({
         <Weather level={r.level} />
         <div>
           <span className="type">
-            {p.country} · {p.category}
+            {p.country} · {displayCategory(p.category)}
           </span>
           <h3>{p.name}</h3>
         </div>
@@ -247,6 +266,25 @@ function Correction({ id }: { id: string }) {
     </div>
   );
 }
+// Cached raw bulletins can outlive their district schedule while the app
+// stays open. Use the same validated, dated district facts as Home.
+function CfsDistricts({ place, row, now, collectionCurrent }: {
+  place: Place;
+  row: Row;
+  now: number;
+  collectionCurrent: boolean;
+}) {
+  const fire = collectionCurrent ? cfsPreparation(place, row, now, false) : undefined;
+  if (!fire?.fireDistricts) return <p>Check CFS directly for current district ratings and restrictions.</p>;
+  return (
+    <section aria-label="South Australian district schedule">
+      <p>{fire.detail}</p>
+      <ul>{fire.fireDistricts.map(line => <li key={line}>{line}</li>)}</ul>
+      <Outside url={fire.sourceUrl}>Check current CFS ratings and bans</Outside>
+    </section>
+  );
+}
+
 function Detail({
   p,
   r,
@@ -270,22 +308,27 @@ function Detail({
   incidents: SharedIncident[];
   members: Place[];
 }) {
+  const lineChanges = r.level === 2 && isTflLineStatus(r) &&
+    Array.isArray(r.tflLineChanges) && r.tflLineChanges.every(line => typeof line === "string")
+    ? r.tflLineChanges : undefined;
   return (
     <>
-      <div className={"provider-hero tone" + r.level}>
+      <div className={"provider-hero tone" + (collectionCurrent ? r.level : -1)}>
         <div className="detail-intro">
-          <Weather level={r.level} size={54} />
+          <Weather level={collectionCurrent ? r.level : -1} size={54} />
           <div>
             <div className="type">
-              {p.country} · {p.category}
+              {p.country} · {displayCategory(p.category)}
             </div>
             <h2 id="dialog-title">{p.name}</h2>
           </div>
         </div>
+        {collectionCurrent && (
         <div className="inline-meta">
-          <span className={"pill p" + r.level}>{sourceStatusLabel(r)}</span>
+          <span className={"pill p" + r.level}>{weatherName(r.level)} · {weatherDescription(r.level, r)}</span>
 
         </div>
+        )}
         {!example && (
           <p>
             <strong>Listing scope</strong> · {p.country === "WW" ? "Worldwide company listing; not a country-specific service" : listingScope(p)}.{" "}
@@ -298,18 +341,44 @@ function Detail({
             Check your network by postcode
           </Outside>
         )}
+        {!collectionCurrent ? (
+          <div className="forecast-delay">
+            <strong>Forecast out of date</strong>
+            <LastReport row={r} />
+          </div>
+        ) : <>
         {p.watch && (
           <p className="notice">
             Sector watch. There is no public service page for this sector.
           </p>
         )}
-        <p className="detail-lead">{r.summary}</p>
-        <SourceSummary row={r} />
-        <p className="checked">
+        {lineChanges?.length ? (
+          <section aria-label="TfL line changes">
+            <h3>{lineChanges.length} TfL line changes</h3>
+            <p>Rail and trams only. Bus routes and individual journeys are not checked.</p>
+            <ul>{lineChanges.map(line => <li key={line}>{line}</li>)}</ul>
+            <small>Powered by TfL Data</small>
+          </section>
+        ) : <p className="detail-lead">{cardSentence(p, r)}</p>}
+        <p className="place-level">{weatherName(r.level)} · {weatherDescription(r.level, r)}</p>
+        <div className="detail-answers">
+          <section>
+            <h3>Can I use it today?</h3>
+            <p>{canUseToday(p, r)}</p>
+          </section>
+          <section>
+            <h3>Do I need to do anything?</h3>
+            <p>{needToDo(r)}</p>
+          </section>
+        </div>
+        </>}
+        <ProviderCheckSummary row={r} place={p} now={now} collectionCurrent={collectionCurrent} />
+        {collectionCurrent && <p className="checked">
           <Icon name="clock" />
-          {r.checkedAt ? reportEvidenceLabel(r) + ": " + clockText(r.checkedAt, p.timezone, true) : "No completed report check"}
-          {" · See individual source checks below."}
-        </p>
+          {minutesAgo(r.checkedAt, now)}
+          {r.checkedAt ? " · " + reportEvidenceLabel(r) : ""}
+          {" · Quiet does not mean all clear."}
+        </p>}
       </div>
       {example ? (
         <p className="notice">
@@ -339,10 +408,10 @@ function Detail({
           publishers were read, which were unavailable, and when each last succeeded.
         </p>
       )}
-      <section className="advice">
+      {collectionCurrent && <section className="advice">
         <h3>What this may mean for you</h3>
         <p>
-          {r.use === "yes"
+          {isTflLineStatus(r) ? "This check cannot determine whether your journey is affected." : r.use === "yes"
             ? "The source says you can use it."
             : r.use === "partly"
               ? "Some parts may be unavailable."
@@ -354,7 +423,7 @@ function Detail({
         </p>
         <h3>What to do</h3>
         <p>{r.action}</p>
-      </section>
+      </section>}
       <section>
         <h3>Evidence and uncertainty</h3>
         {r.evidence && <Outside url={r.evidence}>{r.source}</Outside>}
@@ -383,8 +452,8 @@ function Detail({
           <p>Matching independent news is awaiting verification. This is not a confirmed incident; see the named source and its check time below.</p>}
         {r.news.length ? (
           <>
-            <ul className="stories">
-              {r.news.map((s) => (
+            <ul className="stories news-panel">
+              {r.news.slice(0, 5).map((s) => (
                 <li key={s.url}>
                   <small>
                     {s.source} · {clockText(s.date, p.timezone, true)}
@@ -393,7 +462,7 @@ function Detail({
                 </li>
               ))}
             </ul>
-            <small>Headlines are the publisher’s own words.</small>
+            <small>Headlines are shown as published by the source, with a link. They are not our words.</small>
           </>
         ) : (
           <p>No matching headlines are shown. News coverage cannot confirm whether a service is working.</p>
@@ -424,6 +493,7 @@ function Detail({
               )}
               {!example && (
                 <small>
+                  {p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" && "Publisher coverage (not an individual alert’s distribution): "}
                   {s.scope ||
                     (s.role === "national"
                       ? "General news coverage, not a service-specific status check."
@@ -434,23 +504,35 @@ function Detail({
               )}
               {!!s.announcements?.length && (
                 <>
-                  <strong>Official announcements</strong>
+                  <strong>{p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" ? "Official food alerts" : "Official announcements"}</strong>
+                  {p.id === "GB:fsa" && s.name === "Food Standards Agency food alerts" && (!collectionCurrent || sourceState(s, now)!=="read") &&
+                    <p>Last recorded alerts; check the official publisher for current information.</p>}
                   <ul className="stories">
-                    {s.announcements.map((n) => (
-                      <li key={n.url}>
-                        <small>
-                          {new Intl.DateTimeFormat("en-GB", {
+                    {s.announcements.map((n) => {
+                      const fsa=p.id==="GB:fsa" && s.name==="Food Standards Agency food alerts";
+                      const facts=fsa?foodAlertEvidence(n.foodAlert,n.date):null;
+                      return <li key={n.url}>
+                        {facts ? <>
+                          {n.foodAlert?.kind && <small>{n.foodAlert.kind}</small>}
+                          <Outside url={n.url}>{n.title}</Outside>
+                          <p>{facts.scope}</p>
+                          <small>{facts.dates}</small>
+                          {facts.action && <p>{facts.action}</p>}
+                        </> : <>
+                          <small>{new Intl.DateTimeFormat("en-GB", {
                             dateStyle: "long",
                             timeZone: "UTC",
-                          }).format(new Date(n.date))}
-                        </small>
-                        <Outside url={n.url}>{n.title}</Outside>
-                      </li>
-                    ))}
+                          }).format(new Date(n.date))}</small>
+                          <Outside url={n.url}>{n.title}</Outside>
+                        </>}
+                      </li>;
+                    })}
                   </ul>
                 </>
               )}
-              {!!s.bulletins?.length && (
+              {p.id === "AU:sa-cfs" && s.role === "service" ? (
+                <CfsDistricts place={p} row={r} now={now} collectionCurrent={collectionCurrent} />
+              ) : !!s.bulletins?.length && (
                 <ul>
                   {s.bulletins.map((b, i) => (
                     <li key={i}>
@@ -548,6 +630,7 @@ function Guide() {
           </p>
         </div>
       </div>
+      <p className="emergency-notice"><strong>For immediate danger, contact local emergency services directly.</strong> <a href="#emergency">Emergency contacts and official warnings</a></p>
       <section aria-labelledby="forecast-levels-title">
         <h3 id="forecast-levels-title">Forecast levels</h3>
         <ul className="guide-levels">
@@ -585,7 +668,27 @@ const companyIds = new Set(
 function getPins(): string[] {
   try {
     const stored = localStorage.getItem(pinKey);
-    if (stored === null) return [...starterPins];
+    if (stored === null) {
+      const seeded = allDefaultPins();
+      try {
+        localStorage.setItem(pinKey, JSON.stringify(seeded));
+        localStorage.setItem(seedFlag, "1");
+      } catch {}
+      return seeded;
+    }
+    try {
+      const parsed = JSON.parse(stored);
+      if (
+        Array.isArray(parsed) &&
+        parsed.length === 0 &&
+        localStorage.getItem(seedFlag) !== "1"
+      ) {
+        const seeded = allDefaultPins();
+        localStorage.setItem(pinKey, JSON.stringify(seeded));
+        localStorage.setItem(seedFlag, "1");
+        return seeded;
+      }
+    } catch {}
     const input: unknown = JSON.parse(stored);
     if (!Array.isArray(input)) return [];
     const pins = new Set<string>();
@@ -635,6 +738,8 @@ function App() {
     [online, setOnline] = useState(false),
     [now, setNow] = useState(Date.now),
     [selected, setSelected] = useState(getCountries),
+    [setup, setSetup] = useState(() => loadSetup(getCountries()[0])),
+    [setupNotice, setSetupNotice] = useState(""),
     [homeFilters, setHomeFilters] = useState(emptyDirectoryFilters),
     [area, setArea] = useState("all"),
     [sector, setSector] = useState("all"),
@@ -643,7 +748,46 @@ function App() {
     [hash, setHash] = useState(location.hash),
     [storedPins, setPins] = useState(getPins),
     [hidden, setHidden] = useState(readHidden),
-    [preferenceError, setPreferenceError] = useState("");
+    [preferenceError, setPreferenceError] = useState(""),
+    [theme, setTheme] = useState<ThemeId>(() => {
+      const id = readTheme();
+      applyTheme(id);
+      return id;
+    });
+  // The fixed mobile navigation may wrap to more rows at enlarged text sizes.
+  // Reserve its measured height so the final content remains reachable.
+  useEffect(()=>{
+    const nav=document.querySelector<HTMLElement>(".mobile-tabs");
+    if(!nav)return;
+    const update=()=>document.documentElement.style.setProperty("--mobile-nav-height",nav.getBoundingClientRect().height+"px");
+    update();
+    const observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(update):null;
+    observer?.observe(nav);
+    // Some browsers do not fully honour scroll-padding when advancing keyboard
+    // focus. After native scrolling settles, reveal only an obscured focused
+    // control. Never change focus or keep scrolling after a pointer scroll.
+    let pendingFrame=0;
+    const reveal=(event:FocusEvent)=>{
+      const target=event.target;
+      if(!(target instanceof HTMLElement)||nav.contains(target)||target.closest("dialog[open]"))return;
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame=requestAnimationFrame(()=>{
+        if(document.activeElement!==target||!target.matches(":focus-visible"))return;
+        const bar=nav.getBoundingClientRect();
+        if(bar.height<=0||getComputedStyle(nav).position!=="fixed")return;
+        const top=8,bottom=bar.top-8,box=target.getBoundingClientRect();
+        if(bottom<=top||box.width<=0||box.height<=0)return;
+        // Align an oversized control by its start; otherwise reveal it fully.
+        if(box.height>bottom-top){
+          if(box.top<top||box.top>=bottom)window.scrollBy({top:box.top-top,behavior:"instant"});
+        }else if(box.bottom>bottom)window.scrollBy({top:box.bottom-bottom,behavior:"instant"});
+        else if(box.top<top)window.scrollBy({top:box.top-top,behavior:"instant"});
+      });
+    };
+    document.addEventListener("focusin",reveal);
+    window.addEventListener("resize",update);
+    return ()=>{cancelAnimationFrame(pendingFrame);document.removeEventListener("focusin",reveal);observer?.disconnect();window.removeEventListener("resize",update);document.documentElement.style.removeProperty("--mobile-nav-height");};
+  },[]);
   const dialog = useRef<HTMLDialogElement>(null),
     opener = useRef<HTMLElement | null>(null),
     detailOrigin = useRef("");
@@ -672,9 +816,11 @@ function App() {
     );
   const isGuide = hash === "#guide";
   const pageHash = p || isGuide ? detailOrigin.current : hash;
-  const support = !standalone && /^#support(?:\/|$)/.test(pageHash);
-  const feedback =
-    !standalone && ["#feedback", "#feedback/management"].includes(pageHash);
+  const helpSection = helpRoute(pageHash, standalone);
+  const help = helpSection === "help";
+  const emergency = pageHash === "#emergency";
+  const support = helpSection === "support";
+  const feedback = helpSection === "feedback";
   const localArea =
     !standalone && reportAreas.find((a) => pageHash === "#local/" + a.id);
   const admin = !standalone && pageHash === "#admin";
@@ -687,6 +833,16 @@ function App() {
       /^#providers(?:\?|$)/.test(pageHash) || pageHash === "#providers/request",
     open = !!p || isGuide;
   const times = example ? Date.parse(view.at) : now;
+  // Expire an open Home at the same boundary as the independent monitor,
+  // even between clock ticks or during a slow forecast request.
+  useEffect(() => {
+    if (!online) return;
+    const expiry = Date.parse(live.at) + MAX_FORECAST_AGE;
+    const remaining = expiry - Date.now();
+    if (remaining <= 0 || remaining > MAX_FORECAST_AGE + 60000) return;
+    const timer = setTimeout(() => setNow(Date.now()), remaining);
+    return () => clearTimeout(timer);
+  }, [live.at, online]);
   function toggleHidden(id: string) {
     const next = hidden.includes(id)
       ? hidden.filter((item) => item !== id)
@@ -732,6 +888,8 @@ function App() {
         detailOrigin.current = "";
       else if (!from.startsWith("#place/") && from !== "#guide")
         detailOrigin.current =
+          from === "#help" ||
+          from === "#emergency" ||
           from === "#feedback" ||
           from === "#feedback/management" ||
           from === "#admin" ||
@@ -785,6 +943,7 @@ function App() {
         }
         if (!valid(v)) throw Error();
         if (alive) {
+          setNow(Date.now());
           setLive(v);
           setOnline(hasSnapshot);
           try {
@@ -797,7 +956,10 @@ function App() {
     }
     window.addEventListener("provider-published", update);
     void update();
-    const tick = setInterval(() => setNow(Date.now()), 30000),
+    const syncClock = () => setNow(Date.now());
+    document.addEventListener("visibilitychange", syncClock);
+    window.addEventListener("pageshow", syncClock);
+    const tick = setInterval(syncClock, 30000),
       refresh = setInterval(update, 60000);
     return () => {
       alive = false;
@@ -805,6 +967,8 @@ function App() {
       c.abort();
       clearInterval(tick);
       clearInterval(refresh);
+      document.removeEventListener("visibilitychange", syncClock);
+      window.removeEventListener("pageshow", syncClock);
       window.removeEventListener("storage", syncHidden);
       window.removeEventListener("hashchange", nav);
       document.removeEventListener("click", remember);
@@ -837,6 +1001,9 @@ function App() {
       !about &&
       !admin &&
       !feedback &&
+      !support &&
+      !help &&
+      !emergency &&
       !localArea
     )
       return;
@@ -846,7 +1013,13 @@ function App() {
           ? "companies-title"
           : localArea
             ? "local-title"
-            : feedback
+            : emergency
+              ? "emergency-title"
+              : help
+              ? "help-title"
+              : support
+                ? "support-title"
+                : feedback
               ? "feedback-title"
               : browse
                 ? "browse-title"
@@ -856,7 +1029,7 @@ function App() {
       )
       ?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [companiesView, browse, about, admin, feedback, localArea]);
+  }, [companiesView, browse, about, admin, feedback, support, help, emergency, localArea]);
   useEffect(() => {
     if (hash === "#my-places") {
       const saved = document.getElementById("home-saved");
@@ -938,9 +1111,30 @@ function App() {
     setHomeFilters(emptyDirectoryFilters);
     setSelected(next);
     try {
+      if (localStorage.getItem(pinKey) === null)
+        localStorage.setItem(pinKey, JSON.stringify(storedPins));
       localStorage.setItem("clear-skies.countries", JSON.stringify(next));
     } catch {}
     if (!next.includes(area)) setArea("all");
+  }
+  function applySetup(next: Setup, country: string, chosen: string[], candidates: Candidate[]) {
+    const nextPins=addConfirmedPins(storedPins,chosen,candidates,country,allPlaces);
+    setSetup(next);
+    setPins(nextPins);
+    changeCountry(country);
+    const stored=putSetup(next);
+    if(!setup.skipped)requestAnimationFrame(()=>document.getElementById("briefing-heading")?.focus());
+    try {localStorage.setItem(pinKey,JSON.stringify(nextPins));if(!setup.skipped)setSetupNotice(stored?"Setup saved. Your chosen places are ready.":"Setup applies for this session; the browser could not save all preferences.");return stored;} catch {if(!setup.skipped)setSetupNotice("Setup applies for this session; the browser could not save all preferences.");return false;}
+  }
+  function changeRegion(region: string) {
+    const next=updateConfirmedRegion(setup,selected[0],region);
+    setSetup(next);putSetup(next);
+  }
+  function skipSetup() {
+    const next={...setup,skipped:true};
+    setSetup(next);const stored=putSetup(next);
+    if(!setup.skipped)setSetupNotice(stored?"Setup skipped. Use the forecast or edit setup later.":"Setup skipped for this session; the browser could not save the preference.");
+    if(!setup.skipped)requestAnimationFrame(()=>document.getElementById("briefing-heading")?.focus());
   }
   function drill(code: string, id: string) {
     if (!inlineDirectory) {
@@ -984,6 +1178,10 @@ function App() {
   }
   const pageTitle = useful
     ? "useful-title"
+    : emergency
+    ? "emergency-title"
+    : help
+    ? "help-title"
     : support
     ? "support-title"
     : localArea
@@ -1019,7 +1217,13 @@ function App() {
           ? "Skip to Useful today"
           : localArea
           ? "Skip to local reports"
-          : feedback
+          : emergency
+            ? "Skip to emergency contacts"
+            : help
+            ? "Skip to help and feedback"
+            : support
+              ? "Skip to support"
+              : feedback
             ? "Skip to feedback"
             : admin
               ? "Skip to provider requests"
@@ -1056,6 +1260,8 @@ function App() {
                 !personal &&
                 !support &&
                 !feedback &&
+                !help &&
+                !emergency &&
                 !isGuide
                   ? "current"
                   : ""
@@ -1093,17 +1299,9 @@ function App() {
               About
             </a>
             {!standalone && (
-              <a
-                href="#feedback"
-                aria-current={feedback ? "page" : undefined}
-                className={feedback ? "current" : ""}
-              >
-                Feedback
-              </a>
-            )}
-            {!standalone && (
-              <a href="#support" aria-current={support ? "page" : undefined}>
-                Ask support
+              <a href="#help" className={helpSection || emergency ? "current" : ""}
+                aria-current={help ? "page" : support || feedback || emergency ? "location" : undefined}>
+                Help &amp; feedback
               </a>
             )}
           </nav>
@@ -1114,6 +1312,10 @@ function App() {
           <UsefulToday country={selected[0]} onCountryChange={changeCountry} />
         ) : localArea ? (
           <LocalReports key={localArea.id} area={localArea} />
+        ) : emergency ? (
+          <EmergencyContacts />
+        ) : help ? (
+          <HelpEntry />
         ) : support ? (
           <Support route={pageHash} />
         ) : feedback ? (
@@ -1142,6 +1344,7 @@ function App() {
             storedPins={storedPins}
             togglePin={toggle}
             selectedCountries={selected}
+            setup={setup}
             upcoming={localPlaces}
             places={visible}
             rows={byId}
@@ -1165,6 +1368,7 @@ function App() {
           />
         ) : manage ? (
           <>
+            {!example && <GuidedSetup active={selected[0]} prefs={setup} allPlaces={allPlaces} hidden={hidden} pins={storedPins} rows={byId} now={times} onSave={applySetup} onSkip={skipSetup} full />}
             <FeedSettings
               selectedCountries={selected}
               sector={
@@ -1201,41 +1405,38 @@ function App() {
         ) : (
           <>
             <div className="forecast-board">
+              {!example && (
+                <YourPlaces
+                  collectionCurrent={collectionCurrent}
+                  collectedAt={view.at}
+                  country={selected[0]}
+                  places={visible}
+                  rows={byId}
+                  pins={[
+                    ...new Set([
+                      ...homePins,
+                      ...pinsForLists(storedPins, ["WW"]),
+                    ]),
+                  ]}
+                  region={setup.byCountry[selected[0]]?.region || (selected[0] === "GB" ? "LON" : selected[0] === "ZA" ? "WCCT" : "")}
+                  now={times}
+                  theme={theme}
+                  onTheme={(id) => {
+                    saveTheme(id);
+                    setTheme(id);
+                  }}
+                  onCountry={changeCountry}
+                  onTogglePin={toggleHome}
+                />
+              )}
+              {example && (
               <section className="atlas-title">
                 <div>
-                  <p className="dateline">
-                    {example
-                      ? "HOW TO READ A FORECAST"
-                      : online
-                        ? "SERVICE FORECAST · PUBLIC BETA"
-                        : "SAVED SERVICE FORECAST"}
-                  </p>
-                  <h1 id="home-title" tabIndex={-1}>
-                    {example ? "Example forecast" : "Your daily forecast"}
-                  </h1>
-                  <p className="forecast-date">
-                    {example ? "Example date" : "Latest collection"} ·{" "}
-                    {clockText(
-                      view.at,
-                      Intl.DateTimeFormat().resolvedOptions().timeZone,
-                      true,
-                    )}
-                  </p>
+                  <p className="dateline">HOW TO READ A FORECAST</p>
+                  <h1 id="home-title" tabIndex={-1}>Example forecast</h1>
                 </div>
-                <label className="forecast-country">
-                  Country
-                  <select
-                    value={selected[0]}
-                    onChange={(e) => changeCountry(e.target.value)}
-                  >
-                    {countries.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
               </section>
+              )}
               {example && (
                 <div className="replay-bar">
                   <strong>These providers and reports are fictional.</strong>
@@ -1260,17 +1461,7 @@ function App() {
               )}
               {!example && (
                 <>
-                  <MorningBriefing country={selected[0]} countryName={countries.find(c=>c.code===selected[0])!.name}
-                    places={directory} saved={homeSaved} rows={byId} now={times} collectedAt={view.at} online={online} />
-                  {!standalone && <UsefulToday country={selected[0]} compact />}
-                  <details className="briefing-details" id="home-saved">
-                    <summary>My saved services and source checks ({homeSaved.length})</summary>
-                  <PersonalForecast
-                    places={homeSaved}
-                    rows={byId}
-                    incidents={incidents}
-                  />
-                  </details>
+                  {setupNotice && <p role="status">{setupNotice}</p>}
                   {!standalone && (
                     <details className="briefing-details" id="home-directory">
                       <summary>Find or manage services and their sources</summary>
@@ -1290,6 +1481,8 @@ function App() {
                   )}
                 </>
               )}
+              <details className="briefing-details" open={example || standalone || undefined}>
+                <summary>Country overview and all sector checks</summary>
               <div className="country-summaries">
                 {countries
                   .filter((c) => selected.includes(c.code))
@@ -1331,11 +1524,14 @@ function App() {
                     );
                   })}
               </div>
+              </details>
             </div>
             <span className="sr-only" role="status" aria-live="polite">
-              Forecast updated {view.at}.{" "}
-              {countryRows.filter((r) => countryLevel(r) > 0).length} places
-              with a reported change.
+              {collectionCurrent ? <>
+                Forecast updated {view.at}.{" "}
+                {countryRows.filter((r) => countryLevel(r) > 0).length} places
+                with a reported change.
+              </> : <>Forecast out of date. Current conditions unconfirmed.</>}
             </span>
             {inlineDirectory && (
               <section id="places">
@@ -1513,7 +1709,7 @@ function App() {
           ["#providers", "pin", "My places"],
           ["#places", "book", "Browse"],
           ["#personal", "info", "Am I affected?"],
-          ...(!standalone ? [["#feedback", "message", "Feedback"]] : []),
+          ...(!standalone ? [["#help", "message", "Help & feedback"]] : []),
         ].map(([url, icon, label]) => (
           <a
             key={url}
@@ -1524,11 +1720,12 @@ function App() {
               (browse && url === "#places") ||
               (personal && url === "#personal")
                 ? "page"
+                : (helpSection || emergency) && url === "#help" ? "location"
                 : undefined
             }
           >
             <Icon name={icon} size={21} />
-            {label}
+            <span className="mobile-tab-label">{label}</span>
           </a>
         ))}
       </nav>
@@ -1537,9 +1734,10 @@ function App() {
           <span>
             <Mark /> Clear Skies
           </span>
-          {!standalone && <a href="#support">Ask support</a>}
+          {!standalone && <a href="#help">Help &amp; feedback</a>}
           {!standalone && <a href="#admin">Provider admin</a>}
           <p>Not affiliated with these organisations.</p>
+          <a href="#emergency">Emergency contacts</a>
           <a href="#guide">Weather guide</a>
           <a href="#useful">Useful today</a>
         </div>
@@ -1566,7 +1764,9 @@ function App() {
           <div className="dialog-top">
             <button className="back" onClick={close}>
               <Icon name="back" />
-              {feedback
+              {help
+                ? "Back to Help & feedback"
+                : feedback
                 ? "Back to Feedback"
                 : admin
                   ? "Back to Provider admin"
@@ -1583,8 +1783,8 @@ function App() {
                             : "Back to forecast"}
             </button>
             {!standalone && (
-              <a className="dialog-feedback" href="#feedback">
-                Feedback
+              <a className="dialog-feedback" href="#help">
+                Help &amp; feedback
               </a>
             )}
             <button className="close" aria-label="Close" onClick={close}>

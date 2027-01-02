@@ -50,8 +50,7 @@ function QueueNotice({ value }: { value: Availability }) {
             " is overdue. Your message is still saved."
           : "Your message is due for review on " + date(value.reviewAt) + "."}
       </p>
-      <a href="#feedback">Use the feedback form or attach a screenshot</a>. You
-      only need to send your message once.
+      If you have a separate bug or improvement to report, <a href="#feedback">send feedback</a>. You only need to send this message once.
     </aside>
   );
 }
@@ -296,15 +295,15 @@ export function Support({ route }: { route: string }) {
     [error, setError] = useState("");
   const attempt = useRef<Ticket | null>(null);
   return (
-    <section className="feedback-page">
+    <section className="feedback-page" aria-labelledby="support-title">
       <div className="directory-heading">
         <h1 id="support-title" tabIndex={-1}>
           Ask support
         </h1>
         <p>
-          Ask a question or report an issue with Clear Skies. Replies appear
-          here. For an emergency, contact local emergency services directly.
+          Ask a question, clarify an update or get help using Clear Skies. This is a private conversation you can return to and continue. Messages are queued for review; replies may take time. For an emergency, contact local emergency services directly.
         </p>
+        <p><a href="#help">All help options</a> · <a href="#feedback">Report a bug or suggest an improvement</a></p>
       </div>
       {id && key ? (
         <>
@@ -368,7 +367,7 @@ export function Support({ route }: { route: string }) {
                 }}
               >
                 <option value="question">Question</option>
-                <option value="issue">Issue with the app</option>
+                <option value="issue">Help using the app</option>
               </select>
             </label>
             <label>

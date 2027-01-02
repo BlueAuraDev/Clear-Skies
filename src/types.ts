@@ -1,3 +1,4 @@
+export type FoodAlert = { scope:string; published:string; updated:string; kind:string; action:string };
 export type Source = {
   name: string;
   url: string;
@@ -13,11 +14,12 @@ export type Source = {
   feedUrl?: string;
   pageRead?: boolean;
   report?: boolean;
-  announcements?: Array<Omit<Story, "source">>;
+  announcements?: Array<Omit<Story, "source"> & {foodAlert?:FoodAlert}>;
   scope?: string;
   /** Verified incident impact, not the publisher's service footprint. */
   impactGeography?: { country: string; nationwide?: boolean; regions?: string[] };
-  bulletins?: Array<{ label: string; detail: string; url?: string }>;
+  cfsSchedule?: {localDate:string; localExpiryDate:string; expiresAt:string; issuedAt:string; districts:Array<{name:string; rating:string; ban:boolean}>};
+  bulletins?: Array<{ label: string; detail: string; url?: string; emergencyAlert?: {scope:string; broadcastDate:string; testNotice:boolean} }>;
   indicator?: string;
   updates?: Array<Omit<Story, "source">>;
   ok: boolean;
@@ -45,6 +47,7 @@ export type Row = {
   reviewPending?: boolean;
   currentIndependentOutageReport?: boolean;
   worldwideStatus?: boolean;
+  tflLineChanges?: string[];
   evidence?: string;
 };
 export type Snapshot = {
@@ -91,20 +94,20 @@ export type Place = {
 };
 export const levels = ["Clear", "Cloudy", "Rain", "Storm", "Worth checking"];
 export const explanations = [
-  "Nothing reported in the sources checked. A small or local problem may take time to show up.",
-  "People or news outlets are reporting a problem. The service has yet to confirm it.",
-  "The service says something is not working properly. This is a service problem.",
-  "The service has reported a possible security issue. It is still checking what happened.",
-  "The service says some customer details may have been affected. Check its advice for the next steps.",
+  "Nothing reported. Use it as normal.",
+  "Some people are reporting problems. Nobody has confirmed anything yet.",
+  "The service isn't working properly. Your details are not thought to be affected.",
+  "A possible security issue has been reported. It isn't known yet whether customer details may have been affected.",
+  "The company says some customer details may have been affected. A few short steps are ready.",
 ];
 export const statusName = (n: number) =>
   n === -4
     ? "Information only"
     : n === -2
-      ? "No recent news reports"
+      ? "No matching news · status unconfirmed"
       : n === -3
-        ? "Local notices"
-        : (levels[n] ?? "Awaiting a check");
+        ? "Official local notices"
+        : (levels[n] ?? "Coverage unconfirmed");
 export const when = (s: string, options: Intl.DateTimeFormatOptions) =>
   new Date(s).toLocaleString("en-GB", {
     timeZone: "Europe/London",

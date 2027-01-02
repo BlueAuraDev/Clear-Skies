@@ -467,7 +467,7 @@
       "page": "https://www.afrihost.com/status",
       "http": 200,
       "outcome": "Connected",
-      "note": "Outage counts on the public Afrihost list.",
+      "note": "Public Afrihost outage notices by service and publisher-listed locality. Local notices are not nationwide or address-level availability.",
       "endpoint": "https://www.afrihost.com/status"
     },
     {

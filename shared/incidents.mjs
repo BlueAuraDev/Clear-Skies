@@ -20,7 +20,7 @@ const fpsMembers = new Set([
 const participantList =
   "https://www.wearepay.uk/what-we-do/payment-systems/faster-payment-system/payment-system-participant-list/";
 const MINUTE = 60000;
-const MAX_FORECAST_AGE = 20 * MINUTE;
+export const MAX_FORECAST_AGE = 20 * MINUTE;
 // A successful old collection is not a current forecast, even if a publisher
 // had previously been checked. Honour the same window in all live views.
 export function forecastIsCurrent(collectedAt, now, online = true) {
@@ -44,13 +44,32 @@ export function currentServiceRow(row, now, forecastCurrent = true) {
     (s.indicator === "none" || s.indicator === undefined) &&
     (s.name === row.source || s.url === row.evidence));
   const evidence = row.level === 0 ? direct : row.sources.find((s) => s.name === row.source);
+  // Older v3 snapshots could use a broad national/sector feed as the
+  // sole basis for a quiet verdict. Preserve its source metadata, but do not
+  // show a provider check or a "nothing to do" instruction from that evidence.
+  if (row.level === -2 && (evidence?.role === "national" ||
+    !row.sources.some(s => ["service","publisher","fallback"].includes(s.role) && freshSource(s, now)))) {
+    return {
+      ...row, level: -1, partial: true, checkedAt: null,
+      source: "Clear Skies", evidence: undefined, use: "unknown",
+      confidence: "Provider-specific coverage incomplete",
+      currentIndependentOutageReport: false,
+      summary: "No current successful provider-specific source check.",
+      unknown: "General or sector news is not a check of this service.",
+      action: "Check the official provider page before relying on this service.",
+    };
+  }
   const stamp = row.level <= 0 && evidence ? evidence.checkedAt : row.checkedAt;
   const checked = Date.parse(stamp);
   const rowFresh = Number.isFinite(checked) && now >= checked - MINUTE && now - checked <= 60 * MINUTE;
   const candidate = row.level >= 0 || row.level === -2 || row.level === -3;
   const clear = row.level === 0;
   const pending = pendingEvidence(row);
-  const stale = candidate && (!rowFresh || (evidence && !freshSource(evidence, now)) || (clear && !freshSource(direct, now)));
+  const portalStale = row.level === -3 && row.confidence === "Official scheme portal notices" &&
+    row.sources.some(s=>s.ok && s.scope?.startsWith("Ofgem scheme portal:") && s.indicator==="advisory" && !freshSource(s,now));
+  // Older cached TfL snapshots had no evidence that all five modes were read.
+  const unverifiedLines = clear && row.id === "GB:tfl" && !direct?.tflCoverageComplete;
+  const stale = candidate && (!rowFresh || portalStale || unverifiedLines || (evidence && !freshSource(evidence, now)) || (clear && !freshSource(direct, now)));
   if (stale || (clear && (!forecastCurrent || row.partial || pending))) {
     const summary = clear
       ? pending
@@ -81,6 +100,8 @@ export function currentServiceRow(row, now, forecastCurrent = true) {
 // A retained, expired incident is evidence of the last report, not proof
 // that the interruption is current. Unconfirmed status checks are dated too.
 export function reportEvidenceLabel(row) {
+  // Information-only listings may retain a check from a previous collection.
+  if (row.level === -4) return "Last recorded check";
   if (row.level === -1) return row.evidence ? "Last reported evidence" : "Last completed source check";
   return "Current report evidence";
 }
@@ -198,6 +219,6 @@ export function savedPlacesStatus(places, rows, incidents) {
   if (levels.includes(-3))
     return { tone: "amber", label: "Local notice reported" };
   if (levels.every((level) => level === 0))
-    return { tone: "green", label: "All selected places checked clear" };
+    return { tone: "green", label: "Official feeds list no current problems for selected services" };
   return { tone: "neutral", label: "Overall status unconfirmed" };
 }

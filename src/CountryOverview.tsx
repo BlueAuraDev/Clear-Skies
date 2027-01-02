@@ -54,7 +54,7 @@ export function CountryOverview({
         level,
         active: reports > 0 || levels.includes(-3),
         detail: reports
-          ? reports + (reports === 1 ? " report" : " reports")
+          ? statusName(level) + " · " + reports + (reports === 1 ? " report" : " reports")
           : levels.includes(-3)
             ? "Local notices"
             : pending || mixedCoverage
@@ -92,7 +92,7 @@ export function CountryOverview({
         <Weather level={highest} size={32} />
       </div>
       <div className={"pill p" + highest}>
-        {highest === 0 ? "Clear in checked services" : highest === -1 ? "Service coverage unconfirmed" : statusName(highest)}
+        {highest === 0 ? "Official feeds list no current problems" : highest === -1 ? "Service coverage unconfirmed" : statusName(highest)}
       </div>
       {localReports &&
         members
@@ -122,7 +122,7 @@ export function CountryOverview({
         {tiles.map((s) => (
           <button
             key={s.id}
-            className={s.active ? "has-reports" : "other-sector"}
+            className={(s.active ? "has-reports" : "other-sector") + " sector-level-" + s.level}
             aria-pressed={drill === code + ":" + s.id}
             onClick={() => select(s.id)}
           >
