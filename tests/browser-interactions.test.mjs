@@ -261,7 +261,13 @@ test("home cards, country toggles, filters and detail work with mouse and a phon
       await page.getByRole("button", { name: "Ask: can I do my food shop online today?" }).click();
       await page.locator(".ask-answer").waitFor();
       await page.locator('a[href="#places"]:visible').first().click();
-      await page.getByRole("searchbox").fill("HSBC");
+      // The hash changes before React replaces Home's briefing search.
+      // Exercise the directory field only after Browse has actually opened.
+      await page.getByRole("heading", {name:"Browse", exact:true}).waitFor();
+      const directorySearch = page.getByRole("searchbox", {name:"Find a place"});
+      await directorySearch.fill("HSBC");
+      await page.waitForURL("**/#places?q=HSBC");
+      assert.equal(await directorySearch.inputValue(), "HSBC");
       await page.getByRole("link", { name: /HSBC/ }).first().waitFor();
       await context.close();
     }
