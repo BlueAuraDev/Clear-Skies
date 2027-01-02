@@ -2,7 +2,7 @@ const modes = new Set(["tube", "dlr", "overground", "elizabeth-line", "tram"]);
 const descriptions = new Set([
   "Closed", "Suspended", "Part Suspended", "Planned Closure", "Part Closure",
   "Severe Delays", "Reduced Service", "Bus Service", "Minor Delays",
-  "Special Service", "Part Closed", "Service Closed", "Change of Frequency",
+  "Special Service", "Part Closed", "Service Closed", "Change of frequency",
 ]);
 
 function invalid() {
@@ -38,7 +38,9 @@ export function tflLines(lines, now) {
       }
       if (!active) continue;
       current = true;
-      if (status.statusSeverity <= 0) invalid();
+      // TfL uses severity 0 for "Special Service": a real status, listed
+      // as a line change like any other. Only negative values are invalid.
+      if (status.statusSeverity < 0) invalid();
       if (status.statusSeverity === 10) continue;
       changed = true;
       if (!named) continue;
