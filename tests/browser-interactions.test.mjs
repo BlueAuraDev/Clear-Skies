@@ -394,3 +394,74 @@ test("Daily brief limits headlines, keeps questions local and remembers separate
     await page.close();
   }
 });
+
+test("Provider admin checks a single verified source with one explicit pause override and refreshes published results", async (t) => {
+  await ensureBuild();
+  const {server,url} = await serve();
+  t.after(()=>server.close());
+  const browser = await chromium.launch({executablePath:process.env.REVIEW_CHROMIUM || undefined});
+  t.after(()=>browser.close());
+  for(const width of [390,1440]){
+    const page=await browser.newPage({viewport:{width,height:844},serviceWorkers:"block"});
+    page.setDefaultTimeout(8000);
+    const posts=[], errors=[];
+    const source={id:"tfl-service",name:"Transport for London service feed",owners:["GB:tfl"],role:"service"};
+    let reads=0, lists=0;
+    page.on("pageerror",err=>errors.push(err.name));
+    page.on("request",r=>{if(r.url()===url+"/api/forecast")reads++});
+    await page.route("**/api/admin/**",async route=>{
+      const request=route.request(),path=new URL(request.url()).pathname;
+      if(request.headers().authorization!=="Bearer local-fixture")
+        return route.fulfill({status:401,json:{}});
+      if(path==="/api/admin/provider-requests")
+        return route.fulfill({json:{requests:[],more:false}});
+      if(path==="/api/admin/sources"){
+        lists++;
+        return route.fulfill({json:{sources:[source]}});
+      }
+      if(path!=="/api/admin/sources/check")return route.abort();
+      posts.push([request.method(),request.postDataJSON()]);
+      const attempt=posts.length;
+      const result={sourceId:source.id,at:"2027-01-02T10:00:00.000Z",
+        ...[{}, {outcome:"refused",category:"publisherPaused",retryAt:"2027-01-02T11:00:00.000Z"},
+          {outcome:"read",category:null,overrideUsed:true},{outcome:"unavailable",category:"parseOrShape"}][attempt]};
+      return route.fulfill({status:attempt===1?409:200,json:{results:[result],published:attempt!==1}});
+    });
+    await page.goto(url);
+    const button=page.getByRole("button",{name:"Check now",exact:true});
+    assert.equal(await button.count(),0);
+    await page.getByRole("link",{name:"Provider admin",exact:true}).click();
+    await page.getByLabel("Admin key").waitFor();
+    assert.equal(await button.count(),0);
+    assert.equal(lists,0);
+    await page.getByLabel("Admin key").fill("local-fixture");
+    await page.getByRole("button",{name:"Open review queue"}).click();
+    await page.getByRole("searchbox",{name:/Find a provider/}).fill("TfL");
+    await page.getByRole("button",{name:/TfL rail and trams/}).click();
+    const report=page.getByRole("article",{name:source.name});
+    const before=reads;
+    await button.click();
+    await report.getByText("Refused",{exact:true}).waitFor();
+    assert.equal(reads,before);
+    assert.match(await report.innerText(),/publisherPaused/);
+    await report.getByRole("checkbox",{name:/Override this publisher pause/}).check();
+    const refresh=page.waitForResponse(url+"/api/forecast");
+    await report.getByRole("button",{name:"Check now with override"}).click();
+    await refresh;
+    await report.getByText("Read",{exact:true}).waitFor();
+    assert.match(await report.innerText(),/override recorded/);
+    assert.equal(await report.locator('[role=status] time').getAttribute("datetime"),"2027-01-02T10:00:00.000Z");
+    assert.equal(await report.getByRole("checkbox").count(),0);
+    await button.click();
+    await report.getByText("Unavailable",{exact:true}).waitFor();
+    assert.match(await report.innerText(),/parseOrShape/);
+    assert.deepEqual(posts,[["POST",{sourceId:source.id}],["POST",{sourceId:source.id,override:true}],["POST",{sourceId:source.id}]]);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes("local-fixture")),false);
+    await page.getByRole("button",{name:"Sign out"}).click();
+    await page.getByLabel("Admin key").waitFor();
+    assert.equal(await button.count(),0);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+});

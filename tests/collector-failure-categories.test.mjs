@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {readFeed, feedFailureCategory, RequestBudgetReached} from "../server/feed.mjs";
 import {poll} from "../server/collect.mjs";
 import {localDB} from "../server/local-db.mjs";
-const src=id=>({id,role:"service",kind:"status",format:"statuspage",verified:true,countries:["GB"],owners:[id],interval:10,url:"https://example.org/"+id});
+// Independent hosts keep the 429 fixture from pausing the other categories.
+const src=id=>({id,role:"service",kind:"status",format:"statuspage",verified:true,countries:["GB"],owners:[id],interval:10,url:"https://"+id+".example.org/status"});
 const fixtures=[
  ["limited","rateLimited",async()=>new Response("private marker",{status:429,headers:{"Retry-After":"1200"}})],
  ["denied","accessDenied",async()=>new Response("private marker",{status:403})],

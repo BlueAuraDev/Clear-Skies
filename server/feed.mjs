@@ -178,9 +178,13 @@ export async function readFeed(source, fetcher = fetch, keys = {}) {
         retry && /^\d+$/.test(retry)
           ? Date.now() + Number(retry) * 1000
           : Date.parse(retry);
+      // Preserve an explicit publisher deadline separately from our local
+      // minimum retry delay, including for direct service feeds.
+      if (Number.isSafeInteger(retryAt) && retryAt > Date.now())
+        error.publisherUntil = retryAt;
       error.retryAt = Math.max(
         Date.now() + 600000,
-        Number.isFinite(retryAt) ? retryAt : 0,
+        error.publisherUntil || 0,
       );
     }
     throw failure(error, httpFailure(r.status));

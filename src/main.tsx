@@ -1326,8 +1326,10 @@ function App() {
           />
         ) : admin ? (
           <ProviderAdmin
-            coveragePanel={
+            coveragePanel={(token) =>
               <AdminCoverage
+                token={token}
+                onChecked={() => window.dispatchEvent(new Event("provider-published"))}
                 places={allPlaces}
                 rows={byId}
                 snapshot={view.at}

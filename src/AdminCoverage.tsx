@@ -1,3 +1,4 @@
+import { AdminSourceCheck } from "./AdminSourceCheck";
 import { useState } from "react";
 import countries from "../shared/countries.json";
 import type { Place, Row } from "./types";
@@ -11,11 +12,15 @@ const categories = [
 ] as const;
 
 export function AdminCoverage({
+  token,
+  onChecked,
   places,
   rows,
   snapshot,
   online,
 }: {
+  token: string;
+  onChecked: () => void;
   places: Place[];
   rows: Map<string, Row>;
   snapshot: string;
@@ -53,6 +58,7 @@ export function AdminCoverage({
           </div>
         ))}
       </dl>
+      <AdminSourceCheck token={token} places={places} rows={rows} onChecked={onChecked} />
     </section>
   );
 }
