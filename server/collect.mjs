@@ -256,18 +256,12 @@ export async function collect(db, env, options = {}) {
   stage("slot-check");
   try {
     const prior = await readSnapshot(db);
-    // A single-source publication must not satisfy the regular ten-minute
-    // slot or suppress its recovery. Store its batch watermark privately.
-    const batch = (manual || scheduled)
-      ? await db.get("SELECT payload FROM snapshots WHERE id='batch-clock'")
-      : null;
-    const batchAt = batch ? JSON.parse(batch.payload) : prior?.at ?? null;
     if (scheduled) {
       const slot = Math.floor(options.scheduledTime / (10 * MIN)) * 10 * MIN;
       if (
         prior?.version === 3 &&
         prior.rows?.length &&
-        Date.parse(batchAt) >= slot
+        Date.parse(prior.at) >= slot
       ) {
         stage("slot-already-current", { collectedAt: prior.at });
         return prior;
@@ -385,6 +379,17 @@ export async function collect(db, env, options = {}) {
       pendingNews,
       now,
     });
+    // The v3 collection clock drives Home, external monitors and slot recovery.
+    // A manual publication evaluates expiry at now and records new observations,
+    // but cannot make the whole batch younger. Before the first full batch,
+    // the snapshot trigger requires a non-null reference (empty means undated).
+    const observedAt = view.at;
+    if (manual) {
+      view.at =
+        prior?.version === 3 && prior.rows?.length && Number.isFinite(Date.parse(prior.at))
+          ? prior.at
+          : "";
+    }
     const priorById = new Map(
       (prior?.version === 3 ? prior.rows : []).map((r) => [r.id, r]),
     );
@@ -396,10 +401,10 @@ export async function collect(db, env, options = {}) {
             priorById.get(r.id)?.evidence !== r.evidence),
       )
       .map((r) => ({
-        id: r.id + "-" + view.at,
+        id: r.id + "-" + observedAt,
         org: r.id,
         country: r.country,
-        observed: view.at,
+        observed: observedAt,
         level: r.level,
         summary: r.summary,
         url: r.evidence,
@@ -415,13 +420,10 @@ export async function collect(db, env, options = {}) {
     stage("publish-start");
     const published = await db.run(
       `INSERT OR REPLACE INTO snapshots
-       SELECT id,payload FROM (
-         SELECT id,? AS payload FROM (SELECT 'latest' AS id UNION ALL SELECT ?)
-         UNION ALL SELECT 'batch-clock',?
-       ) WHERE EXISTS (SELECT 1 FROM lease WHERE id=1 AND token=?)`,
+       SELECT id,? FROM (SELECT 'latest' AS id UNION ALL SELECT ?)
+       WHERE EXISTS (SELECT 1 FROM lease WHERE id=1 AND token=?)`,
       json,
       view.day,
-      JSON.stringify(manual ? batchAt : view.at),
       token,
     );
     if (!published.changes) {

@@ -50,10 +50,13 @@ export async function api(req, db, env = {}) {
   if (path.startsWith("/api/community-reports/"))
     return communityReports(req, db);
   if (path === "/api/forecast" && req.method === "GET") {
-    const [snapshot, approved] = await Promise.all([
+    const [stored, approved] = await Promise.all([
       readSnapshot(db),
       additions(db),
     ]);
+    // Until the first complete collection, keep the existing no-forecast
+    // response. Older clients append its approved rows to their offline copy.
+    const snapshot = stored?.at ? stored : null;
     return reply({
       ...snapshot,
       at: snapshot?.at ?? null,

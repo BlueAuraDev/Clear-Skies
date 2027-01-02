@@ -8,7 +8,12 @@ import { spawnSync } from "node:child_process";
 import { chromium } from "playwright";
 import monitor from "../scripts/check-production.cjs";
 import first from "../shared/first-forecast.json" with { type: "json" };
-import { busyLines, forecastRow } from "./tfl-fixture.mjs";
+import { api } from "../server/api.mjs";
+import { collect } from "../server/collect.mjs";
+import { localDB } from "../server/local-db.mjs";
+import { adminSources } from "../server/source-checks.mjs";
+import feeds from "../shared/feeds.json" with { type: "json" };
+import { busyLines, disruptions, forecastRow } from "./tfl-fixture.mjs";
 
 const root = fileURLToPath(new URL("../dist", import.meta.url));
 const types = {
@@ -462,6 +467,74 @@ test("Provider admin checks a single verified source with one explicit pause ove
     await page.getByLabel("Admin key").waitFor();
     assert.equal(await button.count(),0);
     assert.deepEqual(errors,[]);
+    await page.close();
+  }
+});
+
+test("Check now keeps stale Home guarded until the scheduled batch recovers", async (t) => {
+  await ensureBuild();
+  const { server, url } = await serve();
+  t.after(() => server.close());
+  const browser = await chromium.launch({ executablePath: process.env.REVIEW_CHROMIUM || undefined });
+  t.after(() => browser.close());
+  const env = { CLEAR_SKIES_ADMIN_TOKEN: "local-fixture" };
+  const registry = feeds.filter(s => ["tfl-service", "monzo-service"].includes(s.id));
+  for (const width of [390, 1440]) {
+    const db = localDB(":memory:");
+    t.after(() => db.close());
+    const now = Date.now(), old = now - 25 * 60000;
+    const batch = (time) => collect(db, env, {
+      feeds: registry, now: time, scheduledTime: time,
+      read: async () => ({ items: [], indicator: "none" }),
+    });
+    const prior = await batch(old);
+    const page = await browser.newPage({ viewport: { width, height: 844 }, serviceWorkers: "block" });
+    page.setDefaultTimeout(8000);
+    // Exercise the Worker API and real SQLite snapshots, mocking the publisher only.
+    await page.route("**/api/**", async route => {
+      const req = route.request();
+      const local = new Request(req.url(), {
+        method: req.method(), headers: req.headers(), body: req.postData(),
+      });
+      const path = new URL(local.url).pathname;
+      if (!["/api/forecast", "/api/admin/provider-requests", "/api/admin/sources", "/api/admin/sources/check"].includes(path))
+        return route.abort();
+      const res = path === "/api/admin/sources/check"
+        ? await adminSources(local, db, env, {
+            now, feeds: registry, fetcher: async () => Response.json(disruptions()),
+          })
+        : await api(local, db, env);
+      await route.fulfill({status: res.status, json: await res.json()});
+    });
+    const home = page.locator(".weather-home");
+    const delay = home.locator('.forecast-delay time[datetime="' + prior.at + '"]');
+    const card = home.locator('a.place-card[data-place="GB:tfl"]');
+    const live = page.getByRole("status").filter({ hasText: "Forecast updated" });
+    await page.goto(url);
+    await delay.waitFor();
+    await page.getByRole("link", {name:"Provider admin",exact:true}).click();
+    await page.getByLabel("Admin key").fill(env.CLEAR_SKIES_ADMIN_TOKEN);
+    await page.getByRole("button", {name:"Open review queue"}).click();
+    await page.getByRole("searchbox", {name:/Find a provider/}).fill("tfl-service");
+    const refresh = page.waitForResponse(url + "/api/forecast");
+    await page.getByRole("button", {name:"Check now",exact:true}).click();
+    await page.getByText("Read", {exact:true}).waitFor();
+    const updated = await (await refresh).json();
+    assert.equal(updated.at, prior.at);
+    await page.goBack();
+    await delay.waitFor();
+    await card.locator('time[datetime="' + new Date(now).toISOString() + '"]').waitFor();
+    assert.match(await card.innerText(), /Service change reported/);
+    assert.equal(await live.count(), 0);
+    assert.equal(await home.locator(".level-0, .weather-summary").count(), 0);
+    await page.reload();
+    await delay.waitFor();
+    assert.equal(await live.count(), 0);
+    const recovered = await batch(Date.now());
+    await page.reload();
+    await live.filter({hasText:recovered.at}).waitFor();
+    assert.equal(await home.locator(".forecast-delay").count(), 0);
+    assert.match(await card.innerText(), /Central · Minor Delays/);
     await page.close();
   }
 });

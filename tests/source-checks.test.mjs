@@ -6,6 +6,8 @@ import { collect, readSnapshot } from "../server/collect.mjs";
 import { localDB } from "../server/local-db.mjs";
 import feeds from "../shared/feeds.json" with { type: "json" };
 import places from "../shared/places.json" with { type: "json" };
+import { forecastIsCurrent } from "../shared/incidents.mjs";
+import monitor from "../scripts/check-production.cjs";
 import { disruptions } from "./tfl-fixture.mjs";
 
 const now = Date.parse("2027-01-02T10:00:00Z"),
@@ -326,6 +328,12 @@ test("manual checks share the lease with scheduled workers and do not count as a
   assert.equal(manual.results[0].outcome, "read");
   assert.equal(logs(db).length, 2);
   assert.equal(reads, 1);
+  const cold = await (
+    await api(new Request(origin + "/api/forecast"), db, env)
+  ).json();
+  assert.equal(cold.at, null);
+  assert.deepEqual(cold.rows, []);
+  assert.equal(row(db).success, now);
   assert.equal((await invoke(db, { providerId: "GB:tfl" })).status, 429);
   const batch = await collect(db, env, {
     ...options,
@@ -347,7 +355,8 @@ test("manual checks share the lease with scheduled workers and do not count as a
     read: assert.fail,
   });
   assert.equal(reads, 2);
-  assert.equal(Date.parse((await readSnapshot(db)).at), now + 2 * minute);
+  assert.equal((await readSnapshot(db)).at, batch.at);
+  assert.equal(row(db).success, now + 2 * minute);
 });
 
 test("lease takeover fences old manual writes to sources, host pauses, events and snapshot", async (t) => {
@@ -414,4 +423,74 @@ test("provider checks read only its verified services and publish mixed results 
   assert.equal(stages.filter((s) => s === "published").length, 1);
   assert.equal(logs(db).length, 2);
   assert.doesNotMatch(JSON.stringify([logs(db), result]), privatePattern);
+});
+
+test("a manual read republishes evidence without resetting an overdue forecast or suppressing recovery", async (t) => {
+  const db = database(t);
+  const old = now - 25 * minute;
+  const prior = await collect(db, env, {
+    ...options,
+    now: old,
+    scheduledTime: old,
+    read: async () => ({
+      items: [],
+      indicator: "none",
+      validUntil: new Date(old + 10 * minute).toISOString(),
+    }),
+  });
+  const forecast = async () =>
+    (await api(new Request(origin + "/api/forecast"), db, env)).json();
+  const iso = (n) => new Date(n).toISOString();
+  const result = await invoke(db);
+  assert.equal(result.published, true);
+  assert.equal(result.results[0].at, iso(now));
+  const updated = await forecast();
+  const service = (view, id) =>
+    view.rows
+      .find((r) => r.id === id)
+      .sources.find((s) => s.role === "service");
+  assert.equal(updated.at, prior.at);
+  assert.equal(updated.at, iso(old));
+  assert.equal(service(updated, "GB:tfl").attemptedAt, iso(now));
+  assert.equal(service(updated, "GB:tfl").checkedAt, iso(now));
+  assert.equal(service(updated, "GB:tfl").readState, "read");
+  assert.equal(service(prior, "monzo").readState, "read");
+  assert.equal(service(updated, "monzo").readState, "stale");
+  assert.equal(logs(db).length, 1);
+  assert.equal(logs(db)[0].created, now);
+  assert.equal(logs(db)[0].detail, "read");
+  assert.equal(
+    db.get(
+      "SELECT max(observed) AS at FROM events WHERE organisation=?",
+      "GB:tfl",
+    ).at,
+    iso(now),
+  );
+  assert.equal(forecastIsCurrent(updated.at, now), false);
+  assert.throws(
+    () => monitor.verify({ ...updated, rowCount: updated.rows.length }, now),
+    /20 minutes/,
+  );
+  const reads = [];
+  await collect(db, env, {
+    ...options,
+    now: now + minute,
+    scheduledTime: now,
+    read: async (s) => {
+      reads.push(s.id);
+      return { items: [], indicator: "none" };
+    },
+  });
+  const recovered = await forecast();
+  assert.deepEqual(reads, [monzo.id]);
+  assert.equal(recovered.at, iso(now + minute));
+  assert.equal(service(recovered, "GB:tfl").checkedAt, iso(now));
+  assert.equal(forecastIsCurrent(recovered.at, now + minute), true);
+  assert.equal(
+    monitor.verify(
+      { ...recovered, rowCount: recovered.rows.length },
+      now + minute,
+    ).ageSeconds,
+    0,
+  );
 });

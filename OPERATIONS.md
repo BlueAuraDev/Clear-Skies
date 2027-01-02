@@ -28,7 +28,7 @@ On each successful hourly queue check, publish availability by posting action ca
 
 ## On-demand source checks
 
-Sign in to Provider admin and find the provider in Feed coverage → Provider report. Choose **Check now** beside the intended source. An exact registered source ID also works. A read updates the forecast using the scheduled collector. Read describes the source response and does not imply normal service. If the outcome is unknown, open the management log and refresh it before retrying.
+Sign in to Provider admin and find the provider in Feed coverage → Provider report. Choose **Check now** beside the intended source. An exact registered source ID also works. A read updates source evidence using the scheduled collector. The overall forecast time stays at the last full batch. If Home says the forecast is out of date, a single check cannot clear that warning. Before the first full batch the public forecast remains unavailable. Read describes the source response and does not imply normal service. If the outcome is unknown, open the management log and refresh it before retrying.
 
 Allow one check per source per minute and 12 source reads in a rolling hour across operators. Wait for a busy collection to finish. Respect the displayed publisher pause. If a one-off override is warranted, select the checkbox and confirm with **Check now with override**. This records the override and leaves the pause in place for other reads. Authenticated refusals are logged separately and do not consume a read.
 
