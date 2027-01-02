@@ -1,4 +1,4 @@
-import { displayCategory } from "./service-directory";
+import { displayCategory, matchesProvider } from "./service-directory";
 import {useState,useEffect} from "react";
 import {COUNTRIES,countryNames,regions,storageKey,readSetup,initialSetup,saveSetup,postcodeCandidates,recommend,recommendedEssentialIds,personalProviderCandidates,type Setup,type Candidate} from "../shared/onboarding.mjs";
 import postalAreas from "../shared/au-postal-areas.json";
@@ -53,7 +53,7 @@ export function GuidedSetup({active,prefs,allPlaces,hidden,pins,rows,now,onSave,
  const chosenSet=new Set(chosen);
  const personal=personalProviderCandidates(country,allPlaces,hidden).filter(c=>!allEssentials.some(r=>r.id===c.id));
  const categories=[...new Set(personal.map(c=>displayCategory(c.category)))].sort();
- const filteredPersonal=personalQuery.trim()||personalType ? personal.filter(c=>(!personalType||displayCategory(c.category)===personalType)&&(!personalQuery.trim()||(c.name+" "+c.category).toLowerCase().includes(personalQuery.trim().toLowerCase()))) : [];
+ const filteredPersonal=personalQuery.trim()||personalType ? personal.filter(c=>(!personalType||displayCategory(c.category)===personalType)&&matchesProvider(personalQuery,c.name,c.category)) : [];
  const personalResults=filteredPersonal.slice(0,12);
  function toggleChoice(id:string,checked:boolean){setChosen(old=>checked?[...new Set([...old,id])]:old.filter(x=>x!==id));}
  function togglePersonal(id:string,checked:boolean){setPersonalChosen(old=>checked?[...new Set([...old,id])]:old.filter(x=>x!==id));}

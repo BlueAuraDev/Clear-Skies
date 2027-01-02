@@ -48,6 +48,7 @@ export function ServiceDirectory({
       )?.[0];
   const matches = entries
     .filter((s) => {
+      if (filters.query.trim() && !term) return false;
       const first = searchKey(s.name).charAt(0);
       return (
         (!filters.sector || s.sector === filters.sector) &&

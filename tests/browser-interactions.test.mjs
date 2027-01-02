@@ -538,3 +538,78 @@ test("Check now keeps stale Home guarded until the scheduled batch recovers", as
     await page.close();
   }
 });
+
+test("E.ON Next search works across Home, setup, My places and Browse and preserves one UK pin", async (t) => {
+  await ensureBuild();
+  const {server,url}=await serve();
+  t.after(()=>server.close());
+  const browser=await chromium.launch({executablePath:process.env.REVIEW_CHROMIUM || undefined});
+  t.after(()=>browser.close());
+  for (const width of [390,1440]) {
+    const page=await browser.newPage({viewport:{width,height:844},serviceWorkers:"block"});
+    page.setDefaultTimeout(6500);
+    const aliases=["eon","E.ON","EON Next","E.ON Next"];
+    const edit=page.getByRole("button",{name:"Edit your places",exact:true});
+    const add=page.getByLabel("Find a place to add");
+    const results=page.locator(".watch-edit li").filter({hasText:"E.ON Next"});
+    const pins=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("clear-skies.pinned")||"[]"));
+    await page.goto(url);
+    await edit.click();
+    for(const term of aliases){
+      await add.fill(term);
+      assert.equal(await results.count(),1);
+    }
+    await add.fill("...");
+    assert.equal(await page.locator(".watch-edit li").count(),0);
+    await add.fill("eon");
+    await results.getByRole("button",{name:"Add"}).click();
+    await results.getByText(/Already saved/).waitFor();
+    await page.getByRole("button",{name:"Done editing"}).click();
+    await page.reload();
+    await edit.click();
+    await add.fill("EON Next");
+    assert.equal(await results.count(),1);
+    await results.getByRole("button",{name:"Remove"}).click();
+    await page.goto(url+"#providers");
+    const setup=page.getByPlaceholder("Search by provider name");
+    const checkbox=page.locator(".guided-setup").getByRole("checkbox",{name:/E\.ON Next/});
+    const search=page.getByPlaceholder("Provider name",{exact:true});
+    for(const term of aliases){
+      await setup.fill(term);
+      assert.equal(await checkbox.count(),1);
+      await search.fill(term);
+      assert.equal(await page.locator('.places-page a[href="#place/GB:eon-next"]').count(),1);
+    }
+    await checkbox.check();
+    await page.getByRole("button",{name:"Save setup and selected places"}).click();
+    await page.reload();
+    await setup.fill("eon");
+    assert.equal(await checkbox.isChecked(),true);
+    assert.equal(await checkbox.isDisabled(),true);
+    assert.match(await page.locator(".guided-setup li").filter({hasText:"E.ON Next"}).first().innerText(),/news/i);
+    const saved=await pins();
+    assert.equal(saved.filter(id=>id==="GB:eon-next").length,1);
+    await page.goto(url+"#places");
+    const browse=page.getByPlaceholder("Name, product or ticker");
+    for(const term of aliases){
+      await browse.fill(term);
+      assert.equal(await page.locator('.browse-page [data-place="GB:eon-next"]').count(),1);
+    }
+    await browse.fill("Sainsburys");
+    assert.equal(await page.locator('.browse-page [data-place="sainsburys"]').count(),1);
+    await browse.fill("M&S");
+    assert.equal(await page.locator('.browse-page [data-place="marks-spencer"]').count(),1);
+    await browse.fill("...");
+    assert.equal(await page.locator('.browse-page [data-place="GB:eon-next"]').count(),0);
+    await page.goto(url);
+    for(const country of ["Australia","South Africa","United Kingdom"]){
+      await page.getByRole("button",{name:country,exact:true}).click();
+      await edit.click();
+      await add.fill("eon");
+      assert.equal(await results.count(),country==="United Kingdom"?1:0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    assert.deepEqual(await pins(),saved);
+    await page.close();
+  }
+});
